@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
-import { uploadVideo, warmVideoUpload } from '../utils/upload';
+import { uploadVideo, warmVideoUpload, uploadErrorKey } from '../utils/upload';
 import { cldImg } from '../utils/cloudinary';
 import SEOHead, { CourseJsonLd } from '../components/Seohead';
 import usePendingClientReadOnly from '../hooks/usePendingClientReadOnly';
@@ -139,6 +139,7 @@ export default function CourseDetailPage({ onLogin }) {
   const [newLesson,    setNewLesson]    = useState({title:'',video_url:'',is_free_preview:true,price:0});
   const [addingL,      setAddingL]      = useState(false);
   const [upState,      setUpState]      = useState('idle');
+  const [upErr,        setUpErr]        = useState(null);
   const [upPct,        setUpPct]        = useState(0);
   const [upFile,       setUpFile]       = useState('');
   const muxRef = {current:null};
@@ -251,14 +252,17 @@ export default function CourseDetailPage({ onLogin }) {
   /* ── upload ── */
   async function handleUpload(file){
     if(!file)return;
-    setUpFile(file.name);setUpState('uploading');setUpPct(0);
+    setUpFile(file.name);setUpState('uploading');setUpPct(0);setUpErr(null);
     for(let a=1;a<=2;a++){
       try{
         const res=await uploadVideo(file,'famamennou/videos',p=>setUpPct(p));
         setNewLesson(p=>({...p,video_url:res.secure_url}));setUpState('done');return;
-      }catch{
-        if(a<2){setUpPct(0);await new Promise(r=>setTimeout(r,1500));}
-        else setUpState('error');
+      }catch(err){
+        // only a dropped connection is worth a second try: a refusal (too many uploads, session expired, file too large)
+        // would be refused again — and every attempt spends from the same budget
+        const again=a<2&&(!err.code||err.code==='network'||err.code==='timeout');
+        if(again){setUpPct(0);await new Promise(r=>setTimeout(r,1500));}
+        else{setUpErr(err);setUpState('error');return;}
       }
     }
   }
@@ -650,7 +654,7 @@ export default function CourseDetailPage({ onLogin }) {
                         <div style={{marginBottom:12}}>
                           <div style={{display:'flex',alignItems:'center',gap:10,padding:'12px 14px',borderRadius:10,background:'rgba(244,63,94,.1)',border:'1px solid rgba(244,63,94,.25)',marginBottom:8}}>
                             <svg width={15} height={15} fill="none" viewBox="0 0 24 24" stroke={C.rose} strokeWidth={2} style={{flexShrink:0}}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            <div><p style={{color:C.rose,fontWeight:700,fontSize:13,margin:0}}>{t('cdp.upload_failed')}</p><p style={{color:'#e11d48',fontSize:11,margin:0}}>{t('cdp.upload_failed_desc')}</p></div>
+                            <div><p style={{color:C.rose,fontWeight:700,fontSize:13,margin:0}}>{t('cdp.upload_failed')}</p><p style={{color:'#e11d48',fontSize:11,margin:0}}>{t(uploadErrorKey(upErr))}</p></div>
                           </div>
                           <button type="button" onClick={()=>{setUpState('idle');setUpPct(0);setUpFile('');setNewLesson(p=>({...p,video_url:''}));if(muxRef.current)muxRef.current.value='';}}
                             style={{width:'100%',padding:'10px',borderRadius:10,background:C.accent,color:'#fff',fontWeight:700,fontSize:13,border:'none',cursor:'pointer'}}>

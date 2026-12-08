@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { uploadVideo, uploadImage, warmVideoUpload } from '../../utils/upload';
+import { uploadVideo, uploadImage, warmVideoUpload, uploadErrorKey } from '../../utils/upload';
 import { cldImg } from '../../utils/cloudinary';
 import useBodyScrollLock from '../../hooks/useBodyScrollLock';
 
@@ -692,7 +692,7 @@ export default function CoursesTab({ user }) {
                     try {
                       const res = await uploadVideo(file, 'famamennou/videos', p => setLVideoProgress(p));
                       setLForm(f => ({ ...f, video_url: res.secure_url }));
-                    } catch (err) { alert(t('fd.err_upload_failed', { msg: err.message })); setLVideoName(''); }
+                    } catch (err) { alert(t('fd.err_upload_failed', { msg: t(uploadErrorKey(err)) })); setLVideoName(''); }
                     finally { setLVideoUploading(false); }
                   }} />
                 <button type="button" onClick={() => { if (!lVideoUploading) { warmVideoUpload(); lVideoRef.current?.click(); } }} disabled={lVideoUploading}

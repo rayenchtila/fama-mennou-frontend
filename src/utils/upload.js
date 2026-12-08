@@ -8,6 +8,21 @@ const IS_DEV   = process.env.REACT_APP_DEV_MODE === 'true';
 
 const CLOUD = 'dcantqizj';
 
+// Every failure carries a `code`, so the screen can say what really happened ("too many uploads, wait", "session expired",
+// "file too large", "connection dropped") instead of one vague "check your connection" for everything.
+const fail = (code, message) => Object.assign(new Error(message), { code });
+
+/** The translation key that explains an upload failure to the person who caused it. */
+export function uploadErrorKey(err) {
+  switch (err && err.code) {
+    case 'rate_limited': return 'cdp.upload_err_rate';
+    case 'auth': return 'cdp.upload_err_auth';
+    case 'too_large': return 'cdp.upload_err_size';
+    case 'network': case 'timeout': return 'cdp.upload_err_network';
+    default: return 'cdp.upload_failed_desc';
+  }
+}
+
 // ─── Signature pre-fetch cache ────────────────────────────────────────────────
 // Fetched before user selects a file so upload starts with ZERO waiting
 const _sigCache = {};
@@ -95,8 +110,8 @@ async function signedUpload(file, resourceType, folder, onProgress) {
   const cached = _sigCache[folder];
   if (cached && Date.now() - cached.at < SIG_TTL) {
     sign = cached.data;
-    delete _sigCache[folder]; // consume — fetch a fresh one for next time
-    preloadVideoSignature(folder); // pre-fetch replacement in background
+    delete _sigCache[folder]; // consume it. (A replacement used to be fetched here "for next time": every upload then cost
+                              // two signature requests from a budget of 30 per 15 minutes, and most were never used.)
   } else {
     const signRes = await fetch(`${SIGN_API}/uploads/sign-direct`, {
       method:  'POST',
@@ -105,7 +120,8 @@ async function signedUpload(file, resourceType, folder, onProgress) {
     });
     if (!signRes.ok) {
       const err = await signRes.json().catch(() => ({}));
-      throw new Error(err.error || 'Impossible d\'obtenir la signature Cloudinary');
+      const code = signRes.status === 429 ? 'rate_limited' : (signRes.status === 401 || signRes.status === 403) ? 'auth' : 'sign';
+      throw fail(code, err.error || 'Impossible d\'obtenir la signature Cloudinary');
     }
     sign = await signRes.json();
   }
@@ -128,7 +144,10 @@ async function signedUpload(file, resourceType, folder, onProgress) {
   const uploadUrl = `https://api.cloudinary.com/v1_1/${CLOUD}/${resourceType}/upload`;
   const result    = await xhrWithProgress(uploadUrl, formData, onProgress);
 
-  if (result.error) throw new Error(result.error.message || 'Upload Cloudinary échoué');
+  if (result.error) {
+    const message = result.error.message || 'Upload Cloudinary échoué';
+    throw fail(/too large|file size|maximum|exceeds/i.test(message) ? 'too_large' : 'cloudinary', message);
+  }
 
   return {
     secure_url: result.secure_url,
@@ -163,13 +182,13 @@ function xhrWithProgress(url, formData, onProgress) {
         const data = JSON.parse(xhr.responseText);
         resolve(data);
       } catch {
-        reject(new Error('Réponse invalide de Cloudinary'));
+        reject(fail(xhr.status === 413 ? 'too_large' : 'cloudinary', 'Réponse invalide de Cloudinary'));
       }
     });
 
-    xhr.addEventListener('error',   () => reject(new Error('Erreur réseau pendant l\'upload')));
-    xhr.addEventListener('abort',   () => reject(new Error('Upload annulé')));
-    xhr.addEventListener('timeout', () => reject(new Error('Upload expiré')));
+    xhr.addEventListener('error',   () => reject(fail('network', 'Erreur réseau pendant l\'upload')));
+    xhr.addEventListener('abort',   () => reject(fail('abort', 'Upload annulé')));
+    xhr.addEventListener('timeout', () => reject(fail('timeout', 'Upload expiré')));
 
     xhr.timeout = 30 * 60 * 1000; // 30 minutes (for large videos)
     xhr.open('POST', url);
