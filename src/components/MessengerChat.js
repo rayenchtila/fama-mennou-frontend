@@ -52,6 +52,11 @@ const VOICE_RE = /^\[voice:(\d+)\]$/;
 // (routes/uploads.js) even on a browser recording an inefficient codec, and
 // matches the "short clip", not "long memo", nature of a chat voice note.
 const MAX_RECORDING_SECS = 180;
+// "typing…" is announced at most this often while someone types (it used to be one request for EVERY keystroke,
+// which drained the account's — and everyone behind the same address's — request budget), and the other person's
+// badge goes away by itself this long after the last announcement, so a lost "stopped typing" can't leave it on.
+const TYPING_EVERY_MS = 2500;
+const TYPING_BADGE_MS = 6000;
 function parseVoice(content) {
   const m = VOICE_RE.exec((content || '').trim());
   return m ? Number(m[1]) : null;
@@ -265,6 +270,10 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
   const { t } = useTranslation();
   const navigate = useNavigate();
   const senderEmail = currentUser?.isAdmin ? ADMIN_EMAIL : (currentUser?.email || '');
+  // The server stores and returns every address lower-cased (message senders, reaction lists, typing events…).
+  // An account whose address has capitals ("Sarra@Gmail.com") must still recognise its OWN messages, so every
+  // "is this me?" test below compares against this, never against the raw address.
+  const meLc = senderEmail.toLowerCase();
 
   // Like everywhere else on the platform only the FIRST word of a name is shown, so chatting with
   // someone does not reveal their full identity. Admins are exempt — they moderate conversations
@@ -283,7 +292,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
   const [mobileSide, setMobileSide] = useState(initialChat ? 'chat' : 'list');
 
   const [conversations, setConversations] = useState([]);
-  const [selectedChat,  setSelectedChat]  = useState(initialChat || null);
+  const [selectedChat,  setSelectedChat]  = useState(initialChat ? initialChat.toLowerCase() : null);
   const [messages,      setMessages]      = useState([]);
   const [newMsg,        setNewMsg]        = useState('');
   const [replyTo,       setReplyTo]       = useState(null);
@@ -331,6 +340,8 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
   const convPollRef   = useRef();
   const typingPollRef = useRef();
   const typingTimer   = useRef();
+  const typingSentAt  = useRef(0);        // when "typing…" was last announced to the other person
+  const otherTypingTimer = useRef();      // clears the badge if the other person's "stopped" never arrives
   const dragCounter   = useRef(0);
   const mediaRecorderRef  = useRef(null);
   const recordedChunksRef = useRef([]);
@@ -410,12 +421,21 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
       if (selectedChat) loadMsgs(selectedChat);
     }, [loadConvs, loadMsgs, selectedChat]),
     typing: useCallback((payload) => {
-      if (payload?.from === selectedChat) setOtherTyping(true);
+      if (!selectedChat || String(payload?.from || '').toLowerCase() !== selectedChat) return;
+      setOtherTyping(true);
+      // the sender repeats the announcement every few seconds while they type; if it stops coming (closed tab,
+      // lost connection) the badge must not stay on for ever
+      clearTimeout(otherTypingTimer.current);
+      otherTypingTimer.current = setTimeout(() => setOtherTyping(false), TYPING_BADGE_MS);
     }, [selectedChat]),
     'stop-typing': useCallback((payload) => {
-      if (payload?.from === selectedChat) setOtherTyping(false);
+      if (!selectedChat || String(payload?.from || '').toLowerCase() !== selectedChat) return;
+      clearTimeout(otherTypingTimer.current);
+      setOtherTyping(false);
     }, [selectedChat]),
   });
+
+  useEffect(() => () => clearTimeout(otherTypingTimer.current), []);
 
   // Scroll: always jump instantly to last message — no visible scroll animation ever
   const isInitialLoad = useRef(true);
@@ -463,6 +483,9 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
   }, [selectedChat, senderEmail]);
 
   const stopTypingSignal = useCallback(async () => {
+    // nothing was announced (or it was already stopped) → nothing to retract
+    if (!typingSentAt.current || !selectedChat) return;
+    typingSentAt.current = 0;
     try {
       await fetch(`${API}/messages/stop-typing`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -478,9 +501,16 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
   }, [selectedChat]);
 
   function handleInputChange(e) {
-    setNewMsg(e.target.value);
-    sendTypingSignal();
+    const value = e.target.value;
+    setNewMsg(value);
     clearTimeout(typingTimer.current);
+    // an emptied field is "stopped typing"; otherwise announce at most once every TYPING_EVERY_MS
+    if (!value.trim()) { stopTypingSignal(); return; }
+    const now = Date.now();
+    if (now - typingSentAt.current >= TYPING_EVERY_MS) {
+      typingSentAt.current = now;
+      sendTypingSignal();
+    }
     typingTimer.current = setTimeout(stopTypingSignal, 3000);
   }
 
@@ -618,15 +648,17 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
       const ext = blob.type.includes('mp4') ? 'm4a' : blob.type.includes('ogg') ? 'ogg' : blob.type.includes('wav') ? 'wav' : 'webm';
       const fd = new FormData();
       fd.append('file', blob, `voice-${Date.now()}.${ext}`);
-      const d = await fetch(`${API}/uploads/voice`, { method: 'POST', body: fd }).then(r => r.json());
-      const attachmentUrl = d.secure_url || null;
-      if (!attachmentUrl) return;
+      const up = await fetch(`${API}/uploads/voice`, { method: 'POST', body: fd });
+      const d = await up.json().catch(() => ({}));
+      const attachmentUrl = up.ok ? (d.secure_url || null) : null;
+      if (!attachmentUrl) { toast.error(t('mgc.err_upload')); return; }
       const res = await fetch(`${API}/messages`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ senderEmail, receiverEmail: selectedChat, content: `[voice:${duration}]`, attachmentUrl, replyToId: null }),
       });
       if (res.ok) { loadMsgs(selectedChat); loadConvs(); }
-    } catch {} finally { setUploading(false); }
+      else toast.error(res.status === 429 ? t('mgc.err_rate') : t('mgc.err_send'));
+    } catch { toast.error(t('mgc.err_network')); } finally { setUploading(false); }
   }
 
   // Stop any in-progress recording whenever the selected conversation
@@ -659,20 +691,30 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
   async function sendMsg() {
     if (!selectedChat || (!newMsg.trim() && !stagedFile)) return;
     const content = newMsg.trim(), replyToId = replyTo?.id || null;
+    const staged = stagedFile, quoted = replyTo;
     setNewMsg(''); setReplyTo(null);
     clearTimeout(typingTimer.current); stopTypingSignal();
     userScrolledUp.current = false; // snap to bottom after own send
 
     let attachmentUrl = null;
-    if (stagedFile) {
+    if (staged) {
       setUploading(true);
       try {
         const fd = new FormData();
-        fd.append('file', stagedFile.file);
-        const d = await fetch(`${API}/uploads/image`, { method: 'POST', body: fd }).then(r => r.json());
-        attachmentUrl = d.secure_url || null;
+        fd.append('file', staged.file);
+        const up = await fetch(`${API}/uploads/image`, { method: 'POST', body: fd });
+        const d = await up.json().catch(() => ({}));
+        attachmentUrl = up.ok ? (d.secure_url || null) : null;
       } catch {}
-      setStagedFile(null); setUploading(false);
+      setUploading(false);
+      if (!attachmentUrl) {
+        // The picture did not upload. Nothing is sent — this used to go out as an EMPTY message — and the draft,
+        // the picture and the quoted message are put back, so pressing send again is all it takes.
+        setNewMsg(content); setReplyTo(quoted);
+        toast.error(t('mgc.err_upload'));
+        return;
+      }
+      setStagedFile(null);
     }
 
     try {
@@ -685,22 +727,23 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
         // the user's side that reads as "sending is just broken", no
         // indication why, no way to tell it apart from a real network glitch.
         // Restore the draft either way, and say *why* whenever the backend
-        // told us (account not approved/rejected); other failures still get
-        // a generic error rather than nothing.
-        setNewMsg(content);
+        // told us (account not approved/rejected, too many requests); other
+        // failures still get a generic error rather than nothing.
+        setNewMsg(content); setReplyTo(quoted); if (staged) setStagedFile(staged);
         let reason = '';
         try { reason = (await res.json())?.error || ''; } catch {}
         const reasons = {
-          accountPendingApproval: "Votre compte est en attente d'approbation — vous ne pouvez pas encore envoyer de messages.",
-          accountRejected:        "Votre compte n'a pas été approuvé — vous ne pouvez pas envoyer de messages.",
+          accountPendingApproval: t('mgc.err_pending'),
+          accountRejected:        t('mgc.err_rejected'),
+          too_many_requests:      t('mgc.err_rate'),
         };
-        toast.error(reasons[reason] || "Le message n'a pas pu être envoyé. Réessayez.");
+        toast.error(reasons[reason] || (res.status === 429 ? t('mgc.err_rate') : t('mgc.err_send')));
         return;
       }
       loadMsgs(selectedChat); loadConvs();
     } catch {
-      setNewMsg(content);
-      toast.error('Connexion impossible — vérifiez votre réseau et réessayez.');
+      setNewMsg(content); setReplyTo(quoted); if (staged) setStagedFile(staged);
+      toast.error(t('mgc.err_network'));
     }
   }
 
@@ -713,19 +756,26 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
       try {
         const fd = new FormData();
         fd.append('file', editStagedFile.file);
-        const d = await fetch(`${API}/uploads/image`, { method: 'POST', body: fd }).then(r => r.json());
-        attachmentUrl = d.secure_url || undefined;
+        const up = await fetch(`${API}/uploads/image`, { method: 'POST', body: fd });
+        const d = await up.json().catch(() => ({}));
+        attachmentUrl = up.ok ? (d.secure_url || undefined) : undefined;
       } catch {}
+      if (attachmentUrl === undefined) {
+        // keep the editor open with the picture still staged — the edit is not lost
+        toast.error(t('mgc.err_upload'));
+        return;
+      }
       setEditStagedFile(null);
     }
     try {
-      await fetch(`${API}/messages/${editingId}`, {
+      const res = await fetch(`${API}/messages/${editingId}`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ senderEmail, content: editText, ...(attachmentUrl !== undefined ? { attachmentUrl } : {}) }),
       });
+      if (!res.ok) { toast.error(res.status === 429 ? t('mgc.err_rate') : t('mgc.err_edit')); return; }
       setEditingId(null); setEditText('');
       loadMsgs(selectedChat);
-    } catch {}
+    } catch { toast.error(t('mgc.err_network')); }
   }
 
   // ── Delete ───────────────────────────────────────────────────────────────────
@@ -733,12 +783,13 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
   async function deleteMsg(id) {
     setOpenMenuId(null); setHoveredMsg(null);
     try {
-      await fetch(`${API}/messages/${id}`, {
+      const res = await fetch(`${API}/messages/${id}`, {
         method: 'DELETE', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ senderEmail }),
       });
+      if (!res.ok) toast.error(res.status === 429 ? t('mgc.err_rate') : t('mgc.err_delete'));
       loadMsgs(selectedChat); loadConvs();
-    } catch {}
+    } catch { toast.error(t('mgc.err_network')); }
   }
 
   // ── Forward ──────────────────────────────────────────────────────────────────
@@ -746,7 +797,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
   async function forwardTo(targetEmail) {
     if (!forwardMsg || !targetEmail) return;
     try {
-      await fetch(`${API}/messages`, {
+      const res = await fetch(`${API}/messages`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           senderEmail,
@@ -755,8 +806,9 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
           attachmentUrl: forwardMsg.attachment_url || null,
         }),
       });
+      if (!res.ok) toast.error(res.status === 429 ? t('mgc.err_rate') : t('mgc.err_send'));
       loadConvs();
-    } catch {}
+    } catch { toast.error(t('mgc.err_network')); }
     setForwardMsg(null); setFwdSearch(''); setOpenMenuId(null); setHoveredMsg(null);
   }
 
@@ -767,25 +819,27 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
     setMessages(prev => prev.map(m => {
       if (m.id !== id) return m;
       const existing = m.reactions || {};
-      const alreadyOnThis = (existing[emoji] || []).includes(senderEmail);
+      const alreadyOnThis = (existing[emoji] || []).includes(meLc);
       // Build new reactions: remove user from all emojis first
       const r = {};
       for (const [k, arr] of Object.entries(existing)) {
-        const filtered = (arr || []).filter(e => e !== senderEmail);
+        const filtered = (arr || []).filter(e => e !== meLc);
         if (filtered.length > 0) r[k] = filtered;
       }
       // Toggle-on only if they weren't already on this emoji
       if (!alreadyOnThis) {
-        r[emoji] = [...(r[emoji] || []), senderEmail];
+        r[emoji] = [...(r[emoji] || []), meLc];
       }
       return { ...m, reactions: r };
     }));
     try {
-      await fetch(`${API}/messages/${id}/react`, {
+      const res = await fetch(`${API}/messages/${id}/react`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userEmail: senderEmail, emoji }),
       });
-    } catch {}
+      // the reaction was shown at once; if the server refused it, show what is really stored
+      if (!res.ok) loadMsgs(selectedChat);
+    } catch { loadMsgs(selectedChat); }
   }
 
   function copyMsg(content) {
@@ -795,8 +849,11 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
 
   // ── Select conversation ───────────────────────────────────────────────────────
 
-  function selectChat(email) {
+  function selectChat(rawEmail) {
+    // the server speaks lower-case addresses (events, history, reactions): keep the open conversation in that form
+    const email = String(rawEmail || '').toLowerCase();
     if (!email || email === selectedChat) return;
+    clearTimeout(typingTimer.current); stopTypingSignal();   // "typing…" must not follow us into the next chat
     setSelectedChat(email);
     setMobileSide('chat');
     setNewMsg(''); setReplyTo(null); setStagedFile(null); setMicError('');
@@ -988,7 +1045,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
             const u         = resolveUser(conv.other_email);
             const status    = onlineStatus(conv.user_last_seen || u?.last_seen || u?.lastSeen);
             const unread    = Number(conv.unread_count || 0);
-            const active    = selectedChat === conv.other_email;
+            const active    = selectedChat === String(conv.other_email || '').toLowerCase();
             const convVoice = parseVoice(conv.last_message);
             return (
               <button key={conv.other_email} onClick={() => selectChat(conv.other_email)}
@@ -1011,7 +1068,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                   </div>
                   <div className="flex items-center gap-1 mt-0.5">
                     <p className="text-xs truncate flex-1" style={{ color: unread > 0 ? 'var(--fm-text-5)' : 'var(--fm-text-6)', fontWeight: unread > 0 ? 500 : 400 }}>
-                      {conv.sender_email === senderEmail ? t('mgc.you_prefix') : ''}
+                      {String(conv.sender_email || '').toLowerCase() === meLc ? t('mgc.you_prefix') : ''}
                       {convVoice != null ? (
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4"/></svg>{t('mgc.voice_message')}</span>
                       ) : conv.last_message || (
@@ -1044,7 +1101,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                 {newUsers.map(u => (
                   <button key={u.email} onClick={() => { selectChat(u.email); setConvSearch(''); }}
                     className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-left transition-colors"
-                    style={{ background: selectedChat === u.email ? 'var(--fm-primary-soft-strong)' : 'transparent' }}
+                    style={{ background: selectedChat === String(u.email || '').toLowerCase() ? 'var(--fm-primary-soft-strong)' : 'transparent' }}
                     onMouseEnter={e => { if (selectedChat !== u.email) e.currentTarget.style.background = 'var(--fm-surface-hover)'; }}
                     onMouseLeave={e => { if (selectedChat !== u.email) e.currentTarget.style.background = 'transparent'; }}
                   >
@@ -1232,7 +1289,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
             style={{ background: 'var(--fm-overlay)' }}
           >
             {groups.map((group, gi) => {
-              const isMine    = group.sender === senderEmail;
+              const isMine    = String(group.sender || '').toLowerCase() === meLc;
               const groupUser = isMine
                 ? (currentUser?.isAdmin ? { name: ADMIN_NAME, email: ADMIN_EMAIL, photo: null } : currentUser)
                 : resolveUser(group.sender);
@@ -1354,7 +1411,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                               >
                                 {REACTIONS.map(emoji => (
                                   <button key={emoji} onClick={() => reactMsg(m.id, emoji)}
-                                    className={`w-9 h-9 rounded-full flex items-center justify-center text-xl transition-all hover:scale-125 active:scale-110 ${(reactions[emoji] || []).includes(senderEmail) ? 'bg-indigo-100 dark:bg-indigo-900/40' : ''}`}>
+                                    className={`w-9 h-9 rounded-full flex items-center justify-center text-xl transition-all hover:scale-125 active:scale-110 ${(reactions[emoji] || []).includes(meLc) ? 'bg-indigo-100 dark:bg-indigo-900/40' : ''}`}>
                                     {emoji}
                                   </button>
                                 ))}
@@ -1505,7 +1562,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                               {hasReact && (
                                 <div className={`flex flex-wrap gap-1 mt-1 ${isMine ? 'justify-end' : 'justify-start'}`}>
                                   {Object.entries(reactions).filter(([, a]) => (a || []).length > 0).map(([emoji, arr]) => {
-                                    const mine = arr.includes(senderEmail);
+                                    const mine = arr.includes(meLc);
                                     return (
                                       <button key={emoji}
                                         onClick={e => { e.stopPropagation(); reactMsg(m.id, emoji); }}
@@ -1551,7 +1608,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
             const msg       = messages.find(x => x.id === openMenuId);
             if (!msg) return null;
             const isImg     = !!msg.attachment_url;
-            const isMineMsg = msg.sender_email === senderEmail;
+            const isMineMsg = String(msg.sender_email || '').toLowerCase() === meLc;
             // Own message, any age — the backend's DELETE /:id only ever checks
             // sender ownership, no time limit. This menu is also what serves
             // voice notes (they carry an attachment_url too, same as images),
@@ -1660,13 +1717,13 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                   {(() => {
                     const q = fwdSearch.trim().toLowerCase();
                     // Build unified list: conversations first, then allUsers not already in convs
-                    const convEmails = new Set(conversations.map(c => c.other_email));
+                    const convEmails = new Set(conversations.map(c => String(c.other_email || '').toLowerCase()));
                     const convItems = conversations.map(c => ({
                       email: c.other_email,
                       name: c.user_name || c.other_email,
                       photo: c.user_photo,
                     }));
-                    const extraUsers = (allUsers || []).filter(u => !convEmails.has(u.email) && u.email !== senderEmail).map(u => ({
+                    const extraUsers = (allUsers || []).filter(u => u?.email && !convEmails.has(u.email.toLowerCase()) && u.email.toLowerCase() !== meLc).map(u => ({
                       email: u.email,
                       name: u.name || u.email,
                       photo: u.photo,
@@ -1854,7 +1911,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
               {/* Textarea */}
               <textarea ref={inputRef} value={newMsg} onChange={handleInputChange} rows={1}
                 onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } }}
-                placeholder={t('mgc.write_message')}
+                placeholder={t('mgc.write_message')} aria-label={t('mgc.write_message')}
                 className="flex-1 rounded-2xl px-3.5 sm:px-4 py-2.5 text-sm outline-none resize-none overflow-y-auto leading-relaxed transition-all"
                 style={{ minHeight: 40, maxHeight: 100, background: 'var(--fm-surface-hover-soft)', border: '1px solid var(--fm-border)', color: 'var(--fm-text-2)' }}
                 onFocus={e => { e.target.style.borderColor='var(--fm-primary-soft-strong)'; e.target.style.background='var(--fm-primary-soft)'; e.target.style.boxShadow='0 0 0 3px var(--fm-primary-soft)'; }}
@@ -1863,7 +1920,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
 
               {/* Send — or, when there's nothing typed/staged yet, a mic button to record a voice note instead */}
               {(newMsg.trim() || stagedFile || uploading) ? (
-                <button onClick={sendMsg} disabled={uploading || (!newMsg.trim() && !stagedFile)}
+                <button type="button" onClick={sendMsg} disabled={uploading || (!newMsg.trim() && !stagedFile)} aria-label={t('mgc.send')}
                   className="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center mb-0.5 transition-all"
                   style={{ background: '#7c6cf6', color: '#fff', boxShadow: '0 4px 16px -4px rgba(124,108,246,.7)', transform: 'scale(1)' }}
                   onMouseEnter={e => { e.currentTarget.style.transform='scale(1.06)'; e.currentTarget.style.boxShadow='0 6px 20px -4px rgba(124,108,246,.8)'; }}

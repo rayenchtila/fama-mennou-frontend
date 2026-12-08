@@ -1,16 +1,18 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
+import { useTranslation } from 'react-i18next';
 import d17Logo from '../CARTE/D17.png';
 import flouciLogo from '../CARTE/FLOUCI.png';
 import ribLogo from '../CARTE/RIB.png';
+import Icon from './ds/Icon';
 
 const API   = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 const IMAGE_MAX   = 10 * 1024 * 1024;
 
 const METHODS = [
-  { key: 'd17',    label: 'D17',                    logo: d17Logo },
-  { key: 'flouci', label: 'Flouci',                 logo: flouciLogo },
-  { key: 'rib',    label: 'Virement (RIB)',          logo: ribLogo },
+  { key: 'd17',    label: 'D17',    logo: d17Logo },
+  { key: 'flouci', label: 'Flouci', logo: flouciLogo },
+  { key: 'rib',    labelKey: 'pp.method_rib', logo: ribLogo },
 ];
 
 // Signed direct-to-Cloudinary upload for a PRIVATE payment_proof asset.
@@ -18,6 +20,7 @@ const METHODS = [
 // delivery. A payment screenshot can show a phone number or account
 // number, so it needs the same private/signed-read path as CIN documents:
 // /uploads/sign with upload_type (see services/cloudinary.js signUpload()).
+// Failures throw a code ('upload'); the panel turns it into a message in the visitor's language.
 async function uploadPaymentProof(file) {
   const signRes = await fetch(`${API}/uploads/sign`, {
     method: 'POST',
@@ -25,7 +28,7 @@ async function uploadPaymentProof(file) {
     body: JSON.stringify({ upload_type: 'payment_proof', content_type: file.type, file_size: file.size }),
   });
   const sign = await signRes.json();
-  if (!signRes.ok || !sign.success) throw new Error(sign.error || 'Signature Cloudinary échouée.');
+  if (!signRes.ok || !sign.success) throw new Error('upload');
 
   const formData = new FormData();
   formData.append('file', file);
@@ -39,7 +42,7 @@ async function uploadPaymentProof(file) {
     method: 'POST', body: formData,
   });
   const result = await uploadRes.json();
-  if (result.error) throw new Error(result.error.message || 'Envoi de la capture échoué.');
+  if (result.error) throw new Error('upload');
   return { public_id: result.public_id, secure_url: result.secure_url };
 }
 
@@ -67,7 +70,12 @@ function parseBudget(budgetText) {
   return Number.isFinite(n) ? n : 0;
 }
 
+const LABEL = 'mb-1.5 block text-[11px] font-bold uppercase tracking-[0.06em] text-ds-mute';
+const BOX   = 'rounded-xl border border-ds-line bg-ds-high/60';
+
 export default function ProjectPaymentPanel({ project }) {
+  const { t } = useTranslation();
+  const uid = useId();
   const projectAmount = parseBudget(project.budget);
 
   const [methods, setMethods]           = useState(null);
@@ -104,8 +112,8 @@ export default function ProjectPaymentPanel({ project }) {
   function handleFile(e) {
     const f = e.target.files?.[0];
     if (!f) return;
-    if (!IMAGE_TYPES.includes(f.type)) { setErr('Format non supporté. Utilisez JPG, PNG ou WebP.'); return; }
-    if (f.size > IMAGE_MAX) { setErr('Image trop grande (max 10MB).'); return; }
+    if (!IMAGE_TYPES.includes(f.type)) { setErr(t('pp.err_format')); return; }
+    if (f.size > IMAGE_MAX) { setErr(t('pp.err_size')); return; }
     setErr('');
     setFile(f);
     setPreview(URL.createObjectURL(f));
@@ -123,9 +131,9 @@ export default function ProjectPaymentPanel({ project }) {
   const amountInvalid = amount !== '' && (!Number.isFinite(amountNum) || amountNum < projectAmount);
 
   async function submit() {
-    if (!amountNum || amountInvalid) { setErr('Montant incorrect'); return; }
-    if (!activeMethod) { setErr('Choisissez un mode de paiement.'); return; }
-    if (!file) { setErr('Ajoutez une capture d’écran du paiement.'); return; }
+    if (!amountNum || amountInvalid) { setErr(t('pp.amount_bad')); return; }
+    if (!activeMethod) { setErr(t('pp.err_method')); return; }
+    if (!file) { setErr(t('pp.err_file')); return; }
     setSending(true); setErr('');
     try {
       const { public_id, secure_url } = await uploadPaymentProof(file);
@@ -137,98 +145,96 @@ export default function ProjectPaymentPanel({ project }) {
       const data = await res.json();
       if (!res.ok) {
         setErr(data.error === 'payment_already_pending'
-          ? 'Un paiement est déjà en attente de vérification pour ce projet.'
-          : (data.message || 'Échec de l’envoi du paiement.'));
+          ? t('pp.err_pending')
+          : (data.message || t('pp.err_send')));
         return;
       }
       setCurrent(data);
     } catch (e) {
-      setErr(e.message || 'Erreur réseau — réessayez.');
+      setErr(e.message === 'upload' ? t('pp.err_upload') : t('pp.err_network'));
     } finally {
       setSending(false);
     }
   }
 
   const showForm = !loadingStatus && current?.status !== 'approved' && current?.status !== 'pending';
+  const methodLabel = m => m.label || t(m.labelKey);
   const activeMethodInfo = METHODS.find(m => m.key === activeMethod);
   const activeNumber = activeMethod === 'd17' ? methods?.d17_number : activeMethod === 'flouci' ? methods?.flouci_number : activeMethod === 'rib' ? methods?.rib : null;
+  const id = name => `${uid}-${name}`;
+
+  const captureBtn = 'flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-ds-line bg-ds-high/60 px-2 py-4 text-[12px] font-bold text-ds-ink-2 hover:bg-ds-high';
 
   return (
     // data-clarity-mask: the whole payment panel — amount, method, account
     // number shown to pay, proof screenshot — is payment detail, never sent
     // to session-replay.
-    <div data-clarity-mask="true" style={{ borderTop: '1px solid var(--fm-border)', padding: '18px 24px', background: 'rgba(124,108,246,0.04)' }}>
-      <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--fm-text-7)', textTransform: 'uppercase', letterSpacing: '0.08em', margin: '0 0 12px' }}>Paiement du projet</p>
+    <div data-clarity-mask="true" className="ds border-t border-ds-line px-5 py-4 md:px-6" style={{ fontFamily: 'inherit' }}>
+      <p className="m-0 mb-3 text-[11px] font-extrabold uppercase tracking-[0.08em] text-ds-mute">{t('pp.title')}</p>
 
       {loadingStatus ? (
-        <p style={{ fontSize: 13, color: 'var(--fm-text-6)' }}>Chargement…</p>
+        <p className="m-0 text-[13px] text-ds-mute" role="status">{t('pp.loading')}</p>
       ) : current?.status === 'approved' ? (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)', borderRadius: 12 }}>
-          <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--fm-success)' }}>✓ Paiement vérifié — {Number(current.amount).toFixed(2)} TND</span>
-        </div>
+        <p role="status" className="m-0 flex items-center gap-2 rounded-xl border border-ds-ok/30 bg-ds-ok/10 px-3.5 py-2.5 text-[13px] font-extrabold text-ds-ok">
+          <Icon name="check_circle" size={18} fill />{t('pp.verified', { amount: Number(current.amount).toFixed(2) })}
+        </p>
       ) : current?.status === 'pending' ? (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.25)', borderRadius: 12 }}>
-          <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--fm-warning)' }}>⏳ Ta demande est en cours de traitement</span>
-        </div>
+        <p role="status" className="m-0 flex items-center gap-2 rounded-xl border border-ds-warn/30 bg-ds-warn/10 px-3.5 py-2.5 text-[13px] font-extrabold text-ds-warn">
+          <Icon name="schedule" size={18} />{t('pp.pending')}
+        </p>
       ) : showForm ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 420 }}>
+        <div className="flex max-w-[420px] flex-col gap-3.5">
           {current?.status === 'rejected' && (
-            <div style={{ background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.25)', borderRadius: 12, padding: '10px 12px' }}>
-              <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--fm-danger)', margin: '0 0 2px' }}>Paiement refusé</p>
-              <p style={{ fontSize: 12, color: 'var(--fm-text-5)', margin: 0 }}>{current.rejection_reason || 'Aucune raison fournie.'} Vous pouvez soumettre une nouvelle preuve.</p>
+            <div role="alert" className="rounded-xl border border-ds-bad/30 bg-ds-bad/10 px-3 py-2.5">
+              <p className="m-0 mb-0.5 text-[12px] font-bold text-ds-bad">{t('pp.rejected_title')}</p>
+              <p className="m-0 text-[12px] text-ds-ink-2">{t('pp.rejected_text', { reason: current.rejection_reason || t('pp.no_reason') })}</p>
             </div>
           )}
 
           <div>
-            <p style={{ fontSize: 10, fontWeight: 700, color: 'var(--fm-text-7)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 6px' }}>Montant <span style={{ color: 'var(--fm-danger)' }}>*</span></p>
-            <input type="number" min={projectAmount} step="0.01" value={amount}
-              onChange={e => setAmount(e.target.value)}
-              style={{
-                width: '100%', boxSizing: 'border-box', background: 'var(--fm-border-soft)',
-                border: `1.5px solid ${amountInvalid ? 'var(--fm-danger)' : 'var(--fm-border)'}`,
-                borderRadius: 12, color: amountInvalid ? 'var(--fm-danger)' : 'var(--fm-text-2)',
-                padding: '10px 12px', fontSize: 14, fontWeight: 700, outline: 'none', fontFamily: 'inherit',
-              }} />
-            <p style={{ fontSize: 11, margin: '5px 0 0', color: amountInvalid ? 'var(--fm-danger)' : 'var(--fm-text-7)', fontWeight: amountInvalid ? 700 : 400 }}>
-              {amountInvalid ? 'Montant incorrect' : `Minimum : ${projectAmount.toFixed(2)} TND`}
+            <label htmlFor={id('amount')} className={LABEL}>{t('pp.amount')} <span aria-hidden="true" className="text-ds-bad">*</span></label>
+            <input id={id('amount')} type="number" min={projectAmount} step="0.01" value={amount} onChange={e => setAmount(e.target.value)}
+              aria-invalid={amountInvalid ? 'true' : undefined} aria-describedby={id('amount-hint')}
+              className={`ds-input text-[14px] font-bold tabular-nums ${amountInvalid ? '!border-ds-bad !text-ds-bad' : ''}`} />
+            <p id={id('amount-hint')} className={`m-0 mt-1.5 text-[12px] ${amountInvalid ? 'font-bold text-ds-bad' : 'text-ds-faint'}`}>
+              {amountInvalid ? t('pp.amount_bad') : t('pp.amount_min', { amount: projectAmount.toFixed(2) })}
             </p>
           </div>
 
-          <div>
-            <p style={{ fontSize: 10, fontWeight: 700, color: 'var(--fm-text-7)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 6px' }}>Mode de paiement <span style={{ color: 'var(--fm-danger)' }}>*</span></p>
-            <div style={{ display: 'flex', gap: 8 }}>
-              {METHODS.map(m => (
-                <button key={m.key} type="button" onClick={() => { setActiveMethod(m.key); setCopied(false); }}
-                  style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, padding: '10px 6px', borderRadius: 12, cursor: 'pointer',
-                    background: activeMethod === m.key ? 'rgba(124,108,246,0.14)' : 'var(--fm-border-soft)',
-                    border: `1.5px solid ${activeMethod === m.key ? 'rgba(124,108,246,0.5)' : 'var(--fm-border)'}` }}>
-                  <img src={m.logo} alt={m.label} style={{ height: 36, objectFit: 'contain' }} />
-                  <span style={{ fontSize: 9.5, fontWeight: 700, color: activeMethod === m.key ? 'var(--fm-primary-light)' : 'var(--fm-text-5)' }}>{m.label}</span>
-                </button>
-              ))}
+          <div role="group" aria-labelledby={id('method')}>
+            <span id={id('method')} className={LABEL}>{t('pp.method')} <span aria-hidden="true" className="text-ds-bad">*</span></span>
+            <div className="flex gap-2">
+              {METHODS.map(m => {
+                const on = activeMethod === m.key;
+                return (
+                  <button key={m.key} type="button" aria-pressed={on} aria-label={methodLabel(m)}
+                    onClick={() => { setActiveMethod(m.key); setCopied(false); }}
+                    className={`flex flex-1 flex-col items-center gap-1.5 rounded-xl border-[1.5px] px-1.5 py-2.5 transition-colors ${on ? 'border-ds-accent bg-ds-accent-soft' : 'border-ds-line bg-ds-high/60 hover:bg-ds-high'}`}>
+                    <img src={m.logo} alt="" className="h-9 object-contain" />
+                    <span className={`text-[11px] font-bold ${on ? 'text-ds-ink' : 'text-ds-mute'}`}>{methodLabel(m)}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           {activeMethod && (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, background: 'var(--fm-border-soft)', border: '1px solid var(--fm-border)', borderRadius: 12, padding: '10px 14px' }}>
-              <div>
-                <p style={{ fontSize: 10, fontWeight: 700, color: 'var(--fm-text-7)', margin: '0 0 2px', textTransform: 'uppercase' }}>{activeMethodInfo.label}</p>
-                <p style={{ fontSize: 14, fontWeight: 800, color: 'var(--fm-text-1)', margin: 0, letterSpacing: '0.02em' }}>{activeNumber || 'Non configuré'}</p>
+            <div className={`flex items-center justify-between gap-3 px-3.5 py-2.5 ${BOX}`}>
+              <div className="min-w-0">
+                <p className="m-0 mb-0.5 text-[11px] font-bold uppercase text-ds-mute">{methodLabel(activeMethodInfo)}</p>
+                <p className="m-0 break-all text-[14px] font-extrabold tracking-[0.02em] text-ds-ink" dir="ltr">{activeNumber || t('pp.not_configured')}</p>
               </div>
               {activeNumber && (
                 <button type="button" onClick={() => copyNumber(activeNumber)}
-                  style={{ flexShrink: 0, padding: '7px 13px', borderRadius: 9, fontSize: 11.5, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
-                    background: copied ? 'rgba(16,185,129,0.15)' : 'rgba(124,108,246,0.12)',
-                    color: copied ? 'var(--fm-success)' : 'var(--fm-primary-light)',
-                    border: `1px solid ${copied ? 'rgba(16,185,129,0.3)' : 'rgba(124,108,246,0.3)'}` }}>
-                  {copied ? 'Copié ✓' : 'Copier'}
+                  className={`ds-btn ds-btn-sm flex-none ${copied ? 'ds-btn-tonal !text-ds-ok' : 'ds-btn-tonal'}`}>
+                  {copied ? <><Icon name="check" size={16} />{t('pp.copied')}</> : t('pp.copy')}
                 </button>
               )}
             </div>
           )}
 
           <div>
-            <p style={{ fontSize: 10, fontWeight: 700, color: 'var(--fm-text-7)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 6px' }}>Capture d'écran du paiement <span style={{ color: 'var(--fm-danger)' }}>*</span></p>
+            <span className={LABEL}>{t('pp.proof')} <span aria-hidden="true" className="text-ds-bad">*</span></span>
 
             {/* Two separate hidden inputs — one forces the camera
                 (capture="environment"), one opens the plain gallery/file
@@ -236,46 +242,39 @@ export default function ProjectPaymentPanel({ project }) {
                 "choose from library" option on several mobile browsers, so
                 the explicit choice below is what guarantees both paths
                 actually work regardless of which the user picks. */}
-            <input ref={cameraInputRef}  type="file" accept="image/*" capture="environment" onChange={handleFile} style={{ display: 'none' }} />
-            <input ref={galleryInputRef} type="file" accept="image/*" onChange={handleFile} style={{ display: 'none' }} />
+            <input ref={cameraInputRef}  type="file" accept="image/*" capture="environment" onChange={handleFile} className="hidden" tabIndex={-1} aria-hidden="true" />
+            <input ref={galleryInputRef} type="file" accept="image/*" onChange={handleFile} className="hidden" tabIndex={-1} aria-hidden="true" />
 
             {preview ? (
-              <div onClick={() => setShowCaptureChoice(true)}
-                style={{ borderRadius: 12, border: '1.5px dashed var(--fm-border)', cursor: 'pointer', overflow: 'hidden', background: 'var(--fm-border-soft)' }}>
-                <img src={preview} alt="Aperçu du paiement" style={{ width: '100%', maxHeight: 200, objectFit: 'contain', display: 'block' }} />
-              </div>
+              <button type="button" onClick={() => setShowCaptureChoice(true)} aria-label={t('pp.proof_change')}
+                className="block w-full overflow-hidden rounded-xl border-[1.5px] border-dashed border-ds-line-strong bg-ds-high/60">
+                <img src={preview} alt={t('pp.proof_preview_alt')} className="block max-h-[200px] w-full object-contain" />
+              </button>
             ) : showCaptureChoice ? (
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button type="button" onClick={() => cameraInputRef.current?.click()}
-                  style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, padding: '16px 8px', borderRadius: 12, cursor: 'pointer', background: 'var(--fm-border-soft)', border: '1.5px solid var(--fm-border)', color: 'var(--fm-text-4)' }}>
-                  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
-                  <span style={{ fontSize: 12, fontWeight: 700 }}>Prendre une photo</span>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => cameraInputRef.current?.click()} className={captureBtn}>
+                  <Icon name="photo_camera" size={22} />{t('pp.take_photo')}
                 </button>
-                <button type="button" onClick={() => galleryInputRef.current?.click()}
-                  style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, padding: '16px 8px', borderRadius: 12, cursor: 'pointer', background: 'var(--fm-border-soft)', border: '1.5px solid var(--fm-border)', color: 'var(--fm-text-4)' }}>
-                  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></svg>
-                  <span style={{ fontSize: 12, fontWeight: 700 }}>Choisir un fichier</span>
+                <button type="button" onClick={() => galleryInputRef.current?.click()} className={captureBtn}>
+                  <Icon name="image" size={22} />{t('pp.choose_file')}
                 </button>
               </div>
             ) : (
               <button type="button" onClick={() => setShowCaptureChoice(true)}
-                style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6, width: '100%', minHeight: 90, borderRadius: 12, border: '1.5px dashed var(--fm-border)', cursor: 'pointer', background: 'var(--fm-border-soft)', color: 'var(--fm-text-6)', fontFamily: 'inherit' }}>
-                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
-                <span style={{ fontSize: 12, fontWeight: 600 }}>Ajouter une capture d'écran</span>
+                className="flex min-h-[90px] w-full flex-col items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-dashed border-ds-line-strong bg-ds-high/60 text-[12px] font-semibold text-ds-mute hover:bg-ds-high">
+                <Icon name="upload" size={22} />{t('pp.add_proof')}
               </button>
             )}
           </div>
 
-          {err && <p style={{ fontSize: 12, color: 'var(--fm-danger)', margin: 0, fontWeight: 700 }}>{err}</p>}
+          {err && <p role="alert" className="m-0 text-[12.5px] font-bold text-ds-bad">{err}</p>}
 
-          <div style={{ display: 'flex', gap: 10 }}>
-            <button type="button" onClick={submit} disabled={sending}
-              style={{ flex: 1, padding: '11px', borderRadius: 12, background: '#10b981', border: 'none', color: '#fff', fontSize: 13.5, fontWeight: 800, cursor: sending ? 'not-allowed' : 'pointer', opacity: sending ? 0.7 : 1 }}>
-              {sending ? 'Envoi…' : 'Valider'}
+          <div className="flex gap-2.5">
+            <button type="button" onClick={submit} disabled={sending} className="ds-btn ds-btn-lg flex-1 !bg-[#15803d] !text-white">
+              {sending ? t('pp.sending') : t('pp.submit')}
             </button>
-            <button type="button" onClick={resetForm} disabled={sending}
-              style={{ flex: 1, padding: '11px', borderRadius: 12, background: 'transparent', border: '1.5px solid var(--fm-danger)', color: 'var(--fm-danger)', fontSize: 13.5, fontWeight: 800, cursor: sending ? 'not-allowed' : 'pointer' }}>
-              Annuler
+            <button type="button" onClick={resetForm} disabled={sending} className="ds-btn ds-btn-lg flex-1 !border-ds-bad/60 !text-ds-bad">
+              {t('pp.cancel')}
             </button>
           </div>
         </div>

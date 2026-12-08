@@ -2,11 +2,13 @@ import { useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { cldImg } from '../utils/cloudinary';
-import { uploadFile } from '../utils/upload';
+import { saveProfilePhoto, photoErrorText } from '../utils/profilePhoto';
 import { toast } from '../components/Toast';
 import { profileSaveError, BIO_MAX } from '../utils/profileErrors';
 
 const AVATAR_COLORS = ['bg-indigo-500','bg-emerald-500','bg-rose-500','bg-amber-500','bg-sky-500','bg-fuchsia-500'];
+// skills are stored as text but can arrive as a list (older accounts): the box always holds the text form
+const skillsText = s => (!s ? '' : Array.isArray(s) ? s.join(', ') : s);
 
 export default function ProfilePage() {
   const { user, updateUser } = useAuth();
@@ -16,29 +18,37 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
   const [bio, setBio] = useState(user?.bio || '');
-  const [skills, setSkills] = useState(user?.skills || '');
+  const [skills, setSkills] = useState(skillsText(user?.skills));
 
   if (!user) return null;
 
   const color = AVATAR_COLORS[(user.email?.charCodeAt(0) ?? 0) % AVATAR_COLORS.length];
 
   async function handlePhoto(e) {
-    const file = e.target.files?.[0];
+    const input = e.target;
+    const file = input.files?.[0];
+    input.value = '';
     if (!file) return;
     try {
-      const { secure_url } = await uploadFile({ file, upload_type: 'profile' });
-      await updateUser(user.email, { photo: secure_url });
+      await saveProfilePhoto({ file, email: user.email, updateUser });
+      toast.success(t('profile.photo_saved'));
     } catch (err) {
-      toast.error(err.message || 'Photo upload failed');
+      toast.error(photoErrorText(err, t));
     }
   }
 
   // "Saved!" only once the server has said so — a refused save (a bio over the limit, an expired session) shows why.
+  // Only what changed is sent, and the skills always go as text: sending the stored LIST back made the database keep
+  // it as "{Figma,UI}".
   async function handleSave() {
     if (saving) return;
+    const patch = {};
+    if (bio.trim() !== (user.bio || '').trim()) patch.bio = bio.trim();
+    if (user.role === 'freelancer' && skills.trim() !== skillsText(user.skills).trim()) patch.skills = skills.trim();
+    if (!Object.keys(patch).length) { setSaved(true); setTimeout(() => setSaved(false), 2000); return; }
     setSaving(true);
     setSaveError('');
-    const res = await updateUser(user.email, { bio: bio.trim(), skills });
+    const res = await updateUser(user.email, patch);
     setSaving(false);
     if (res?.error) { setSaveError(profileSaveError(res, t)); return; }
     setSaved(true);

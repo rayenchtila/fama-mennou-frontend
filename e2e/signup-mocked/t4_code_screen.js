@@ -11,17 +11,26 @@ const alerts = (page) => page.locator(`${DIALOG} [role=alert]`).allInnerTexts();
 const resendBtn = (page) => page.locator(DIALOG).getByRole('button', { name: /^Resend code/ });
 const verifyBtn = (page) => page.getByRole('button', { name: /Verify & Create Account|Creating your account/ });
 
+// Clients now sign up with Google only (t5), so the e-mail code screen is reached the way a freelancer reaches it:
+// profile (step 1) → identity document (step 2) → "Create my account". (The name is kept: the helper keeps its old name.)
 async function clientToCodeScreen(page, email = 'lina.test@example.com') {
   await page.locator('header').getByRole('button', { name: 'Post a request', exact: true }).first().click();
   await page.waitForSelector(DIALOG, { timeout: 8000 });
   await settle(page, 400);
-  await page.locator(DIALOG).getByRole('button', { name: 'Client', exact: true }).first().click();
-  await settle(page, 300);
   await input(page, 'name').fill('Lina Trabelsi');
   await input(page, 'email').fill(email);
   await input(page, 'new-password').fill('Secret#123');
   await input(page, 'confirm-password').fill('Secret#123');
+  await input(page, 'bday').fill('1994-05-12');
+  await page.locator(DIALOG).getByRole('button', { name: 'Male', exact: true }).click();
   await page.locator(`${DIALOG} select[name="region"]`).selectOption({ index: 1 });
+  await input(page, 'skills').fill('React, Figma');
+  await page.locator(DIALOG).getByRole('button', { name: 'Continue', exact: true }).click();
+  await settle(page, 400);
+  const png = samplePng('t4-doc.png');
+  await page.locator(`${DIALOG} input[type=file]:not([capture])`).nth(0).setInputFiles(png);
+  await page.locator(`${DIALOG} input[type=file]:not([capture])`).nth(1).setInputFiles(png);
+  await settle(page, 500);
   await tick(page);
   await page.getByRole('button', { name: 'Create my account' }).click();
 }
@@ -257,7 +266,9 @@ const scenario = async (title, opts, fn) => {
     R.check('with the server\'s complaint next to it', /letters only/i.test((await alerts(page)).join(' ')), await alerts(page));
     await input(page, 'name').fill('Lina Trabelsi');
     await page.waitForFunction(() => document.querySelector('input[name="email"]').value, null, { timeout: 3000 });
-    // the first submit attempt still has the terms ticked
+    // the first submit attempt still has the terms ticked and the document in; the name is on step 1, so go on to step 2 again
+    await page.locator(DIALOG).getByRole('button', { name: 'Continue', exact: true }).click();
+    await settle(page, 400);
     await page.getByRole('button', { name: 'Create my account' }).click();
     await page.getByRole('heading', { name: 'Welcome back' }).waitFor({ timeout: 10000 });
     R.eq('only ONE e-mail code was ever requested', mock.callsTo(/send-code/).length, 1);

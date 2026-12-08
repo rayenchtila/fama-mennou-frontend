@@ -160,7 +160,12 @@ const SERVER_FIELD_ERRORS = {
 
 const BLANK_FORM = { name: "", email: "", password: "", confirmPassword: "", skills: "", dob: "", region: "", gender: "" };
 
-export default function AuthModal({ open, onClose, onAuth, onSignupComplete, defaultMode = "login", closable = true }) {
+// The "your account was reviewed" screen after signing in. A client is approved the moment they sign up, so there is
+// nothing to tell them (and nothing should stand between a new client and what they came to do); a freelancer's
+// approval, and any rejection, are real news and still get the screen.
+const needsStatusScreen = (u) => !u.statusSeen && (u.cinStatus === "rejected" || (u.cinStatus === "approved" && u.role !== "client"));
+
+export default function AuthModal({ open, onClose, onAuth, onSignupComplete, defaultMode = "login", defaultRole = "freelancer", closable = true }) {
   const [mode,           setMode]           = useState(defaultMode);
   const [role,           setRole]           = useState("freelancer");
   const [freelancerType, setFreelancerType] = useState("freelancer");
@@ -231,7 +236,7 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
     setMode(defaultMode);
     setForm(BLANK_FORM);
     setErrors({});
-    setRole("freelancer");
+    setRole(defaultRole);
     setFreelancerType("freelancer");
     setStep(1);
     resetDocs();
@@ -248,7 +253,7 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
     setNotice(null);
     setVerifyInfo({});
     emailProof.current = null;
-  }, [defaultMode, open]);
+  }, [defaultMode, defaultRole, open]);
 
   // Focus the first field when a form appears — on a mouse/trackpad device only: on a phone it would pop the
   // keyboard up before the person has even read the screen. A step with no text field (the ID card) puts the
@@ -397,25 +402,10 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
   }
 
   async function handleSubmit() {
-    // Google sign-up: the name and e-mail came from the verified Google profile, so only the
-    // region, the terms and the security check are needed — not the whole password-sign-up field set.
+    // Creating a client account from a Google address (reached from the log-in screen when that address has no
+    // account yet): the name and e-mail come from the verified Google profile, so nothing else is asked.
     if (mode === "signup" && role === "client" && googleProfile) {
-      const gErrs = {};
-      if (!form.region) gErrs.region = t("Please select your region");
-      if (!termsAccepted) gErrs.terms = t("You must accept the Terms of Service");
-      if (Object.keys(gErrs).length) { setErrors(gErrs); return; }
-      setLoading(true);
-      try {
-        const captcha = await takeCaptcha();
-        if (captcha.failed) { setErrors({ captcha: t("auth.captcha_failed") }); return; }
-        try {
-          await submitGoogleAuth(googleProfile.accessToken, { region: form.region, captchaToken: captcha.token });
-        } finally {
-          spendCaptcha();
-        }
-      } finally {
-        setLoading(false);
-      }
+      await createGoogleClient(googleProfile.accessToken);
       return;
     }
 
@@ -500,7 +490,7 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
 
       if (!result.user) { setErrors({ email: t("Login failed. Please try again.") }); return; }
       if (result.user.role === "freelancer" || result.user.role === "client") {
-        if ((result.user.cinStatus === "approved" || result.user.cinStatus === "rejected") && !result.user.statusSeen) {
+        if (needsStatusScreen(result.user)) {
           setStatusUser(result.user);
           setScreen("status");
           return;
@@ -529,7 +519,7 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
   // backend hardcodes role='client' server-side), so unlike finishAuthResult
   // above there's no freelancer/admin branch to consider here at all.
   function finishGoogleAuth(loggedUser) {
-    if ((loggedUser.cinStatus === "approved" || loggedUser.cinStatus === "rejected") && !loggedUser.statusSeen) {
+    if (needsStatusScreen(loggedUser)) {
       setStatusUser(loggedUser);
       setScreen("status");
       return;
@@ -567,6 +557,41 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
     }
   }
 
+  // Client sign-up is one step: Google proves the address, the security check proves it is a person, and the account
+  // exists. (If the address already has a client account, the same call simply signs it in.)
+  async function createGoogleClient(accessToken) {
+    setLoading(true);
+    try {
+      const captcha = await takeCaptcha();
+      if (captcha.failed) { setErrors({ captcha: t("auth.captcha_failed") }); return; }
+      try {
+        await submitGoogleAuth(accessToken, { signup: true, captchaToken: captcha.token });
+      } finally {
+        spendCaptcha();
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // The ordinary Google log-in of an account that exists. Used right after a client account was created: Google has just
+  // vouched for its owner, so the visitor is signed in with that same proof instead of tapping the button a second time.
+  async function signInWithGoogle(accessToken) {
+    try {
+      const res = await fetch(`${API}/auth/google`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accessToken }),
+      });
+      const result = await res.json();
+      if (!result?.user) return false;
+      finishGoogleAuth(loginWithUserData(result.user, result.accessToken));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   // `onNoAccountYet` lets the login-mode Google button (which never collects
   // region/captcha up front) fall into the signup-with-prefill flow instead
   // of just erroring when the backend reports there's no account for this
@@ -580,9 +605,9 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
         body: JSON.stringify({ accessToken, ...extra }),
       });
       const result = await res.json();
-      if (result.error === "missingRegion") {
+      if (result.error === "noAccount") {
         if (onNoAccountYet) { await onNoAccountYet(); return; }
-        setErrors({ region: t("Please select your region") });
+        setErrors({ email: t("Google sign-in failed. Please try again.") });
         return;
       }
       if (result.error === "invalidCaptcha") {
@@ -597,9 +622,14 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
         setErrors({ email: t("auth.err_age_google") });
         return;
       }
-      // A new account was created — and, by design, NO session was started. On to the log-in page,
-      // where "Continue with Google" signs this account in.
+      // A new account was created. Signing up itself starts no session (the server issues none here), but Google has just
+      // proved who this is, so the account is signed in right away with that same proof. Only if that fails does the
+      // visitor land on the log-in page, where "Continue with Google" does the same.
       if (result.registered) {
+        if (await signInWithGoogle(accessToken)) {
+          window.fbq?.("track", "CompleteRegistration", { content_name: "Inscription Client", status: "completed" });
+          return;
+        }
         finishSignup(form.email, "google");
         return;
       }
@@ -660,8 +690,8 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
           });
           return;
         }
-        const ok = await prefillFromGoogle(tokenResponse.access_token);
-        if (!ok) setErrors({ email: t("Google sign-in failed. Please try again.") });
+        // Sign-up: Google's answer is all that is needed — the account is created (or, if it exists, signed in).
+        await createGoogleClient(tokenResponse.access_token);
       } catch {
         setErrors({ email: t("Google sign-in failed. Please try again.") });
       } finally {
@@ -695,7 +725,7 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
       }
       if (!result.user) { setErrors({ email: t("Login failed. Please try again.") }); setScreen("form"); return; }
       if (result.user.role === "freelancer" || result.user.role === "client") {
-        if ((result.user.cinStatus === "approved" || result.user.cinStatus === "rejected") && !result.user.statusSeen) {
+        if (needsStatusScreen(result.user)) {
           setStatusUser(result.user);
           setScreen("status");
           return;
@@ -949,6 +979,8 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
   const isFreelancer   = role === "freelancer" && mode === "signup";
   const isLogin        = mode === "login";
   const isGoogleSignup = mode === "signup" && isClient && !!googleProfile;
+  // A client signs up with Google and nothing else: no name, e-mail, password, region or terms box to fill in.
+  const googleOnly     = mode === "signup" && isClient;
   const dobLimits      = dobBounds();   // the date picker only offers dates that make the person 18 to 56
   const docsReady      = sidesFor(docType).every(side => docData[side]);   // every photo the chosen document needs is in
   // The last step of a flow carries the captcha, the terms and the submit button: the log-in form, a
@@ -1153,14 +1185,15 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
               the button is always shown, clearly labeled — the backend only
               ever matches/creates a client account through this endpoint,
               so it can never log anyone into a freelancer account. */}
-          {(isLogin || (mode === "signup" && isClient)) && !googleProfile && (
-            <div className="mb-6 space-y-5">
-              <button type="button" onClick={() => googleAuth()} disabled={googleLoading}
-                className="ds-btn ds-btn-glass !h-auto !min-h-12 w-full !whitespace-normal !py-2 text-center leading-snug">
-                {googleLoading ? <Spinner /> : <GoogleMark />}
-                {t(isLogin ? "Continue with Google" : "Sign up with Google")}
+          {(isLogin || googleOnly) && !googleProfile && (
+            <div className={googleOnly ? "mb-2 space-y-3" : "mb-6 space-y-5"}>
+              <button type="button" onClick={() => googleAuth()} disabled={googleLoading || loading} data-testid="google-cta"
+                className={`ds-btn ds-btn-glass !h-auto ${googleOnly ? "!min-h-14" : "!min-h-12"} w-full !whitespace-normal !py-2 text-center leading-snug`}>
+                {googleLoading || loading ? <Spinner /> : <GoogleMark />}
+                {t(isLogin ? "Continue with Google" : "auth.google_signup_cta")}
               </button>
-              <Divider>{t("auth.or_email")}</Divider>
+              {googleOnly ? <p className="m-0 text-center text-[12.5px] leading-relaxed text-ds-mute">{t("auth.google_why")}</p> : <Divider>{t("auth.or_email")}</Divider>}
+              {googleOnly && errors.email && <AuthNotice tone="bad" icon="error" role="alert">{errors.email}</AuthNotice>}
             </div>
           )}
 
@@ -1177,6 +1210,7 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
                   </button>
                 </div>
               </AuthNotice>
+              <p className="m-0 text-[13px] leading-relaxed text-ds-mute">{t("auth.google_no_account")}</p>
               {errors.email && <AuthNotice tone="bad" icon="error" role="alert">{errors.email}</AuthNotice>}
             </div>
           )}
@@ -1217,21 +1251,21 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
                 already captured from the verified Google profile (shown in
                 the confirmation strip above), and the backend never reads
                 this field from this endpoint anyway. */}
-            {mode === "signup" && !googleProfile && step === 1 && (
+            {mode === "signup" && !googleOnly && step === 1 && (
               <AuthField label={t("Full name")} name="name" autoComplete="name" placeholder={t("Your full name")} icon="person" required
                 hint={t("auth.name_hint")}
                 value={form.name} onChange={set("name")} error={errors.name} />
             )}
 
             {/* Email — same reasoning as above */}
-            {!googleProfile && step === 1 && (
+            {!googleOnly && step === 1 && (
               <AuthField label={t("Email address")} type="email" name="email" autoComplete="email" placeholder="you@example.com" icon="mail" required
                 value={form.email} onChange={set("email")} error={errors.email} />
             )}
 
             {/* Password — login: one field with the "Forgot password?" link; signup: two columns with
                 the rules shown live. Not shown for Google signup — that account has no password. */}
-            {!googleProfile && step === 1 && (isLogin ? (
+            {!googleOnly && step === 1 && (isLogin ? (
               <AuthField label={t("Password")} type="password" name="password" autoComplete="current-password"
                 placeholder={t("Enter your password")} icon="lock" required
                 value={form.password} onChange={set("password")} error={errors.password}
@@ -1286,7 +1320,7 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
             )}
 
             {/* Region — all signup roles */}
-            {mode === "signup" && step === 1 && (
+            {mode === "signup" && !googleOnly && step === 1 && (
               <AuthSelect label={t("Region")} name="region" required icon="location_on"
                 value={form.region} error={errors.region}
                 onChange={e => { setForm(f => ({ ...f, region: e.target.value })); setErrors(err => ({ ...err, region: "" })); }}
@@ -1315,13 +1349,13 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
                 request is sent (takeCaptcha). */}
             {!IS_DEV && isFinalStep && (
               <div>
-                <Turnstile ref={captchaRef} action={isLogin ? "login" : googleProfile ? "google_signup" : "signup"} />
+                <Turnstile ref={captchaRef} action={isLogin ? "login" : isClient ? "google_signup" : "signup"} />
                 <FieldError>{errors.captcha}</FieldError>
               </div>
             )}
 
             {/* Terms checkbox — signup only. The links open in a new tab so what has been typed is kept. */}
-            {mode === "signup" && isFinalStep && (
+            {mode === "signup" && !googleOnly && isFinalStep && (
               <AuthCheck checked={termsAccepted} error={errors.terms}
                 onChange={() => { setTermsAccepted(v => !v); setErrors(e => ({ ...e, terms: "" })); }}>
                 <Trans i18nKey="auth.terms_full"
@@ -1332,6 +1366,17 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
               </AuthCheck>
             )}
 
+            {/* A client signs up by agreeing in plain words, not with a box to tick: the button above is the whole step. */}
+            {googleOnly && (
+              <p className="m-0 text-center text-[12px] leading-relaxed text-ds-faint" data-testid="google-consent">
+                <Trans i18nKey="auth.google_consent"
+                  components={{
+                    terms:   <LegalLink href="/terms" />,
+                    privacy: <LegalLink href="/privacy" />,
+                  }} />
+              </p>
+            )}
+
             {/* Actions */}
             {isFreelancer && step === 2 ? (
               <div className="flex gap-3 pt-1">
@@ -1340,7 +1385,7 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
                 </button>
                 <AuthButton loading={loading} className="min-w-0 flex-1">{loading ? t("Processing…") : t("auth.signup_cta")}</AuthButton>
               </div>
-            ) : (
+            ) : (googleOnly && !googleProfile) ? null : (
               <div className="pt-1">
                 <AuthButton loading={loading}>
                   {loading ? t("Processing…") : isLogin ? t("auth.login_cta") : isFreelancer ? t("auth.next") : t("auth.signup_cta")}

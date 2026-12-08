@@ -70,7 +70,7 @@ const errorTexts = (page) => page.locator(`${DIALOG} [role=alert]`).allInnerText
   // DOB boundaries, counted from the real date
   const dobError = async (value) => {
     await bday.fill(value);
-    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.locator(DIALOG).getByRole('button', { name: 'Continue', exact: true }).click();
     await settle(page, 350);
     const id = await bday.getAttribute('id');
     return page.locator(`#${id}-err`).innerText().catch(() => '');
@@ -97,20 +97,20 @@ const errorTexts = (page) => page.locator(`${DIALOG} [role=alert]`).allInnerText
   R.eq('…and nothing was sent', mock.calls.filter(c => /auth\//.test(c.path) && c.method === 'POST' && !/refresh/.test(c.path)).length, 0);
 
   await bday.fill(OK_MAX);
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.locator(DIALOG).getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('heading', { name: 'Identity document' }).waitFor({ timeout: 5000 }).catch(() => {});
   R.check('the youngest accepted date (18 today) lets the person continue', await page.locator(`${DIALOG} fieldset input[type=radio]`).count() === 4, 'no document step');
   // go back and try the oldest accepted date too
   await page.locator(DIALOG).getByRole('button', { name: 'Back', exact: true }).click();
   await settle(page, 500);
   await bday.fill(OK_MIN);
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.locator(DIALOG).getByRole('button', { name: 'Continue', exact: true }).click();
   await settle(page, 500);
   R.check('the oldest accepted date (56 today) lets the person continue', await page.locator(`${DIALOG} fieldset input[type=radio]`).count() === 4);
   await page.locator(DIALOG).getByRole('button', { name: 'Back', exact: true }).click();
   await settle(page, 500);
   await bday.fill(iso(minusYears(today, 30)));
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.locator(DIALOG).getByRole('button', { name: 'Continue', exact: true }).click();
   await settle(page, 600);
 
   R.section('Step 2 — the identity document');

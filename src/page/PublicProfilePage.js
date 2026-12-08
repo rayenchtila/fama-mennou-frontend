@@ -1,130 +1,63 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { cldImg } from '../utils/cloudinary';
 import SEOHead, { PersonJsonLd } from '../components/Seohead';
+import Icon from '../components/ds/Icon';
 import { firstWord, getInitials } from '../utils/names';
+import { formatDate } from '../utils/formatDate';
 
 const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
 
-/* ── Design tokens ───────────────────────────────────────────────── */
-const C = {
-  bg:         'var(--fm-bg)',
-  card:       'var(--fm-surface)',
-  border:     'var(--fm-border)',
-  accent:     '#7c6cf6',
-  accentMid:  '#9b8cff',
-  accentDim:  'rgba(124,108,246,0.1)',
-  accentBord: 'rgba(124,108,246,0.22)',
-  emerald:    '#10b981',
-  emeraldDim: 'rgba(16,185,129,0.1)',
-  emeraldBord:'rgba(16,185,129,0.28)',
-  amber:      '#f59e0b',
-  amberDim:   'rgba(245,158,11,0.1)',
-  amberBord:  'rgba(245,158,11,0.25)',
-  rose:       '#f87171',
-  roseDim:    'rgba(248,113,113,0.1)',
-  roseBord:   'rgba(248,113,113,0.28)',
-  sky:        '#0ea5e9',
-  skyDim:     'rgba(14,165,233,0.1)',
-  skyBord:    'rgba(14,165,233,0.28)',
-  text:       'var(--fm-text-2)',
-  sub:        'var(--fm-text-5)',
-  muted:      'var(--fm-text-7)',
-};
-
-/* ── Helpers ─────────────────────────────────────────────────────── */
-const getTint = s => {
-  const p = ['#7c6cf6','#a855f7','#3b82f6','#0ea5e9','#10b981','#f59e0b','#f43f5e'];
-  return p[((s||'').charCodeAt(0)||0) % p.length];
-};
-const ensureHttp  = url => url && !/^https?:\/\//.test(url) ? `https://${url}` : url;
+const ensureHttp = url => (url && !/^https?:\/\//.test(url) ? `https://${url}` : url);
 const parseSkills = raw =>
   Array.isArray(raw) ? raw.filter(Boolean)
-  : typeof raw === 'string' && raw.trim()
-    ? raw.split(',').map(s => s.trim()).filter(Boolean)
-    : [];
+  : typeof raw === 'string' && raw.trim() ? raw.split(',').map(s => s.trim()).filter(Boolean) : [];
 
-/* ── SVG icons ───────────────────────────────────────────────────── */
-const IcBack   = () => <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>;
-const IcPin    = () => <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>;
-const IcShield = () => <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>;
-const IcLink   = () => <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>;
-const IcExt    = () => <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>;
-const IcUser   = () => <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>;
-const IcMail   = () => <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>;
-const IcStar   = ({ on }) => <svg width="14" height="14" viewBox="0 0 24 24" fill={on?'#f59e0b':'none'} stroke={on?'#f59e0b':'#4a4e6e'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
-const IcChat   = () => <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>;
-const IcCalendar = () => <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>;
-const IcBriefcase = () => <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/></svg>;
-const IcDot = ({ color }) => <span style={{ width:8, height:8, borderRadius:'50%', background:color, boxShadow:`0 0 6px ${color}`, display:'inline-block', flexShrink:0 }}/>;
-
-/* ── Shared sub-components ───────────────────────────────────────── */
-
-function SectionCard({ title, icon, children, accent = C.accent }) {
+// Five stars read as one picture: "4 out of 5", not five anonymous icons.
+function Stars({ value }) {
+  const { t } = useTranslation();
+  const v = Math.max(0, Math.min(5, Math.round(value)));
   return (
-    <div style={{ borderRadius:22, padding:'22px 24px', marginBottom:14, background:C.card, border:`1px solid ${C.border}`, boxShadow:'0 4px 20px -8px rgba(0,0,0,0.4)' }}>
-      <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:16 }}>
-        <span style={{ width:3, height:14, borderRadius:2, background: accent, display:'inline-block' }}/>
-        <p style={{ fontSize:11, fontWeight:800, color:C.muted, textTransform:'uppercase', letterSpacing:'0.1em', margin:0 }}>
-          {icon && <span style={{ marginRight:5 }}>{icon}</span>}{title}
-        </p>
-      </div>
-      {children}
-    </div>
-  );
-}
-
-function EmptyState({ text }) {
-  return (
-    <div style={{ textAlign:'center', padding:'24px 0 8px', display:'flex', flexDirection:'column', alignItems:'center', gap:10 }}>
-      <div style={{ width:40, height:40, borderRadius:12, background:'rgba(255,255,255,0.04)', border:`1px solid ${C.border}`, display:'flex', alignItems:'center', justifyContent:'center' }}>
-        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke={C.muted} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-        </svg>
-      </div>
-      <p style={{ fontSize:13, color:C.muted, margin:0, fontStyle:'italic' }}>{text}</p>
-    </div>
-  );
-}
-
-function StarRow({ value, count }) {
-  return (
-    <span style={{ display:'inline-flex', alignItems:'center', gap:4 }}>
-      {[1,2,3,4,5].map(i => <IcStar key={i} on={i <= Math.round(value)}/>)}
-      <strong style={{ fontSize:13, color:C.text, marginLeft:2 }}>{value.toFixed(1)}</strong>
-      <span style={{ fontSize:12, color:C.muted }}>({count})</span>
+    <span role="img" aria-label={t('fl.rating_of', { value: Number(value).toFixed(1) })} className="inline-flex items-center gap-0.5 text-ds-warn">
+      {[1, 2, 3, 4, 5].map(i => <Icon key={i} name="star" size={16} fill={i <= v} className={i <= v ? '' : 'opacity-40'} />)}
     </span>
   );
 }
 
-/* ════════════════════════════════════════════════════════════════════
-   MAIN COMPONENT — single unified profile layout for ALL users
-   ════════════════════════════════════════════════════════════════════ */
+const Section = ({ id, title, children }) => (
+  <section aria-labelledby={id} className="mt-8">
+    <h2 id={id} className="m-0 mb-3 border-b border-ds-line pb-2.5 text-[15px] font-bold text-ds-ink">{title}</h2>
+    {children}
+  </section>
+);
+
+// A person's public profile. Everything here is data the platform really holds for them: name (first word only), title,
+// region, availability, member-since year, skills, portfolio link, bio, and the reviews other members left — the rating
+// is computed from those reviews. (There is deliberately no "projects completed" number: nothing records it.)
 export default function PublicProfilePage() {
   const { email: rawEmail } = useParams();
   const { users, user: currentUser, authFetch } = useAuth();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
 
-  const [reviews, setReviews]           = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [loadingReviews, setLoadingReviews] = useState(true);
+  const [photoFailed, setPhotoFailed] = useState(false);          // a photo that will not load falls back to the initial
 
-  const email   = decodeURIComponent(rawEmail || '');
-  const list    = users || [];
+  const email = decodeURIComponent(rawEmail || '');
+  const list = users || [];
   const profile = list.find(u => u.email?.toLowerCase() === email.toLowerCase());
-  const tint    = getTint(email);
+  useEffect(() => { setPhotoFailed(false); }, [profile?.photo]);
 
-  /* record a profile view (skipped for own profile / logged-out visitors —
-     handled server-side, this call is just fire-and-forget) */
+  // record a profile view (skipped for own profile / logged-out visitors — handled server-side, this call is fire-and-forget)
   useEffect(() => {
     if (!email || !currentUser?.email) return;
     authFetch(`${API}/users/${encodeURIComponent(email)}/view`, { method: 'POST' }).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [email]);
 
-  /* fetch reviews for this profile — same for everyone */
   useEffect(() => {
     if (!email) return;
     setLoadingReviews(true);
@@ -135,293 +68,151 @@ export default function PublicProfilePage() {
       .finally(() => setLoadingReviews(false));
   }, [email]);
 
-  /* ── Loading ── */
+  const shell = children => <div className="ds relative min-h-screen bg-ds-canvas pt-[66px] text-ds-ink">{children}</div>;
+
   if (!profile && list.length === 0) {
-    return (
-      <div style={{ minHeight:'100vh', background:C.bg, display:'flex', alignItems:'center', justifyContent:'center' }}>
-        <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:14 }}>
-          <div style={{ width:36, height:36, borderRadius:'50%', border:`3px solid ${C.accent}`, borderTopColor:'transparent', animation:'ppSpin 0.8s linear infinite' }}/>
-          <p style={{ fontSize:13, color:C.muted, margin:0 }}>{t('Loading…', 'Loading…')}</p>
-        </div>
-      </div>
-    );
+    return shell(<div aria-busy="true" role="status" className="mx-auto max-w-3xl px-5 pt-10"><span className="sr-only">{t('Loading…')}</span><div className="ds-skeleton h-44 rounded-2xl" /><div className="ds-skeleton mt-6 h-28 rounded-2xl" /></div>);
   }
-
-  /* ── Not found ── */
   if (!profile) {
-    return (
-      <div style={{ minHeight:'100vh', background:C.bg, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:16 }}>
-        <div style={{ width:72, height:72, borderRadius:22, background:C.accentDim, border:`1px solid ${C.accentBord}`, display:'flex', alignItems:'center', justifyContent:'center' }}>
-          <IcUser/>
-        </div>
-        <p style={{ fontSize:17, fontWeight:800, color:C.sub, margin:0 }}>{t('Profile not found', 'Profile not found')}</p>
-        <button onClick={() => navigate(-1)} style={{ fontSize:13, color:C.accent, background:'none', border:'none', cursor:'pointer', fontWeight:700 }}>
-          ← {t('Back', 'Back')}
-        </button>
+    return shell(
+      <div className="mx-auto max-w-3xl px-5 pt-16 text-center">
+        <span aria-hidden="true" className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-ds-high text-ds-accent"><Icon name="person_off" size={28} /></span>
+        <p className="m-0 text-[17px] font-bold text-ds-ink-2">{t('Profile not found')}</p>
+        <button type="button" onClick={() => navigate(-1)} className="ds-btn ds-btn-tonal mt-5"><Icon name="arrow_back" size={18} flip />{t('Back')}</button>
       </div>
     );
   }
 
-  /* ── Derived values ── */
-  // Only the first word of a name is shown — to visitors and to the owner alike, and to search engines.
-  const shownName  = firstWord(profile.name) || email.split('@')[0];
-  const inits      = getInitials(profile.name || profile.email);
-  const skills     = parseSkills(profile.skills);
-  const avgRating  = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
+  const shownName = firstWord(profile.name) || email.split('@')[0];
+  const skills = parseSkills(profile.skills);
+  const isFreelancer = profile.role === 'freelancer';
+  const avgRating = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
   const memberYear = profile.registeredAt ? new Date(profile.registeredAt).getFullYear() : null;
-  const isOwnProfile = currentUser?.email?.toLowerCase() === email.toLowerCase();
-
+  const isOwn = currentUser?.email?.toLowerCase() === email.toLowerCase();
   const portfolioHref = ensureHttp(profile.portfolio_url);
-  const roleLabel  = profile.role === 'freelancer' ? t('Freelancer')
-                   : profile.role === 'client'     ? t('Client')
-                   : profile.role || '—';
-
+  const roleLabel = isFreelancer ? t('Freelancer') : profile.role === 'client' ? t('Client') : profile.role || '—';
+  const avail = profile.availability === 'busy' ? 'busy' : profile.availability === 'unavailable' ? 'unavailable' : 'available';
+  const availCls = avail === 'unavailable' ? 'text-ds-bad' : avail === 'busy' ? 'text-ds-warn' : 'text-ds-ok';
+  const availDot = avail === 'unavailable' ? 'bg-ds-bad' : avail === 'busy' ? 'bg-ds-warn' : 'bg-ds-ok';
   const seoDesc = profile.bio
     ? profile.bio.slice(0, 155)
-    : `${shownName} — ${roleLabel} sur FamaMennou${skills.length ? `. Compétences : ${skills.slice(0,4).join(', ')}` : ''}.`;
+    : `${shownName} — ${roleLabel} sur FamaMennou${skills.length ? `. Compétences : ${skills.slice(0, 4).join(', ')}` : ''}.`;
 
-  return (
-    <div style={{ minHeight:'100vh', background:C.bg, fontFamily:"'Plus Jakarta Sans','Inter',sans-serif", paddingBottom:80 }}>
+  return shell(
+    <main className="mx-auto w-full max-w-3xl px-5 pb-28 pt-6 md:pb-16">
       <SEOHead
         title={`${shownName} — ${roleLabel}`}
         url={`/profile/${encodeURIComponent(email)}`}
         description={seoDesc}
         image={profile.avatar_url || undefined}
         type="profile"
-        keywords={`${firstWord(profile.name)}, freelancer tunisie, ${skills.slice(0,3).join(', ')}, profil freelance`}
+        keywords={`${shownName}, freelancer tunisie, ${skills.slice(0, 3).join(', ')}, profil freelance`}
       />
       <PersonJsonLd user={{ name: shownName, email, role: profile.role, bio: profile.bio, avatar: profile.avatar_url }} />
 
-      {/* ── Background blobs ── */}
-      <div style={{ position:'fixed', inset:0, pointerEvents:'none', overflow:'hidden', zIndex:0 }}>
-        <div style={{ position:'absolute', width:700, height:700, borderRadius:'50%', background:`${tint}14`, top:'-200px', left:'-150px', animation:'ppBlob1 22s ease-in-out infinite', willChange:'transform' }}/>
-        <div style={{ position:'absolute', width:500, height:500, borderRadius:'50%', background:'rgba(168,85,247,0.08)', bottom:'0', right:'-100px', animation:'ppBlob2 28s ease-in-out infinite', willChange:'transform' }}/>
-      </div>
+      <button type="button" onClick={() => navigate(-1)} className="ds-btn ds-btn-tonal ds-btn-sm"><Icon name="arrow_back" size={18} flip />{t('Back')}</button>
 
-      <div style={{ position:'relative', zIndex:1, maxWidth:760, margin:'0 auto', padding:'clamp(80px,10vw,90px) clamp(16px,4vw,24px) 0' }}>
-
-        {/* ── Back button ── */}
-        <button
-          onClick={() => navigate(-1)}
-          style={{ display:'inline-flex', alignItems:'center', gap:7, fontSize:13, fontWeight:700, color:C.muted, background:'rgba(255,255,255,0.05)', border:`1px solid ${C.border}`, borderRadius:12, padding:'8px 14px', cursor:'pointer', marginBottom:24, transition:'all .15s' }}
-          onMouseEnter={e => { e.currentTarget.style.color = C.text; e.currentTarget.style.background = 'rgba(255,255,255,0.09)'; }}
-          onMouseLeave={e => { e.currentTarget.style.color = C.muted; e.currentTarget.style.background = 'rgba(255,255,255,0.05)'; }}>
-          <IcBack/> {t('Back', 'Back')}
-        </button>
-
-        {/* ════════════════
-            1. HERO CARD
-            ════════════════ */}
-        <div style={{
-          borderRadius:28, overflow:'hidden', marginBottom:14, position:'relative',
-          background: C.card,
-          border:'1px solid rgba(124,108,246,0.2)',
-          boxShadow:'0 40px 100px -24px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.06)',
-        }}>
-          {/* Decorative overlays */}
-          <div style={{ position:'absolute', inset:0, pointerEvents:'none',
-            backgroundImage:'radial-gradient(rgba(255,255,255,0.025) 1px,transparent 1px)',
-            backgroundSize:'26px 26px',
-            WebkitMaskImage:'radial-gradient(ellipse 60% 50% at 50% 0%,black,transparent)',
-            maskImage:'radial-gradient(ellipse 60% 50% at 50% 0%,black,transparent)' }}/>
-
-          <div style={{ position:'relative', padding:'32px 32px 28px' }}>
-
-            {/* Avatar + identity — circular photo for everyone (matches
-                Embaucher des Freelancers); the role/status/availability
-                badge row above it has been removed for all users. */}
-            <div style={{ display:'flex', alignItems:'flex-start', gap:22, marginBottom:22 }}>
-              <div style={{ width:96, height:96, borderRadius:'50%', overflow:'hidden', flexShrink:0, background:`${tint}20`, color:tint, display:'flex', alignItems:'center', justifyContent:'center', fontWeight:900, fontSize:30, border:`2px solid ${tint}45`, boxShadow:`0 0 0 5px ${tint}12, 0 20px 48px -12px ${tint}45` }}>
-                {profile.photo
-                  ? <img src={profile.photo.startsWith('data:') ? profile.photo : cldImg(profile.photo)} alt={shownName} style={{ width:'100%', height:'100%', objectFit:'cover' }} onError={e => { e.target.style.display='none'; }}/>
-                  : inits}
-              </div>
-              <div style={{ flex:1, minWidth:0, paddingTop:4 }}>
-                <h1 style={{ fontSize:26, fontWeight:900, color:C.text, margin:'0 0 6px', letterSpacing:'-0.03em', lineHeight:1.15 }}>
-                  {shownName}
-                </h1>
-                {profile.title && (
-                  <p style={{ fontSize:12.5, fontWeight:700, color:C.accentMid, margin:'0 0 10px', textTransform:'uppercase', letterSpacing:'0.05em' }}>
-                    {profile.title}
-                  </p>
-                )}
-                <div style={{ display:'flex', flexWrap:'wrap', gap:10, alignItems:'center' }}>
-                  {isOwnProfile && (
-                    <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:13, color:C.muted, fontWeight:500 }}>
-                      <IcMail/> {profile.email}
-                    </span>
-                  )}
-                  {profile.region && (
-                    <span style={{ display:'inline-flex', alignItems:'center', gap:4, fontSize:13, color:C.sub, fontWeight:600, background:'rgba(255,255,255,0.05)', border:`1px solid ${C.border}`, borderRadius:8, padding:'4px 10px' }}>
-                      <IcPin/> {profile.region}
-                    </span>
-                  )}
-                  {memberYear && (
-                    <span style={{ display:'inline-flex', alignItems:'center', gap:4, fontSize:13, color:C.muted, fontWeight:500 }}>
-                      <IcCalendar/> {t('Since {{year}}', { year: memberYear })}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Bio preview inside hero — always shown (empty state if none) */}
-            <div style={{ padding:'18px 0 0', borderTop:`1px solid rgba(255,255,255,0.06)` }}>
-              {profile.bio
-                ? <p style={{ fontSize:14, color:C.sub, lineHeight:1.75, margin:0 }}>{profile.bio}</p>
-                : <p style={{ fontSize:14, color:C.muted, margin:0, fontStyle:'italic' }}>{t('No bio added yet.', 'No bio added yet.')}</p>
-              }
-            </div>
+      <article aria-labelledby="pp-name" className="ds-card mt-5 p-5 md:p-7">
+        <div className="flex items-start gap-4 md:gap-5">
+          <div className="flex h-20 w-20 flex-none items-center justify-center overflow-hidden rounded-2xl bg-ds-high text-[28px] font-bold text-ds-accent md:h-24 md:w-24">
+            {profile.photo && !photoFailed
+              ? <img src={profile.photo.startsWith('data:') ? profile.photo : cldImg(profile.photo)} alt="" className="h-full w-full object-cover" onError={() => setPhotoFailed(true)} />
+              : getInitials(profile.name || profile.email)}
+          </div>
+          <div className="min-w-0 flex-1">
+            <h1 id="pp-name" className="m-0 text-[24px] font-extrabold leading-tight tracking-tight text-ds-ink md:text-[28px]">{shownName}</h1>
+            {profile.title && <p className="m-0 mt-1 text-[14px] font-semibold text-ds-accent">{profile.title}</p>}
+            <ul className="m-0 mt-3 flex list-none flex-wrap items-center gap-x-4 gap-y-2 p-0 text-[13px] text-ds-mute">
+              {isOwn && <li dir="ltr" className="flex items-center gap-1.5"><Icon name="mail" size={16} />{profile.email}</li>}
+              {profile.region && <li className="flex items-center gap-1.5"><Icon name="location_on" size={16} />{profile.region}</li>}
+              {isFreelancer && <li className={`flex items-center gap-1.5 font-semibold ${availCls}`}><span aria-hidden="true" className={`h-2 w-2 rounded-full ${availDot}`} />{t(avail === 'busy' ? 'Busy' : avail === 'unavailable' ? 'Unavailable' : 'Available')}</li>}
+              {memberYear && <li className="flex items-center gap-1.5"><Icon name="calendar_month" size={16} />{t('Since {{year}}', { year: memberYear })}</li>}
+            </ul>
           </div>
         </div>
+        <p dir="auto" className={`m-0 mt-5 border-t border-ds-line pt-5 text-[14.5px] leading-relaxed ${profile.bio ? 'text-ds-ink-2' : 'italic text-ds-faint'}`}>
+          {profile.bio || t('No bio added yet.')}
+        </p>
+      </article>
 
-        {/* ════════════════
-            2. STATS ROW — Reviews / Rating / Member since (Skills removed for everyone)
-            ════════════════ */}
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:10, marginBottom:14 }}>
-          {[
-            { label: t('Reviews', 'Reviews'),  value: reviews.length,        color: C.emerald   },
-            { label: t('Rating', 'Rating'),    value: reviews.length ? avgRating.toFixed(1) : '—', color: C.amber },
-            { label: t('Member since', 'Member since'), value: memberYear || '—', color: C.sky },
-          ].map(({ label, value, color }) => (
-            <div key={label} style={{ borderRadius:18, padding:'16px 14px', background:C.card, border:`1px solid ${C.border}`, textAlign:'center', boxShadow:'0 4px 20px -8px rgba(0,0,0,0.4)' }}>
-              <div style={{ fontSize:22, fontWeight:900, color, lineHeight:1.1, letterSpacing:'-0.02em', marginBottom:5 }}>{value}</div>
-              <div style={{ fontSize:10.5, fontWeight:700, color:C.muted, textTransform:'uppercase', letterSpacing:'0.07em' }}>{label}</div>
-            </div>
-          ))}
-        </div>
+      <dl className="m-0 mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-ds-line bg-ds-line">
+        {[
+          [t('Rating'), reviews.length ? avgRating.toFixed(1) : '—'],
+          [t('Reviews'), loadingReviews ? '…' : reviews.length],
+          [t('Member since'), memberYear || '—'],
+        ].map(([label, value]) => (
+          <div key={label} className="bg-ds-card p-4 text-center">
+            <dd className="m-0 text-[22px] font-extrabold tabular-nums text-ds-ink">{value}</dd>
+            <dt className="mt-1 text-[12px] font-semibold text-ds-mute">{label}</dt>
+          </div>
+        ))}
+      </dl>
 
-        {/* ════════════════
-            3. SKILLS SECTION — freelancer only, clients don't have skills
-            ════════════════ */}
-        {profile.role === 'freelancer' && (
-          <SectionCard title={t('Skills & Expertise', 'Skills & Expertise')} accent={C.accentMid}>
-            {skills.length > 0
-              ? (
-                <div style={{ display:'flex', flexWrap:'wrap', gap:8 }}>
-                  {skills.map((s, i) => (
-                    <span key={i} style={{ display:'inline-flex', alignItems:'center', fontSize:12.5, fontWeight:700, color:C.accentMid, background:C.accentDim, border:'1px solid rgba(124,108,246,0.2)', borderRadius:20, padding:'5px 13px' }}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              )
-              : <EmptyState text={t('No skills added yet.', 'No skills added yet.')}/>
-            }
-          </SectionCard>
-        )}
+      {isFreelancer && (
+        <Section id="pp-skills" title={t('Skills & Expertise')}>
+          {skills.length > 0
+            ? <ul className="m-0 flex list-none flex-wrap gap-2 p-0">{skills.map((s, i) => <li key={i} className="ds-chip ds-chip-accent !text-[13px]">{s}</li>)}</ul>
+            : <p className="m-0 text-[14px] text-ds-faint">{t('No skills added yet.')}</p>}
+        </Section>
+      )}
 
-        {/* ════════════════
-            4. PORTFOLIO — freelancer only, clients don't have a portfolio
-            ════════════════ */}
-        {profile.role === 'freelancer' && (
-          <SectionCard title={t('Portfolio', 'Portfolio')} accent={C.emerald}>
-            {portfolioHref
-              ? (
-                <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
-                  {portfolioHref && (
-                    <a href={portfolioHref} target="_blank" rel="noopener noreferrer"
-                      style={{ display:'flex', alignItems:'center', gap:14, padding:'14px 18px', borderRadius:14, textDecoration:'none', background:C.emeraldDim, border:`1px solid ${C.emeraldBord}`, transition:'all .18s' }}
-                      onMouseEnter={e => { e.currentTarget.style.background = 'rgba(16,185,129,0.16)'; e.currentTarget.style.borderColor = 'rgba(16,185,129,0.45)'; }}
-                      onMouseLeave={e => { e.currentTarget.style.background = C.emeraldDim; e.currentTarget.style.borderColor = C.emeraldBord; }}>
-                      <div style={{ width:38, height:38, borderRadius:10, background:'rgba(16,185,129,0.18)', display:'flex', alignItems:'center', justifyContent:'center', color:C.emerald, flexShrink:0 }}>
-                        <IcLink/>
-                      </div>
-                      <div style={{ flex:1, minWidth:0 }}>
-                        <p style={{ fontSize:10, fontWeight:700, color:'rgba(16,185,129,0.7)', textTransform:'uppercase', letterSpacing:'0.08em', margin:'0 0 2px' }}>{t('Portfolio')}</p>
-                        <p style={{ fontSize:13, fontWeight:700, color:C.emerald, margin:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{portfolioHref}</p>
-                      </div>
-                      <div style={{ color:C.emerald, opacity:0.7, flexShrink:0 }}><IcExt/></div>
-                    </a>
-                  )}
-                </div>
-              )
-              : <EmptyState text={t('No portfolio link added yet.', 'No portfolio link added yet.')}/>
-            }
-          </SectionCard>
-        )}
+      {isFreelancer && (
+        <Section id="pp-portfolio" title={t('fd.item.portfolio')}>
+          {portfolioHref ? (
+            <a href={portfolioHref} target="_blank" rel="noopener noreferrer" className="ds-tonal ds-tonal-hover flex items-center gap-3 p-4">
+              <span aria-hidden="true" className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-ds-high text-ds-accent"><Icon name="link" size={22} /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] font-semibold text-ds-ink">{t('fd.portfolio_open')}</span>
+                <span dir="ltr" className="block truncate text-[12.5px] text-ds-mute">{portfolioHref}</span>
+              </span>
+              <Icon name="open_in_new" size={18} flip className="flex-none text-ds-faint" />
+            </a>
+          ) : <p className="m-0 text-[14px] text-ds-faint">{t('No portfolio link added yet.')}</p>}
+        </Section>
+      )}
 
-        {/* ════════════════
-            5. REVIEWS SECTION — always rendered, empty state when no data
-            ════════════════ */}
-        <SectionCard title={t('Reviews & Ratings', 'Reviews & Ratings')} accent={C.amber}>
-          {loadingReviews
-            ? (
-              <div style={{ display:'flex', justifyContent:'center', padding:'16px 0' }}>
-                <div style={{ width:24, height:24, borderRadius:'50%', border:`2px solid ${C.amber}`, borderTopColor:'transparent', animation:'ppSpin 0.8s linear infinite' }}/>
-              </div>
-            )
-            : reviews.length > 0
-              ? (
-                <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
-                  {/* Rating summary */}
-                  <div style={{ display:'flex', alignItems:'center', gap:12, padding:'14px 16px', borderRadius:14, background:'rgba(245,158,11,0.06)', border:'1px solid rgba(245,158,11,0.2)', marginBottom:4 }}>
-                    <span style={{ fontSize:32, fontWeight:900, color:C.amber, lineHeight:1 }}>{avgRating.toFixed(1)}</span>
-                    <div>
-                      <StarRow value={avgRating} count={reviews.length}/>
-                      <p style={{ fontSize:12, color:C.muted, margin:'4px 0 0' }}>{t('ppp.reviews_count', { count: reviews.length })}</p>
-                    </div>
+      <Section id="pp-reviews" title={t('Reviews & Ratings')}>
+        {loadingReviews ? (
+          <p role="status" aria-busy="true" className="m-0 text-[14px] text-ds-mute">{t('Loading…')}</p>
+        ) : reviews.length === 0 ? (
+          <p className="m-0 text-[14px] text-ds-faint">{t('No reviews yet.')}</p>
+        ) : (
+          <>
+            <p className="m-0 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="text-[28px] font-extrabold tabular-nums text-ds-ink">{avgRating.toFixed(1)}</span>
+              <Stars value={avgRating} />
+              <span className="text-[13px] text-ds-mute">{t('ppp.reviews_count', { count: reviews.length })}</span>
+            </p>
+            <ul className="m-0 grid list-none gap-3 p-0">
+              {reviews.map((r, i) => (
+                <li key={i} className="ds-tonal p-4">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span className="text-[14px] font-bold text-ds-ink">{firstWord(r.clientName || r.client_name) || '—'}</span>
+                    <Stars value={r.rating} />
+                    {r.created_at && <span className="text-[12px] text-ds-faint">{formatDate(r.created_at, i18n.language)}</span>}
                   </div>
-                  {/* Individual reviews */}
-                  {reviews.map((r, i) => (
-                    <div key={i} style={{ padding:'14px 16px', borderRadius:14, background:C.card, border:`1px solid ${C.border}` }}>
-                      <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:6 }}>
-                        <span style={{ fontSize:13, fontWeight:700, color:C.text }}>{firstWord(r.clientName || r.client_name) || r.clientName || r.client_name}</span>
-                        <span style={{ display:'inline-flex', gap:2 }}>
-                          {[1,2,3,4,5].map(n => <IcStar key={n} on={n <= r.rating}/>)}
-                        </span>
-                      </div>
-                      {r.comment && (
-                        <p style={{ fontSize:13, color:C.sub, margin:0, lineHeight:1.6 }}>{r.comment}</p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )
-              : <EmptyState text={t('No reviews yet.', 'No reviews yet.')}/>
-          }
-        </SectionCard>
+                  {r.comment && <p dir="auto" className="m-0 mt-2 text-[14px] leading-relaxed text-ds-ink-2">{r.comment}</p>}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Section>
 
-        {/* ════════════════
-            6. CONTACT SECTION — always shown (different state for own profile vs others)
-            ════════════════ */}
-        <div style={{ marginTop:6 }}>
-          {isOwnProfile
-            ? (
-              <div style={{ borderRadius:18, padding:'18px 22px', background:C.accentDim, border:`1px solid ${C.accentBord}`, display:'flex', alignItems:'center', justifyContent:'space-between', gap:12, flexWrap:'wrap' }}>
-                <div>
-                  <p style={{ fontSize:13, fontWeight:700, color:C.text, margin:'0 0 2px' }}>{t('This is your profile', 'This is your profile')}</p>
-                  <p style={{ fontSize:12, color:C.muted, margin:0 }}>{t('Update your info from the dashboard', 'Update your info from the dashboard')}</p>
-                </div>
-                <button
-                  onClick={() => navigate('/dashboard?tab=profile')}
-                  style={{ display:'inline-flex', alignItems:'center', gap:7, fontSize:13, fontWeight:700, color:'#fff', background: C.accent, border:'none', borderRadius:12, padding:'10px 20px', cursor:'pointer', boxShadow:'0 4px 16px -4px rgba(124,108,246,0.5)', flexShrink:0 }}>
-                  <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                  {t('Edit profile', 'Edit profile')}
-                </button>
-              </div>
-            )
-            : currentUser
-              ? (
-                <button
-                  onClick={() => navigate(`/messages?with=${encodeURIComponent(email)}`)}
-                  style={{ width:'100%', display:'flex', alignItems:'center', justifyContent:'center', gap:9, padding:'15px 0', borderRadius:18, background: C.accent, border:'none', color:'#fff', fontSize:15, fontWeight:700, cursor:'pointer', boxShadow:'0 8px 32px -8px rgba(124,108,246,0.55)', transition:'opacity .15s' }}
-                  onMouseEnter={e => { e.currentTarget.style.opacity = '0.88'; }}
-                  onMouseLeave={e => { e.currentTarget.style.opacity = '1'; }}>
-                  <IcChat/> {t('Send a message', 'Send a message')}
-                </button>
-              )
-              : null
-          }
-        </div>
-
+      {/* One element: a bar fixed to the bottom of a phone, a plain block under the content from md up. */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ds-line bg-ds-canvas p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:static md:mt-8 md:border-0 md:bg-transparent md:p-0">
+        {isOwn ? (
+          <div className="ds-tonal flex flex-wrap items-center justify-between gap-3 p-3 md:p-4">
+            <div className="min-w-0">
+              <p className="m-0 text-[13px] font-bold text-ds-ink">{t('This is your profile')}</p>
+              <p className="m-0 hidden text-[12px] text-ds-mute md:block">{t('Update your info from the dashboard')}</p>
+            </div>
+            <Link to="/dashboard?tab=profile" className="ds-btn ds-btn-primary flex-none"><Icon name="edit" size={18} />{t('Edit profile')}</Link>
+          </div>
+        ) : currentUser ? (
+          <Link to={`/messages?with=${encodeURIComponent(email)}`} className="ds-btn ds-btn-primary ds-btn-lg w-full"><Icon name="chat" size={20} />{t('Send a message')}</Link>
+        ) : null}
       </div>
-
-      <style>{`
-        @keyframes ppBlob1 { 0%,100%{transform:translate(0,0)scale(1)} 50%{transform:translate(50px,-40px)scale(1.08)} }
-        @keyframes ppBlob2 { 0%,100%{transform:translate(0,0)scale(1)} 50%{transform:translate(-40px,30px)scale(1.06)} }
-        @keyframes ppSpin  { to { transform: rotate(360deg); } }
-      `}</style>
-    </div>
+    </main>
   );
 }

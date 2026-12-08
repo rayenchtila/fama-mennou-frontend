@@ -32,7 +32,7 @@ const errorTexts = (page) => page.locator(`${DIALOG} [role=alert]`).allInnerText
   await page.locator(DIALOG).getByRole('button', { name: 'Male', exact: true }).click();
   await page.locator(`${DIALOG} select[name="region"]`).selectOption({ index: 2 });
   await input(page, 'skills').fill('React, Figma');
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.locator(DIALOG).getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('heading', { name: 'Identity document' }).waitFor({ timeout: 5000 });
   R.check('reached step 2', true);
 

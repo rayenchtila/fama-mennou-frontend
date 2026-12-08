@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
 import Icon from "./ds/Icon";
 import { displayName, getInitials } from "../utils/names";
+import { internalPath } from "../utils/internalPath";   // a notification only ever leads somewhere inside this site
 
 const API_URL = process.env.REACT_APP_API_URL || "https://famamennou-server.onrender.com/api";
 
@@ -39,7 +40,9 @@ const INFO = tok('info'), OK = tok('ok'), WARN = tok('warn'), BAD = tok('bad'), 
 // ── Notification link resolver ─────────────────────────────────────────────────
 // ── Notifications panel ────────────────────────────────────────────────────────
 function NotifPanel({ notifications, onClose }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // Dates are written in the language of the interface (they used to be fixed to French: "01 déc., 11:10 PM").
+  const dateLocale = i18n.language === 'ar' ? 'ar-TN' : i18n.language === 'en' ? 'en-GB' : 'fr-TN';
   const unread    = notifications.filter(n => !n.read).length;
 
   return (
@@ -62,10 +65,11 @@ function NotifPanel({ notifications, onClose }) {
             const kind = n.kind || "";
             const tint = kind.startsWith("proposal_accepted") ? OK : kind.startsWith("proposal_rejected") ? BAD : ACCENT;
             const glyph = kind.startsWith("proposal_accepted") ? "check" : kind.startsWith("proposal_rejected") ? "close" : kind.startsWith("new_proposal") ? "mail" : "notifications";
-            return (
-              <div key={n.id}
-                className="flex items-start gap-3 border-b border-ds-line px-5 py-3.5 text-start"
-                style={{ background: n.read ? "transparent" : tok('accent', 0.07) }}>
+            const to = internalPath(n.link);
+            const rowClass = "flex items-start gap-3 border-b border-ds-line px-5 py-3.5 text-start";
+            const rowStyle = { background: n.read ? "transparent" : tok('accent', 0.07) };
+            const content = (
+              <>
                 <span className="flex h-8 w-8 flex-none items-center justify-center rounded-xl" style={{ background: `color-mix(in srgb, ${tint} 16%, transparent)`, color: tint }}>
                   <Icon name={glyph} size={17} />
                 </span>
@@ -76,11 +80,21 @@ function NotifPanel({ notifications, onClose }) {
                       has no length limit — clamping it here silently hid it. */}
                   <p className="text-[11px] leading-relaxed text-ds-faint">{n.message}</p>
                   <p className="mt-1 text-[10px] text-ds-faint">
-                    {new Date(n.createdAt).toLocaleDateString("fr-TN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
+                    {new Date(n.createdAt).toLocaleDateString(dateLocale, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
                   </p>
                 </div>
                 {!n.read && <span className="mt-1 h-2 w-2 flex-none rounded-full bg-ds-accent" />}
-              </div>
+                {to && <Icon name="chevron_right" size={18} flip className="mt-1 flex-none text-ds-faint" />}
+              </>
+            );
+            // A notification that points somewhere is a link: it opens that page and closes the panel
+            // (opening the panel already marked everything read).
+            return to ? (
+              <Link key={n.id} to={to} className={`${rowClass} hover:bg-ds-high`} style={rowStyle} onClick={onClose}>
+                {content}
+              </Link>
+            ) : (
+              <div key={n.id} className={rowClass} style={rowStyle}>{content}</div>
             );
           })}
         </div>
@@ -103,6 +117,7 @@ function fmtTime(ts) {
 }
 
 function MessagesPanel({ conversations, senderEmail, onClose, onChatOpen }) {
+  const { t } = useTranslation();
   const totalUnread = conversations.reduce((s, c) => s + Number(c.unread_count || 0), 0);
   const display = conversations.filter(c => Number(c.unread_count) > 0).length > 0
     ? conversations.filter(c => Number(c.unread_count) > 0)
@@ -116,16 +131,16 @@ function MessagesPanel({ conversations, senderEmail, onClose, onChatOpen }) {
         onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-ds-line px-5 py-4">
           <div className="flex items-center gap-2">
-            <p className="text-sm font-bold text-ds-ink">Messages</p>
+            <p className="text-sm font-bold text-ds-ink">{t('msg.page_title')}</p>
             {totalUnread > 0 && <span className="rounded-full px-2 py-0.5 text-[10px] font-extrabold text-white" style={{ background: BAD }}>{totalUnread > 99 ? "99+" : totalUnread}</span>}
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="ds-iconbtn !h-7 !w-7"><Icon name="close" size={18} /></button>
+          <button type="button" onClick={onClose} aria-label={t('Cancel')} className="ds-iconbtn !h-7 !w-7"><Icon name="close" size={18} /></button>
         </div>
         <div className="overflow-y-auto" style={{ maxHeight:"min(420px,62vh)" }}>
           {display.length === 0 ? (
             <div className="flex flex-col items-center gap-2 py-10 text-ds-faint">
               <Icon name="chat_bubble" size={36} className="opacity-40" />
-              <p className="text-xs font-semibold">Aucun message</p>
+              <p className="text-xs font-semibold">{t('nav.msgs_none')}</p>
             </div>
           ) : display.map(conv => {
             const unread = Number(conv.unread_count || 0);
@@ -152,7 +167,7 @@ function MessagesPanel({ conversations, senderEmail, onClose, onChatOpen }) {
                     <span className="flex-none text-[10px] tabular-nums text-ds-faint">{fmtTime(conv.created_at)}</span>
                   </div>
                   <p className={`mt-0.5 truncate text-xs ${unread > 0 ? 'text-ds-mute' : 'text-ds-faint'}`}>
-                    {conv.sender_email === senderEmail ? "Vous: " : ""}{conv.last_message || "Photo"}
+                    {String(conv.sender_email || '').toLowerCase() === String(senderEmail || '').toLowerCase() ? t('nav.msgs_you') : ""}{conv.last_message || t('nav.msgs_photo')}
                   </p>
                 </div>
               </div>
@@ -161,7 +176,7 @@ function MessagesPanel({ conversations, senderEmail, onClose, onChatOpen }) {
         </div>
         <div className="border-t border-ds-line">
           <button type="button" onClick={() => onChatOpen(null)} className="flex w-full items-center justify-center gap-1.5 py-3.5 text-sm font-semibold text-ds-accent transition-colors hover:bg-ds-accent-soft">
-            Voir tous les messages <Icon name="arrow_forward" size={16} flip />
+            {t('nav.msgs_all')} <Icon name="arrow_forward" size={16} flip />
           </button>
         </div>
       </motion.div>
@@ -402,8 +417,10 @@ export default function Navbar({ onLogin }) {
       ]
     : user?.role === "freelancer"
       ? [
+          { icon: <MenuIcon color={ACCENT} name="dashboard" />, label: t("Dashboard"),  to: "/dashboard?tab=overview" },
+          { icon: <MenuIcon color={INFO} name="work" />, label: t("fd.my_missions"), to: "/dashboard?tab=missions" },
+          { icon: <MenuIcon color={OK} name="trending_up" />, label: t("nav.gains"),   to: "/dashboard?tab=earnings" },
           { icon: <MenuIcon color={ACCENT} name="person" />, label: t("My Profile"),  to: "/dashboard?tab=profile" },
-          { icon: <MenuIcon color={OK} name="trending_up" />, label: t("nav.gains"),   to: "/dashboard?tab=gains" },
           { icon: <MenuIcon color={INFO} name="chat" />, label: t("msg.page_title"), to: "/messages" },
           { icon: <MenuIcon color={MUTE} name="settings" />, label: t("Settings"), to: "/dashboard?tab=settings" },
           { icon: <MenuIcon color={BAD} name="logout" />, label: t("Sign out"),  logout: true },

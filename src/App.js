@@ -8,6 +8,8 @@ import FAQ from "./components/FAQ";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Authmodal from "./components/Authmodal";
+import PendingProjectPublisher from "./components/PendingProjectPublisher";
+import { cancelPublish } from "./utils/projectDraft";
 import ToastProvider, { toast } from "./components/Toast";
 import CookieConsent from "./components/CookieConsent";
 import AnnouncementBanner from "./components/AnnouncementBanner";
@@ -186,6 +188,10 @@ function AppInner() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState("login");
   const [authForced, setAuthForced] = useState(false);
+  // Which side of the sign-up the dialog opens on ("client" when it is asked for by "publish my project").
+  const [authRole, setAuthRole] = useState("freelancer");
+  // Set when a sign-in/up really succeeds, so closing the dialog afterwards is told apart from dismissing it.
+  const authSucceeded = useRef(false);
   const [redirectAfterLogin, setRedirectAfterLogin] = useState(null);
   // Counts how many times the dialog has been opened. It is the dialog's React key, so every opening
   // starts from a fresh component already in the requested mode — never a first frame in whatever
@@ -227,9 +233,10 @@ function AppInner() {
 
   // The one way to open the log-in / sign-up dialog (Navbar buttons, /signup, /login, a private page).
   // Opening it while it is already open only changes the tab — it never opens a second one.
-  const handleLogin = useCallback((mode, forced = false, redirectTo = null) => {
+  const handleLogin = useCallback((mode, forced = false, redirectTo = null, opts = {}) => {
     const alreadyOpen = authOpenRef.current;
     setAuthMode(mode);
+    if (!alreadyOpen) setAuthRole(opts.role || "freelancer");
     setAuthForced(forced);
     setRedirectAfterLogin(redirectTo);
     if (!alreadyOpen) {
@@ -243,6 +250,14 @@ function AppInner() {
     authOpenRef.current = false;
     setAuthModalOpen(false);
   }, []);
+
+  // The dialog was closed. If nobody signed in, a project the visitor asked to publish is withdrawn (it stays a draft on their
+  // device) — so a later, unrelated log-in never publishes anything by surprise.
+  const handleAuthClose = useCallback(() => {
+    if (!authSucceeded.current) cancelPublish();
+    authSucceeded.current = false;
+    closeAuth();
+  }, [closeAuth]);
 
   // A brand-new account finishing sign-up drops a stale "take me back to the
   // private page I was bounced from" intent — that intent was set before this
@@ -292,6 +307,7 @@ function AppInner() {
   }, []);
 
   const handleAuth = (userData) => {
+    authSucceeded.current = true;
     closeAuth();
     setAuthForced(false);
     toast.success(`Welcome, ${displayName(userData.name)}! 🎉`);
@@ -317,12 +333,14 @@ function AppInner() {
       <Authmodal
         key={authSession}
         open={authModalOpen}
-        onClose={closeAuth}
+        onClose={handleAuthClose}
         onAuth={handleAuth}
         onSignupComplete={clearRedirectIntent}
         defaultMode={authMode}
+        defaultRole={authRole}
         closable={!authForced}
       />
+      <PendingProjectPublisher />
 
       <PostJobModal />
       <PostCourseModal />
@@ -354,7 +372,7 @@ function AppInner() {
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
           <Routes location={location}>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Home onLogin={handleLogin} />} />
 
             {/* Links straight to the registration / log-in dialog (emails, ads, other sites). */}
             <Route path="/signup" element={<AuthRoute mode="signup" onLogin={handleLogin} />} />
@@ -371,18 +389,17 @@ function AppInner() {
                 freelancer (see isFreelancer in ClientsPage.js), so anonymous
                 visitors just can't trigger those actions. */}
             <Route path="/clients" element={<ClientsPage onLogin={handleLogin} />} />
+            {/* Public — the catalogue and each course page (curriculum, instructor, reviews) are open to visitors. Watching
+                a lesson, enrolling and messaging the instructor still need an account: the course page asks for one and brings
+                the visitor back, and the lesson player below stays behind PrivateRoute. */}
             <Route
               path="/courses"
-              element={<PrivateRoute onLogin={handleLogin}><CoursesPage /></PrivateRoute>}
+              element={<CoursesPage />}
             />
 
             <Route
               path="/courses/:id"
-              element={
-                <PrivateRoute onLogin={handleLogin}>
-                  <CourseDetailPage />
-                </PrivateRoute>
-              }
+              element={<CourseDetailPage onLogin={handleLogin} />}
             />
 
             <Route

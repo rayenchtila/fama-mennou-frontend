@@ -1,7 +1,7 @@
 // src/context/AuthContext.jsx
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import { tokenStore } from "../lib/tokenStore";
-import { normalizeUser } from "../utils/normalizeUser";
+import { normalizeUser, safeParseJson } from "../utils/normalizeUser";
 
 const AuthContext = createContext(null);
 const API = process.env.REACT_APP_API_URL || "https://famamennou-server.onrender.com/api";
@@ -224,6 +224,8 @@ export function AuthProvider({ children }) {
         name: n.name,
         read: n.read,
         createdAt: n.created_at,
+        // Where the notification leads (the API stores it; the panel opens it). Null when it has none.
+        link: n.link || null,
       }));
       setNotifications(list);
       return list;
@@ -266,6 +268,12 @@ export function AuthProvider({ children }) {
     };
   }, [user?.email]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // What this person saved from their own profile screens in the last couple of minutes, field by field. The directory
+  // list can be OLDER than a save (a request that left before the save and answered after it); without this, such a
+  // late answer put the previous photo / bio / link back on screen as if the save had been undone.
+  const ownSavesRef = useRef({});
+  const OWN_SAVE_TRUST_MS = 2 * 60 * 1000;
+
   // ── Keep logged-in user in sync when admin updates their account ──
   useEffect(() => {
     if (!user || user.isAdmin) return;
@@ -281,15 +289,13 @@ export function AuthProvider({ children }) {
       if (account.cinRejectionReason !== user.cinRejectionReason) patch.cinRejectionReason = account.cinRejectionReason;
       if (account.cinApprovalReason !== user.cinApprovalReason) patch.cinApprovalReason = account.cinApprovalReason;
     }
-    if (account.photo !== user.photo) patch.photo = account.photo;
-    if (account.skills !== user.skills) patch.skills = account.skills;
-    if (account.bio !== user.bio) patch.bio = account.bio;
-    if (account.portfolio !== user.portfolio) patch.portfolio = account.portfolio;
-    if (account.statusSeen !== user.statusSeen) patch.statusSeen = account.statusSeen;
-    if (account.title !== user.title) patch.title = account.title;
-    if (account.portfolio_url !== user.portfolio_url) patch.portfolio_url = account.portfolio_url;
-    if (account.hourly_rate !== user.hourly_rate) patch.hourly_rate = account.hourly_rate;
-    if (account.availability !== user.availability) patch.availability = account.availability;
+    const recentlySaved = field => {
+      const s = ownSavesRef.current[field];
+      return !!s && Date.now() - s.at < OWN_SAVE_TRUST_MS;
+    };
+    for (const field of ['photo', 'skills', 'bio', 'portfolio', 'statusSeen', 'title', 'portfolio_url', 'hourly_rate', 'availability']) {
+      if (account[field] !== user[field] && !recentlySaved(field)) patch[field] = account[field];
+    }
     if (Object.keys(patch).length > 0) setUser({ ...user, ...patch });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [accounts]);
@@ -437,10 +443,17 @@ export function AuthProvider({ children }) {
 
   const users = Object.values(accounts);
 
+  // Saves changes to an account. Answers { success: true } or { error, code, field, status }.
+  //
+  // The save no longer depends on the directory list: it used to answer "notFound" (and send nothing) whenever the
+  // account was not in `accounts` — before that list had loaded, after a request for it had been refused, or for an
+  // account the public list does not carry — so a person editing their OWN profile could be told it did not exist.
+  // The server is the one that knows; it answers 404 when there really is no such account.
   async function updateUser(email, patch) {
-    const key = email.toLowerCase();
-    const account = accounts[key];
-    if (!account) return { error: "notFound" };
+    const key = String(email || '').toLowerCase();
+    if (!key) return { error: "notFound", status: 404 };
+    const account = accounts[key] || null;
+    const isSelf = !!user && String(user.email || '').toLowerCase() === key;
 
     const extra = (patch.cinStatus === "approved" || patch.cinStatus === "rejected")
       ? { statusSeen: false }
@@ -477,23 +490,43 @@ export function AuthProvider({ children }) {
       if (!res.ok) {
         let message = `HTTP ${res.status}`;
         let field;
+        let code;
         try {
           const errBody = await res.json();
           // A validation failure names the field and a stable code ("dobTooYoung", "nameNeedsTwoWords"…)
           // so the form can say what is wrong instead of a generic "validation_error".
           const first = errBody.details?.[0];
           field = first?.field;
+          code = errBody.error;
           message = first?.message || errBody.message || errBody.error || message;
         } catch {}
         console.error("updateUser failed:", message);
-        return { error: message, field };
+        // `status` and `code` let the screen tell "too many requests", "session expired" and "no such account" apart
+        return { error: message, code, field, status: res.status };
+      }
+
+      // What the server says it stored (a trimmed bio, a tidied name…) wins over what was sent.
+      let stored = null;
+      try { stored = (await res.json())?.user || null; } catch {}
+      const confirmed = { ...patch, ...extra };
+      if (stored) {
+        for (const col of ['name', 'photo', 'bio', 'portfolio_url', 'hourly_rate', 'title', 'region', 'gender', 'dob', 'availability', 'company']) {
+          if (col in dbPatch && stored[col] !== undefined) confirmed[col] = stored[col];
+        }
+        if ('skills' in dbPatch && stored.skills !== undefined) confirmed.skills = safeParseJson(stored.skills, null);
+        if ('portfolio' in dbPatch && stored.portfolio !== undefined) confirmed.portfolio = safeParseJson(stored.portfolio, []);
       }
 
       // Only reflect the change locally once the server has confirmed the save —
       // an optimistic update here would let a silently-failed save (expired token,
       // 500, etc.) look like it succeeded with no indication to the caller.
-      const updated = { ...account, ...patch, ...extra };
-      setAccounts(prev => ({ ...prev, [key]: updated }));
+      if (account) setAccounts(prev => ({ ...prev, [key]: { ...(prev[key] || account), ...confirmed } }));
+      if (isSelf) {
+        // the signed-in person's own copy is updated here, directly — not only through the directory list
+        const at = Date.now();
+        for (const field of Object.keys(confirmed)) ownSavesRef.current[field] = { at };
+        setUser(prev => (prev && String(prev.email || '').toLowerCase() === key ? { ...prev, ...confirmed } : prev));
+      }
 
       if (patch.cinStatus === "approved") {
         addNotification({
@@ -502,7 +535,7 @@ export function AuthProvider({ children }) {
           title:   "Compte approuvé ✅",
           message: patch.cinApprovalReason || "Votre vérification a été acceptée.",
           email:   key,
-          name:    account.name,
+          name:    account?.name,
         });
       } else if (patch.cinStatus === "rejected") {
         addNotification({
@@ -511,13 +544,13 @@ export function AuthProvider({ children }) {
           title:   "Compte refusé ❌",
           message: patch.cinRejectionReason || "Votre vérification n'a pas été acceptée.",
           email:   key,
-          name:    account.name,
+          name:    account?.name,
         });
       }
       return { success: true };
     } catch (e) {
       console.error("updateUser error", e);
-      return { error: e.message || "networkError" };
+      return { error: e.message || "networkError", code: "networkError" };
     }
   }
 

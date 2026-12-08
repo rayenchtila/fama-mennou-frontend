@@ -1,5 +1,6 @@
 // Extracted from ../audit.js: WCAG contrast of every text item in the open dialog (computed styles, then pixels for anything that fails).
-function collect() {
+// `rootSelector` defaults to the open dialog (the sign-up screens); other pages pass their own root.
+function collect(rootSelector) {
   const parse = s => {
     const m = s.match(/rgba?\(([^)]+)\)/);
     if (!m) return null;
@@ -44,7 +45,7 @@ function collect() {
     return true;
   };
 
-  const root = document.querySelector('[role=dialog]');
+  const root = document.querySelector(rootSelector || '[role=dialog]');
   const out = [];
   const add = (el, text, fg, bg, kind) => {
     const cs = getComputedStyle(el);

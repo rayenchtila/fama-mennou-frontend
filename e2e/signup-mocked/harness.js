@@ -42,8 +42,8 @@ function makeMock() {
   mock.callsTo = (re, method) => mock.calls.filter(c => re.test(c.path) && (!method || c.method === method));
   mock.reset = () => { mock.calls.length = 0; mock.users.length = 0; mock.attempts = 0; mock.overrides.length = 0; mock.sendCodeBody = () => ({ success: true, expiresIn: 600, resendIn: 45 }); mock.expectedCode = '482915'; mock.sessionUser = null; };
 
-  mock.handle = (method, p, body) => {
-    for (const o of mock.overrides) if ((!o.method || o.method === method) && o.re.test(p)) { const r = o.fn(body, p); if (r) return r; }
+  mock.handle = (method, p, body, search = '') => {
+    for (const o of mock.overrides) if ((!o.method || o.method === method) && o.re.test(p)) { const r = o.fn(body, p, search); if (r) return r; }
     const J = (json, status = 200) => ({ status, json });
     if (method === 'POST' && p === '/api/auth/refresh') return J({ error: 'no_refresh_token' }, 401);
     if (method === 'POST' && p === '/api/auth/send-code') return J(mock.sendCodeBody(body), (mock.sendCodeBody(body).error ? 429 : 200));
@@ -141,7 +141,7 @@ async function launch(opts = {}) {
     let body = {};
     try { body = req.postData() ? JSON.parse(req.postData()) : {}; } catch { /* not JSON */ }
     mock.calls.push({ method: req.method(), path: url.pathname, query: url.search, body, auth: req.headers()['authorization'] });
-    const r = mock.handle(req.method(), url.pathname, body);
+    const r = mock.handle(req.method(), url.pathname, body, url.search);
     if (r.abort) return route.abort();
     if (r.hang) return;                       // never answered: the request stays pending until the page is closed
     return route.fulfill({ status: r.status, headers: { ...cors, 'content-type': 'application/json' }, body: JSON.stringify(r.json) });

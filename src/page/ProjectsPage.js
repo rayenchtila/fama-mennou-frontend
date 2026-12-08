@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
@@ -13,8 +13,13 @@ import ShareButton from '../components/ShareMenu';
 import ProjectPaymentPanel from '../components/ProjectPaymentPanel';
 import { budgetLabel } from '../utils/budget';
 import { firstWord, getInitials } from '../utils/names';
+import ProjectFormModal from '../components/client/ProjectFormModal';
+import ModalShell from '../components/ds/ModalShell';
+import Icon from '../components/ds/Icon';
+import { PERIOD_OPTIONS, PERIOD_DAYS, optionLabel } from '../utils/projectOptions';
+import { timeAgo as relativeAgo } from '../utils/relativeTime';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API =process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
 
 const CATEGORIES    = ['All','Technology','Design','Marketing','E-commerce','Education','Finance'];
 const CAT_KEYS = {
@@ -36,9 +41,7 @@ const STATUS_MAP = {
   in_progress: { label:'En cours', color:'var(--fm-info)', bg:'rgba(14,165,233,0.1)',  border:'rgba(14,165,233,0.28)'  },
   completed:   { label:'Terminé',  color:'var(--fm-primary)', bg:'rgba(124,108,246,0.1)', border:'rgba(124,108,246,0.28)' },
 };
-const EXPERIENCE_OPTIONS = ['Débutant (0-1 an)','1-2 ans','3-5 ans','5-10 ans','10+ ans'];
-const PERIOD_OPTIONS     = ['De 1 à 3 jours','De 4 à 7 jours','De 1 à 2 semaines','De 2 à 4 semaines','De 1 à 3 mois','Plus de 3 mois'];
-const PERIOD_DAYS        = {'De 1 à 3 jours':2,'De 4 à 7 jours':5,'De 1 à 2 semaines':10,'De 2 à 4 semaines':21,'De 1 à 3 mois':60,'Plus de 3 mois':90};
+// EXPERIENCE_OPTIONS / PERIOD_OPTIONS / PERIOD_DAYS live in utils/projectOptions (the stored values are French data).
 
 const getTint     = s => TINTS[((s||'').charCodeAt(0)||0) % TINTS.length];
 
@@ -201,110 +204,9 @@ function ApplyModal({ project, user, onClose, onDone }) {
 /* ══════════════════════════════════════════════════════════════
    POST MODAL — client posts a new project
    ══════════════════════════════════════════════════════════════ */
+// The dialog itself lives in components/client/ProjectFormModal (one form for publish and edit).
 function PostModal({ user, onClose, onDone }) {
-  const { t } = useTranslation();
-  const [form, setForm]   = useState({ title:'', description:'', budget:'500', experience:'', period:'', keywords:['','','','',''] });
-  const [errs, setErrs]   = useState({});
-  const [posting,setPosting]=useState(false);
-  const [err,  setErr]    = useState('');
-
-  useBodyScrollLock(true); // this component only exists while the modal is open
-
-  async function submit(e) {
-    e.preventDefault();
-    const errors = {};
-    if (!form.title.trim())       errors.title       = t('prp.required');
-    if (!form.description.trim()) errors.description = t('prp.required');
-    if (!form.experience)         errors.experience  = t('prp.required');
-    if (!form.period)             errors.period      = t('prp.required');
-    if (form.budget === '' || form.budget === null || isNaN(Number(form.budget)) || Number(form.budget) < 0)
-      errors.budget = t('prp.required');
-    if (form.keywords.some(k => !k.trim())) errors.keywords = t('prp.required');
-    if (Object.keys(errors).length) { setErrs(errors); return; }
-    setPosting(true); setErr('');
-    try {
-      const res = await fetch(`${API}/projects`, {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ clientEmail:user.email, ...form, keywords:form.keywords.filter(k=>k.trim()).map(k=>`#${k.trim()}`).join(' ') }),
-      });
-      const data = await res.json();
-      if (!res.ok || data.error) { setErr(data.error||t('prp.err_server')); return; }
-      onDone();
-    } catch { setErr(t('prp.err_server_unreachable')); }
-    finally { setPosting(false); }
-  }
-
-  return (
-    <div className="fm-backdrop-blur-in" style={{ position:'fixed', inset:0, zIndex:1000, background:'var(--fm-overlay)', display:'flex', alignItems:'center', justifyContent:'center', padding:24, overflowY:'auto' }}
-      onClick={e => { if (e.target===e.currentTarget) onClose(); }}>
-      <div style={{ width:'100%', maxWidth:560, background:'var(--fm-surface)', border:'1px solid rgba(124,108,246,0.3)', borderRadius:22, padding:28, boxShadow:'0 24px 80px -12px var(--fm-overlay)', marginBlock:'auto' }}>
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:22 }}>
-          <h3 style={{ fontSize:18, fontWeight:900, color:'var(--fm-text-1)', margin:0 }}>{t('prp.post_project')}</h3>
-          <button onClick={onClose} style={{ background:'var(--fm-surface-hover)', border:'1px solid var(--fm-border)', borderRadius:10, padding:6, cursor:'pointer', color:'var(--fm-text-6)', display:'flex', alignItems:'center', justifyContent:'center' }}><IcX s={14}/></button>
-        </div>
-        <form onSubmit={submit} style={{ display:'flex', flexDirection:'column', gap:14 }}>
-          <div>
-            <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.project_title')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
-            <input value={form.title} onChange={e=>setForm(f=>({...f,title:e.target.value}))} placeholder={t('prp.project_title_placeholder')} style={MI} onFocus={onFoc} onBlur={onBlr}/>
-            {errs.title && <p style={{fontSize:11,color:'var(--fm-danger)',margin:'3px 0 0'}}>{errs.title}</p>}
-          </div>
-          <div>
-            <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.description')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
-            <textarea value={form.description} onChange={e=>setForm(f=>({...f,description:e.target.value}))} rows={3} placeholder={t('prp.description_placeholder')} style={{...MI,resize:'none'}} onFocus={onFoc} onBlur={onBlr}/>
-            {errs.description && <p style={{fontSize:11,color:'var(--fm-danger)',margin:'3px 0 0'}}>{errs.description}</p>}
-          </div>
-          <div className="prp-modal-grid" style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
-            <div>
-              <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.experience')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
-              <select value={form.experience} onChange={e=>setForm(f=>({...f,experience:e.target.value}))} style={{...MI,cursor:'pointer',appearance:'none'}} onFocus={onFoc} onBlur={onBlr}>
-                <option value="">{t('prp.select')}</option>
-                {EXPERIENCE_OPTIONS.map(o=><option key={o} value={o}>{o}</option>)}
-              </select>
-              {errs.experience && <p style={{fontSize:11,color:'var(--fm-danger)',margin:'3px 0 0'}}>{errs.experience}</p>}
-            </div>
-            <div>
-              <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.period')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
-              <select value={form.period} onChange={e=>setForm(f=>({...f,period:e.target.value}))} style={{...MI,cursor:'pointer',appearance:'none'}} onFocus={onFoc} onBlur={onBlr}>
-                <option value="">{t('prp.select')}</option>
-                {PERIOD_OPTIONS.map(o=><option key={o} value={o}>{o}</option>)}
-              </select>
-              {errs.period && <p style={{fontSize:11,color:'var(--fm-danger)',margin:'3px 0 0'}}>{errs.period}</p>}
-            </div>
-          </div>
-          <div>
-            <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.budget_tnd')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
-            <div style={{ display:'flex', alignItems:'stretch', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:12, overflow:'hidden' }}>
-              <button type="button" onClick={()=>setForm(f=>({...f,budget:String(Math.max(0,(Number(f.budget)||0)-100))}))}
-                style={{ flexShrink:0, minWidth:44, padding:'0 16px', fontSize:18, fontWeight:700, color:'var(--fm-text-6)', background:'none', border:'none', cursor:'pointer' }}>−</button>
-              <input type="number" step="1" min="0" value={form.budget} onChange={e=>setForm(f=>({...f,budget:e.target.value}))}
-                style={{ flex:1, minWidth:0, background:'transparent', color:'var(--fm-text-2)', fontSize:14, fontWeight:700, textAlign:'center', border:'none', outline:'none' }}/>
-              <button type="button" onClick={()=>setForm(f=>({...f,budget:String((Number(f.budget)||0)+100)}))}
-                style={{ flexShrink:0, minWidth:44, padding:'0 16px', fontSize:18, fontWeight:700, color:'var(--fm-text-6)', background:'none', border:'none', cursor:'pointer' }}>+</button>
-            </div>
-            {errs.budget && <p style={{fontSize:11,color:'var(--fm-danger)',margin:'3px 0 0'}}>{errs.budget}</p>}
-          </div>
-          <div>
-            <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 8px' }}>{t('prp.keywords')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
-            <div style={{ display:'flex', flexWrap:'wrap', gap:8 }}>
-              {form.keywords.map((kw,i)=>(
-                <div key={i} style={{ display:'flex', alignItems:'center', background:'var(--fm-border-soft)', border:`1px solid ${errs.keywords && !kw.trim() ? 'var(--fm-danger)' : 'var(--fm-border)'}`, borderRadius:10, overflow:'hidden' }}>
-                  <span style={{ paddingLeft:10, fontSize:13, fontWeight:700, color:'var(--fm-text-6)' }}>#</span>
-                  <input maxLength={25} value={kw} onChange={e=>{const v=e.target.value.replace(/[#\s]/g,'');setForm(f=>({...f,keywords:f.keywords.map((k,idx)=>idx===i?v:k)}));}}
-                    placeholder={t('prp.word_n', { n: i+1 })} style={{ background:'transparent', color:'var(--fm-text-2)', fontSize:12, fontWeight:600, padding:'8px 8px 8px 4px', outline:'none', width:'9ch' }}/>
-                </div>
-              ))}
-            </div>
-            {errs.keywords && <p style={{fontSize:11,color:'var(--fm-danger)',margin:'3px 0 0'}}>{errs.keywords}</p>}
-          </div>
-          {err && <p style={{fontSize:12,color:'var(--fm-danger)'}}>{err}</p>}
-          <button type="submit" disabled={posting}
-            style={{ padding:'12px', borderRadius:13, background:'#7c6cf6', border:'none', color:'#fff', fontSize:14, fontWeight:700, cursor:posting?'not-allowed':'pointer', opacity:posting?0.7:1, boxShadow:'0 6px 20px -4px rgba(124,108,246,0.5)', transition:'opacity .15s' }}>
-            {posting ? t('prp.publishing') : t('prp.publish_project')}
-          </button>
-        </form>
-      </div>
-    </div>
-  );
+  return <ProjectFormModal mode="create" user={user} onClose={onClose} onDone={onDone} />;
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -314,8 +216,8 @@ function ProposalCard({ proposal, onAccept, accepting, onReject, rejecting, user
   const { t } = useTranslation();
   const [showFull, setShowFull] = useState(false);
   const [confirm,  setConfirm]  = useState(null); // null | 'accept' | 'reject'
-  const navigate = useNavigate();
-  const u = (users||[]).find(u=>u.email?.toLowerCase()===proposal.freelancer_email?.toLowerCase());
+  const profileTo = `/profile/${encodeURIComponent(proposal.freelancer_email)}`;
+  const u =(users||[]).find(u=>u.email?.toLowerCase()===proposal.freelancer_email?.toLowerCase());
   const [tintFg, tintBg] = getTint(proposal.freelancer_email);
   const name    = firstWord(u?.name) || proposal.freelancer_email?.split('@')[0] || '?';
   const initials= getInitials(name);
@@ -345,69 +247,36 @@ function ProposalCard({ proposal, onAccept, accepting, onReject, rejecting, user
 
   return (
     <>
-      {/* ── Confirmation overlay ── */}
+      {/* ── Confirmation dialog (shared shell: Escape, focus in / back, Tab kept inside; first control = Cancel) ── */}
       {confirm && (
-        <div
-          className="fm-backdrop-blur-in"
-          style={{ position:'fixed', inset:0, zIndex:3000, display:'flex', alignItems:'center', justifyContent:'center', padding:24,
-            background:'var(--fm-overlay)' }}
-          onClick={e=>{ if(e.target===e.currentTarget) setConfirm(null); }}>
-          <div style={{ width:'100%', maxWidth:400, background:'var(--fm-bg-2)', borderRadius:28,
-            border:`1px solid ${isAccept?'rgba(124,108,246,0.35)':'rgba(248,113,113,0.3)'}`,
-            boxShadow:`0 40px 100px -20px ${isAccept?'rgba(124,108,246,0.25)':'rgba(248,113,113,0.2)'}, 0 0 0 1px var(--fm-border-soft)`,
-            padding:'36px 32px 32px', textAlign:'center' }}>
-
-            {/* Icon circle */}
-            <div style={{ width:72, height:72, borderRadius:22, margin:'0 auto 22px',
-              background: isAccept ? 'rgba(124,108,246,0.13)' : 'rgba(248,113,113,0.1)',
-              border:`1.5px solid ${isAccept?'rgba(124,108,246,0.4)':'rgba(248,113,113,0.4)'}`,
-              display:'flex', alignItems:'center', justifyContent:'center',
-              color: isAccept ? 'var(--fm-primary-light)' : 'var(--fm-danger)',
-              boxShadow:`0 8px 32px -8px ${isAccept?'rgba(124,108,246,0.4)':'rgba(248,113,113,0.35)'}` }}>
-              {isAccept ? <IcCheck s={30}/> : <IcX s={28}/>}
-            </div>
-
-            {/* Title */}
-            <h3 style={{ fontSize:20, fontWeight:900, color:'var(--fm-text-1)', margin:'0 0 10px', letterSpacing:'-0.02em' }}>
+        <ModalShell onClose={() => setConfirm(null)} maxWidth={400} labelledBy={`confirm-title-${proposal.id}`}>
+          <div className="text-center">
+            <span aria-hidden="true" className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl ${isAccept ? 'bg-ds-accent-soft text-ds-accent' : 'bg-ds-bad/10 text-ds-bad'}`}>
+              <Icon name={isAccept ? 'check' : 'close'} size={28} />
+            </span>
+            <h3 id={`confirm-title-${proposal.id}`} className="m-0 mb-3 text-[20px] font-extrabold text-ds-ink">
               {isAccept ? t('prp.accept_application') : t('prp.reject_application')}
             </h3>
-
-            {/* Freelancer chip */}
-            <div style={{ display:'inline-flex', alignItems:'center', gap:9, background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:50, padding:'7px 14px 7px 7px', marginBottom:18 }}>
-              <div style={{ width:28, height:28, borderRadius:10, background:tintBg, color:tintFg, display:'flex', alignItems:'center', justifyContent:'center', fontWeight:800, fontSize:11, overflow:'hidden', flexShrink:0 }}>
+            <span className="mb-4 inline-flex items-center gap-2.5 rounded-full bg-ds-high py-1.5 ps-1.5 pe-3.5">
+              <span className="flex h-7 w-7 flex-none items-center justify-center overflow-hidden rounded-lg text-[11px] font-extrabold" style={{ background:tintBg, color:tintFg }}>
                 {photo
-                  ? <img src={photo.startsWith('data:')?photo:cldImg(photo)} alt={name} style={{width:'100%',height:'100%',objectFit:'cover'}} onError={e=>{e.target.style.display='none';}}/>
+                  ? <img src={photo.startsWith('data:')?photo:cldImg(photo)} alt="" className="h-full w-full object-cover" onError={e=>{e.target.style.display='none';}}/>
                   : initials||'?'}
-              </div>
-              <span style={{ fontSize:13, fontWeight:700, color:'var(--fm-text-4)' }}>{name}</span>
-            </div>
-
-            {/* Body text */}
-            <p style={{ fontSize:13, color:'var(--fm-text-7)', margin:'0 0 28px', lineHeight:1.65 }}>
-              {isAccept
-                ? t('prp.accept_desc')
-                : t('prp.reject_desc')}
+              </span>
+              <span className="text-[13px] font-bold text-ds-ink-2">{name}</span>
+            </span>
+            <p className="m-0 mb-6 text-[13.5px] leading-relaxed text-ds-mute">
+              {isAccept ? t('prp.accept_desc') : t('prp.reject_desc')}
             </p>
-
-            {/* Action buttons */}
-            <div style={{ display:'flex', gap:10 }}>
-              <button onClick={()=>setConfirm(null)}
-                style={{ flex:1, padding:'13px', borderRadius:14, background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', color:'var(--fm-text-6)', fontSize:14, fontWeight:700, cursor:'pointer', transition:'all .15s', fontFamily:'inherit' }}
-                onMouseEnter={e=>{e.currentTarget.style.background='var(--fm-border)';e.currentTarget.style.color='var(--fm-text-4)';e.currentTarget.style.borderColor='var(--fm-border-strong)';}}
-                onMouseLeave={e=>{e.currentTarget.style.background='var(--fm-border-soft)';e.currentTarget.style.color='var(--fm-text-6)';e.currentTarget.style.borderColor='var(--fm-border)';}}>
-                {t('prp.cancel')}
-              </button>
-              <button onClick={doConfirm} disabled={accepting||rejecting}
-                style={{ flex:1.4, padding:'13px', borderRadius:14, border:'none', color:'#fff', fontSize:14, fontWeight:800, cursor:'pointer', fontFamily:'inherit', transition:'all .15s',
-                  background: isAccept ? '#7c6cf6' : '#ef4444',
-                  boxShadow: isAccept ? '0 6px 24px -6px rgba(124,108,246,0.6)' : '0 6px 24px -6px rgba(239,68,68,0.5)' }}
-                onMouseEnter={e=>{e.currentTarget.style.opacity='0.88';e.currentTarget.style.transform='translateY(-1px)';}}
-                onMouseLeave={e=>{e.currentTarget.style.opacity='1';e.currentTarget.style.transform='translateY(0)';}}>
+            <div className="flex gap-2.5">
+              <button type="button" onClick={()=>setConfirm(null)} className="ds-btn ds-btn-tonal ds-btn-lg flex-1">{t('prp.cancel')}</button>
+              <button type="button" onClick={doConfirm} disabled={accepting||rejecting}
+                className={`ds-btn ds-btn-lg flex-[1.4] ${isAccept ? 'ds-btn-primary' : '!bg-[#b91c1c] !text-white'}`}>
                 {isAccept ? t('prp.yes_accept') : t('prp.yes_reject')}
               </button>
             </div>
           </div>
-        </div>
+        </ModalShell>
       )}
 
       {/* ── Card ── */}
@@ -415,27 +284,26 @@ function ProposalCard({ proposal, onAccept, accepting, onReject, rejecting, user
         background: isAccepted ? 'rgba(16,185,129,0.05)' : isRejected ? 'rgba(248,113,113,0.04)' : 'var(--fm-surface-hover-soft)',
         border:`1px solid ${isAccepted?'rgba(16,185,129,0.22)':isRejected?'rgba(248,113,113,0.18)':'var(--fm-border)'}`, transition:'all .2s' }}>
         {/* Avatar — clickable → profile */}
-        <div
-          onClick={() => navigate(`/profile/${encodeURIComponent(proposal.freelancer_email)}`)}
+        <Link
+          to={profileTo}
           title={t('prp.view_profile')}
-          style={{ width:40, height:40, borderRadius:12, background:tintBg, color:tintFg, display:'flex', alignItems:'center', justifyContent:'center', fontWeight:800, fontSize:13, flexShrink:0, border:`1.5px solid ${tintFg}35`, overflow:'hidden', cursor:'pointer', transition:'transform .15s, box-shadow .15s' }}
+          aria-label={`${t('prp.view_profile')} — ${name}`}
+          style={{ width:40, height:40, borderRadius:12, background:tintBg, color:tintFg, display:'flex', alignItems:'center', justifyContent:'center', fontWeight:800, fontSize:13, flexShrink:0, border:`1.5px solid ${tintFg}35`, overflow:'hidden', cursor:'pointer', textDecoration:'none', transition:'transform .15s, box-shadow .15s' }}
           onMouseEnter={e => { e.currentTarget.style.transform='scale(1.1)'; e.currentTarget.style.boxShadow=`0 0 0 3px ${tintFg}35`; }}
           onMouseLeave={e => { e.currentTarget.style.transform='scale(1)'; e.currentTarget.style.boxShadow='none'; }}>
           {photo
             ? <img src={photo.startsWith('data:')?photo:cldImg(photo)} alt={name} style={{width:'100%',height:'100%',objectFit:'cover'}} onError={e=>{e.target.style.display='none';}}/>
             : initials||'?'}
-        </div>
+        </Link>
         {/* Body */}
         <div style={{ flex:1, minWidth:0 }}>
           {/* Name + actions row */}
           <div className="prp-proposal-row" style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:12, marginBottom:8 }}>
-            <div
-              onClick={() => navigate(`/profile/${encodeURIComponent(proposal.freelancer_email)}`)}
-              style={{ cursor:'pointer' }}>
+            <Link to={profileTo} style={{ cursor:'pointer', textDecoration:'none' }}>
               <p style={{ fontSize:14, fontWeight:800, color:'var(--fm-text-2)', margin:'0 0 2px', transition:'color .15s' }}
                 onMouseEnter={e => e.currentTarget.style.color='#c4baff'}
                 onMouseLeave={e => e.currentTarget.style.color='var(--fm-text-2)'}>{name}</p>
-            </div>
+            </Link>
             <div className="prp-proposal-actions" style={{ display:'flex', alignItems:'center', gap:7, flexShrink:0 }}>
               {isAccepted && (
                 <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:11, fontWeight:800, color:'var(--fm-success)', background:'rgba(16,185,129,0.1)', border:'1px solid rgba(16,185,129,0.28)', padding:'4px 12px', borderRadius:20 }}>
@@ -471,7 +339,7 @@ function ProposalCard({ proposal, onAccept, accepting, onReject, rejecting, user
           <div style={{ display:'flex', flexWrap:'wrap', gap:8, marginBottom:10 }}>
             {period && (
               <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:600, color:'var(--fm-primary-light)', background:'rgba(124,108,246,0.09)', border:'1px solid rgba(124,108,246,0.18)', borderRadius:8, padding:'4px 10px' }}>
-                <span style={{fontSize:10,fontWeight:700,opacity:0.8,letterSpacing:'0.03em'}}>{t('prp.duration')}</span>{period}
+                <span style={{fontSize:10,fontWeight:700,opacity:0.8,letterSpacing:'0.03em'}}>{t('prp.duration')}</span>{optionLabel(t, 'period', period)}
               </span>
             )}
             {portfolio && (
@@ -509,119 +377,14 @@ function ProposalCard({ proposal, onAccept, accepting, onReject, rejecting, user
    EDIT MODAL — client edits a project (only once allowed)
    ══════════════════════════════════════════════════════════════ */
 function EditModal({ project, onClose, onDone }) {
-  const { t } = useTranslation();
-  useBodyScrollLock(true); // this component only exists while the modal is open
-  const parseKws = () => {
-    const kws = (project.keywords||'').split(/\s+/).filter(Boolean).map(k=>k.replace(/^#/,''));
-    while (kws.length < 5) kws.push('');
-    return kws.slice(0,5);
-  };
-  const [form, setForm]     = useState({ title:project.title||'', description:project.description||'', budget:project.budget?String(project.budget):'0', experience:project.experience||'', period:project.period||'', keywords:parseKws() });
-  const [errs, setErrs]     = useState({});
-  const [posting,setPosting]= useState(false);
-  const [err,  setErr]      = useState('');
-
-  async function submit(e) {
-    e.preventDefault();
-    const errors = {};
-    if (!form.title.trim())       errors.title       = t('prp.required');
-    if (!form.description.trim()) errors.description = t('prp.required');
-    if (!form.experience)         errors.experience  = t('prp.required');
-    if (!form.period)             errors.period      = t('prp.required');
-    if (Object.keys(errors).length) { setErrs(errors); return; }
-    setPosting(true); setErr('');
-    try {
-      const res = await fetch(`${API}/projects/${project.id}`, {
-        method:'PATCH', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ ...form, keywords:form.keywords.filter(k=>k.trim()).map(k=>`#${k.trim()}`).join(' ') }),
-      });
-      const data = await res.json();
-      if (!res.ok || data.error) { setErr(data.error||t('prp.err_server')); return; }
-      onDone();
-    } catch { setErr(t('prp.err_server_unreachable')); }
-    finally { setPosting(false); }
-  }
-
-  return (
-    <div className="fm-backdrop-blur-in" style={{ position:'fixed', inset:0, zIndex:1000, background:'var(--fm-overlay)', display:'flex', alignItems:'center', justifyContent:'center', padding:24, overflowY:'auto' }}
-      onClick={e => { if (e.target===e.currentTarget) onClose(); }}>
-      <div style={{ width:'100%', maxWidth:560, background:'var(--fm-surface)', border:'1px solid rgba(124,108,246,0.3)', borderRadius:22, padding:28, boxShadow:'0 24px 80px -12px var(--fm-overlay)', marginBlock:'auto' }}>
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16 }}>
-          <h3 style={{ fontSize:18, fontWeight:900, color:'var(--fm-text-1)', margin:0 }}>{t('prp.edit_project')}</h3>
-          <button onClick={onClose} style={{ background:'var(--fm-surface-hover)', border:'1px solid var(--fm-border)', borderRadius:10, padding:6, cursor:'pointer', color:'var(--fm-text-6)', display:'flex', alignItems:'center', justifyContent:'center' }}><IcX s={14}/></button>
-        </div>
-        <div style={{ display:'flex', alignItems:'flex-start', gap:10, padding:'10px 14px', borderRadius:12, background:'rgba(245,158,11,0.07)', border:'1px solid rgba(245,158,11,0.22)', marginBottom:18 }}>
-          <svg width={15} height={15} fill="none" viewBox="0 0 24 24" stroke="var(--fm-warning)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0,marginTop:1}}><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <p style={{ fontSize:12, color:'var(--fm-warning)', margin:0, fontWeight:600, lineHeight:1.55 }}>{t('prp.edit_warning_pre')} <strong>{t('prp.edit_warning_once')}</strong>{t('prp.edit_warning_post')}</p>
-        </div>
-        <form onSubmit={submit} style={{ display:'flex', flexDirection:'column', gap:14 }}>
-          <div>
-            <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.project_title')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
-            <input value={form.title} onChange={e=>setForm(f=>({...f,title:e.target.value}))} style={MI} onFocus={onFoc} onBlur={onBlr}/>
-            {errs.title && <p style={{fontSize:11,color:'var(--fm-danger)',margin:'3px 0 0'}}>{errs.title}</p>}
-          </div>
-          <div>
-            <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.description')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
-            <textarea value={form.description} onChange={e=>setForm(f=>({...f,description:e.target.value}))} rows={3} style={{...MI,resize:'none'}} onFocus={onFoc} onBlur={onBlr}/>
-            {errs.description && <p style={{fontSize:11,color:'var(--fm-danger)',margin:'3px 0 0'}}>{errs.description}</p>}
-          </div>
-          <div className="prp-modal-grid" style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
-            <div>
-              <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.experience')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
-              <select value={form.experience} onChange={e=>setForm(f=>({...f,experience:e.target.value}))} style={{...MI,cursor:'pointer',appearance:'none'}} onFocus={onFoc} onBlur={onBlr}>
-                <option value="">{t('prp.select')}</option>
-                {EXPERIENCE_OPTIONS.map(o=><option key={o} value={o}>{o}</option>)}
-              </select>
-              {errs.experience && <p style={{fontSize:11,color:'var(--fm-danger)',margin:'3px 0 0'}}>{errs.experience}</p>}
-            </div>
-            <div>
-              <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.period')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
-              <select value={form.period} onChange={e=>setForm(f=>({...f,period:e.target.value}))} style={{...MI,cursor:'pointer',appearance:'none'}} onFocus={onFoc} onBlur={onBlr}>
-                <option value="">{t('prp.select')}</option>
-                {PERIOD_OPTIONS.map(o=><option key={o} value={o}>{o}</option>)}
-              </select>
-              {errs.period && <p style={{fontSize:11,color:'var(--fm-danger)',margin:'3px 0 0'}}>{errs.period}</p>}
-            </div>
-          </div>
-          <div>
-            <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.budget_tnd')}</p>
-            <div style={{ display:'flex', alignItems:'stretch', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:12, overflow:'hidden' }}>
-              <button type="button" onClick={()=>setForm(f=>({...f,budget:String(Math.max(0,(Number(f.budget)||0)-100))}))}
-                style={{ flexShrink:0, minWidth:44, padding:'0 16px', fontSize:18, fontWeight:700, color:'var(--fm-text-6)', background:'none', border:'none', cursor:'pointer' }}>−</button>
-              <input type="number" step="1" min="0" value={form.budget} onChange={e=>setForm(f=>({...f,budget:e.target.value}))}
-                style={{ flex:1, minWidth:0, background:'transparent', color:'var(--fm-text-2)', fontSize:14, fontWeight:700, textAlign:'center', border:'none', outline:'none' }}/>
-              <button type="button" onClick={()=>setForm(f=>({...f,budget:String((Number(f.budget)||0)+100)}))}
-                style={{ flexShrink:0, minWidth:44, padding:'0 16px', fontSize:18, fontWeight:700, color:'var(--fm-text-6)', background:'none', border:'none', cursor:'pointer' }}>+</button>
-            </div>
-          </div>
-          <div>
-            <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 8px' }}>{t('prp.keywords')}</p>
-            <div style={{ display:'flex', flexWrap:'wrap', gap:8 }}>
-              {form.keywords.map((kw,i)=>(
-                <div key={i} style={{ display:'flex', alignItems:'center', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:10, overflow:'hidden' }}>
-                  <span style={{ paddingLeft:10, fontSize:13, fontWeight:700, color:'var(--fm-text-6)' }}>#</span>
-                  <input maxLength={25} value={kw} onChange={e=>{const v=e.target.value.replace(/[#\s]/g,'');setForm(f=>({...f,keywords:f.keywords.map((k,idx)=>idx===i?v:k)}));}}
-                    placeholder={t('prp.word_n', { n: i+1 })} style={{ background:'transparent', color:'var(--fm-text-2)', fontSize:12, fontWeight:600, padding:'8px 8px 8px 4px', outline:'none', width:'9ch' }}/>
-                </div>
-              ))}
-            </div>
-          </div>
-          {err && <p style={{fontSize:12,color:'var(--fm-danger)'}}>{err}</p>}
-          <button type="submit" disabled={posting}
-            style={{ padding:'12px', borderRadius:13, background:'#7c6cf6', border:'none', color:'#fff', fontSize:14, fontWeight:700, cursor:posting?'not-allowed':'pointer', opacity:posting?0.7:1, boxShadow:'0 6px 20px -4px rgba(124,108,246,0.5)', transition:'opacity .15s' }}>
-            {posting ? t('prp.editing') : t('prp.save_changes')}
-          </button>
-        </form>
-      </div>
-    </div>
-  );
+  return <ProjectFormModal mode="edit" project={project} onClose={onClose} onDone={onDone} />;
 }
 
 /* ══════════════════════════════════════════════════════════════
    MY PROJECT CARD — client's own project with proposals
    ══════════════════════════════════════════════════════════════ */
-function MyProjectCard({ project, proposals, expanded, onExpand, onDelete, onAccept, acceptingId, onReject, rejectingId, onEdit, wasEdited, users, readOnly }) {
-  const { t } = useTranslation();
+function MyProjectCard({ project, proposals, expanded, focused, onExpand, onDelete, onAccept, acceptingId, onReject, rejectingId, onEdit, wasEdited, users, readOnly }) {
+  const { t, i18n } = useTranslation();
   const st       = STATUS_MAP[project.status] || STATUS_MAP.open;
   const stLabel  = t(`fd.status.${project.status}`, st.label);
   const keywords = project.keywords ? project.keywords.split(/\s+/).filter(Boolean) : [];
@@ -632,14 +395,14 @@ function MyProjectCard({ project, proposals, expanded, onExpand, onDelete, onAcc
   const shareUrl = `${window.location.origin}/project/${project.id}`;
 
   return (
-    <div style={{ borderRadius:20, background:'var(--fm-surface-hover-soft)', border:`1px solid ${expanded?'rgba(124,108,246,0.3)':'var(--fm-border)'}`, overflow:'hidden', boxShadow:expanded?'0 8px 32px -8px rgba(124,108,246,0.18)':'none', transition:'all .22s' }}>
+    <div id={`project-${project.id}`} style={{ scrollMarginTop:96, borderRadius:20, background:'var(--fm-surface-hover-soft)', border:`1px solid ${focused?'rgba(124,108,246,0.6)':expanded?'rgba(124,108,246,0.3)':'var(--fm-border)'}`, overflow:'hidden', boxShadow:expanded||focused?'0 8px 32px -8px rgba(124,108,246,0.18)':'none', transition:'all .22s' }}>
       <div className="prp-myproject-inner" style={{ padding:'20px 24px' }}>
         {/* Top row */}
         <div className="prp-myproject-toprow" style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:16, marginBottom:12 }}>
           <div style={{ flex:1, minWidth:0 }}>
             <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:8, flexWrap:'wrap' }}>
               <span style={{ fontSize:11, fontWeight:800, color:st.color, background:st.bg, border:`1px solid ${st.border}`, padding:'3px 11px', borderRadius:20 }}>{stLabel}</span>
-              <span style={{ fontSize:11, color:'var(--fm-text-7)' }}>{t('prp.published_ago', { time: timeAgo(project.created_at) })}</span>
+              <span style={{ fontSize:11, color:'var(--fm-text-7)' }}>{t('prp.published_rel', { time: relativeAgo(project.created_at, i18n.language) })}</span>
             </div>
             <h3 style={{ fontSize:18, fontWeight:900, color:'var(--fm-text-1)', margin:'0 0 6px', letterSpacing:'-0.02em', lineHeight:1.3 }}>{project.title}</h3>
             {project.description && (
@@ -691,8 +454,8 @@ function MyProjectCard({ project, proposals, expanded, onExpand, onDelete, onAcc
               <span style={{fontSize:10,fontWeight:700,opacity:0.75,letterSpacing:'0.03em'}}>{t('prp.budget')}</span>{budgetLabel(project.budget)}
             </span>
           )}
-          {project.period && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:600, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:10,fontWeight:700,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.duration')}</span>{project.period}</span>}
-          {project.experience && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:600, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:10,fontWeight:700,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.experience')}</span>{project.experience}</span>}
+          {project.period && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:600, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:10,fontWeight:700,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.duration')}</span>{optionLabel(t, 'period', project.period)}</span>}
+          {project.experience && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:600, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:10,fontWeight:700,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.experience')}</span>{optionLabel(t, 'experience', project.experience)}</span>}
         </div>
         {keywords.length>0 && (
           <div style={{ display:'flex', flexWrap:'wrap', gap:5, marginBottom:12 }}>
@@ -892,6 +655,33 @@ export default function ProjectsPage() {
 
   useEffect(() => { loadMyProjects(); }, [loadMyProjects]);
 
+  // Deep link ?project=ID — the "payment verified" notification and e-mail, and the client dashboard, point
+  // here. Find the page that holds that project (the list is newest-first and paged by PAGE_SIZE), open its
+  // applications, then bring the card into view — once, so paging afterwards is never pulled back.
+  const focusId = Number(searchParams.get('project')) || null;
+  const focusRequested = useRef(false);
+  const focusScrolled  = useRef(false);
+  useEffect(() => {
+    if (!focusId || !isClient || !user?.email || focusRequested.current) return;
+    focusRequested.current = true;
+    fetch(`${API}/projects/${encodeURIComponent(user.email)}`)
+      .then(r => r.json())
+      .then(all => {
+        const idx = Array.isArray(all) ? all.findIndex(p => p.id === focusId) : -1;
+        if (idx < 0) return;
+        setMyPage(Math.floor(idx / PAGE_SIZE) + 1);
+        setExpandedId(focusId);
+      })
+      .catch(() => {});
+  }, [focusId, isClient, user?.email]);
+  useEffect(() => {
+    if (!focusId || focusScrolled.current || myLoading) return;
+    const el = document.getElementById(`project-${focusId}`);
+    if (!el) return;
+    focusScrolled.current = true;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [focusId, myProjects, myLoading]);
+
   async function handleDelete(projectId) {
     const props = myPropsMap[projectId] || [];
     if (props.some(p => p.status === 'accepted')) return; // locked — button should already be hidden
@@ -943,12 +733,7 @@ export default function ProjectsPage() {
         keywords="projets freelance tunisie, missions freelance, offres freelance, projets développement, projets design, missions marketing tunisie"
       />
 
-      {/* Blobs */}
-      <div style={{ position:'fixed', inset:0, pointerEvents:'none', overflow:'hidden', zIndex:0 }}>
-        <div style={{ position:'absolute', width:700, height:700, borderRadius:'50%', background:'rgba(124,108,246,0.1)', top:'-200px', left:'-150px', animation:'prBlob1 22s ease-in-out infinite', willChange:'transform' }}/>
-        <div style={{ position:'absolute', width:500, height:500, borderRadius:'50%', background:'rgba(168,85,247,0.07)', bottom:'15%', right:'-120px', animation:'prBlob2 28s ease-in-out infinite', willChange:'transform' }}/>
-      </div>
-
+      {/* (The two animated background circles that used to sit here carried no information and are gone.) */}
       <div style={{ position:'relative', zIndex:1, width:'100%', margin:'0 auto', padding:'clamp(88px,10vw,100px) clamp(16px,3vw,24px) 0' }}>
 
         {/* ─── Header ─── */}
@@ -999,6 +784,7 @@ export default function ProjectsPage() {
                       project={p}
                       proposals={myPropsMap[p.id]||[]}
                       expanded={expandedId===p.id}
+                      focused={focusId===p.id}
                       onExpand={id=>setExpandedId(id)}
                       onDelete={handleDelete}
                       onAccept={handleAccept}

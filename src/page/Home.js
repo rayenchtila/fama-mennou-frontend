@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import SEOHead, { OrganizationJsonLd, WebSiteJsonLd, LocalBusinessJsonLd, FAQJsonLd } from '../components/Seohead';
 import HomeAdVideo from '../components/HomeAdVideo';
+import HomeAddProject from '../components/HomeAddProject';
 import DemoVideoSection from '../components/DemoVideoSection';
 import Icon from '../components/ds/Icon';
 import CountUp from '../components/ds/CountUp';
@@ -14,6 +15,7 @@ import { cldImg } from '../utils/cloudinary';
 import { firstWord, getInitials } from '../utils/names';
 import { normalizeUser } from '../utils/normalizeUser';
 import { budgetLabel } from '../utils/budget';
+import { optionLabel } from '../utils/projectOptions';
 import { useTypewriter, TypeCursor, TypeCursorStyle } from '../hooks/useTypewriter';
 import useLivePoll from '../hooks/useLivePoll';
 import { loadFreelancerStats, loadProjectStats } from '../utils/liveStats';
@@ -574,7 +576,7 @@ function MissionCard({ p, index, client }) {
     <FadeIn as="article" delay={index * 0.08} className={`ds-card ds-card-hover relative flex flex-col gap-3.5 p-5 ${RAIL_ITEM}`}>
       <div className="flex items-center justify-between gap-3">
         <span dir="auto" className="ds-tag min-w-0 max-w-[68%] font-mono"><span className="truncate">{place}</span></span>
-        {p.period && <span dir="auto" className="flex-none text-xs text-ds-faint">{String(p.period).replace(/^de\s+/i, '')}</span>}
+        {p.period && <span dir="auto" className="flex-none text-xs text-ds-faint">{String(optionLabel(t, 'period', p.period)).replace(/^de\s+/i, '')}</span>}
       </div>
 
       <h3 dir="auto" className="m-0 line-clamp-2 text-[17px] font-bold leading-[1.3] tracking-[-0.01em] text-ds-ink">{p.title}</h3>
@@ -845,7 +847,7 @@ function CTASection() {
 }
 
 // ── Main Home page ────────────────────────────────────────────────────────────
-export default function Home() {
+export default function Home({ onLogin }) {
   const { user, users } = useAuth();
   const { i18n } = useTranslation();
   const courses = useTopCourses();
@@ -872,6 +874,7 @@ export default function Home() {
       <LocalBusinessJsonLd />
       <FAQJsonLd faqs={faqs} />
       <HeroSection />
+      <HomeAddProject onLogin={onLogin} />
       <DemoVideoSection />
       <TrustStripSection />
       <ActionCardsSection />

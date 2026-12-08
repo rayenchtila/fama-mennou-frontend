@@ -21,6 +21,7 @@ import { cldImg } from '../utils/cloudinary';
 import SEOHead from '../components/Seohead';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import ShareButton from '../components/ShareMenu';
+import { optionLabel } from '../utils/projectOptions';
 
 const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
 
@@ -45,16 +46,16 @@ const TINTS = [
 const getTint = s => TINTS[((s||'').charCodeAt(0)||0) % TINTS.length];
 
 /* ── Period dropdown (custom, so the "too long" options can be disabled) ── */
-function PeriodSelect({ value, onChange, maxDays }) {
+function PeriodSelect({ value, onChange, maxDays, id, labelId }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   return (
     <div className="relative">
-      <button type="button" onClick={() => setOpen(o => !o)} onBlur={() => setTimeout(() => setOpen(false), 150)}
-        aria-haspopup="listbox" aria-expanded={open}
+      <button type="button" id={id} onClick={() => setOpen(o => !o)} onBlur={() => setTimeout(() => setOpen(false), 150)}
+        aria-haspopup="listbox" aria-expanded={open} aria-labelledby={labelId && id ? `${labelId} ${id}` : undefined}
         className={`ds-input flex items-center justify-between text-start text-[14px] ${value ? '' : '!text-ds-faint'}`}
         style={open ? { borderColor: 'rgb(var(--ds-accent))' } : undefined}>
-        <span>{value || t('prp.period_select')}</span>
+        <span>{value ? optionLabel(t, 'period', value) : t('prp.period_select')}</span>
         <Icon name="expand_more" size={20} className={`ms-2 flex-none text-ds-faint transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
@@ -65,7 +66,7 @@ function PeriodSelect({ value, onChange, maxDays }) {
               <button key={o} type="button" role="option" aria-selected={value === o} disabled={tooLong}
                 onMouseDown={() => { if (!tooLong) { onChange(o); setOpen(false); } }}
                 className={`ds-menuitem !justify-between !px-3.5 !py-2.5 text-[13.5px] ${value === o ? '!text-ds-accent font-bold' : ''} ${tooLong ? 'cursor-not-allowed opacity-50' : ''}`}>
-                <span>{o}</span>
+                <span>{optionLabel(t, 'period', o)}</span>
                 {tooLong && <span className="ms-2 flex-none rounded-md bg-ds-bad/10 px-1.5 py-0.5 text-[10px] font-bold text-ds-bad">{t('prp.too_long')}</span>}
               </button>
             );
@@ -96,7 +97,7 @@ function ApplyModal({ project, user, onClose, onDone }) {
     if (!period)    { setErr(t('prp.err_period')); return; }
     if (!portfolio) { setErr(t('prp.err_portfolio')); return; }
     if (clientMaxDays !== undefined && (PERIOD_DAYS[period] || 0) > clientMaxDays) {
-      setErr(t('prp.err_period_too_long', { period: project.period }));
+      setErr(t('prp.err_period_too_long', { period: optionLabel(t, 'period', project.period) }));
       return;
     }
     setLoading(true); setErr('');
@@ -132,18 +133,18 @@ function ApplyModal({ project, user, onClose, onDone }) {
       </div>
       <form onSubmit={submit} className="flex flex-col gap-4">
         <div>
-          <FieldLabel required extra={clientMaxDays !== undefined && (
-            <span className="rounded-md border border-ds-warn/25 bg-ds-warn/10 px-2 py-0.5 text-[10px] font-bold text-ds-warn">{t('prp.max', { period: project.period })}</span>
+          <FieldLabel required id="apply-period-label" extra={clientMaxDays !== undefined && (
+            <span className="rounded-md border border-ds-warn/25 bg-ds-warn/10 px-2 py-0.5 text-[11px] font-bold text-ds-warn">{t('prp.max', { period: optionLabel(t, 'period', project.period) })}</span>
           )}>{t('prp.delivery_period')}</FieldLabel>
-          <PeriodSelect value={period} onChange={setPeriod} maxDays={clientMaxDays} />
+          <PeriodSelect value={period} onChange={setPeriod} maxDays={clientMaxDays} id="apply-period" labelId="apply-period-label" />
         </div>
         <div>
-          <FieldLabel required>{t('prp.portfolio_link')}</FieldLabel>
-          <input type="url" value={portfolio} onChange={e => setPortfolio(e.target.value)} placeholder="https://monportfolio.com" className="ds-input text-[14px]" />
+          <FieldLabel required htmlFor="apply-portfolio">{t('prp.portfolio_link')}</FieldLabel>
+          <input id="apply-portfolio" type="url" value={portfolio} onChange={e => setPortfolio(e.target.value)} placeholder="https://monportfolio.com" className="ds-input text-[14px]" />
         </div>
         <div>
-          <FieldLabel>{t('prp.cover_letter')}</FieldLabel>
-          <textarea value={letter} onChange={e => setLetter(e.target.value)} rows={4} placeholder={t('clp.cover_letter_placeholder')} className="ds-input resize-none text-[14px] leading-[1.6]" />
+          <FieldLabel htmlFor="apply-letter">{t('prp.cover_letter')}</FieldLabel>
+          <textarea id="apply-letter" value={letter} onChange={e => setLetter(e.target.value)} rows={4} placeholder={t('clp.cover_letter_placeholder')} className="ds-input resize-none text-[14px] leading-[1.6]" />
         </div>
         {err && <p role="alert" className="m-0 text-xs text-ds-bad">{err}</p>}
         <button type="submit" disabled={loading} className="ds-btn ds-btn-primary ds-btn-lg w-full">
@@ -254,7 +255,7 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
   // The client's own figure, whatever it is ("0 TND" included) — see utils/budget.js. Every row has its budget slot.
   const budgetText  = budgetLabel(project.budget);
   // Stored as "De 1 à 3 jours" — the leading "De" reads oddly after the label "Durée".
-  const period      = project.period ? String(project.period).replace(/^de\s+/i, '') : '';
+  const period      = project.period ? String(optionLabel(t, 'period', project.period)).replace(/^de\s+/i, '') : '';
   // A visitor may press "Apply" (it leads to login first); a client never applies.
   const canApply    = !isOwn && !isTaken && (isFreelancer || !user);
   const payChip     = (
@@ -364,7 +365,7 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
             <div className="ds-cell inline-flex items-center gap-1.5 !rounded-lg px-3 py-1.5 text-xs">
               <Icon name="workspace_premium" size={15} className="text-ds-faint" />
               <dt className="font-medium text-ds-mute">{t('prp.experience')}{colon}</dt>
-              <dd dir="auto" className="m-0 font-bold text-ds-ink">{project.experience}</dd>
+              <dd dir="auto" className="m-0 font-bold text-ds-ink">{optionLabel(t, 'experience', project.experience)}</dd>
             </div>
           )}
           {proposalCount != null && (

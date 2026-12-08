@@ -5,6 +5,7 @@ import { useRealtimeChannel } from '../lib/useRealtimeChannel';
 import { cldImg } from '../utils/cloudinary';
 import usePendingClientReadOnly from '../hooks/usePendingClientReadOnly';
 import { firstWord } from '../utils/names';
+import { toast } from './Toast';
 
 const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
 
@@ -95,7 +96,8 @@ export default function ChatDrawer({ user, initialEmail, onClose }) {
   };
   const [usersMap,       setUsersMap]       = useState({});
   const [conversations,  setConversations]  = useState([]);
-  const [selectedChat,   setSelectedChat]   = useState(initialEmail || null);
+  // lower-cased: the server's typing events and conversation list carry lower-case addresses
+  const [selectedChat,   setSelectedChat]   = useState(initialEmail ? initialEmail.toLowerCase() : null);
   const [messages,       setMessages]       = useState([]);
   const [newMsg,         setNewMsg]         = useState('');
   const [editingId,      setEditingId]      = useState(null);
@@ -262,13 +264,29 @@ export default function ChatDrawer({ user, initialEmail, onClose }) {
     setSending(true);
     setNewMsg('');
     try {
-      await fetch(`${API}/messages`, {
+      const res = await fetch(`${API}/messages`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ senderEmail: user.email, receiverEmail: selectedChat, content }),
       });
-      await Promise.all([fetchMsgs(selectedChat), fetchConvs()]);
-    } catch {}
+      if (!res.ok) {
+        // a refused message used to vanish without a word — put the text back and say why
+        setNewMsg(content);
+        let reason = '';
+        try { reason = (await res.json())?.error || ''; } catch {}
+        const reasons = {
+          accountPendingApproval: t('mgc.err_pending'),
+          accountRejected:        t('mgc.err_rejected'),
+          too_many_requests:      t('mgc.err_rate'),
+        };
+        toast.error(reasons[reason] || (res.status === 429 ? t('mgc.err_rate') : t('mgc.err_send')));
+      } else {
+        await Promise.all([fetchMsgs(selectedChat), fetchConvs()]);
+      }
+    } catch {
+      setNewMsg(content);
+      toast.error(t('mgc.err_network'));
+    }
     setSending(false);
   }
 

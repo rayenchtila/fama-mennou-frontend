@@ -27,7 +27,8 @@ function install(mock) {
   mock.on('GET', /^\/api\/users\/public\/freelancers$/, () => ({ status: 200, json: { rows: [pub(ZIED)], total: 1, totalPages: 1, page: 1 } }));
   mock.on('GET', /^\/api\/projects\/browse\/open$/, () => ({ status: 200, json: { rows: [PROJECT], total: 1, totalPages: 1, page: 1 } }));
   mock.on('GET', /^\/api\/projects\/by-id\/7$/, () => ({ status: 200, json: PROJECT }));
-  mock.on('GET', /^\/api\/courses$/, () => ({ status: 200, json: [COURSE] }));
+  // The home page asks for a plain list; the catalogue (now open to visitors) asks for pages of { rows, total, totalPages }.
+  mock.on('GET', /^\/api\/courses$/, (body, p, search) => ({ status: 200, json: /[?&]page=/.test(search || '') ? { rows: [COURSE], total: 1, totalPages: 1 } : [COURSE] }));
   mock.on('GET', /^\/api\/courses\/3$/, () => ({ status: 200, json: COURSE }));
   mock.on('GET', /^\/api\/course-reviews\/course\/3$/, () => ({ status: 200, json: [{ id: 1, reviewer_name: AMEL.name, reviewer_email: AMEL.email, rating: 5, comment: 'Great course.', created_at: '2026-10-01T10:00:00Z' }] }));
   mock.on('GET', /^\/api\/reviews\/zied%40example\.com$/, () => ({ status: 200, json: [{ id: 1, client_name: AMEL.name, client_email: AMEL.email, rating: 5, comment: 'Great work.' }] }));

@@ -1,73 +1,33 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { cldImg } from '../utils/cloudinary';
-import { uploadFile } from '../utils/upload';
+import { saveProfilePhoto, photoErrorText } from '../utils/profilePhoto';
 import { toast } from '../components/Toast';
 import { firstWord, getInitials } from '../utils/names';
 import { profileSaveError } from '../utils/profileErrors';
+import { TUNISIAN_REGIONS } from '../utils/regions';
+import usePendingClientReadOnly from '../hooks/usePendingClientReadOnly';
+import useClientOverview from '../hooks/useClientOverview';
+import ClientOverview from '../components/client/ClientOverview';
+import SEOHead from '../components/Seohead';
+import Icon from '../components/ds/Icon';
+import Avatar from '../components/ds/Avatar';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
-
-const C = {
-  bg:'var(--fm-bg)', card:'var(--fm-surface-hover-soft)', cardHov:'var(--fm-border-soft)',
-  border:'var(--fm-border)', borderAcc:'rgba(124,108,246,0.45)',
-  surface:'var(--fm-surface)',
-  accent:'var(--fm-primary)', accentMid:'var(--fm-primary-light)', accentDim:'rgba(124,108,246,0.1)',
-  emerald:'#10b981', emeraldDim:'rgba(16,185,129,0.1)', emeraldBord:'rgba(16,185,129,0.28)',
-  sky:'#0ea5e9', skyDim:'rgba(14,165,233,0.1)', skyBord:'rgba(14,165,233,0.28)',
-  amber:'#f59e0b', amberDim:'rgba(245,158,11,0.1)', amberBord:'rgba(245,158,11,0.25)',
-  rose:'#f87171', roseDim:'var(--fm-danger-bg)', roseBord:'rgba(248,113,113,0.28)',
-  text:'var(--fm-text-2)', sub:'var(--fm-text-5)', muted:'var(--fm-text-7)',
-};
-
-const TUNISIAN_REGIONS = [
-  'Ariana','Béja','Ben Arous','Bizerte','Gabès','Gafsa','Jendouba',
-  'Kairouan','Kasserine','Kébili','Kef','Mahdia','Manouba','Médenine',
-  'Monastir','Nabeul','Sfax','Sidi Bouzid','Siliana','Sousse',
-  'Tataouine','Tozeur','Tunis','Zaghouan',
-];
-
-const getTint     = s => { const p=['#7c6cf6','#a855f7','#3b82f6','#0ea5e9','#10b981','#f59e0b','#f43f5e']; return p[((s||'').charCodeAt(0)||0)%p.length]; };
-
-const INP = {
-  width:'100%', boxSizing:'border-box', padding:'13px 16px', borderRadius:14,
-  background:'var(--fm-surface-hover-soft)', border:`1.5px solid ${C.border}`,
-  color:C.text, fontSize:14, outline:'none', fontFamily:'inherit',
-  transition:'border-color .2s, background .2s, box-shadow .2s',
-};
-const focusOn  = e => { e.target.style.borderColor='rgba(124,108,246,0.55)'; e.target.style.background='rgba(124,108,246,0.07)'; e.target.style.boxShadow='0 0 0 3px rgba(124,108,246,0.12), inset 3px 0 0 rgba(124,108,246,0.55)'; };
-const focusOff = e => { e.target.style.borderColor=C.border; e.target.style.background='var(--fm-surface-hover-soft)'; e.target.style.boxShadow='none'; };
-
-/* ── Icons ── */
-const IcCamera      = ({s=14}) => <svg width={s} height={s} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>;
-const IcCheck       = ({s=14}) => <svg width={s} height={s} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>;
-const IcPin         = ({s=12}) => <svg width={s} height={s} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>;
-const IcMail        = ({s=13}) => <svg width={s} height={s} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>;
-const IcShield      = ({s=16}) => <svg width={s} height={s} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>;
-const IcClock       = ({s=16}) => <svg width={s} height={s} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>;
-const IcAlert       = ({s=16}) => <svg width={s} height={s} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>;
-const IcUser        = ({s=16}) => <svg width={s} height={s} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>;
-const IcEdit        = ({s=16}) => <svg width={s} height={s} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>;
-const IcChev        = ({s=12}) => <svg width={s} height={s} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>;
-const IcSpark       = ({s=14}) => <svg width={s} height={s} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L9 9H2l5.5 4.5L5 21l7-4.5L19 21l-2.5-7.5L22 9h-7z"/></svg>;
-
-function FieldLabel({ children }) {
-  return (
-    <p style={{ fontSize:13, fontWeight:800, margin:'0 0 10px', display:'flex', alignItems:'center', gap:7,
-      textTransform:'uppercase', letterSpacing:'0.1em', color:'rgba(155,140,255,0.8)' }}>
-      <span style={{ width:2.5, height:12, borderRadius:2, background:'#7c6cf6', display:'inline-block', flexShrink:0 }}/>
-      {children}
-    </p>
-  );
-}
+const TABS = ['overview', 'profile'];
 
 export default function ClientDashboard() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user, updateUser } = useAuth();
+  const readOnly = usePendingClientReadOnly();
   const photoRef = useRef();
+  const [params, setParams] = useSearchParams();
+  const tab = params.get('tab') === 'profile' ? 'profile' : 'overview';   // /dashboard?tab=profile is linked from the public profile
 
-  /* ── All original state — unchanged ── */
+  const overview = useClientOverview(user?.email);
+
+  /* ── Profile form state (unchanged) ── */
   const [name,   setName]   = useState(user?.name   || '');
   const [bio,    setBio]    = useState(user?.bio    || '');
   const [region, setRegion] = useState(user?.region || '');
@@ -75,360 +35,228 @@ export default function ClientDashboard() {
   const [saving,      setSaving]      = useState(false);
   const [saved,       setSaved]       = useState(false);
   const [saveError,   setSaveError]   = useState('');
+  const [photoBusy,   setPhotoBusy]   = useState(false);
+  const [nothingNew,  setNothingNew]  = useState(false);
+  // What has been typed since the last save: the account's stored values flow into the form when they arrive (after a
+  // reload, once the session answers) but never over text that is being typed.
+  const touched = useRef(new Set());
+  const storedBio = user?.bio, storedRegion = user?.region, storedPhoto = user?.photo;
+  useEffect(() => { if (!touched.current.has('bio')) setBio(storedBio || ''); }, [storedBio]);
+  useEffect(() => { if (!touched.current.has('region')) setRegion(storedRegion || ''); }, [storedRegion]);
+  useEffect(() => { setPhoto(p => (p && p.startsWith('blob:') ? p : storedPhoto || '')); }, [storedPhoto]);
 
   if (!user) return null;
 
-  const tint      = getTint(user.email || '');
-  const inits     = getInitials(name || user.email);
   const hour      = new Date().getHours();
   const greeting  = hour < 12 ? t('dash.greet.morning') : hour < 18 ? t('dash.greet.afternoon') : t('dash.greet.evening');
-  const firstName = firstWord(name || user.name) || 'Client';
+  const firstName = firstWord(name || user.name) || t('dash.role.client');
   const avatarSrc = photo || user.photo;
 
-  /* ── All original handlers — unchanged ── */
+  /* ── Profile handlers ── */
+  // A new picture is uploaded AND saved on the account in one step, and the answer of that save is checked: it used to
+  // be awaited without looking at the result, so a refused save left the new picture on screen until the next refresh.
   async function handlePhotoFile(e) {
-    const file = e.target.files?.[0];
+    const input = e.target;
+    const file = input.files?.[0];
+    input.value = '';                                  // picking the same file again must still fire
     if (!file) return;
-    const localPreview = URL.createObjectURL(file);
-    setPhoto(localPreview);
+    const before = photo;
+    setPhoto(URL.createObjectURL(file));
+    setPhotoBusy(true); setSaveError('');
     try {
-      const { secure_url } = await uploadFile({ file, upload_type: 'profile' });
-      setPhoto(secure_url);
-      await updateUser(user.email, { photo: secure_url });
+      const url = await saveProfilePhoto({ file, email: user.email, updateUser });
+      setPhoto(url);
+      toast.success(t('profile.photo_saved'));
     } catch (err) {
-      setPhoto(user.photo || null);
-      toast.error(err.message || 'Photo upload failed');
-    }
+      setPhoto(before && !before.startsWith('blob:') ? before : user.photo || '');
+      toast.error(photoErrorText(err, t));
+    } finally { setPhotoBusy(false); }
   }
 
+  // Region and bio are saved when they changed — nothing forces every field to be filled before anything can be saved.
+  // (The name is fixed after sign-up; the picture is saved when it is picked.)
   async function handleSave(e) {
     e.preventDefault();
-    if (!photo && !user.photo) { setSaveError(t('cd.err_photo')); return; }
-    if (!name.trim())         { setSaveError(t('cd.err_name'));      return; }
-    if (!region.trim())       { setSaveError(t('cd.err_region'));           return; }
-    if (!bio.trim())          { setSaveError(t('cd.err_bio'));       return; }
+    setNothingNew(false);
+    const patch = {};
+    const nextBio = bio.trim();
+    if (nextBio !== (user.bio || '').trim()) patch.bio = nextBio;
+    if (region !== (user.region || '')) patch.region = region;
+    if (!Object.keys(patch).length) { setSaveError(''); setNothingNew(true); return; }
     setSaveError('');
     setSaving(true);
     // "Saved" only once the server has said so; a refusal says why instead.
-    const res = await updateUser(user.email, { name, bio: bio.trim(), region, photo });
+    const res = await updateUser(user.email, patch);
     setSaving(false);
     if (res?.error) { setSaveError(profileSaveError(res, t)); return; }
+    touched.current.clear();
+    setBio(nextBio);
     setSaved(true);
     setTimeout(() => setSaved(false), 3000);
   }
 
-  /* ── UI-only: profile completion (no effect on data/API) ── */
   const completionItems = [
     { done: !!avatarSrc,                       label: t('cd.item.photo') },
-    { done: !!(name || user.name || '').trim(), label: t('cd.item.full_name')     },
-    { done: !!region,                           label: t('cd.item.region')           },
-    { done: !!(bio  || user.bio  || '').trim(), label: t('cd.item.bio')       },
+    { done: !!(name || user.name || '').trim(), label: t('cd.item.full_name') },
+    { done: !!region,                           label: t('cd.item.region') },
+    { done: !!(bio  || user.bio  || '').trim(), label: t('cd.item.bio') },
   ];
-  const completion    = Math.round(completionItems.filter(i => i.done).length / completionItems.length * 100);
-  const missing       = completionItems.filter(i => !i.done);
-  const isComplete    = completion === 100;
-  const progressColor = isComplete ? C.emerald : C.accent;
+  const completion = Math.round(completionItems.filter(i => i.done).length / completionItems.length * 100);
+  const missing    = completionItems.filter(i => !i.done);
+  const isComplete = completion === 100;
+
+  function selectTab(next) {
+    const p = new URLSearchParams(params);
+    if (next === 'overview') p.delete('tab'); else p.set('tab', next);
+    setParams(p, { replace: true });
+  }
+
+  // Arrow keys move between the two tabs; "forward" follows the reading direction.
+  function onTabKey(e) {
+    const rtl = i18n.dir() === 'rtl';
+    const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const back = rtl ? 'ArrowRight' : 'ArrowLeft';
+    if (e.key !== forward && e.key !== back && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault();
+    const i = TABS.indexOf(tab);
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1
+      : (i + (e.key === forward ? 1 : -1) + TABS.length) % TABS.length;
+    selectTab(TABS[next]);
+    requestAnimationFrame(() => document.getElementById(`cd-tab-${TABS[next]}`)?.focus());
+  }
 
   return (
-    <div style={{ minHeight:'100vh', background:C.bg, fontFamily:"'Plus Jakarta Sans','Inter',sans-serif", paddingBottom:120 }}>
+    <div className="ds relative min-h-screen bg-ds-canvas pt-[66px] text-ds-ink">
+      <SEOHead title={t('cdash.tab_overview')} url="/dashboard" noIndex />
 
-      {/* ── Animated background blobs ── */}
-      <div style={{ position:'fixed', inset:0, pointerEvents:'none', overflow:'hidden', zIndex:0 }}>
-        <div style={{ position:'absolute', width:800, height:800, borderRadius:'50%', background:`${tint}14`, top:'-280px', left:'-180px', animation:'cdBlob1 22s ease-in-out infinite', willChange:'transform' }}/>
-        <div style={{ position:'absolute', width:600, height:600, borderRadius:'50%', background:'rgba(168,85,247,0.09)', top:'20%', right:'-200px', animation:'cdBlob2 28s ease-in-out infinite', willChange:'transform' }}/>
-        <div style={{ position:'absolute', width:500, height:500, borderRadius:'50%', background:'rgba(14,165,233,0.07)', bottom:'-60px', left:'35%', animation:'cdBlob3 32s ease-in-out infinite', willChange:'transform' }}/>
-      </div>
-
-      <div style={{ position:'relative', zIndex:1, width:'100%', margin:'0 auto', padding:'clamp(80px,10vw,90px) clamp(16px,3vw,24px) 0' }}>
-
-        {/* ════════════════════════════════════════════
-            HERO PROFILE CARD
-            ════════════════════════════════════════════ */}
-        <div style={{
-          borderRadius:28, marginBottom:18, position:'relative', overflow:'hidden',
-          background:'var(--fm-surface)',
-          border:'1px solid rgba(124,108,246,0.2)',
-          boxShadow:`0 40px 100px -24px rgba(0,0,0,0.75), 0 0 0 1px var(--fm-border-soft), inset 0 1px 0 var(--fm-border)`,
-        }}>
-
-          {/* Decorative: dot grid */}
-          <div style={{ position:'absolute', inset:0, pointerEvents:'none',
-            backgroundImage:'radial-gradient(var(--fm-surface-hover-soft) 1px, transparent 1px)',
-            backgroundSize:'28px 28px',
-            WebkitMaskImage:'radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 100%)',
-            maskImage:'radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 100%)' }}/>
-
-          {/* ── Top bar: greeting ── */}
-          <div style={{ position:'relative', padding:'28px 32px 0' }}>
-            <h1 style={{ fontSize:30, fontWeight:900, color:C.text, margin:0, letterSpacing:'-0.03em', lineHeight:1.1 }}>
-              {greeting},{' '}
-              <span style={{ color: tint }}>
-                {firstName}
-              </span>{' '}😊
+      <div className="ds-wrap pb-20 pt-8 md:pt-10">
+        <header className="flex flex-wrap items-end justify-between gap-4">
+          <div className="min-w-0">
+            <h1 className="m-0 text-h-md-m text-ds-ink md:text-h-md">
+              {greeting}{i18n.language === 'ar' ? '،' : ','} <span className="text-ds-accent">{firstName}</span>
             </h1>
           </div>
+          {!readOnly && (
+            <Link to="/projects?post=1" className="ds-btn ds-btn-primary flex-none">
+              <Icon name="add" size={18} />{t('nav.cta_project')}
+            </Link>
+          )}
+        </header>
 
-          {/* ── Avatar + identity ── */}
-          <div style={{ position:'relative', padding:'24px 32px 0', display:'flex', alignItems:'flex-start', gap:24 }}>
-
-            {/* Avatar with upload */}
-            <div style={{ position:'relative', flexShrink:0 }}>
-              <div style={{
-                width:96, height:96, borderRadius:24, overflow:'hidden',
-                background:`${tint}20`,
-                color:tint, display:'flex', alignItems:'center', justifyContent:'center',
-                fontWeight:900, fontSize:30, letterSpacing:'-0.02em',
-                border:`2px solid ${tint}45`,
-                boxShadow:`0 0 0 5px ${tint}12, 0 20px 48px -12px ${tint}45`,
-              }}>
-                {avatarSrc
-                  ? <img src={avatarSrc.startsWith('data:') ? avatarSrc : cldImg(avatarSrc)} alt={name}
-                      style={{ width:'100%', height:'100%', objectFit:'cover' }}
-                      onError={e => { e.target.style.display = 'none'; }}/>
-                  : inits}
-              </div>
-              <button onClick={() => photoRef.current?.click()}
-                style={{
-                  position:'absolute', bottom:-5, right:-5,
-                  width:34, height:34, borderRadius:12,
-                  background: C.accent,
-                  border:`2.5px solid ${C.bg}`,
-                  display:'flex', alignItems:'center', justifyContent:'center',
-                  cursor:'pointer', color:'#fff',
-                  boxShadow:'0 4px 16px -4px rgba(124,108,246,0.75)',
-                  transition:'all .18s cubic-bezier(.4,0,.2,1)',
-                }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.12)'; e.currentTarget.style.boxShadow = '0 6px 22px -4px rgba(124,108,246,0.9)'; }}
-                onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.boxShadow = '0 4px 16px -4px rgba(124,108,246,0.75)'; }}>
-                <IcCamera s={14}/>
+        <div role="tablist" aria-label={t('dash.role.client')} onKeyDown={onTabKey}
+          className="mb-8 mt-6 flex gap-1 border-b border-ds-line">
+          {TABS.map(key => {
+            const active = tab === key;
+            return (
+              <button key={key} id={`cd-tab-${key}`} type="button" role="tab"
+                aria-selected={active} aria-controls={`cd-panel-${key}`} tabIndex={active ? 0 : -1}
+                onClick={() => selectTab(key)}
+                className={`-mb-px min-h-11 border-b-2 px-4 text-[14px] font-semibold transition-colors ${
+                  active ? 'border-ds-accent text-ds-ink' : 'border-transparent text-ds-mute hover:text-ds-ink'}`}>
+                {t(`cdash.tab_${key}`)}
               </button>
-              <input type="file" accept="image/*" ref={photoRef} style={{ display:'none' }} onChange={handlePhotoFile}/>
-            </div>
-
-            {/* Name / email / location */}
-            <div style={{ flex:1, minWidth:0, paddingTop:4 }}>
-              <p style={{ fontSize:24, fontWeight:900, color:C.text, margin:'0 0 7px', letterSpacing:'-0.028em', lineHeight:1.1 }}>
-                {firstWord(name || user.name) || '—'}
-              </p>
-              <div style={{ display:'flex', alignItems:'center', gap:6, marginBottom:10 }}>
-                <span style={{ color:C.muted, display:'flex' }}><IcMail s={13}/></span>
-                <span style={{ fontSize:13, color:C.muted, fontWeight:500 }}>{user.email}</span>
-              </div>
-              {region ? (
-                <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12.5, color:C.sub, fontWeight:600, background:'var(--fm-surface-hover)', border:`1px solid ${C.border}`, borderRadius:10, padding:'5px 12px' }}>
-                  <IcPin s={11}/> {region}
-                </span>
-              ) : (
-                <span style={{ fontSize:12, color:C.muted, fontStyle:'italic' }}>{t('cd.no_region')}</span>
-              )}
-            </div>
-          </div>
-
-          {/* ── Profile completion bar ── */}
-          <div style={{ position:'relative', margin:'24px 0 0', padding:'20px 32px 26px', borderTop:`1px solid var(--fm-border-soft)` }}>
-            <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:10 }}>
-              <div style={{ display:'flex', alignItems:'center', gap:7 }}>
-                <IcSpark s={12} style={{ color: isComplete ? C.emerald : C.accentMid }}/>
-                <p style={{ fontSize:14, fontWeight:700, color: isComplete ? C.emerald : C.sub, margin:0 }}>
-                  {isComplete ? t('cd.profile_complete') : t('cd.complete_profile')}
-                </p>
-              </div>
-              <span style={{ fontSize:13, fontWeight:900, color: isComplete ? C.emerald : C.accentMid, letterSpacing:'-0.02em' }}>
-                {completion}%
-              </span>
-            </div>
-
-            {/* Progress track */}
-            <div style={{ height:5, borderRadius:10, background:'var(--fm-surface-hover)', overflow:'hidden', marginBottom:10 }}>
-              <div style={{
-                height:'100%', width:`${completion}%`, borderRadius:10,
-                background: progressColor,
-                transition:'width .7s cubic-bezier(.4,0,.2,1)',
-                boxShadow: isComplete ? `0 0 14px rgba(16,185,129,0.5)` : `0 0 14px rgba(124,108,246,0.45)`,
-              }}/>
-            </div>
-
-            {/* Missing items */}
-            {missing.length > 0 && (
-              <div style={{ display:'flex', flexWrap:'wrap', gap:8, marginTop:4 }}>
-                {missing.map(item => (
-                  <span key={item.label} style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:11, color:C.muted, background:'var(--fm-surface-hover-soft)', border:`1px solid ${C.border}`, borderRadius:20, padding:'3px 10px', fontWeight:500 }}>
-                    <span style={{ width:4, height:4, borderRadius:'50%', background:'var(--fm-border-strong)', display:'inline-block', flexShrink:0 }}/>
-                    {item.label}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
+            );
+          })}
         </div>
 
-        {/* ════════════════════════════════════════════
-            EDIT FORM CARD — PREMIUM
-            ════════════════════════════════════════════ */}
-        <div style={{
-          borderRadius:26, overflow:'hidden', position:'relative',
-          background:'var(--fm-surface)',
-          border:'1px solid rgba(124,108,246,0.22)',
-          boxShadow:'0 24px 80px -16px rgba(0,0,0,0.7), 0 0 0 1px var(--fm-border-soft), inset 0 1px 0 var(--fm-border)',
-        }}>
-
-          {/* Top accent line */}
-          <div style={{ height:2.5, background:'#7c6cf6', flexShrink:0 }}/>
-
-          {/* ── Card header ── */}
-          <div style={{
-            padding:'22px 30px 20px', borderBottom:'1px solid var(--fm-border-soft)',
-            display:'flex', alignItems:'center', gap:14, position:'relative',
-          }}>
-            <div style={{
-              width:44, height:44, borderRadius:15, flexShrink:0,
-              background:'rgba(124,108,246,0.18)',
-              border:'1px solid rgba(124,108,246,0.35)',
-              display:'flex', alignItems:'center', justifyContent:'center', color:'#9b8cff',
-              boxShadow:'0 4px 20px -6px rgba(124,108,246,0.55)',
-            }}>
-              <IcEdit s={19}/>
-            </div>
-            <div style={{ flex:1 }}>
-              <p style={{
-                fontSize:15.5, fontWeight:800, margin:'0 0 2px', letterSpacing:'-0.025em',
-                color: 'var(--fm-primary-light)',
-              }}>{t('cd.profile_info')}</p>
-              <p style={{ fontSize:12, color:'var(--fm-text-7)', margin:0 }}>{t('cd.visible_clients')}</p>
-            </div>
+        {tab === 'overview' ? (
+          <div id="cd-panel-overview" role="tabpanel" aria-labelledby="cd-tab-overview">
+            <ClientOverview overview={overview} canPost={!readOnly} />
           </div>
-
-          {/* ── Form — field sections ── */}
-          <form onSubmit={handleSave} style={{ display:'flex', flexDirection:'column' }}>
-
-            {/* Nom complet */}
-            <div style={{ padding:'22px 30px', borderBottom:'1px solid var(--fm-border-soft)' }}>
-              <FieldLabel>{t('cd.full_name')}</FieldLabel>
-              <div style={{ position:'relative' }}>
-                <div style={{ position:'absolute', left:14, top:'50%', transform:'translateY(-50%)', color:C.muted, pointerEvents:'none', display:'flex' }}>
-                  <IcUser s={15}/>
+        ) : (
+          <div id="cd-panel-profile" role="tabpanel" aria-labelledby="cd-tab-profile" className="mx-auto max-w-3xl">
+            <section className="ds-card overflow-hidden">
+              <div className="flex items-center gap-4 p-5 md:p-6">
+                <div className="relative flex-none">
+                  <Avatar className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-ds-high text-[26px] font-bold text-ds-accent"
+                    src={avatarSrc ? (avatarSrc.startsWith('data:') || avatarSrc.startsWith('blob:') ? avatarSrc : cldImg(avatarSrc)) : ''} initial={getInitials(name || user.email)} />
+                  <button type="button" onClick={() => photoRef.current?.click()} aria-label={t('cd.item.photo')} disabled={photoBusy} aria-busy={photoBusy}
+                    className="absolute -bottom-1.5 -end-1.5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-ds-card bg-ds-accent text-ds-on-accent disabled:opacity-60">
+                    <Icon name="photo_camera" size={18} />
+                  </button>
+                  <input type="file" accept="image/*" ref={photoRef} className="hidden" onChange={handlePhotoFile} />
                 </div>
-                <input
-                  value={name}
-                  readOnly
-                  placeholder={t('cd.full_name_placeholder')}
-                  style={{ ...INP, paddingLeft:42, opacity:0.6, cursor:'not-allowed' }}
-                />
-              </div>
-            </div>
-
-            {/* Région */}
-            <div style={{ padding:'22px 30px', borderBottom:'1px solid var(--fm-border-soft)' }}>
-              <FieldLabel>{t('cd.region')}</FieldLabel>
-              <div style={{ position:'relative' }}>
-                <div style={{ position:'absolute', left:14, top:'50%', transform:'translateY(-50%)', color:C.muted, pointerEvents:'none', display:'flex' }}>
-                  <IcPin s={15}/>
-                </div>
-                <select
-                  value={region}
-                  onChange={e => setRegion(e.target.value)}
-                  style={{ ...INP, appearance:'none', cursor:'pointer', paddingLeft:42, paddingRight:44 }}
-                  onFocus={focusOn} onBlur={focusOff}>
-                  <option value="">{t('cd.select_region')}</option>
-                  {TUNISIAN_REGIONS.map(r => <option key={r} value={r} style={{ background:C.surface }}>{r}</option>)}
-                </select>
-                <div style={{ position:'absolute', right:14, top:'50%', transform:'translateY(-50%)', pointerEvents:'none', color:C.muted }}>
-                  <IcChev s={12}/>
+                <div className="min-w-0">
+                  <p className="m-0 truncate text-[18px] font-bold text-ds-ink">{firstWord(name || user.name) || '—'}</p>
+                  <p className="m-0 mt-0.5 truncate text-[13px] text-ds-mute" dir="ltr">{user.email}</p>
+                  {region
+                    ? <span className="ds-chip mt-2"><Icon name="location_on" size={14} />{region}</span>
+                    : <p className="m-0 mt-2 text-[12px] text-ds-faint">{t('cd.no_region')}</p>}
                 </div>
               </div>
-            </div>
-
-            {/* Biographie */}
-            <div style={{ padding:'22px 30px', borderBottom:'1px solid var(--fm-border-soft)' }}>
-              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:10 }}>
-                <FieldLabel>{t('cd.bio')} <span style={{ fontWeight:500, textTransform:'none', letterSpacing:0, opacity:0.55 }}>{t('cd.optional')}</span></FieldLabel>
-                <span style={{ fontSize:11, fontWeight:600, color: bio.length > 260 ? C.amber : C.muted, transition:'color .2s' }}>{bio.length}/300</span>
-              </div>
-              <textarea
-                value={bio}
-                onChange={e => setBio(e.target.value)}
-                maxLength={300}
-                rows={4}
-                placeholder={t('cd.bio_placeholder')}
-                style={{ ...INP, resize:'none', lineHeight:1.7 }}
-                onFocus={focusOn} onBlur={focusOff}
-              />
-            </div>
-
-            {/* ── Footer: save action ── */}
-            <div style={{ padding:'20px 30px', background:'var(--fm-bg-2)', borderTop:'1px solid var(--fm-border-soft)' }}>
-
-              {/* Error banner */}
-              {saveError && (
-                <div style={{ display:'flex', alignItems:'center', gap:10, padding:'12px 16px', marginBottom:14, borderRadius:14, background:'rgba(248,113,113,0.1)', border:'1px solid rgba(248,113,113,0.3)' }}>
-                  <p style={{ fontSize:13, fontWeight:700, color:'var(--fm-danger)', margin:0 }}>{saveError}</p>
+              <div className="border-t border-ds-line px-5 py-4 md:px-6">
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <p className={`m-0 text-[13px] font-semibold ${isComplete ? 'text-ds-ok' : 'text-ds-ink-2'}`}>
+                    {isComplete ? t('cd.profile_complete') : t('cd.complete_profile')}
+                  </p>
+                  <span className="text-[13px] font-bold tabular-nums text-ds-ink">{completion}%</span>
                 </div>
-              )}
+                <div className="h-1.5 overflow-hidden rounded-full bg-ds-high" role="progressbar" aria-valuenow={completion} aria-valuemin={0} aria-valuemax={100} aria-label={t('cd.complete_profile')}>
+                  <div className={`h-full rounded-full transition-[width] duration-500 ${isComplete ? 'bg-ds-ok' : 'bg-ds-accent'}`} style={{ width: `${completion}%` }} />
+                </div>
+                {missing.length > 0 && (
+                  <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
+                    {missing.map(item => <li key={item.label} className="ds-chip">{item.label}</li>)}
+                  </ul>
+                )}
+              </div>
+            </section>
 
-              {/* Success banner */}
-              {saved && (
-                <div style={{
-                  display:'flex', alignItems:'center', gap:12, padding:'13px 16px', marginBottom:16,
-                  borderRadius:14, background:'rgba(16,185,129,0.1)', border:'1px solid rgba(16,185,129,0.3)',
-                  animation:'cdFadeIn .3s ease',
-                }}>
-                  <div style={{ width:32, height:32, borderRadius:10, background:'rgba(16,185,129,0.2)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, color:C.emerald }}>
-                    <IcCheck s={15}/>
-                  </div>
-                  <div>
-                    <p style={{ fontSize:13, fontWeight:800, color:C.emerald, margin:'0 0 1px' }}>{t('cd.profile_saved')}</p>
-                    <p style={{ fontSize:11.5, color:'rgba(16,185,129,0.7)', margin:0 }}>{t('cd.changes_visible')}</p>
+            <form onSubmit={handleSave} className="ds-card mt-6 overflow-hidden" noValidate>
+              <div className="border-b border-ds-line px-5 py-4 md:px-6">
+                <h2 className="m-0 text-[15px] font-bold text-ds-ink">{t('cd.profile_info')}</h2>
+                <p className="m-0 mt-0.5 text-[12px] text-ds-mute">{t('cd.visible_clients')}</p>
+              </div>
+
+              <div className="space-y-5 px-5 py-5 md:px-6">
+                <div>
+                  <label htmlFor="cd-name" className="mb-1.5 block text-[13px] font-semibold text-ds-ink-2">{t('cd.full_name')}</label>
+                  <input id="cd-name" className="ds-input opacity-70" value={name} readOnly aria-readonly="true"
+                    placeholder={t('cd.full_name_placeholder')} onChange={e => setName(e.target.value)} />
+                </div>
+
+                <div>
+                  <label htmlFor="cd-region" className="mb-1.5 block text-[13px] font-semibold text-ds-ink-2">{t('cd.region')}</label>
+                  <div className="relative">
+                    <select id="cd-region" className="ds-input pe-10" value={region} onChange={e => { touched.current.add('region'); setRegion(e.target.value); setSaveError(''); setNothingNew(false); }}>
+                      <option value="">{t('cd.select_region')}</option>
+                      {TUNISIAN_REGIONS.map(r => <option key={r} value={r}>{r}</option>)}
+                    </select>
+                    <Icon name="expand_more" size={20} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-ds-faint" />
                   </div>
                 </div>
-              )}
 
-              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:16, flexWrap:'wrap' }}>
-                <p style={{ fontSize:12, color:C.muted, margin:0, lineHeight:1.6 }}>
-                  {t('cd.changes_immediate')}
-                </p>
-                <button
-                  type="submit"
-                  disabled={saving}
-                  className="cd-save-btn"
-                  style={{
-                    flexShrink:0, display:'inline-flex', alignItems:'center', gap:10,
-                    padding:'14px 34px', borderRadius:16,
-                    background:'#7c6cf6',
-                    border:'1px solid rgba(155,140,255,0.2)',
-                    color:'#fff', fontWeight:800, fontSize:14,
-                    cursor: saving ? 'not-allowed' : 'pointer',
-                    opacity: saving ? 0.65 : 1,
-                    boxShadow:'0 8px 32px -6px rgba(124,108,246,0.65), inset 0 1px 0 rgba(255,255,255,0.16)',
-                    transition:'all .2s cubic-bezier(.4,0,.2,1)',
-                    letterSpacing:'0.01em', whiteSpace:'nowrap',
-                    position:'relative', overflow:'hidden',
-                  }}
-                  onMouseEnter={e => { if (!saving) { e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow='0 16px 44px -6px rgba(124,108,246,0.78), inset 0 1px 0 rgba(255,255,255,0.2)'; } }}
-                  onMouseLeave={e => { e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='0 8px 32px -6px rgba(124,108,246,0.65), inset 0 1px 0 rgba(255,255,255,0.16)'; }}>
-                  {saved
-                    ? <><IcCheck s={15}/> {t('cd.saved')}</>
-                    : saving
-                    ? t('cd.saving')
-                    : <><IcEdit s={14}/> {t('cd.save_profile')}</>}
-                </button>
+                <div>
+                  <div className="mb-1.5 flex items-baseline justify-between gap-3">
+                    <label htmlFor="cd-bio" className="text-[13px] font-semibold text-ds-ink-2">{t('cd.bio')}</label>
+                    <span className={`text-[12px] tabular-nums ${bio.length > 260 ? 'text-ds-warn' : 'text-ds-faint'}`}>{bio.length}/300</span>
+                  </div>
+                  <textarea id="cd-bio" className="ds-input resize-none leading-relaxed" rows={4} maxLength={300}
+                    value={bio} onChange={e => { touched.current.add('bio'); setBio(e.target.value); setSaveError(''); setNothingNew(false); }} placeholder={t('cd.bio_placeholder')} />
+                </div>
               </div>
-            </div>
-          </form>
-        </div>
 
+              <div className="border-t border-ds-line bg-ds-low px-5 py-4 md:px-6">
+                {saveError && (
+                  <p role="alert" className="m-0 mb-3 rounded-lg border border-ds-bad/40 bg-ds-bad/10 px-3.5 py-2.5 text-[13px] font-semibold text-ds-bad">{saveError}</p>
+                )}
+                {saved && (
+                  <p role="status" className="m-0 mb-3 flex items-center gap-2 rounded-lg border border-ds-ok/40 bg-ds-ok/10 px-3.5 py-2.5 text-[13px] font-semibold text-ds-ok">
+                    <Icon name="check_circle" size={18} />{t('cd.profile_saved')} {t('cd.changes_visible')}
+                  </p>
+                )}
+                {nothingNew && <p role="status" className="m-0 mb-3 text-[13px] font-semibold text-ds-mute">{t('profile.nothing_to_save')}</p>}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="m-0 text-[12px] text-ds-mute">{t('cd.changes_immediate')}</p>
+                  <button type="submit" disabled={saving} className="ds-btn ds-btn-primary">
+                    {saving ? t('cd.saving') : saved ? t('cd.saved') : t('cd.save_profile')}
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        )}
       </div>
-
-      <style>{`
-        @keyframes cdBlob1 { 0%,100%{transform:translate(0,0)scale(1)} 33%{transform:translate(55px,-45px)scale(1.09)} 66%{transform:translate(-35px,32px)scale(0.94)} }
-        @keyframes cdBlob2 { 0%,100%{transform:translate(0,0)scale(1)} 40%{transform:translate(-60px,42px)scale(1.06)} 70%{transform:translate(25px,-25px)scale(0.97)} }
-        @keyframes cdBlob3 { 0%,100%{transform:translate(0,0)scale(1)} 50%{transform:translate(40px,40px)scale(1.11)} }
-        @keyframes cdFadeIn { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
-        select option { background:var(--fm-surface); color:var(--fm-text-5); }
-        input::placeholder, textarea::placeholder { color:var(--fm-text-7); }
-        ::-webkit-scrollbar { width:5px; }
-        ::-webkit-scrollbar-track { background:transparent; }
-        ::-webkit-scrollbar-thumb { background:rgba(124,108,246,0.3); border-radius:10px; }
-      `}</style>
     </div>
   );
 }

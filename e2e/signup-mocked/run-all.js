@@ -22,9 +22,16 @@ const BEHAVIOUR = [
   ['t13_forgot_password.js',   'Forgot password (Turnstile on both steps)'],
   ['t14_login_paths.js',       'Log-in paths (captcha, refusals, two roles, under review)'],
   ['t16_doc_photo_unreadable.js', 'Document photo that cannot be read (after the code / at pick time)'],
+  ['t17_client_dashboard.js',  'Client dashboard: overview, rail, to-do, profile tab, phone / Arabic / contrast'],
+  ['t18_project_links.js',     'Project links: /projects?project=ID and the shared /project/:id page'],
+  ['t19_core_flows.js',        'Core flows: publish / edit / accept / pay, apply, notification, message (+ contrast)'],
+  ['t20_layouts.js',           'Layouts at desktop / tablet / phone (overflow, touch targets, screenshots)'],
+  ['t21_freelancer_workspace.js', 'Freelancer workspace: overview, missions, earnings, offers, settings, profile (fr / ar, 3 widths, contrast)'],
+  ['t22_public_profile.js',    'Public freelancer profile: real data only, structure, sticky message bar, fr / ar, contrast'],
+  ['t23_home_add_project.js', 'Home: add your project (draft, Google, publish after sign-in, phone / Arabic)'],
 ];
 const EXTRA = [
-  ['t9_contrast.js',           'WCAG contrast of the new screens'],
+  ['t9_contrast.js',           'WCAG contrast: sign-up screens + home "Add your project"'],
   ['t11_email.js',             'Sign-up code e-mail render (screenshots)'],
   ['t12_visual.js',            'Screenshots: phone / Arabic / dark'],
 ];

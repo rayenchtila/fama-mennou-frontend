@@ -96,13 +96,16 @@ function PlaySvg({size=18,col=C.accent}){
 }
 
 /* ═══════════════════════════════════════════════════════ */
-export default function CourseDetailPage() {
+export default function CourseDetailPage({ onLogin }) {
   const { t }      = useTranslation();
   const { id }     = useParams();
   const navigate   = useNavigate();
   const { user }   = useAuth();
   const [sp]       = useSearchParams();
   const readOnly   = usePendingClientReadOnly();
+  // Anyone can read everything about a course; watching it or enrolling needs an account. Opening the log-in dialog
+  // with the place to come back to puts the visitor right back here (or on the lesson) once they are in.
+  const askLogin = (backTo) => { if (typeof onLogin === 'function') onLogin('login', false, backTo || `/courses/${id}`); };
 
   const [course,       setCourse]       = useState(null);
   const [lessons,      setLessons]      = useState([]);
@@ -145,8 +148,8 @@ export default function CourseDetailPage() {
   const visLessons    = lessons.filter(l => l.status !== 'rejected' || user?.isAdmin || isInstructor);
 
   function canWatch(l) {
-    if (l.is_free_preview) return true;
     if (!user) return false;
+    if (l.is_free_preview) return true;
     if (user.isAdmin || isInstructor || hasFull) return true;
     return false;
   }
@@ -187,7 +190,7 @@ export default function CourseDetailPage() {
 
   /* ── buyFull ── */
   async function buyFull() {
-    if (!user) return;
+    if (!user) { askLogin(`/courses/${id}`); return; }
     if (Number(course?.lesson_count || 0) === 0) {
       setBuyMsg(t('cdp.no_lessons_yet'));
       setBuyMsgOk(false);
@@ -512,6 +515,10 @@ export default function CourseDetailPage() {
                     </button>
                   )}
 
+                  {!user&&(
+                    <p data-testid="cdp-login-hint" style={{margin:'0 0 12px',textAlign:'center',color:C.dim,fontSize:12,lineHeight:1.5}}>{t('cdp.login_hint')}</p>
+                  )}
+
                   {/* perks */}
                   <div style={{display:'flex',flexDirection:'column',gap:7,marginTop:14}}>
                     {[
@@ -527,7 +534,7 @@ export default function CourseDetailPage() {
                       </div>
                     ))}
                     {!isInstructor&&(
-                      <button onClick={()=>navigate(`/messages?with=${encodeURIComponent(course.creator_email)}`)}
+                      <button onClick={()=>{const to=`/messages?with=${encodeURIComponent(course.creator_email)}`;if(!user){askLogin(to);return;}navigate(to);}}
                         style={{width:'100%',marginTop:6,padding:'11px',borderRadius:12,background:'var(--fm-border-soft)',border:`1px solid ${C.border}`,color:C.muted,fontWeight:700,fontSize:13,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:8,transition:'all .2s'}}
                         onMouseEnter={e=>{e.currentTarget.style.background='rgba(124,108,246,.1)';e.currentTarget.style.borderColor='rgba(124,108,246,.4)';e.currentTarget.style.color=C.accent;}}
                         onMouseLeave={e=>{e.currentTarget.style.background='var(--fm-border-soft)';e.currentTarget.style.borderColor=C.border;e.currentTarget.style.color=C.muted;}}>
@@ -693,7 +700,7 @@ export default function CourseDetailPage() {
                     const w=canWatch(lesson);
                     return(
                       <div key={lesson.id}
-                        onClick={()=>{if(w)navigate(`/courses/${id}/lesson/${lesson.id}`);else if(!lesson.is_free_preview){setBuyMsg(t('cdp.buy_full_course'));setLockedMsg(true);setTimeout(()=>setLockedMsg(false),4000);}}}
+                        onClick={()=>{if(!user){askLogin(lesson.is_free_preview?`/courses/${id}/lesson/${lesson.id}`:`/courses/${id}`);return;}if(w)navigate(`/courses/${id}/lesson/${lesson.id}`);else if(!lesson.is_free_preview){setBuyMsg(t('cdp.buy_full_course'));setLockedMsg(true);setTimeout(()=>setLockedMsg(false),4000);}}}
                         style={{display:'flex',alignItems:'center',gap:15,padding:'13px 17px',borderRadius:14,background:w?C.card:'var(--fm-surface-hover-soft)',border:`1px solid ${w?C.border:'var(--fm-border-soft)'}`,cursor:'pointer',transition:'all .2s',userSelect:'none'}}
                         onMouseEnter={e=>{e.currentTarget.style.background='rgba(124,108,246,.08)';e.currentTarget.style.borderColor='rgba(124,108,246,.3)';}}
                         onMouseLeave={e=>{e.currentTarget.style.background=w?C.card:'var(--fm-surface-hover-soft)';e.currentTarget.style.borderColor=w?C.border:'var(--fm-border-soft)';}}>
