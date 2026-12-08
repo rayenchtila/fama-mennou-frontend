@@ -31,7 +31,7 @@ const api = (extra = []) => mockApi([
   { method: 'POST', match: /^\/api\/projects$/, reply: ({ body }) => ({ id: 77, ...body }) },
 ]);
 
-const form = () => screen.getByRole('form', { name: /ajoutez votre projet/i });
+const form = () => screen.getByRole('form', { name: /publiez votre projet/i });
 const field = (name) => form().querySelector(`[name="${name}"]`);
 function fillIn(values = TYPED) {
   for (const [name, value] of Object.entries(values)) fireEvent.change(field(name), { target: { value } });
@@ -45,7 +45,7 @@ describe('a visitor who is not signed in', () => {
   test('sees the section on the home page, with its five required fields and the Google call to action', async () => {
     api(); visit('/'); render(<App />);
 
-    expect(await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Publiez votre projet' }, longWait)).toBeInTheDocument();
     for (const name of ['title', 'description', 'budget', 'experience', 'period']) expect(field(name)).toBeInTheDocument();
     expect(within(form()).queryByText(/facultatif/i)).not.toBeInTheDocument();       // nothing on this form is optional
     expect(within(form()).getByLabelText(/expérience/i)).toBe(field('experience'));
@@ -56,7 +56,7 @@ describe('a visitor who is not signed in', () => {
 
   test('is told what is missing, and nothing opens, when the form is incomplete', async () => {
     const net = api(); visit('/'); render(<App />);
-    await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait);
+    await screen.findByRole('heading', { level: 2, name: 'Publiez votre projet' }, longWait);
 
     submit();
     expect(within(form()).getAllByRole('alert')).toHaveLength(5);                    // title, description, budget, experience, period
@@ -73,7 +73,7 @@ describe('a visitor who is not signed in', () => {
 
   test('the experience level and the period cannot be skipped: each one is named, focused, and cleared once chosen', async () => {
     const net = api(); visit('/'); render(<App />);
-    await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait);
+    await screen.findByRole('heading', { level: 2, name: 'Publiez votre projet' }, longWait);
 
     fillIn({ title: TYPED.title, description: TYPED.description, budget: TYPED.budget });   // everything but the two lists
     submit();
@@ -99,7 +99,7 @@ describe('a visitor who is not signed in', () => {
   test('a draft saved before these fields became required still asks for them', async () => {
     localStorage.setItem(DRAFT_KEY, JSON.stringify({ title: TYPED.title, description: TYPED.description, budget: '450' }));
     api(); visit('/'); render(<App />);
-    await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait);
+    await screen.findByRole('heading', { level: 2, name: 'Publiez votre projet' }, longWait);
     expect(field('title')).toHaveValue(TYPED.title);
     submit();
     expect(within(form()).getAllByRole('alert')).toHaveLength(2);
@@ -108,13 +108,13 @@ describe('a visitor who is not signed in', () => {
 
   test('keeps what they type on the device, and finds it again after a reload', async () => {
     api(); visit('/'); const first = render(<App />);
-    await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait);
+    await screen.findByRole('heading', { level: 2, name: 'Publiez votre projet' }, longWait);
     fillIn();
     expect(JSON.parse(localStorage.getItem(DRAFT_KEY))).toMatchObject(TYPED);
     first.unmount();
 
     api(); render(<App />);
-    await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait);
+    await screen.findByRole('heading', { level: 2, name: 'Publiez votre projet' }, longWait);
     expect(field('title')).toHaveValue(TYPED.title);
     expect(field('description')).toHaveValue(TYPED.description);
     expect(field('budget')).toHaveValue(450);
@@ -122,14 +122,14 @@ describe('a visitor who is not signed in', () => {
 
   test('a quick budget button fills the amount', async () => {
     api(); visit('/'); render(<App />);
-    await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait);
+    await screen.findByRole('heading', { level: 2, name: 'Publiez votre projet' }, longWait);
     fireEvent.click(within(form()).getByRole('button', { name: '300 TND' }));
     expect(field('budget')).toHaveValue(300);
   });
 
   test('pressing Publish opens the Google sign-up for clients — and publishes nothing yet', async () => {
     const net = api(); visit('/'); render(<App />);
-    await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait);
+    await screen.findByRole('heading', { level: 2, name: 'Publiez votre projet' }, longWait);
 
     fillIn(); submit();
     const dialog = await screen.findByRole('dialog');
@@ -143,7 +143,7 @@ describe('a visitor who is not signed in', () => {
 
   test('signs up with Google and the project they wrote is published, exactly once, then they land on it', async () => {
     const net = api(); visit('/'); render(<App />);
-    await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait);
+    await screen.findByRole('heading', { level: 2, name: 'Publiez votre projet' }, longWait);
 
     fillIn(); submit();
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: /S'inscrire avec Google/ }));
@@ -165,7 +165,7 @@ describe('a visitor who is not signed in', () => {
 
   test('closing the dialog without signing in publishes nothing and withdraws the request, but keeps the draft', async () => {
     const net = api(); visit('/'); render(<App />);
-    await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait);
+    await screen.findByRole('heading', { level: 2, name: 'Publiez votre projet' }, longWait);
 
     fillIn(); submit();
     await screen.findByRole('dialog');
@@ -182,7 +182,7 @@ describe('a signed-in client', () => {
     signIn(CLIENT);
     const net = api(); visit('/'); render(<App />);
 
-    expect(await screen.findByRole('heading', { level: 2, name: 'Publier un nouveau projet' }, longWait)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Publiez votre projet' }, longWait)).toBeInTheDocument();
     expect(screen.getByTestId('home-add-submit')).toHaveTextContent('Publier mon projet');
     fillIn(); submit();
 
@@ -198,7 +198,7 @@ describe('a signed-in client', () => {
     signIn(CLIENT);
     const net = api([{ method: 'POST', match: /^\/api\/projects$/, status: 500, reply: { error: 'internal_error' } }]);
     visit('/'); render(<App />);
-    await screen.findByRole('heading', { level: 2, name: 'Publier un nouveau projet' }, longWait);
+    await screen.findByRole('heading', { level: 2, name: 'Publiez votre projet' }, longWait);
 
     fillIn(); submit();
     expect(await within(form()).findByRole('alert')).toHaveTextContent(/brouillon est conservé/);

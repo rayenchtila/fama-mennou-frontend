@@ -21,7 +21,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import Approach from './home/Approach';
 import { cldImg, cldVideo } from '../utils/cloudinary';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import { firstWord, getInitials } from '../utils/names';
@@ -38,7 +38,6 @@ const STALL_GRACE_MS = 3000;
 
 export default function HomeAdVideo({ variant = 'inline' }) {
   const isHero = variant === 'hero';
-  const reduceMotion = useReducedMotion();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [ads, setAds] = useState([]);
@@ -171,14 +170,12 @@ export default function HomeAdVideo({ variant = 'inline' }) {
   // exists while a campaign is live, so it eases in when the list arrives. The
   // "inline" placement never had this chrome and stays exactly as it was.
   const heroCard = (inner) => (
-    <motion.div data-testid="home-ad" className="relative"
-      initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.45, ease: 'easeOut' }}>
+    <Approach data-testid="home-ad" className="relative" y={20}>
       <div className="pointer-events-none absolute -inset-3 -z-0 rounded-[2rem] sm:-inset-6 bg-ds-accent/10 blur-3xl" aria-hidden="true" />
       <div className="ds-card relative p-2.5 shadow-ds-pop sm:p-3.5">
         {inner}
       </div>
-    </motion.div>
+    </Approach>
   );
 
   // Nothing live today: nothing to show, in either placement. (The hero used to

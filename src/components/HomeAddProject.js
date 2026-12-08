@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { toast } from './Toast';
-import FadeIn from './ds/FadeIn';
+import Approach from './home/Approach';
 import Icon from './ds/Icon';
 import { FieldLabel } from './ds/ModalShell';
 import { EXPERIENCE_OPTIONS, PERIOD_OPTIONS, optionLabel } from '../utils/projectOptions';
@@ -84,25 +84,15 @@ export default function HomeAddProject({ onLogin }) {
 
   return (
     <section id="add-project" className="ds-wrap pt-12 md:pt-16 lg:pt-20" aria-labelledby={id('h')}>
-      <FadeIn>
+      <Approach>
         <div className="ds-card grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:p-10">
           {/* What it is */}
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-ds-accent-line bg-ds-accent-soft px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-ds-accent">
-              <Icon name="add_circle" size={15} />{t('home.add.eyebrow')}
+            {/* A solid coloured rectangle (the "clients" violet, as in the hero), text only: no icon, no full stop. */}
+            <span className="inline-block rounded-xl px-4 py-2 text-[13px] font-bold uppercase leading-none tracking-[0.1em] text-white" style={{ background: '#5B4FE9' }}>
+              {t('home.add.eyebrow')}
             </span>
-            <h2 id={id('h')} className="mt-4 text-h-md-m text-ds-ink md:text-h-md">{signedIn ? t('home.add.title_client') : t('home.add.title')}</h2>
-            <p className="mt-2 text-b-md text-ds-mute md:text-base">{signedIn ? t('home.add.sub_client') : t('home.add.sub')}</p>
-            {!signedIn && (
-              <ul className="m-0 mt-6 hidden list-none flex-col gap-3 p-0 sm:flex">
-                {['b1', 'b2', 'b3'].map(k => (
-                  <li key={k} className="flex items-start gap-3 text-[14.5px] leading-snug text-ds-ink-2">
-                    <span className="ds-verified mt-px flex h-6 w-6 flex-none items-center justify-center rounded-full bg-ds-ok text-white"><Icon name="check" size={15} /></span>
-                    <span>{t(`home.add.${k}`)}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <h2 id={id('h')} className="mt-4 text-h-md-m text-ds-ink md:text-h-md">{t('home.add.title')}</h2>
           </div>
 
           {/* The form */}
@@ -158,7 +148,7 @@ export default function HomeAddProject({ onLogin }) {
             {!signedIn && <p className="m-0 text-center text-[12.5px] leading-relaxed text-ds-faint">{t('home.add.note_visitor')}</p>}
           </form>
         </div>
-      </FadeIn>
+      </Approach>
     </section>
   );
 }

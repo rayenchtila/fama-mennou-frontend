@@ -116,7 +116,7 @@ async function fill(page, { lists = true } = {}) {
     const box = await page.locator('#add-project .ds-card').boundingBox();
     R.check('the card fits inside the screen', box && box.x >= 0 && box.x + box.width <= (opts.viewport ? opts.viewport.width : 1440) + 1, box);
     if (opts.lang === 'ar') R.eq('the page reads right-to-left', await page.evaluate(() => document.documentElement.dir || document.body.dir), 'rtl');
-    if (opts.lang === 'ar') R.check('the section is in Arabic', /أضف مشروعك في أقل من دقيقة/.test(await page.locator('#add-project').innerText()));
+    if (opts.lang === 'ar') R.check('the section is in Arabic', /انشر مشروعك/.test(await page.locator('#add-project').innerText()));
     await page.screenshot({ path: path.join(OUT, opts.lang === 'ar' ? 't23-home-add-project-ar.png' : 't23-home-add-project-phone.png') });
     R.eq('page errors', issues, []);
     await env.close();

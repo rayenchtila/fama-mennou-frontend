@@ -1,28 +1,29 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate, Navigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import SEOHead, { OrganizationJsonLd, WebSiteJsonLd, LocalBusinessJsonLd, FAQJsonLd } from '../components/Seohead';
 import HomeAdVideo from '../components/HomeAdVideo';
 import HomeAddProject from '../components/HomeAddProject';
+import { HomeStoryFrame, HomeStoryStrip } from '../components/home/HomeStory';
+import Approach, { useReveal } from '../components/home/Approach';
+import Tally from '../components/home/Tally';
 import DemoVideoSection from '../components/DemoVideoSection';
 import Icon from '../components/ds/Icon';
-import CountUp from '../components/ds/CountUp';
-import FadeIn from '../components/ds/FadeIn';
 import CategoryPills from '../components/ds/CategoryPills';
 import { cldImg } from '../utils/cloudinary';
 import { firstWord, getInitials } from '../utils/names';
 import { normalizeUser } from '../utils/normalizeUser';
 import { budgetLabel } from '../utils/budget';
 import { optionLabel } from '../utils/projectOptions';
-import { useTypewriter, TypeCursor, TypeCursorStyle } from '../hooks/useTypewriter';
 import useLivePoll from '../hooks/useLivePoll';
 import { loadFreelancerStats, loadProjectStats } from '../utils/liveStats';
 
 const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
-const SPRING = { type: 'spring', stiffness: 120, damping: 16 };
 const nf = new Intl.NumberFormat('fr-TN');
+// One rectangle per word of the hero promise, one colour per audience: clients · freelancers · learners
+// (the same three colours the background scenes use). White on each is 5.1:1 or better.
+const HERO_CHIPS = ['#5B4FE9', '#0F766E', '#C2410C'];
 
 // Direction (stated up front, per the frontend-design skill): the supplied
 // "Dark Precision Minimalist" system — obsidian slate-indigo canvas, hairline
@@ -53,37 +54,6 @@ const COURSE_GRADIENTS = {
   Finance: '#7c3aed',
 };
 const DEFAULT_COURSE_GRADIENT = '#818cf8';
-
-// Hero headline typewriter — useTypewriter/TypeCursor live in
-// src/hooks/useTypewriter.js (shared with dashboard greetings), this just
-// composes them into the specific two-line, gradient-on-line2 layout the
-// hero needs.
-function TypewriterHeadline({ title1, title2 }) {
-  const fullText = `${title1}\n${title2}`;
-  const { text: typed, done } = useTypewriter(fullText);
-  const nlIdx = typed.indexOf('\n');
-  const line1 = nlIdx === -1 ? typed : typed.slice(0, nlIdx);
-  const line2 = nlIdx === -1 ? '' : typed.slice(nlIdx + 1);
-  const typingLine2 = nlIdx !== -1;
-
-  const [showCursor, setShowCursor] = useState(true);
-  useEffect(() => {
-    if (!done) { setShowCursor(true); return undefined; }
-    const t = setTimeout(() => setShowCursor(false), 1000);
-    return () => clearTimeout(t);
-  }, [done]);
-
-  return (
-    <>
-      <TypeCursorStyle />
-      {line1}
-      {showCursor && !typingLine2 && <TypeCursor color="rgb(var(--ds-accent))" />}
-      <br />
-      <span className="ds-gradient-text">{line2}</span>
-      {showCursor && typingLine2 && <TypeCursor color="rgb(var(--ds-accent))" />}
-    </>
-  );
-}
 
 // ── Shared section pieces ─────────────────────────────────────────────────────
 function SectionHeader({ title, sub, to, cta, center = false }) {
@@ -142,52 +112,48 @@ function HeroSection() {
     navigate(q ? `${paths[typeIdx]}?q=${encodeURIComponent(q)}` : paths[typeIdx]);
   };
 
-  const title1 = t('home.hero.title1');
-  const title2 = t('home.hero.title2');
+  const title = t('home.hero.title');
+  const words = title.split(/\s+/).filter(Boolean);
+  const heroRef = useReveal(); // the copy column plays its arrival once, the first time it is seen
 
   return (
     <section className="relative overflow-hidden">
       <div className="ds-ambient" aria-hidden="true" />
       <div className="ds-wrap home-hero-grid relative grid items-center gap-10 pb-12 pt-9 md:pb-16 md:pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:pb-24 lg:pt-16">
 
-        {/* Copy column */}
-        <div className="min-w-0">
-          {/* H1 — typed out live. The full text is laid out invisibly underneath
-              so the block keeps its final height from the first frame (no
-              content jumping while it types), and stays available to screen
-              readers/crawlers via aria-label even mid-type. */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ ...SPRING, delay: 0.1 }}
-            aria-label={`${title1} ${title2}`}
-            className="relative text-h-xl-m text-ds-ink md:text-[2.75rem] md:leading-[1.08] xl:text-h-xl">
-            <span className="invisible block" aria-hidden="true">{title1}<br />{title2}</span>
-            <span className="absolute inset-0 block" aria-hidden="true">
-              <TypewriterHeadline title1={title1} title2={title2} />
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ ...SPRING, delay: 0.17 }}
-            className="mt-5 max-w-xl text-[16px] leading-[1.6] text-ds-mute md:text-b-lg">
+        {/* Copy column — each part arrives from its own side and docks (homeMotion.css: .fm-hero) */}
+        <div ref={heroRef} className="fm-hero min-w-0">
+          {/* Each word of the promise sits in its own rectangle, a different colour for each, and arrives from
+              its own side: clients from the start, freelancers from the end, learners from below. The subtitle
+              is stamped last. The h1 keeps the whole sentence for screen readers. */}
+          <h1 aria-label={title} className="m-0 flex flex-col items-start gap-2.5 md:gap-3">
+            {words.map((w, i) => (
+              <span key={i} aria-hidden="true"
+                className={`fm-h fm-h${Math.min(i + 1, 3)} inline-block rounded-2xl px-5 py-1.5 text-h-xl-m text-white md:px-7 md:text-[2.75rem] md:leading-[1.1] xl:text-h-xl xl:leading-[1.08]`}
+                style={{ background: HERO_CHIPS[i % HERO_CHIPS.length] }}>
+                {w}
+              </span>
+            ))}
+          </h1>
+          <p className="fm-h fm-seal m-0 mt-4 inline-block rounded-xl px-4 py-2 text-[17px] font-bold leading-[1.3] md:text-lg"
+            style={{ background: '#FACC15', color: '#1B1B2F' }}>
             {t('home.hero.subtitle')}
-          </motion.p>
+          </p>
 
           {/* Post-a-project shortcut — client accounts only, new or old,
               approved or still pending (the /projects page itself already
               disables the actual Publier button and explains why for a
               pending client, so no extra gating is needed here). */}
           {user?.role === 'client' && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ ...SPRING, delay: 0.22 }} className="mt-6">
+            <div className="fm-h fm-more mt-6">
               <Link to="/projects?post=1" className="ds-btn ds-btn-primary ds-btn-lg">
                 {t('home.publish_cta')}
               </Link>
-            </motion.div>
+            </div>
           )}
 
           {/* Type tabs + search */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ ...SPRING, delay: 0.26 }}
-            className="mt-8 w-full max-w-xl">
+          <div className="fm-h fm-more mt-8 w-full max-w-xl">
             <div role="tablist" aria-label={t('home.search.btn')}
               className="mb-3 flex w-full rounded-xl border border-ds-line bg-ds-low p-1 sm:inline-flex sm:w-auto">
               {SEARCH_LABELS.map((label, i) => (
@@ -207,7 +173,7 @@ function HeroSection() {
                 <Icon name="arrow_forward" size={20} flip className="sm:hidden" />
               </button>
             </form>
-          </motion.div>
+          </div>
         </div>
 
         {/* Visual — the video the admin published under "Publicité" (live today), in the exact spot the
@@ -218,6 +184,7 @@ function HeroSection() {
         </div>
 
       </div>
+      <HomeStoryStrip />
     </section>
   );
 }
@@ -244,10 +211,10 @@ function TrustStripSection() {
     <section className="border-y border-ds-line bg-ds-low py-8 md:py-10">
       <div className="ds-wrap grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         {tiles.map((tile, i) => (
-          <FadeIn key={i} delay={i * 0.07} className="ds-card p-4 sm:p-5">
-            <CountUp value={tile.value} fallback={loading ? '…' : '—'} className={`block text-[28px] font-extrabold leading-none tracking-tight tabular-nums sm:text-[34px] ${tile.accent ? 'text-ds-accent' : 'text-ds-ink'}`} />
+          <Approach key={i} index={i} count={tiles.length} className="ds-card p-4 sm:p-5">
+            <Tally value={tile.value} fallback={loading ? '…' : '—'} className={`block text-[28px] font-extrabold leading-none tracking-tight tabular-nums sm:text-[34px] ${tile.accent ? 'text-ds-accent' : 'text-ds-ink'}`} />
             <p className="mt-2.5 text-[12.5px] leading-[1.45] text-ds-mute sm:text-[13px]">{tile.desc}</p>
-          </FadeIn>
+          </Approach>
         ))}
       </div>
     </section>
@@ -266,7 +233,7 @@ function ActionCardsSection() {
     <section className="ds-wrap pt-12 md:pt-16 lg:pt-20">
       <div className="grid gap-3 md:grid-cols-3 md:gap-5">
         {cards.map((card, i) => (
-          <FadeIn key={card.to} delay={i * 0.08}>
+          <Approach key={card.to} index={i} count={cards.length}>
             <Link to={card.to}
               className="ds-card ds-card-hover flex h-full items-center gap-4 p-4 md:flex-col md:items-start md:gap-3.5 md:p-6">
               <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl border border-ds-accent-line bg-ds-accent-soft text-ds-accent">
@@ -281,7 +248,7 @@ function ActionCardsSection() {
               </span>
               <Icon name="chevron_right" size={22} flip className="flex-none text-ds-faint md:hidden" />
             </Link>
-          </FadeIn>
+          </Approach>
         ))}
       </div>
     </section>
@@ -291,6 +258,7 @@ function ActionCardsSection() {
 // ── Section: How It Works ─────────────────────────────────────────────────────
 function HowItWorksSection() {
   const { t } = useTranslation();
+  const rowRef = useReveal();
   const steps = [
     { num: '1', title: t('home.hiw.s1t'), desc: t('home.hiw.s1d') },
     { num: '2', title: t('home.hiw.s2t'), desc: t('home.hiw.s2d') },
@@ -299,11 +267,11 @@ function HowItWorksSection() {
   return (
     <section className="ds-wrap pt-14 md:pt-20">
       <SectionHeader center title={t('home.hiw.title')} sub={t('home.hiw.sub')} />
-      <ol className="relative m-0 grid list-none gap-0 p-0 md:grid-cols-3 md:gap-8">
-        {/* Desktop connector between the three number tiles */}
-        <span className="pointer-events-none absolute start-[16.66%] end-[16.66%] top-6 hidden border-t-2 border-dashed border-ds-line-strong md:block" aria-hidden="true" />
+      <ol ref={rowRef} className="fm-reveal relative m-0 grid list-none gap-0 p-0 md:grid-cols-3 md:gap-8">
+        {/* Desktop connector between the three number tiles — a thread, drawn when the row is first seen */}
+        <span className="fm-thread-x pointer-events-none absolute start-[16.66%] end-[16.66%] top-6 hidden h-0.5 rounded-full bg-ds-line-strong md:block" aria-hidden="true" />
         {steps.map((step, i) => (
-          <FadeIn as="li" key={step.num} delay={i * 0.1} className="relative flex gap-4 pb-8 last:pb-0 md:flex-col md:items-center md:gap-0 md:pb-0 md:text-center">
+          <Approach as="li" key={step.num} index={i} count={steps.length} className="relative flex gap-4 pb-8 last:pb-0 md:flex-col md:items-center md:gap-0 md:pb-0 md:text-center">
             {/* Phone: vertical connector down the number column */}
             {i < steps.length - 1 && <span className="absolute start-6 top-12 bottom-0 w-px -translate-x-1/2 bg-ds-line-strong md:hidden" aria-hidden="true" />}
             <span className="relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-ds-fill font-mono text-lg font-bold text-white shadow-ds-btn md:mb-4"
@@ -314,7 +282,7 @@ function HowItWorksSection() {
               <h3 className="text-[17px] font-bold text-ds-ink">{step.title}</h3>
               <p className="mt-1.5 text-[14px] leading-[1.55] text-ds-mute md:mx-auto md:max-w-[17rem]">{step.desc}</p>
             </div>
-          </FadeIn>
+          </Approach>
         ))}
       </ol>
     </section>
@@ -363,18 +331,18 @@ function PaymentVerificationSection() {
             {steps.map((step, i) => {
               const st = STEP_STYLE[step.state];
               return (
-                <FadeIn as="li" key={step.title} delay={i * 0.09} className={`flex items-start gap-4 rounded-xl border p-4 ${st.row}`}>
+                <Approach as="li" key={step.title} index={i} className={`flex items-start gap-4 rounded-xl border p-4 ${st.row}`}>
                   <span className={`flex h-9 w-9 flex-none items-center justify-center rounded-lg text-sm font-bold ${st.bubble}`}>
                     {step.icon ? <Icon name={step.icon} size={20} /> : <span className="font-mono">{i + 1}</span>}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                       <h3 className="m-0 text-[15px] font-bold text-ds-ink">{step.title}</h3>
-                      <span className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${st.chip}`}>{step.badge}</span>
+                      <span className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${st.chip}`}>{step.badge}{step.state === 'current' && <span className="fm-ellipsis" aria-hidden="true"><i style={{ '--k': 0 }} /><i style={{ '--k': 1 }} /><i style={{ '--k': 2 }} /></span>}</span>
                     </div>
                     <p className="m-0 mt-1 text-[13.5px] leading-[1.55] text-ds-mute">{step.desc}</p>
                   </div>
-                </FadeIn>
+                </Approach>
               );
             })}
           </ol>
@@ -446,7 +414,7 @@ function TalentCard({ f, index }) {
   const availLabel = f.availability === 'unavailable' ? t('Unavailable') : f.availability === 'busy' ? t('Busy') : t('Available');
 
   return (
-    <FadeIn as="article" delay={index * 0.07} className={`ds-card ds-card-hover relative flex flex-col p-5 ${RAIL_ITEM}`}>
+    <Approach as="article" index={index} count={TALENT_COUNT} className={`ds-card ds-card-hover relative flex flex-col p-5 ${RAIL_ITEM}`}>
       <div className="flex items-start gap-3.5">
         <span className="relative flex-none">
           {f.photo ? (
@@ -500,7 +468,7 @@ function TalentCard({ f, index }) {
           </Link>
         </div>
       </div>
-    </FadeIn>
+    </Approach>
   );
 }
 
@@ -573,7 +541,7 @@ function MissionCard({ p, index, client }) {
   const budgetText = budgetLabel(p.budget);
 
   return (
-    <FadeIn as="article" delay={index * 0.08} className={`ds-card ds-card-hover relative flex flex-col gap-3.5 p-5 ${RAIL_ITEM}`}>
+    <Approach as="article" index={index} count={MISSION_COUNT} className={`ds-card ds-card-hover relative flex flex-col gap-3.5 p-5 ${RAIL_ITEM}`}>
       <div className="flex items-center justify-between gap-3">
         <span dir="auto" className="ds-tag min-w-0 max-w-[68%] font-mono"><span className="truncate">{place}</span></span>
         {p.period && <span dir="auto" className="flex-none text-xs text-ds-faint">{String(optionLabel(t, 'period', p.period)).replace(/^de\s+/i, '')}</span>}
@@ -594,7 +562,7 @@ function MissionCard({ p, index, client }) {
           {t('home.tp.apply')}
         </Link>
       </div>
-    </FadeIn>
+    </Approach>
   );
 }
 
@@ -679,7 +647,7 @@ function CoursePreviewCard({ c, index }) {
   const cover    = COURSE_GRADIENTS[c.category] || DEFAULT_COURSE_GRADIENT;
 
   return (
-    <FadeIn as="article" delay={index * 0.08} className={`ds-card ds-card-hover relative flex flex-col overflow-hidden ${RAIL_ITEM}`}>
+    <Approach as="article" index={index} count={3} className={`ds-card ds-card-hover relative flex flex-col overflow-hidden ${RAIL_ITEM}`}>
       <div className="relative flex h-32 items-center justify-center md:h-36" style={{ background: cover }}>
         {c.thumbnail_url && <img src={cldImg(c.thumbnail_url)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
         {c.category && (
@@ -709,7 +677,7 @@ function CoursePreviewCard({ c, index }) {
         </div>
       </div>
       <Link to={`/courses/${c.id}`} aria-label={c.title} className="absolute inset-0" />
-    </FadeIn>
+    </Approach>
   );
 }
 
@@ -756,7 +724,7 @@ function DualTrustSection() {
       <SectionHeader center title={t('home.dual.title')} />
       <div className="grid gap-4 md:grid-cols-2 md:gap-6">
         {columns.map((col, i) => (
-          <FadeIn key={col.title} delay={i * 0.1} className="ds-card p-5 md:p-7">
+          <Approach key={col.title} index={i} count={columns.length} className="ds-card p-5 md:p-7">
             <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-ds-line bg-ds-high text-ds-accent">
               <Icon name={col.icon} size={24} />
             </span>
@@ -773,7 +741,7 @@ function DualTrustSection() {
                 );
               })}
             </ul>
-          </FadeIn>
+          </Approach>
         ))}
       </div>
     </section>
@@ -797,7 +765,7 @@ function FAQSection() {
         {faqItems.map((q, i) => {
           const isOpen = openIdx === i;
           return (
-            <FadeIn key={q.question} delay={i * 0.05}
+            <Approach key={q.question} index={i}
               className={`overflow-hidden rounded-xl border bg-ds-card transition-colors ${isOpen ? 'border-ds-accent-line' : 'border-ds-line'}`}>
               <h3 className="m-0">
                 <button type="button" onClick={() => setOpenIdx(isOpen ? null : i)}
@@ -805,18 +773,18 @@ function FAQSection() {
                   className="flex w-full items-center justify-between gap-4 px-4 py-4 text-start md:px-5">
                   <span className="text-[15px] font-bold text-ds-ink md:text-[15.5px]">{q.question}</span>
                   <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg border border-ds-accent-line bg-ds-accent-soft text-ds-accent">
-                    <Icon name="expand_more" size={18} className={`transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                    <Icon name="expand_more" size={18} className={`transition-transform duration-[460ms] ease-[cubic-bezier(.2,.8,.2,1)] ${isOpen ? 'rotate-180' : ''}`} />
                   </span>
                 </button>
               </h3>
               {/* grid-rows 0fr→1fr animates height without measuring it */}
               <div id={`faq-answer-${i}`} role="region" aria-labelledby={`faq-q-${i}`}
-                className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+                className={`grid transition-[grid-template-rows] duration-[460ms] ease-[cubic-bezier(.2,.8,.2,1)] ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
                 <div className="overflow-hidden">
                   <p className="m-0 px-4 pb-5 text-[14.5px] leading-[1.65] text-ds-mute md:px-5">{q.answer}</p>
                 </div>
               </div>
-            </FadeIn>
+            </Approach>
           );
         })}
       </div>
@@ -829,7 +797,7 @@ function CTASection() {
   const { t } = useTranslation();
   return (
     <section className="mt-16 md:mt-24">
-      <FadeIn y={24} className="relative overflow-hidden"
+      <Approach y={24} className="relative overflow-hidden"
         style={{ background: '#4338ca' }}>
         <div className="ds-wrap relative grid items-center gap-8 py-14 text-center md:py-20 lg:grid-cols-[1fr_auto] lg:gap-14 lg:text-start">
           <div>
@@ -837,11 +805,11 @@ function CTASection() {
             <p className="mx-auto mt-3 max-w-lg text-[16px] leading-[1.55] text-white/85 md:text-[17px] lg:mx-0">{t('home.final.sub')}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <Link to="/projects?post=1" className="ds-btn ds-btn-white ds-btn-lg">{t('home.final.post')}</Link>
-            <Link to="/freelancers" className="ds-btn ds-btn-outline-white ds-btn-lg">{t('home.final.explore')}</Link>
+            <Approach as={Link} to="/projects?post=1" index={0} count={2} className="ds-btn ds-btn-white ds-btn-lg">{t('home.final.post')}</Approach>
+            <Approach as={Link} to="/freelancers" index={1} count={2} className="ds-btn ds-btn-outline-white ds-btn-lg">{t('home.final.explore')}</Approach>
           </div>
         </div>
-      </FadeIn>
+      </Approach>
     </section>
   );
 }
@@ -873,8 +841,12 @@ export default function Home({ onLogin }) {
       <WebSiteJsonLd />
       <LocalBusinessJsonLd />
       <FAQJsonLd faqs={faqs} />
-      <HeroSection />
-      <HomeAddProject onLogin={onLogin} />
+      {/* The add-project form leads the page, the hero promise + search follows it; both sit with the story (four scenes joined by a thread). */}
+      <div className="fm-zone relative isolate">
+        <HomeStoryFrame />
+        <HomeAddProject onLogin={onLogin} />
+        <HeroSection />
+      </div>
       <DemoVideoSection />
       <TrustStripSection />
       <ActionCardsSection />
