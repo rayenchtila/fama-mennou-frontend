@@ -42,7 +42,7 @@ export default function HomeAddProject({ onLogin }) {
     const problems = validateDraft(form);
     if (Object.keys(problems).length) {
       setErrs(Object.fromEntries(Object.keys(problems).map(k => [k, t('prp.required')])));
-      const first = ['title', 'description', 'budget'].find(k => problems[k]);
+      const first = ['title', 'description', 'budget', 'experience', 'period'].find(k => problems[k]);
       requestAnimationFrame(() => document.getElementById(id(first))?.focus());
       return;
     }
@@ -68,18 +68,17 @@ export default function HomeAddProject({ onLogin }) {
 
   const fieldErr = name => errs[name] && <p id={id(`${name}-err`)} role="alert" className="m-0 mt-1.5 text-[12px] font-medium text-ds-bad">{errs[name]}</p>;
   const a11y = name => ({ 'aria-invalid': errs[name] ? 'true' : undefined, 'aria-describedby': errs[name] ? id(`${name}-err`) : undefined });
-  const optional = <span className="ms-1.5 text-[11.5px] font-medium text-ds-faint">({t('home.add.optional')})</span>;
-
   const select = (name, label, options, kind) => (
     <div>
-      <FieldLabel htmlFor={id(name)}>{label}{optional}</FieldLabel>
+      <FieldLabel htmlFor={id(name)} required>{label}</FieldLabel>
       <div className="relative">
-        <select id={id(name)} className="ds-input pe-10 text-[14px]" value={form[name]} onChange={e => set({ [name]: e.target.value })}>
+        <select id={id(name)} name={name} className="ds-input pe-10 text-[14px]" value={form[name]} onChange={e => set({ [name]: e.target.value })} {...a11y(name)}>
           <option value="">{t('prp.select')}</option>
           {options.map(o => <option key={o} value={o}>{optionLabel(t, kind, o)}</option>)}
         </select>
         <Icon name="expand_more" size={20} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-ds-faint" />
       </div>
+      {fieldErr(name)}
     </div>
   );
 

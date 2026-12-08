@@ -19,7 +19,7 @@ jest.mock('../components/auth/Turnstile', () => {
 });
 
 const NEW_CLIENT = { email: 'nour.client@gmail.com', name: 'Nour Gharbi', role: 'client', cin_status: 'approved', cin_verified: true, status_seen: true, registered_at: '2026-12-08T10:00:00Z' };
-const TYPED = { title: 'Site vitrine pour mon atelier', description: 'Deux pages, en français et en arabe.', budget: '450' };
+const TYPED = { title: 'Site vitrine pour mon atelier', description: 'Deux pages, en français et en arabe.', budget: '450', experience: '3-5 ans', period: 'De 1 à 2 semaines' };
 const DRAFT_KEY = 'fm_project_draft';
 const INTENT_KEY = 'fm_project_publish_intent';
 const longWait = { timeout: 4000 };
@@ -42,11 +42,14 @@ const posts = (net) => net.callsTo(/^\/api\/projects$/, 'POST');
 afterEach(() => { localStorage.clear(); sessionStorage.clear(); window.history.pushState({}, '', '/'); });
 
 describe('a visitor who is not signed in', () => {
-  test('sees the section on the home page, with the three fields and the Google call to action', async () => {
+  test('sees the section on the home page, with its five required fields and the Google call to action', async () => {
     api(); visit('/'); render(<App />);
 
     expect(await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait)).toBeInTheDocument();
-    for (const name of ['title', 'description', 'budget']) expect(field(name)).toBeInTheDocument();
+    for (const name of ['title', 'description', 'budget', 'experience', 'period']) expect(field(name)).toBeInTheDocument();
+    expect(within(form()).queryByText(/facultatif/i)).not.toBeInTheDocument();       // nothing on this form is optional
+    expect(within(form()).getByLabelText(/expérience/i)).toBe(field('experience'));
+    expect(within(form()).getByLabelText(/période/i)).toBe(field('period'));
     expect(screen.getByTestId('home-add-submit')).toHaveTextContent('Continuer avec Google pour publier');
     expect(screen.getByText(/Aucun compte n'est créé avant/)).toBeInTheDocument();
   });
@@ -56,16 +59,51 @@ describe('a visitor who is not signed in', () => {
     await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait);
 
     submit();
-    expect(within(form()).getAllByRole('alert')).toHaveLength(3);                    // title, description, budget
+    expect(within(form()).getAllByRole('alert')).toHaveLength(5);                    // title, description, budget, experience, period
     expect(field('title')).toHaveAttribute('aria-invalid', 'true');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(sessionStorage.getItem(INTENT_KEY)).toBeNull();
     expect(posts(net)).toHaveLength(0);
 
-    fillIn({ title: 'x', description: 'y', budget: '0' });                           // a budget of zero is not a budget
+    fillIn({ title: 'x', description: 'y', budget: '0', experience: '3-5 ans', period: 'De 1 à 2 semaines' });   // a budget of zero is not a budget
     submit();
     expect(within(form()).getAllByRole('alert')).toHaveLength(1);
     expect(field('budget')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  test('the experience level and the period cannot be skipped: each one is named, focused, and cleared once chosen', async () => {
+    const net = api(); visit('/'); render(<App />);
+    await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait);
+
+    fillIn({ title: TYPED.title, description: TYPED.description, budget: TYPED.budget });   // everything but the two lists
+    submit();
+    expect(within(form()).getAllByRole('alert')).toHaveLength(2);
+    expect(field('experience')).toHaveAttribute('aria-invalid', 'true');
+    expect(field('period')).toHaveAttribute('aria-invalid', 'true');
+    await waitFor(() => expect(field('experience')).toHaveFocus());                  // the first thing to fix
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(sessionStorage.getItem(INTENT_KEY)).toBeNull();
+    expect(posts(net)).toHaveLength(0);
+
+    fillIn({ experience: TYPED.experience });                                        // choosing one clears its message only
+    expect(field('experience')).not.toHaveAttribute('aria-invalid');
+    expect(within(form()).getAllByRole('alert')).toHaveLength(1);
+    submit();
+    expect(field('period')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    fillIn({ period: TYPED.period }); submit();                                      // both chosen → on to Google
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+  });
+
+  test('a draft saved before these fields became required still asks for them', async () => {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ title: TYPED.title, description: TYPED.description, budget: '450' }));
+    api(); visit('/'); render(<App />);
+    await screen.findByRole('heading', { level: 2, name: "Ajoutez votre projet en moins d'une minute" }, longWait);
+    expect(field('title')).toHaveValue(TYPED.title);
+    submit();
+    expect(within(form()).getAllByRole('alert')).toHaveLength(2);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   test('keeps what they type on the device, and finds it again after a reload', async () => {
@@ -112,7 +150,7 @@ describe('a visitor who is not signed in', () => {
 
     await waitFor(() => expect(posts(net)).toHaveLength(1), longWait);
     expect(posts(net)[0].body).toEqual({
-      title: TYPED.title, description: TYPED.description, budget: '450', experience: '', period: '', keywords: '',
+      title: TYPED.title, description: TYPED.description, budget: '450', experience: TYPED.experience, period: TYPED.period, keywords: '',
     });
     // the account was created first (signup: true), then signed in — and only then was the project sent
     const google = net.callsTo(/\/auth\/google$/);

@@ -31,20 +31,22 @@ describe('the draft', () => {
 });
 
 describe('validation and payload', () => {
-  test('title, description and a budget above zero are required — nothing else is', () => {
-    expect(validateDraft(EMPTY_DRAFT)).toEqual({ title: 'required', description: 'required', budget: 'required' });
-    expect(validateDraft({ ...GOOD, experience: '', period: '' })).toEqual({});
+  test('title, description, a budget above zero, the experience level and the period are all required', () => {
+    expect(validateDraft(EMPTY_DRAFT)).toEqual({ title: 'required', description: 'required', budget: 'required', experience: 'required', period: 'required' });
+    expect(validateDraft(GOOD)).toEqual({});
+    expect(validateDraft({ ...GOOD, experience: '' })).toEqual({ experience: 'required' });
+    expect(validateDraft({ ...GOOD, period: '' })).toEqual({ period: 'required' });
+    expect(validateDraft({ ...GOOD, experience: '   ', period: '  ' })).toEqual({ experience: 'required', period: 'required' });
     expect(validateDraft({ ...GOOD, budget: '0' }).budget).toBe('required');
     expect(validateDraft({ ...GOOD, budget: '-5' }).budget).toBe('required');
     expect(validateDraft({ ...GOOD, budget: 'abc' }).budget).toBe('required');
     expect(validateDraft({ ...GOOD, title: '   ' }).title).toBe('required');
   });
 
-  test('the body is the one the project dialog sends: trimmed text, whole-number budget as text, blank options stay blank', () => {
+  test('the body is the one the project dialog sends: trimmed text, whole-number budget as text', () => {
     expect(projectPayload(GOOD)).toEqual({
       title: 'Site vitrine', description: 'Deux pages, FR et AR.', budget: '450', experience: '3-5 ans', period: 'De 1 à 2 semaines', keywords: '',
     });
-    expect(projectPayload({ ...GOOD, experience: '', period: '' })).toMatchObject({ experience: '', period: '' });
     expect(projectPayload({ ...GOOD, title: 'x'.repeat(500) }).title).toHaveLength(200);
   });
 });
@@ -96,6 +98,13 @@ describe('publishDraft', () => {
 
   test('an incomplete draft is never sent', async () => {
     saveDraft({ ...GOOD, budget: '' });
+    const f = reply(200, { id: 1 });
+    expect(await publishDraft('/api')).toEqual({ ok: false, reason: 'incomplete' });
+    expect(f).not.toHaveBeenCalled();
+  });
+
+  test.each(['experience', 'period'])('a draft without its %s is never sent either', async (missing) => {
+    saveDraft({ ...GOOD, [missing]: '' });
     const f = reply(200, { id: 1 });
     expect(await publishDraft('/api')).toEqual({ ok: false, reason: 'incomplete' });
     expect(f).not.toHaveBeenCalled();

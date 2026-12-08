@@ -33,14 +33,16 @@ export function saveDraft(draft) {
 
 export function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch { /* nothing to clear */ } }
 
-// Title, description and a budget above zero are required; experience and period are optional (the project pages
-// already leave them out when blank).
+// Title, description, a budget above zero, the experience level and the period are all required — the same as the
+// project dialog (ProjectFormModal) a signed-in client already uses.
 export function validateDraft(draft) {
   const errors = {};
   if (!String(draft.title || '').trim()) errors.title = 'required';
   if (!String(draft.description || '').trim()) errors.description = 'required';
   const budget = Number(draft.budget);
   if (String(draft.budget ?? '').trim() === '' || !Number.isFinite(budget) || budget <= 0) errors.budget = 'required';
+  if (!String(draft.experience || '').trim()) errors.experience = 'required';
+  if (!String(draft.period || '').trim()) errors.period = 'required';
   return errors;
 }
 

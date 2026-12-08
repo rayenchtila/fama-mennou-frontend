@@ -7,13 +7,17 @@ const path = require('path');
 const DIALOG = '[role=dialog][aria-labelledby="auth-title"]';
 const settle = (page, ms = 500) => page.waitForTimeout(ms);
 const NEW_CLIENT = { email: 'nour.client@gmail.com', name: 'Nour Gharbi', role: 'client', cin_status: 'approved', cin_verified: true, status_seen: true };
-const TYPED = { title: 'Site vitrine pour mon atelier', description: 'Deux pages, en français et en arabe.', budget: '450' };
+const TYPED = { title: 'Site vitrine pour mon atelier', description: 'Deux pages, en français et en arabe.', budget: '450', experience: '3-5 ans', period: 'De 1 à 2 semaines' };
 const formOf = (page) => page.locator('#add-project form');
 
-async function fill(page) {
+async function fill(page, { lists = true } = {}) {
   await formOf(page).locator('[name="title"]').fill(TYPED.title);
   await formOf(page).locator('[name="description"]').fill(TYPED.description);
   await formOf(page).locator('[name="budget"]').fill(TYPED.budget);
+  if (lists) {
+    await formOf(page).locator('[name="experience"]').selectOption(TYPED.experience);
+    await formOf(page).locator('[name="period"]').selectOption(TYPED.period);
+  }
 }
 
 (async () => {
@@ -32,8 +36,10 @@ async function fill(page) {
     await page.waitForSelector('#add-project', { timeout: 15000 });
     const sec = await page.locator('#add-project').boundingBox();
     R.check('it sits right under the hero, in the first screens of the page', sec && sec.y < 1100, sec);
-    R.eq('a heading, three fields (title, description, budget) and one button', [
-      await page.locator('#add-project h2').count(), await formOf(page).locator('[name="title"], [name="description"], [name="budget"]').count(), await formOf(page).locator('button[type=submit]').count()], [1, 3, 1]);
+    R.eq('a heading, five fields (title, description, budget, experience, period) and one button', [
+      await page.locator('#add-project h2').count(), await formOf(page).locator('[name="title"], [name="description"], [name="budget"], [name="experience"], [name="period"]').count(), await formOf(page).locator('button[type=submit]').count()], [1, 5, 1]);
+    R.eq('every field is marked required — nothing says "optional"', [
+      await formOf(page).locator('label:has-text("*")').count(), /optional/i.test(await formOf(page).innerText())], [5, false]);
     R.check('the button says Google, the note says nothing is created before', /Continue with Google to publish/.test(await formOf(page).locator('button[type=submit]').innerText()) && /No account is created before that/.test(await page.locator('#add-project').innerText()));
     await page.locator('#add-project').scrollIntoViewIfNeeded();
     await settle(page, 600);
@@ -42,8 +48,16 @@ async function fill(page) {
     R.section('Incomplete → told, nothing opens');
     await formOf(page).locator('button[type=submit]').click();
     await settle(page, 300);
-    R.eq('three announced errors', await formOf(page).locator('[role=alert]').count(), 3);
+    R.eq('five announced errors', await formOf(page).locator('[role=alert]').count(), 5);
     R.eq('no dialog, no project sent, no account created', [await page.locator(DIALOG).count(), mock.callsTo(/\/api\/projects$/, 'POST').length, mock.callsTo(/\/auth\/google$/, 'POST').length], [0, 0, 0]);
+
+    R.section('Experience and period are required too');
+    await fill(page, { lists: false });
+    await formOf(page).locator('button[type=submit]').click();
+    await settle(page, 300);
+    R.eq('only the two lists are flagged', await formOf(page).locator('[role=alert]').count(), 2);
+    R.eq('the first list is focused', await page.evaluate(() => document.activeElement && document.activeElement.name), 'experience');
+    R.eq('still no dialog, no project, no account', [await page.locator(DIALOG).count(), mock.callsTo(/\/api\/projects$/, 'POST').length, mock.callsTo(/\/auth\/google$/, 'POST').length], [0, 0, 0]);
 
     R.section('Filled → Google → published');
     await fill(page);
@@ -58,6 +72,7 @@ async function fill(page) {
     await page.waitForURL(/\/projects\?project=77/, { timeout: 15000 });
     const posts = mock.callsTo(/\/api\/projects$/, 'POST');
     R.eq('the project was sent once, as written', [posts.length, posts[0] && posts[0].body.title, posts[0] && posts[0].body.budget, posts[0] && posts[0].body.description], [1, TYPED.title, '450', TYPED.description]);
+    R.eq('…with its experience level and period', [posts[0] && posts[0].body.experience, posts[0] && posts[0].body.period], [TYPED.experience, TYPED.period]);
     R.eq('…with the new client\'s session', posts[0] && posts[0].auth, 'Bearer tok-nour');
     const google = mock.callsTo(/\/auth\/google$/);
     R.eq('the account was created first, then signed in', google.map(c => !!c.body.signup), [true, false]);

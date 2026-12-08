@@ -109,7 +109,7 @@ const SCREENS = {
     await page.locator(CODE_FIELD).fill('482915');
     await page.locator(`${DIALOG} [data-testid="signup-notice"]`).waitFor({ timeout: 10000 }); await settle(page, 900);
   },
-  // The home page "Add your project" section (visitor): at rest, with the three required-field errors, and filled in.
+  // The home page "Add your project" section (visitor): at rest, with the five required-field errors, and filled in.
   'home-add-project': async (page) => { await showHome(page); },
   'home-add-project-errors': async (page) => {
     await showHome(page, 1200);
@@ -122,6 +122,7 @@ const SCREENS = {
     await form.locator('textarea[name="description"]').fill('A small shop with a catalogue, a cart and card payment.');
     await form.locator('button[aria-pressed]').nth(2).click();
     await form.locator('select').first().selectOption({ index: 1 });
+    await form.locator('select').nth(1).selectOption({ index: 1 });
     await settle(page, 500);
   },
 };
