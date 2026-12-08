@@ -1,3 +1,4 @@
+/* eslint-disable testing-library/no-node-access -- the digits are plain spans; reading them through the DOM is the point of these tests */
 import { render, screen } from '@testing-library/react';
 import Tally from './Tally';
 

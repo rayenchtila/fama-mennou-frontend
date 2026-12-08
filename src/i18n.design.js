@@ -95,6 +95,10 @@ const design = {
     // Home page (Stitch Home screen — each line states something the platform really does).
     "home.hero.title": "Recrutez. Travaillez. Apprenez.",
     "home.hero.subtitle": "Paiements sécurisés.",
+    "home.call.q": "Allô ? Je cherche un talent 3D et motion design.",
+    "home.call.a": "Famma mennou !",
+    "home.call.a_note": "il y en a !",
+    "home.call.thanks": "Parfait, merci !",
     "home.search.ph1": "Nom, compétence (ex : React, Python, Product Designer…)",
     "home.trust2.title": "La vérification de paiement FamaMennou",
     "home.trust2.sub": "Avant qu'une mission ne démarre, notre équipe contrôle la preuve de paiement du client. Une fois le paiement vérifié, le client et le freelancer en sont avertis par e-mail et dans l'application.",
@@ -561,6 +565,10 @@ const design = {
     // Home page.
     "home.hero.title": "Hire. Work. Learn.",
     "home.hero.subtitle": "Secure payments.",
+    "home.call.q": "Hello? I'm looking for a 3D and motion designer.",
+    "home.call.a": "Famma mennou!",
+    "home.call.a_note": "there is one!",
+    "home.call.thanks": "Perfect, thank you!",
     "home.search.ph1": "Name, skill (e.g. React, Python, Product Designer…)",
     "home.trust2.title": "FamaMennou payment verification",
     "home.trust2.sub": "Before a mission starts, our team checks the client's payment proof. Once the payment is verified, the client and the freelancer are notified by email and in the app.",
@@ -1033,6 +1041,10 @@ const design = {
     // Home page.
     "home.hero.title": "وظّف. اعمل. تعلّم.",
     "home.hero.subtitle": "مدفوعات آمنة.",
+    "home.call.q": "ألو؟ أبحث عن موهبة في التصميم ثلاثي الأبعاد والموشن غرافيك.",
+    "home.call.a": "فما منّو!",
+    "home.call.a_note": "موجود!",
+    "home.call.thanks": "ممتاز، شكرًا!",
     "home.search.ph1": "الاسم، المهارة (مثال: React، Python، Product Designer…)",
     "home.trust2.title": "التحقق من الدفع على Fama Mennou",
     "home.trust2.sub": "قبل بدء أي مهمة، يراجع فريقنا إثبات دفع العميل. وبعد التحقق من الدفع، يتم إشعار العميل والمستقل عبر البريد الإلكتروني وداخل التطبيق.",

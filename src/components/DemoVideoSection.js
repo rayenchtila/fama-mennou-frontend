@@ -9,7 +9,7 @@
 // tokens; the video frame itself stays permanently dark (with white text and
 // icons drawn on it), like any video player, in both themes.
 import { useTranslation } from 'react-i18next';
-import FadeIn from './ds/FadeIn';
+import Approach from './home/Approach';
 
 const DEMO_VIDEO_ID = 'Ern0_oRKSKE';
 const DEMO_VIDEO_URL = `https://youtu.be/${DEMO_VIDEO_ID}`;
@@ -26,7 +26,7 @@ export default function DemoVideoSection() {
         <p className="mx-auto mt-2 max-w-md text-b-md text-ds-mute md:text-base">{t('home.demo.sub')}</p>
       </div>
 
-      <FadeIn>
+      <Approach>
         <a
           href={DEMO_VIDEO_URL}
           target="_blank"
@@ -84,7 +84,7 @@ export default function DemoVideoSection() {
             </span>
           </span>
         </a>
-      </FadeIn>
+      </Approach>
     </section>
   );
 }

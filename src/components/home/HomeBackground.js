@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import './homeMotion.css';
 import './homeBackground.css';
 
 // "Allô ?" — the Home background is one small story, told by the scroll.
@@ -40,10 +41,10 @@ function useMedia(query) {
 export function storyTarget(kind, el) {
   if (kind === 'band' && el) {
     const r = el.getBoundingClientRect();
-    return Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+    return Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight + r.height)));
   }
-  const max = document.documentElement.scrollHeight - innerHeight;
-  return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
 }
 
 /** Writes `--p` on the stage. The picture eases toward the scroll position (it never jumps) and the loop stops by itself when it arrives. */
@@ -53,20 +54,30 @@ function useStory(ref, kind) {
     const el = ref.current;
     if (!el) return undefined;
     if (reduced) { el.style.setProperty('--p', kind === 'band' ? '.7' : '.62'); return undefined; } // still, and already answered
-    let cur = storyTarget(kind, el), raf = 0;
+    let cur = storyTarget(kind, el), raf = 0, visible = true, last = 0;
     el.style.setProperty('--p', cur.toFixed(4));
-    const step = () => {
+    const step = (now) => {
       raf = 0;
+      if (!visible) return;
       const to = storyTarget(kind, el);
-      cur += (to - cur) * 0.14;
-      if (Math.abs(to - cur) < 0.0008) cur = to;
-      el.style.setProperty('--p', cur.toFixed(4));
-      if (cur !== to) raf = requestAnimationFrame(step);
+      if (now - last >= 24) {                         // about 40 updates a second is plenty for a slow picture, and half the work per scroll
+        last = now;
+        cur += (to - cur) * 0.14;
+        if (Math.abs(to - cur) < 0.0008) cur = to;
+        el.style.setProperty('--p', cur.toFixed(4));
+      }
+      if (cur !== to) { el.setAttribute('data-scrolling', ''); raf = requestAnimationFrame(step); }   // the small endless loops rest meanwhile (CSS)
+      else el.removeAttribute('data-scrolling');
     };
-    const wake = () => { if (!raf) raf = requestAnimationFrame(step); };
+    const wake = () => { if (!raf && visible) raf = requestAnimationFrame(step); };
+    // the band is only worked on while it is on screen; the page-wide stage is always in view
+    const io = kind === 'band' && typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); }, { rootMargin: '120px 0px' })
+      : null;
+    io?.observe(el);
     window.addEventListener('scroll', wake, { passive: true });
     window.addEventListener('resize', wake);
-    return () => { window.removeEventListener('scroll', wake); window.removeEventListener('resize', wake); if (raf) cancelAnimationFrame(raf); };
+    return () => { io?.disconnect(); window.removeEventListener('scroll', wake); window.removeEventListener('resize', wake); if (raf) cancelAnimationFrame(raf); };
   }, [ref, kind, reduced]);
 }
 
@@ -132,18 +143,13 @@ function Caller() {
   return (
     <svg className="fm-art" viewBox="0 0 260 430" focusable="false">
       <defs><pattern id={`c${id}`} width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.1" className="fm-dot-ink" /></pattern></defs>
-      <ellipse className="fm-floor" cx="132" cy="414" rx="86" ry="9" />
+      <g className="fm-roof"><rect x="-70" y="402" width="400" height="16" rx="2" /><rect className="fm-roof-body" x="-70" y="418" width="400" height="120" /><rect x="-70" y="380" width="40" height="22" /></g>
+      <ellipse className="fm-floor" cx="132" cy="403" rx="86" ry="6" />
       {/* legs + shoes */}
       <path className="fm-limb fm-jeans" d="M110 250L102 378" />
       <path className="fm-limb fm-jeans" d="M146 250L158 378" />
       <path className="fm-shoe" d="M80 380h40q12 0 12 12v10H80z" />
       <path className="fm-shoe" d="M140 380h42q12 0 12 12v10h-54z" />
-      {/* far arm: it comes down as the call goes well */}
-      <g className="fm-farm">
-        <g className="fm-arm-u"><path className="fm-limb fm-sleeve" d="M156 128L156 184" />
-          <g className="fm-arm-f"><path className="fm-limb fm-sleeve" d="M156 184L156 236" /><circle className="fm-skin" cx="156" cy="242" r="10" /></g>
-        </g>
-      </g>
       {/* hoodie */}
       <path className="fm-hood" d="M80 124C80 104 96 96 128 96C160 96 176 104 176 124L168 262C148 270 108 270 88 262Z" />
       <path className="fm-hood-shade" d="M80 124C80 104 96 96 110 96L108 266C100 266 94 264 88 262Z" fill={`url(#c${id})`} />
@@ -159,6 +165,12 @@ function Caller() {
         <path className="fm-skin" d="M153 66q9 4 0 10z" />
         <g transform="rotate(-8 106 66)"><rect className="fm-phone" x="99" y="50" width="13" height="31" rx="4" /><rect className="fm-phone-edge" x="99" y="50" width="13" height="31" rx="4" /></g>
         <circle className="fm-skin" cx="106" cy="82" r="9" />
+      </g>
+      {/* far arm: hand at the jaw while it is worrying, hanging down as the call goes well */}
+      <g className="fm-farm">
+        <g className="fm-arm-u"><path className="fm-limb fm-sleeve" d="M158 128L158 202" />
+          <g className="fm-arm-f"><path className="fm-limb fm-sleeve" d="M158 202L158 288" /><circle className="fm-skin" cx="158" cy="295" r="10" /></g>
+        </g>
       </g>
       {/* near arm, holding the phone */}
       <path className="fm-limb fm-sleeve" d="M100 128L84 186L104 90" />
@@ -177,9 +189,10 @@ function Desk() {
     <svg className="fm-art" viewBox="0 0 340 300" focusable="false">
       <defs><pattern id={`k${id}`} width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.1" className="fm-dot-ink" /></pattern></defs>
       {/* awning */}
-      {stripes.map(i => <path key={i} className={i % 2 ? 'fm-awn-a' : 'fm-awn-b'} d={`M${24 + i * 41.4} 30h41.4l-${i % 2 ? 4 : 3} 40h-${41.4 - (i % 2 ? 0 : 0)}z`} />)}
+      {stripes.map(i => <path key={i} className={i % 2 ? 'fm-awn-a' : 'fm-awn-b'} d={`M${24 + i * 41.4} 30h41.4v40h-41.4z`} />)}
       <path className="fm-awn-edge" d="M24 70h292" />
       <path className="fm-pole" d="M32 70V278M308 70V278" />
+      <g className="fm-roof"><rect x="-50" y="284" width="440" height="16" rx="2" /><rect className="fm-roof-body" x="-50" y="300" width="440" height="120" /><rect x="352" y="262" width="50" height="22" /></g>
       {/* desk */}
       <rect className="fm-wood" x="26" y="230" width="288" height="14" rx="3" />
       <rect className="fm-wood-d" x="48" y="244" width="12" height="40" />

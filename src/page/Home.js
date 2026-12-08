@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import SEOHead, { OrganizationJsonLd, WebSiteJsonLd, LocalBusinessJsonLd, FAQJsonLd } from '../components/Seohead';
 import HomeAdVideo from '../components/HomeAdVideo';
 import HomeAddProject from '../components/HomeAddProject';
-import { HomeStoryFrame, HomeStoryStrip } from '../components/home/HomeStory';
+import HomeBackground, { HomeCallBand } from '../components/home/HomeBackground';
 import Approach, { useReveal } from '../components/home/Approach';
 import Tally from '../components/home/Tally';
 import DemoVideoSection from '../components/DemoVideoSection';
@@ -184,7 +184,7 @@ function HeroSection() {
         </div>
 
       </div>
-      <HomeStoryStrip />
+      <HomeCallBand />
     </section>
   );
 }
@@ -831,7 +831,7 @@ export default function Home({ onLogin }) {
 
   return (
     // pt-[66px] clears the fixed header. The brand strip above it (TopBar) lives in App.js.
-    <div className="ds relative min-h-screen overflow-x-clip bg-ds-canvas pt-[66px] text-ds-ink">
+    <div className="ds fm-page relative isolate min-h-screen overflow-x-clip pt-[66px] text-ds-ink [clip-path:inset(0_0_1px_0)]">
       <SEOHead
         url="/"
         description="FamaMennou — La plateforme tunisienne de freelance. Trouvez des freelancers, publiez vos projets et suivez des formations en ligne."
@@ -841,12 +841,11 @@ export default function Home({ onLogin }) {
       <WebSiteJsonLd />
       <LocalBusinessJsonLd />
       <FAQJsonLd faqs={faqs} />
-      {/* The add-project form leads the page, the hero promise + search follows it; both sit with the story (four scenes joined by a thread). */}
-      <div className="fm-zone relative isolate">
-        <HomeStoryFrame />
-        <HomeAddProject onLogin={onLogin} />
-        <HeroSection />
-      </div>
+      {/* "Allô ?" — the picture behind the page, told by the scroll (components/home/HomeBackground.js) */}
+      <HomeBackground />
+      {/* The add-project form leads the page, the hero promise + search follows it. */}
+      <HomeAddProject onLogin={onLogin} />
+      <HeroSection />
       <DemoVideoSection />
       <TrustStripSection />
       <ActionCardsSection />
