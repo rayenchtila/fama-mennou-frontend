@@ -21,7 +21,7 @@ const colorMap = {
 };
  
 const sizes = {
-  xs: "px-1.5 py-0.5 text-[10px] rounded-md",
+  xs: "px-1.5 py-0.5 text-[12px] rounded-md",
   sm: "px-2 py-0.5 text-xs rounded-lg",
   md: "px-2.5 py-1 text-xs rounded-lg",
   lg: "px-3 py-1 text-sm rounded-xl",

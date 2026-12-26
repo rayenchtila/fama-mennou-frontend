@@ -37,7 +37,7 @@ export default function ProjectRail({ steps, labelPrefix = 'cdash.step_', ariaLa
                 {current && <span className="h-2 w-2 rounded-full bg-ds-accent" />}
                 <span className="sr-only">{t(`cdash.state_${s.state}`)}</span>
               </span>
-              <span className={`mt-2 hidden px-0.5 text-[11px] font-semibold leading-4 sm:block ${
+              <span className={`mt-2 hidden px-0.5 text-[13px] font-medium leading-4 sm:block ${
                 current ? 'text-ds-ink' : done ? 'text-ds-ink-2' : 'text-ds-faint'}`}>
                 {t(`${labelPrefix}${s.key}`)}
               </span>
@@ -45,7 +45,7 @@ export default function ProjectRail({ steps, labelPrefix = 'cdash.step_', ariaLa
           );
         })}
       </ol>
-      <p className="m-0 mt-2.5 text-[12px] font-semibold text-ds-mute sm:hidden">
+      <p className="m-0 mt-2.5 text-[14px] font-medium text-ds-mute sm:hidden">
         {t('cdash.step_counter', { n: currentIdx + 1, total: steps.length, label: currentLabel })}
       </p>
     </div>

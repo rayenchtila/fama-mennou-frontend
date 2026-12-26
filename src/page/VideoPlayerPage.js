@@ -65,7 +65,7 @@ function VideoPlayer({url}){
   if(isMux)return <MuxPlayer playbackId={(url||'').replace('mux:','')}/>;
   if(!url)return(
     <div style={{width:'100%',aspectRatio:'16/9',background:'#000',display:'flex',alignItems:'center',justifyContent:'center'}}>
-      <p style={{color:C.muted,fontSize:14}}>{t('vp.no_video')}</p>
+      <p style={{color:C.muted,fontSize:15}}>{t('vp.no_video')}</p>
     </div>
   );
   if(isYT(url)){
@@ -91,15 +91,15 @@ function CertificateCard({cert}){
       <div style={{display:'flex',justifyContent:'center',marginBottom:10}}>
         <svg width={44} height={44} fill="none" viewBox="0 0 24 24" stroke="var(--fm-warning)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M6 9H2V2h4M18 9h4V2h-4M6 9a6 6 0 0 0 12 0M12 15v4M8 19h8"/></svg>
       </div>
-      <h3 style={{fontSize:17,fontWeight:900,color:'var(--fm-warning)',marginBottom:8}}>{t('vpp.cert_title')}</h3>
-      <p style={{color:'#f59e0b',fontSize:13,lineHeight:1.6,marginBottom:14}}>
+      <h3 style={{fontSize:17,fontWeight:500,color:'var(--fm-warning)',marginBottom:8}}>{t('vpp.cert_title')}</h3>
+      <p style={{color:'#f59e0b',fontSize:14,lineHeight:1.6,marginBottom:14}}>
         {t('vpp.cert_awarded_to')} <strong style={{color:'#fff'}}>{cert.student_name}</strong> {t('vpp.cert_for_completing')}<br/>
         <strong style={{color:'#fff'}}>{cert.course_title}</strong>
       </p>
-      <code style={{display:'inline-block',fontSize:12,color:'var(--fm-warning)',background:'rgba(245,158,11,.15)',borderRadius:8,padding:'6px 14px',marginBottom:12,fontFamily:'monospace'}}>
+      <code style={{display:'inline-block',fontSize:13,color:'var(--fm-warning)',background:'rgba(245,158,11,.15)',borderRadius:8,padding:'6px 14px',marginBottom:12,fontFamily:'monospace'}}>
         {cert.certificate_uid}
       </code>
-      <p style={{color:'#d97706',fontSize:12}}>
+      <p style={{color:'#d97706',fontSize:13}}>
         {t('vpp.cert_issued_on',{date:new Date(cert.issued_at).toLocaleDateString('fr-FR')})}
         {cert.instructor_name?` · ${t('vpp.cert_instructor',{name:firstWord(cert.instructor_name)||cert.instructor_name})}`:''}
       </p>
@@ -213,7 +213,7 @@ export default function VideoPlayerPage(){
         {/* Back */}
         <button
           onClick={()=>navigate(`/courses/${courseId}`)}
-          style={{display:'flex',alignItems:'center',gap:5,background:'none',border:'none',color:C.muted,fontSize:13,fontWeight:700,cursor:'pointer',flexShrink:0,padding:'6px 8px',borderRadius:8,transition:'all .15s'}}
+          style={{display:'flex',alignItems:'center',gap:5,background:'none',border:'none',color:C.muted,fontSize:14,fontWeight:500,cursor:'pointer',flexShrink:0,padding:'6px 8px',borderRadius:8,transition:'all .15s'}}
           onMouseEnter={e=>{e.currentTarget.style.background='var(--fm-surface-hover)';e.currentTarget.style.color='#fff';}}
           onMouseLeave={e=>{e.currentTarget.style.background='none';e.currentTarget.style.color=C.muted;}}>
           <svg width={16} height={16} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/></svg>
@@ -224,11 +224,11 @@ export default function VideoPlayerPage(){
 
         {/* Title block */}
         <div style={{flex:1,minWidth:0}}>
-          <p style={{color:'#fff',fontSize:isMobile?12:13,fontWeight:700,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',margin:0,lineHeight:1.3}}>
+          <p style={{color:'#fff',fontSize:isMobile?12:13,fontWeight:500,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',margin:0,lineHeight:1.3}}>
             {lesson?.title||course?.title||'…'}
           </p>
           {isMobile&&course?.title&&(
-            <p style={{color:C.dim,fontSize:10,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',margin:0,lineHeight:1.2}}>
+            <p style={{color:C.dim,fontSize:11,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',margin:0,lineHeight:1.2}}>
               {course.title}
             </p>
           )}
@@ -239,7 +239,7 @@ export default function VideoPlayerPage(){
           <div style={{width:isMobile?52:90,height:4,borderRadius:2,background:'var(--fm-border)',overflow:'hidden'}}>
             <div style={{height:'100%',width:`${progress.pct}%`,background:C.accent,borderRadius:2,transition:'width .5s ease'}}/>
           </div>
-          <span style={{color:progress.pct===100?C.emerald:C.muted,fontSize:11,fontWeight:700,minWidth:28,textAlign:'right'}}>{Math.round(progress.pct)}%</span>
+          <span style={{color:progress.pct===100?C.emerald:C.muted,fontSize:12,fontWeight:500,minWidth:28,textAlign:'right'}}>{Math.round(progress.pct)}%</span>
         </div>
 
         {/* Sidebar toggle */}
@@ -263,7 +263,7 @@ export default function VideoPlayerPage(){
               <div style={{position:'relative',userSelect:'none'}} onContextMenu={e=>e.preventDefault()}>
                 <VideoPlayer url={lesson?.video_url}/>
                 <div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',zIndex:10,pointerEvents:'none'}}>
-                  <p style={{color:'var(--fm-surface-hover)',fontSize:13,fontWeight:700,letterSpacing:'.05em',transform:'rotate(-22deg)',whiteSpace:'nowrap',userSelect:'none',pointerEvents:'none'}}>
+                  <p style={{color:'var(--fm-surface-hover)',fontSize:14,fontWeight:500,letterSpacing:'.05em',transform:'rotate(-22deg)',whiteSpace:'nowrap',userSelect:'none',pointerEvents:'none'}}>
                     {user?.name||user?.email}
                   </p>
                 </div>
@@ -274,11 +274,11 @@ export default function VideoPlayerPage(){
                   <svg width={28} height={28} fill="none" viewBox="0 0 24 24" stroke={C.accent} strokeWidth={1.75}><path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                 </div>
                 <div>
-                  <p style={{color:'#fff',fontWeight:800,fontSize:16,marginBottom:6,margin:'0 0 6px'}}>{t('vpp.lesson_locked')}</p>
-                  <p style={{color:C.muted,fontSize:13,maxWidth:280,margin:'0 auto'}}>{t('cdp.locked_msg')}</p>
+                  <p style={{color:'#fff',fontWeight:500,fontSize:16,marginBottom:6,margin:'0 0 6px'}}>{t('vpp.lesson_locked')}</p>
+                  <p style={{color:C.muted,fontSize:14,maxWidth:280,margin:'0 auto'}}>{t('cdp.locked_msg')}</p>
                 </div>
                 <button onClick={()=>navigate(`/courses/${courseId}`)}
-                  style={{padding:'11px 24px',borderRadius:12,background:C.accent,color:'#fff',fontSize:14,fontWeight:700,border:'none',cursor:'pointer',boxShadow:'0 8px 24px rgba(124,108,246,.35)'}}>
+                  style={{padding:'11px 24px',borderRadius:12,background:C.accent,color:'#fff',fontSize:15,fontWeight:500,border:'none',cursor:'pointer',boxShadow:'0 8px 24px rgba(124,108,246,.35)'}}>
                   {t('vpp.buy_course_arrow')}
                 </button>
               </div>
@@ -292,11 +292,11 @@ export default function VideoPlayerPage(){
             <div style={{marginBottom:20}}>
               <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:12,flexWrap:isMobile?'wrap':'nowrap'}}>
                 <div style={{flex:1,minWidth:0}}>
-                  <h1 style={{fontSize:isMobile?'18px':'clamp(18px,3vw,24px)',fontWeight:800,color:'#fff',margin:'0 0 5px',lineHeight:1.25}}>{lesson?.title}</h1>
-                  {lesson?.description&&<p style={{color:C.muted,fontSize:13,margin:0,lineHeight:1.6}}>{lesson.description}</p>}
+                  <h1 style={{fontSize:isMobile?'18px':'clamp(18px,3vw,24px)',fontWeight:500,color:'#fff',margin:'0 0 5px',lineHeight:1.25}}>{lesson?.title}</h1>
+                  {lesson?.description&&<p style={{color:C.muted,fontSize:14,margin:0,lineHeight:1.6}}>{lesson.description}</p>}
                 </div>
                 <button onClick={markComplete} disabled={marking||isDone}
-                  style={{display:'flex',alignItems:'center',justifyContent:'center',gap:8,padding:'10px 16px',borderRadius:11,background:isDone?'rgba(16,185,129,.12)':'#7c6cf6',color:isDone?C.emerald:'#fff',border:isDone?'1px solid rgba(16,185,129,.3)':'none',fontWeight:700,fontSize:13,cursor:isDone?'default':'pointer',opacity:marking?.7:1,transition:'all .2s',boxShadow:isDone?'none':'0 6px 20px rgba(124,108,246,.3)',whiteSpace:'nowrap',flexShrink:0,...(isMobile&&{width:'100%'})}}>
+                  style={{display:'flex',alignItems:'center',justifyContent:'center',gap:8,padding:'10px 16px',borderRadius:11,background:isDone?'rgba(16,185,129,.12)':'#7c6cf6',color:isDone?C.emerald:'#fff',border:isDone?'1px solid rgba(16,185,129,.3)':'none',fontWeight: 500,fontSize:13,cursor:isDone?'default':'pointer',opacity:marking?.7:1,transition:'all .2s',boxShadow:isDone?'none':'0 6px 20px rgba(124,108,246,.3)',whiteSpace:'nowrap',flexShrink:0,...(isMobile&&{width:'100%'})}}>
                   <svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
                   {isDone?t('vpp.completed'):marking?t('vpp.saving'):t('vpp.mark_complete')}
                 </button>
@@ -306,8 +306,8 @@ export default function VideoPlayerPage(){
             {/* Progress */}
             <div style={{marginBottom:22,padding:'14px 16px',borderRadius:12,background:C.card,border:`1px solid ${C.border}`}}>
               <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:8,gap:8}}>
-                <span style={{color:C.muted,fontSize:12,fontWeight:600}}>{t('vpp.course_progress')}</span>
-                <span style={{color:progress.pct===100?C.emerald:C.accent,fontSize:12,fontWeight:700,whiteSpace:'nowrap'}}>
+                <span style={{color:C.muted,fontSize:13,fontWeight:500}}>{t('vpp.course_progress')}</span>
+                <span style={{color:progress.pct===100?C.emerald:C.accent,fontSize:13,fontWeight:500,whiteSpace:'nowrap'}}>
                   {Math.round(progress.pct)}% · {t('vpp.lessons_fraction',{done:progress.completed_ids.length,total:lessons.length})}
                 </span>
               </div>
@@ -319,14 +319,14 @@ export default function VideoPlayerPage(){
             {/* Prev / Next */}
             <div style={{display:'flex',gap:10,marginBottom:28}}>
               <button onClick={()=>prevL&&goTo(prevL)} disabled={!prevL}
-                style={{display:'flex',alignItems:'center',gap:6,padding:'10px 16px',borderRadius:10,background:'var(--fm-surface-hover)',border:`1px solid ${C.border}`,color:prevL?C.text:C.dim,fontWeight:600,fontSize:13,cursor:prevL?'pointer':'not-allowed',transition:'all .2s',opacity:prevL?1:.4,flex:1,justifyContent:'center'}}
+                style={{display:'flex',alignItems:'center',gap:6,padding:'10px 16px',borderRadius:10,background:'var(--fm-surface-hover)',border:`1px solid ${C.border}`,color:prevL?C.text:C.dim,fontWeight: 500,fontSize:13,cursor:prevL?'pointer':'not-allowed',transition:'all .2s',opacity:prevL?1:.4,flex:1,justifyContent:'center'}}
                 onMouseEnter={e=>prevL&&(e.currentTarget.style.background='var(--fm-border)')}
                 onMouseLeave={e=>e.currentTarget.style.background='var(--fm-surface-hover)'}>
                 <svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 {t('vpp.previous')}
               </button>
               <button onClick={()=>nextL&&goTo(nextL)} disabled={!nextL}
-                style={{display:'flex',alignItems:'center',gap:6,padding:'10px 16px',borderRadius:10,background:nextL?C.accent:'var(--fm-surface-hover)',border:'none',color:nextL?'#fff':C.dim,fontWeight:700,fontSize:13,cursor:nextL?'pointer':'not-allowed',transition:'all .2s',opacity:nextL?1:.4,flex:1,justifyContent:'center',boxShadow:nextL?'0 4px 16px rgba(124,108,246,.3)':'none'}}>
+                style={{display:'flex',alignItems:'center',gap:6,padding:'10px 16px',borderRadius:10,background:nextL?C.accent:'var(--fm-surface-hover)',border:'none',color:nextL?'#fff':C.dim,fontWeight:500,fontSize:14,cursor:nextL?'pointer':'not-allowed',transition:'all .2s',opacity:nextL?1:.4,flex:1,justifyContent:'center',boxShadow:nextL?'0 4px 16px rgba(124,108,246,.3)':'none'}}>
                 {t('vpp.next')}
                 <svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7"/></svg>
               </button>
@@ -339,9 +339,9 @@ export default function VideoPlayerPage(){
                   <div style={{display:'flex',justifyContent:'center',marginBottom:10}}>
                     <svg width={38} height={38} fill="none" viewBox="0 0 24 24" stroke="var(--fm-warning)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                   </div>
-                  <p style={{color:'var(--fm-warning)',fontWeight:800,fontSize:16,marginBottom:14}}>{t('vpp.all_lessons_done')}</p>
+                  <p style={{color:'var(--fm-warning)',fontWeight:500,fontSize:16,marginBottom:14}}>{t('vpp.all_lessons_done')}</p>
                   <button onClick={claimCert} disabled={certLoad}
-                    style={{padding:'11px 28px',borderRadius:11,background:'#f59e0b',color:'#fff',fontWeight:700,fontSize:14,border:'none',cursor:'pointer',opacity:certLoad?.6:1,boxShadow:'0 6px 20px rgba(245,158,11,.3)'}}>
+                    style={{padding:'11px 28px',borderRadius:11,background:'#f59e0b',color:'#fff',fontWeight:500,fontSize:15,border:'none',cursor:'pointer',opacity:certLoad?.6:1,boxShadow:'0 6px 20px rgba(245,158,11,.3)'}}>
                     {certLoad?t('vpp.generating'):t('vpp.get_certificate')}
                   </button>
                 </div>
@@ -392,8 +392,8 @@ export default function VideoPlayerPage(){
             {/* Sidebar header */}
             <div style={{padding:'14px 16px',borderBottom:`1px solid ${C.border}`,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',gap:10}}>
               <div style={{minWidth:0}}>
-                <p style={{color:'#fff',fontWeight:800,fontSize:14,margin:'0 0 2px',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{t('vpp.course_content')}</p>
-                <p style={{color:C.muted,fontSize:11,margin:0}}>
+                <p style={{color:'#fff',fontWeight:500,fontSize:15,margin:'0 0 2px',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{t('vpp.course_content')}</p>
+                <p style={{color:C.muted,fontSize:12,margin:0}}>
                   {t('vpp.lessons_fraction',{done:progress.completed_ids.length,total:lessons.length})}
                 </p>
               </div>
@@ -418,7 +418,7 @@ export default function VideoPlayerPage(){
                     onMouseEnter={e=>{if(!act)e.currentTarget.style.background='var(--fm-border-soft)';}}
                     onMouseLeave={e=>{if(!act)e.currentTarget.style.background='transparent';}}>
 
-                    <div style={{marginTop:1,width:22,height:22,borderRadius:'50%',flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight:800,
+                    <div style={{marginTop:1,width:22,height:22,borderRadius:'50%',flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight: 500,
                       background:!watch?'var(--fm-border-soft)':done?'rgba(16,185,129,.18)':act?'rgba(124,108,246,.22)':'var(--fm-border-soft)',
                       border:`1px solid ${!watch?C.dim:done?C.emerald:act?C.accent:C.border}`,
                       color:!watch?C.dim:done?C.emerald:act?C.accent:C.muted}}>
@@ -430,14 +430,14 @@ export default function VideoPlayerPage(){
                     </div>
 
                     <div style={{flex:1,minWidth:0}}>
-                      <p style={{fontSize:12,fontWeight:600,lineHeight:1.4,margin:'0 0 3px',overflow:'hidden',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',
+                      <p style={{fontSize:12,fontWeight: 500,lineHeight:1.4,margin:'0 0 3px',overflow:'hidden',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',
                         color:!watch?C.dim:act?'#fff':done?C.muted:C.text}}>
                         {l.title}
                       </p>
                       <div style={{display:'flex',alignItems:'center',gap:6,flexWrap:'wrap'}}>
-                        {l.duration_min>0&&<span style={{color:C.dim,fontSize:10}}>{l.duration_min}m</span>}
-                        {!watch&&<span style={{color:C.dim,fontSize:9,fontWeight:700,textTransform:'uppercase',letterSpacing:.3,background:'var(--fm-surface-hover)',padding:'1px 6px',borderRadius:4}}>{t('cdp.paid')}</span>}
-                        {l.is_free_preview&&<span style={{color:C.emerald,fontSize:9,fontWeight:700,textTransform:'uppercase',letterSpacing:.3,background:'rgba(16,185,129,.1)',padding:'1px 6px',borderRadius:4}}>{t('cdp.free')}</span>}
+                        {l.duration_min>0&&<span style={{color:C.dim,fontSize:11}}>{l.duration_min}m</span>}
+                        {!watch&&<span style={{color:C.dim,fontSize:10,fontWeight:500,textTransform:'',letterSpacing:.3,background:'var(--fm-surface-hover)',padding:'1px 6px',borderRadius:4}}>{t('cdp.paid')}</span>}
+                        {l.is_free_preview&&<span style={{color:C.emerald,fontSize:10,fontWeight:500,textTransform:'',letterSpacing:.3,background:'rgba(16,185,129,.1)',padding:'1px 6px',borderRadius:4}}>{t('cdp.free')}</span>}
                       </div>
                     </div>
                   </button>

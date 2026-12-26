@@ -66,13 +66,13 @@ export default function HomeAddProject({ onLogin }) {
     }
   }
 
-  const fieldErr = name => errs[name] && <p id={id(`${name}-err`)} role="alert" className="m-0 mt-1.5 text-[12px] font-medium text-ds-bad">{errs[name]}</p>;
+  const fieldErr = name => errs[name] && <p id={id(`${name}-err`)} role="alert" className="m-0 mt-1.5 text-[14px] font-medium text-ds-bad">{errs[name]}</p>;
   const a11y = name => ({ 'aria-invalid': errs[name] ? 'true' : undefined, 'aria-describedby': errs[name] ? id(`${name}-err`) : undefined });
   const select = (name, label, options, kind) => (
     <div>
       <FieldLabel htmlFor={id(name)} required>{label}</FieldLabel>
       <div className="relative">
-        <select id={id(name)} name={name} className="ds-input pe-10 text-[14px]" value={form[name]} onChange={e => set({ [name]: e.target.value })} {...a11y(name)}>
+        <select id={id(name)} name={name} className="ds-input pe-10" value={form[name]} onChange={e => set({ [name]: e.target.value })} {...a11y(name)}>
           <option value="">{t('prp.select')}</option>
           {options.map(o => <option key={o} value={o}>{optionLabel(t, kind, o)}</option>)}
         </select>
@@ -83,46 +83,46 @@ export default function HomeAddProject({ onLogin }) {
   );
 
   return (
-    <section id="add-project" className="ds-wrap pt-12 md:pt-16 lg:pt-20" aria-labelledby={id('h')}>
+    <section id="add-project" className="ds-wrap scroll-mt-28 pt-6 md:pt-10" aria-labelledby={id('h')}>
       <Approach>
-        <div className="ds-card grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:p-10">
+        <div className="ds-card grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:p-14">
           {/* What it is */}
           <div className="min-w-0">
             {/* A solid coloured rectangle (the "clients" violet, as in the hero), text only: no icon, no full stop. */}
-            <span className="inline-block rounded-xl px-4 py-2 text-[13px] font-bold uppercase leading-none tracking-[0.1em] text-white" style={{ background: '#5B4FE9' }}>
+            <span className="inline-block rounded-md px-2.5 py-1.5 text-[17px] font-medium leading-none text-white" style={{ background: '#5B4FE9' }}>
               {t('home.add.eyebrow')}
             </span>
-            <h2 id={id('h')} className="mt-4 text-h-md-m text-ds-ink md:text-h-md">{t('home.add.title')}</h2>
+            <h2 id={id('h')} className="home-h2 mt-5 text-ds-ink">{t('home.add.title')}</h2>
           </div>
 
           {/* The form */}
-          <form onSubmit={submit} noValidate className="flex min-w-0 flex-col gap-4" aria-label={t('home.add.title')}>
+          <form onSubmit={submit} noValidate className="flex min-w-0 flex-col gap-6" aria-label={t('home.add.title')}>
             <div>
               <FieldLabel htmlFor={id('title')} required>{t('prp.project_title')}</FieldLabel>
-              <input id={id('title')} name="title" className="ds-input text-[14px]" value={form.title} maxLength={DRAFT_LIMITS.title}
+              <input id={id('title')} name="title" className="ds-input" value={form.title} maxLength={DRAFT_LIMITS.title}
                 onChange={e => set({ title: e.target.value })} placeholder={t('prp.project_title_placeholder')} autoComplete="off" {...a11y('title')} />
               {fieldErr('title')}
             </div>
 
             <div>
               <FieldLabel htmlFor={id('description')} required>{t('prp.description')}</FieldLabel>
-              <textarea id={id('description')} name="description" className="ds-input resize-none text-[14px] leading-relaxed" rows={4} value={form.description}
+              <textarea id={id('description')} name="description" className="ds-input resize-none leading-relaxed" rows={4} value={form.description}
                 maxLength={DRAFT_LIMITS.description} onChange={e => set({ description: e.target.value })} placeholder={t('prp.description_placeholder')} {...a11y('description')} />
               {fieldErr('description')}
             </div>
 
             <div>
               <FieldLabel htmlFor={id('budget')} required>{t('prp.budget_tnd')}</FieldLabel>
-              <div className="flex items-stretch overflow-hidden rounded-xl border border-ds-line bg-ds-input focus-within:border-ds-accent">
+              <div className="flex items-stretch overflow-hidden rounded-lg border border-ds-line bg-ds-input focus-within:border-ds-accent">
                 <input id={id('budget')} name="budget" type="number" min="1" step="1" inputMode="numeric" value={form.budget} placeholder="500"
                   onChange={e => set({ budget: e.target.value })} {...a11y('budget')}
-                  className="min-h-12 min-w-0 flex-1 border-0 bg-transparent px-4 text-[15px] font-bold tabular-nums text-ds-ink outline-none placeholder:font-medium placeholder:text-ds-faint" />
-                <span className="flex items-center border-s border-ds-line px-4 text-[13px] font-bold text-ds-mute">TND</span>
+                  className="min-h-12 min-w-0 flex-1 border-0 bg-transparent px-4 text-[17px] font-medium tabular-nums text-ds-ink outline-none placeholder:font-medium placeholder:text-ds-faint" />
+                <span className="flex items-center border-s border-ds-line px-4 text-[15px] font-medium text-ds-mute">TND</span>
               </div>
               <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('prp.budget_tnd')}>
                 {QUICK_BUDGETS.map(v => (
                   <button key={v} type="button" onClick={() => set({ budget: String(v) })} aria-pressed={String(form.budget) === String(v)}
-                    className={`ds-chip min-h-9 cursor-pointer px-3 text-[13px] font-semibold tabular-nums ${String(form.budget) === String(v) ? 'border-ds-accent-line bg-ds-accent-soft text-ds-accent' : ''}`}>
+                    className={`ds-chip min-h-9 cursor-pointer px-3 text-[15px] font-medium tabular-nums ${String(form.budget) === String(v) ? 'border-ds-accent-line bg-ds-accent-soft text-ds-accent' : ''}`}>
                     {v} TND
                   </button>
                 ))}
@@ -136,7 +136,7 @@ export default function HomeAddProject({ onLogin }) {
             </div>
 
             {err && (
-              <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-ds-bad/30 bg-ds-bad/10 px-3.5 py-2.5 text-[13px] font-medium text-ds-bad">
+              <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-ds-bad/30 bg-ds-bad/10 px-3.5 py-2.5 text-[15px] font-medium text-ds-bad">
                 <Icon name="error" size={18} className="mt-px flex-none" /><span>{err}</span>
               </div>
             )}
@@ -145,7 +145,7 @@ export default function HomeAddProject({ onLogin }) {
               {busy ? t('home.add.cta_busy') : signedIn ? t('home.add.cta_client') : t('home.add.cta_visitor')}
               {!busy && <Icon name="arrow_forward" size={18} flip />}
             </button>
-            {!signedIn && <p className="m-0 text-center text-[12.5px] leading-relaxed text-ds-faint">{t('home.add.note_visitor')}</p>}
+            {!signedIn && <p className="m-0 text-center text-[15px] leading-relaxed text-ds-faint">{t('home.add.note_visitor')}</p>}
           </form>
         </div>
       </Approach>

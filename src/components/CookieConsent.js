@@ -50,7 +50,7 @@ export default function CookieConsent() {
           </div>
           <p className="text-sm leading-relaxed" style={{ color: 'var(--fm-text-4)' }}>
             {t('cookie.message')}{' '}
-            <Link to="/privacy" className="font-semibold underline underline-offset-2" style={{ color: 'var(--fm-text-2)' }}>
+            <Link to="/privacy" className="font-medium underline underline-offset-2" style={{ color: 'var(--fm-text-2)' }}>
               {t('Privacy Policy')}
             </Link>
           </p>
@@ -58,14 +58,14 @@ export default function CookieConsent() {
         <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
           <button
             onClick={() => choose('declined')}
-            className="px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors"
+            className="px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors"
             style={{ borderColor: 'var(--fm-border-strong)', color: 'var(--fm-text-3)', background: 'transparent' }}
           >
             {t('cookie.decline')}
           </button>
           <button
             onClick={() => choose('accepted')}
-            className="px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition-transform active:scale-[0.97]"
+            className="px-4 py-2.5 rounded-xl text-sm font-medium text-white transition-transform active:scale-[0.97]"
             style={{ background: 'var(--fm-primary)' }}
           >
             {t('cookie.accept')}

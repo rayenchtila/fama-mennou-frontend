@@ -79,7 +79,7 @@ function Hero() {
         <div className="max-w-7xl mx-auto flex flex-col items-center text-center gap-6">
 
           <div>
-            <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl md:text-5xl font-normal text-slate-900 dark:text-white">
               {t('Find Freelancers')}
             </h1>
           </div>
@@ -91,7 +91,7 @@ function Hero() {
           </div>
 
           <div className="w-full max-w-md flex justify-center">
-            <button className="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold">
+            <button className="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 text-white font-medium">
               {t('Log in')}
             </button>
           </div>
@@ -120,7 +120,7 @@ function Hero() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-base font-extrabold text-slate-900 dark:text-white">{t("Freelancer")}</h3>
+                    <h3 className="text-base font-medium text-slate-900 dark:text-white">{t("Freelancer")}</h3>
                     <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium">{t("hero.fl.subtitle")}</p>
                   </div>
                 </div>
@@ -131,7 +131,7 @@ function Hero() {
                 {FREELANCER_STEPS.map((step, i) => (
                   <div key={i} className="flex gap-4">
                     <div className="shrink-0 flex flex-col items-center gap-1">
-                      <div className="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center shadow-sm">
+                      <div className="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-medium flex items-center justify-center shadow-sm">
                         {i + 1}
                       </div>
                       {i < FREELANCER_STEPS.length - 1 && (
@@ -141,7 +141,7 @@ function Hero() {
                     <div className="pb-1">
                       <div className="flex items-center gap-2 mb-0.5">
                         <span className="text-indigo-500 dark:text-indigo-400">{step.icon}</span>
-                        <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{t(step.title)}</p>
+                        <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{t(step.title)}</p>
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{t(step.desc)}</p>
                     </div>
@@ -176,7 +176,7 @@ function Hero() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-base font-extrabold text-slate-900 dark:text-white">{t("Client")}</h3>
+                    <h3 className="text-base font-medium text-slate-900 dark:text-white">{t("Client")}</h3>
                     <p className="text-xs text-sky-600 dark:text-sky-400 font-medium">{t("hero.cl.subtitle")}</p>
                   </div>
                 </div>
@@ -187,7 +187,7 @@ function Hero() {
                 {CLIENT_STEPS.map((step, i) => (
                   <div key={i} className="flex gap-4">
                     <div className="shrink-0 flex flex-col items-center gap-1">
-                      <div className="w-7 h-7 rounded-full bg-sky-500 text-white text-xs font-extrabold flex items-center justify-center shadow-sm">
+                      <div className="w-7 h-7 rounded-full bg-sky-500 text-white text-xs font-medium flex items-center justify-center shadow-sm">
                         {i + 1}
                       </div>
                       {i < CLIENT_STEPS.length - 1 && (
@@ -197,7 +197,7 @@ function Hero() {
                     <div className="pb-1">
                       <div className="flex items-center gap-2 mb-0.5">
                         <span className="text-sky-500 dark:text-sky-400">{step.icon}</span>
-                        <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{t(step.title)}</p>
+                        <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{t(step.title)}</p>
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{t(step.desc)}</p>
                     </div>
@@ -219,7 +219,7 @@ function Hero() {
 
               {/* Social login icons */}
               <div className="px-6 pb-6">
-                <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-3 text-center">{t("hero.signup_via")}</p>
+                <p className="text-[12px] font-medium text-slate-400 dark:text-slate-500 mb-3 text-center">{t("hero.signup_via")}</p>
                 <div className="flex items-center justify-center gap-3">
                   <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-medium text-slate-600 dark:text-slate-300">
                     <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">

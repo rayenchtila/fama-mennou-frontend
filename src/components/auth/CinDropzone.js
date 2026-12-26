@@ -33,9 +33,9 @@ export default function CinDropzone({ label, hint, preview, onFile, required = t
 
   return (
     <div ref={wrapRef} className="relative min-w-0 flex-1">
-      <p className="mb-1.5 flex items-center justify-between gap-2 text-[13px] font-semibold text-ds-ink-2">
+      <p className="mb-1.5 flex items-center justify-between gap-2 text-[15px] font-medium text-ds-ink-2">
         <span>{label}{required && <span aria-hidden="true" className="ms-0.5 text-ds-bad">*</span>}</span>
-        {preview && <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ds-ok"><Icon name="check_circle" size={14} fill />{t('auth.cin_added')}</span>}
+        {preview && <span className="inline-flex items-center gap-1 text-[13px] font-medium text-ds-ok"><Icon name="check_circle" size={14} fill />{t('auth.cin_added')}</span>}
       </p>
 
       {/* data-clarity-mask: an identity document photo must never reach a
@@ -49,7 +49,7 @@ export default function CinDropzone({ label, hint, preview, onFile, required = t
           <>
             <img src={preview} alt="" className="absolute inset-0 h-full w-full object-cover" />
             <span className="absolute inset-0 bg-black/20" aria-hidden="true" />
-            <span className="absolute bottom-2 end-2 inline-flex items-center gap-1 rounded-lg bg-black/60 px-2.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur">
+            <span className="absolute bottom-2 end-2 inline-flex items-center gap-1 rounded-lg bg-black/60 px-2.5 py-1.5 text-[13px] font-medium text-white backdrop-blur">
               <Icon name="edit" size={14} />{t('Change')}
             </span>
           </>
@@ -58,18 +58,18 @@ export default function CinDropzone({ label, hint, preview, onFile, required = t
             <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-ds-line bg-ds-high text-ds-faint transition-colors group-hover:border-ds-accent-line group-hover:bg-ds-accent-soft group-hover:text-ds-accent">
               {busy ? <Spinner className="h-5 w-5" /> : <Icon name="photo_camera" size={20} />}
             </span>
-            <span className="px-3 text-[12px] font-medium leading-snug text-ds-mute">{hint}</span>
+            <span className="px-3 text-[14px] font-medium leading-snug text-ds-mute">{hint}</span>
           </>
         )}
       </button>
 
       {open && (
         <div role="menu" className="ds-pop absolute inset-x-0 top-full z-40 mt-1.5 overflow-hidden">
-          <button type="button" role="menuitem" onClick={() => pick(cameraRef)} className="ds-menuitem !gap-3 !px-4 !py-3 text-[13px] font-semibold">
+          <button type="button" role="menuitem" onClick={() => pick(cameraRef)} className="ds-menuitem !gap-3 !px-4 !py-3 text-[15px] font-medium">
             <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-ds-accent-soft text-ds-accent"><Icon name="photo_camera" size={17} /></span>
             {t('Take a photo')}
           </button>
-          <button type="button" role="menuitem" onClick={() => pick(galleryRef)} className="ds-menuitem !gap-3 !px-4 !py-3 text-[13px] font-semibold">
+          <button type="button" role="menuitem" onClick={() => pick(galleryRef)} className="ds-menuitem !gap-3 !px-4 !py-3 text-[15px] font-medium">
             <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-ds-info/15 text-ds-info"><Icon name="image" size={17} /></span>
             {t('Choose from Gallery')}
           </button>

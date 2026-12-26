@@ -39,13 +39,13 @@ function formatTime(ts) {
 // ── Sub-components ─────────────────────────────────────────────────────────────
 
 function Avi({ user, size = 'md', online }) {
-  const sz  = size === 'lg' ? 'w-11 h-11 text-sm' : size === 'sm' ? 'w-8 h-8 text-[10px]' : 'w-9 h-9 text-xs';
+  const sz  = size === 'lg' ? 'w-11 h-11 text-sm' : size === 'sm' ? 'w-8 h-8 text-[11px]' : 'w-9 h-9 text-xs';
   const col = avatarColor(user?.email || '');
   return (
     <div className="relative shrink-0">
       {user?.photo
         ? <img src={cldImg(user.photo)} alt={user?.name} className={`${sz} rounded-xl object-cover`} />
-        : <div className={`${sz} ${col} rounded-xl flex items-center justify-center text-white font-bold`}>
+        : <div className={`${sz} ${col} rounded-xl flex items-center justify-center text-white font-medium`}>
             {(user?.name || user?.email || '?').slice(0, 2).toUpperCase()}
           </div>
       }
@@ -352,11 +352,11 @@ export default function ChatDrawer({ user, initialEmail, onClose }) {
               </button>
               <div className="flex-1 min-w-0">
                 <button onClick={() => goToProfile(selectedChat)} className="block text-left hover:underline">
-                  <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                  <p className="text-sm font-medium text-slate-900 dark:text-white truncate">
                     {shownName(otherUser?.name, selectedChat)}
                   </p>
                 </button>
-                <p className={`text-[11px] font-semibold ${otherTyping ? 'text-indigo-500' : otherStat.online ? 'text-emerald-500' : 'text-slate-400'}`}>
+                <p className={`text-[12px] font-medium ${otherTyping ? 'text-indigo-500' : otherStat.online ? 'text-emerald-500' : 'text-slate-400'}`}>
                   {otherTyping ? (
                     <span className="flex items-center gap-1">
                       {t('chd.typing')}
@@ -377,10 +377,10 @@ export default function ChatDrawer({ user, initialEmail, onClose }) {
                 <svg className="w-4 h-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
                 </svg>
-                <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h2 className="text-sm font-medium text-slate-900 dark:text-white">
                   {t('msg.page_title')}
                   {unread > 0 && (
-                    <span className="ml-1.5 px-1.5 py-0.5 bg-indigo-600 text-white text-[10px] font-extrabold rounded-full">{unread}</span>
+                    <span className="ml-1.5 px-1.5 py-0.5 bg-indigo-600 text-white text-[11px] font-medium rounded-full">{unread}</span>
                   )}
                 </h2>
               </div>
@@ -404,10 +404,10 @@ export default function ChatDrawer({ user, initialEmail, onClose }) {
             {!hasConvWith && messages.length === 0 && (
               <div className="px-4 pt-4 pb-2 shrink-0">
                 <div className="bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/40 rounded-2xl px-4 py-3 text-center">
-                  <p className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold">
-                    {t('chd.conv_start_with')} <span className="font-bold">{shownName(otherUser?.name, selectedChat)}</span>
+                  <p className="text-[12px] text-indigo-600 dark:text-indigo-400 font-medium">
+                    {t('chd.conv_start_with')} <span className="font-medium">{shownName(otherUser?.name, selectedChat)}</span>
                   </p>
-                  <p className="text-[10px] text-indigo-400 mt-0.5">{t('chd.private_secure')}</p>
+                  <p className="text-[11px] text-indigo-400 mt-0.5">{t('chd.private_secure')}</p>
                 </div>
               </div>
             )}
@@ -421,7 +421,7 @@ export default function ChatDrawer({ user, initialEmail, onClose }) {
                   <div className="flex justify-center mb-2">
                     <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="text-slate-400"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                   </div>
-                  <p className="text-xs font-semibold">{t('msg.start_chat')}</p>
+                  <p className="text-xs font-medium">{t('msg.start_chat')}</p>
                 </div>
               )}
 
@@ -453,7 +453,7 @@ export default function ChatDrawer({ user, initialEmail, onClose }) {
                     <div className={`flex flex-col ${isMine ? 'items-end' : 'items-start'} max-w-[78%]`}>
 
                       {!isMine && isFirst && (
-                        <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 mb-0.5 ml-1">
+                        <p className="text-[11px] font-medium text-slate-400 dark:text-slate-500 mb-0.5 ml-1">
                           {shownName(otherUser?.name, selectedChat)}
                         </p>
                       )}
@@ -495,8 +495,8 @@ export default function ChatDrawer({ user, initialEmail, onClose }) {
 
                       {!isEditing && (
                         <div className={`flex items-center gap-1 mt-0.5 px-1 ${isMine ? 'flex-row-reverse' : ''}`}>
-                          {m.edited_at && <span className="text-[9px] text-slate-400 italic">{t('adm.edited')}</span>}
-                          <span className="text-[9px] text-slate-400 tabular-nums">
+                          {m.edited_at && <span className="text-[10px] text-slate-400 italic">{t('adm.edited')}</span>}
+                          <span className="text-[10px] text-slate-400 tabular-nums">
                             {formatTime(m.edited_at || m.created_at)}
                           </span>
                           {isMine && isLast && <ReadTick read={m.is_read} online={otherStat.online} />}
@@ -518,13 +518,13 @@ export default function ChatDrawer({ user, initialEmail, onClose }) {
                   style={{ top: menuPos.top, right: menuPos.right }}
                   onClick={e => e.stopPropagation()}>
                   <button onClick={() => { setEditingId(openMenuId); setEditText(msg.content); setOpenMenuId(null); }}
-                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 transition-colors text-left">
+                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 transition-colors text-left">
                     <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                     {t('chd.edit')}
                   </button>
                   {canDelete && (
                     <button onClick={() => deleteMsg(openMenuId)}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-colors text-left">
+                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-colors text-left">
                       <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
                       {t('chd.delete')}
                     </button>
@@ -548,7 +548,7 @@ export default function ChatDrawer({ user, initialEmail, onClose }) {
 
             {/* Input */}
             {readOnly && (
-              <div className="px-4 py-2 text-xs font-semibold text-center shrink-0" style={{ background: 'var(--fm-warning-bg)', color: 'var(--fm-warning)' }}>
+              <div className="px-4 py-2 text-xs font-medium text-center shrink-0" style={{ background: 'var(--fm-warning-bg)', color: 'var(--fm-warning)' }}>
                 {t("Your account is pending approval — you can browse, but this action isn't available yet.")}
               </div>
             )}
@@ -585,10 +585,10 @@ export default function ChatDrawer({ user, initialEmail, onClose }) {
                   className="mx-4 mt-4 flex items-center gap-3 p-3 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 transition-colors text-left">
                   <Avi user={freelancer || { email: initialEmail }} size="md" online={st?.online} />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-indigo-700 dark:text-indigo-300 truncate">
+                    <p className="text-sm font-medium text-indigo-700 dark:text-indigo-300 truncate">
                       {shownName(freelancer?.name, initialEmail)}
                     </p>
-                    <p className="text-[11px] text-indigo-500 dark:text-indigo-400">{t('chd.start_conversation')}</p>
+                    <p className="text-[12px] text-indigo-500 dark:text-indigo-400">{t('chd.start_conversation')}</p>
                   </div>
                 </button>
               );
@@ -601,7 +601,7 @@ export default function ChatDrawer({ user, initialEmail, onClose }) {
                   <div className="flex justify-center mb-3">
                     <svg width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" className="text-slate-400"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                   </div>
-                  <p className="text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">{t('msg.no_convs')}</p>
+                  <p className="text-sm font-medium text-slate-600 dark:text-slate-300 mb-1">{t('msg.no_convs')}</p>
                   <p className="text-xs text-slate-400 dark:text-slate-500">{t('chd.click_above')}</p>
                 </div>
               )}
@@ -621,16 +621,16 @@ export default function ChatDrawer({ user, initialEmail, onClose }) {
                     <Avi user={other || { email: conv.other_email }} size="md" online={st.online} />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1 mb-0.5">
-                        <p className={`text-xs truncate ${isUnread ? 'font-bold text-slate-900 dark:text-white' : 'font-semibold text-slate-600 dark:text-slate-300'}`}>
+                        <p className={`text-xs truncate ${isUnread ? 'font-medium text-slate-900 dark:text-white' : 'font-medium text-slate-600 dark:text-slate-300'}`}>
                           {shownName(other?.name, conv.other_email)}
                         </p>
-                        <span className={`text-[9px] shrink-0 ${st.online ? 'text-emerald-500 font-bold' : 'text-slate-400'}`}>
+                        <span className={`text-[10px] shrink-0 ${st.online ? 'text-emerald-500 font-medium' : 'text-slate-400'}`}>
                           {st.online ? t('msg.online') : st.text}
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         {isUnread && <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full shrink-0" />}
-                        <p className={`text-[10px] truncate ${isUnread ? 'text-slate-700 dark:text-slate-200 font-medium' : 'text-slate-400'}`}>
+                        <p className={`text-[11px] truncate ${isUnread ? 'text-slate-700 dark:text-slate-200 font-medium' : 'text-slate-400'}`}>
                           {conv.last_message}
                         </p>
                       </div>

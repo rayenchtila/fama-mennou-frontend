@@ -83,7 +83,7 @@ const IcStar      = ({s=12,filled=false}) => filled
   : <svg width={s} height={s} fill="none" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.5"><path strokeLinecap="round" strokeLinejoin="round" d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>;
 
 /* ── Shared input styles ── */
-const MI = { background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:12, color:'var(--fm-text-2)', padding:'10px 12px', fontSize:13, outline:'none', fontFamily:'inherit', width:'100%', boxSizing:'border-box' };
+const MI = { background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:12, color:'var(--fm-text-2)', padding:'10px 12px', fontSize:15, outline:'none', fontFamily:'inherit', width:'100%', boxSizing:'border-box' };
 const onFoc = e => { e.target.style.borderColor='rgba(124,108,246,0.5)'; };
 const onBlr = e => { e.target.style.borderColor='var(--fm-border)'; };
 
@@ -109,12 +109,12 @@ function PeriodSelect({ value, onChange, maxDays }) {
                   background: value===o ? 'rgba(124,108,246,0.12)' : 'transparent',
                   color: tooLong ? 'var(--fm-text-7)' : value===o ? 'var(--fm-primary-light)' : 'var(--fm-text-4)',
                   border:'none', cursor: tooLong ? 'not-allowed' : 'pointer', fontSize:13,
-                  fontFamily:'inherit', fontWeight: value===o ? 700 : 400,
+                  fontFamily:'inherit', fontWeight: value===o ? 500 : 400,
                   opacity: tooLong ? 0.55 : 1, transition:'background .12s' }}
                 onMouseEnter={e=>{if(!tooLong && value!==o) e.currentTarget.style.background='var(--fm-border-soft)';}}
                 onMouseLeave={e=>{if(!tooLong && value!==o) e.currentTarget.style.background='transparent';}}>
                 <span>{o}</span>
-                {tooLong && <span style={{ fontSize:10, fontWeight:700, color:'var(--fm-danger)', background:'rgba(248,113,113,0.1)', border:'1px solid rgba(248,113,113,0.2)', borderRadius:6, padding:'1px 7px', flexShrink:0, marginLeft:8 }}>{t('prp.too_long')}</span>}
+                {tooLong && <span style={{ fontSize:12, fontWeight:500, color:'var(--fm-danger)', background:'rgba(248,113,113,0.1)', border:'1px solid rgba(248,113,113,0.2)', borderRadius:6, padding:'1px 7px', flexShrink:0, marginLeft:8 }}>{t('prp.too_long')}</span>}
               </button>
             );
           })}
@@ -166,17 +166,17 @@ function ApplyModal({ project, user, onClose, onDone }) {
       <div style={{ width:'100%', maxWidth:480, background:'var(--fm-surface)', border:'1px solid rgba(124,108,246,0.3)', borderRadius:22, padding:'28px 28px 24px', boxShadow:'0 24px 80px -12px var(--fm-overlay)' }}>
         <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', marginBottom:20 }}>
           <div>
-            <p style={{ fontSize:11, fontWeight:700, color:'var(--fm-primary)', textTransform:'uppercase', letterSpacing:'0.08em', margin:'0 0 4px' }}>{t('prp.apply')}</p>
-            <h3 style={{ fontSize:17, fontWeight:900, color:'var(--fm-text-1)', margin:0, lineHeight:1.3 }}>{project.title}</h3>
+            <p style={{ fontSize:13, fontWeight:500, color:'var(--fm-primary)', textTransform:'', letterSpacing:'0.08em', margin:'0 0 4px' }}>{t('prp.apply')}</p>
+            <h3 style={{ fontSize:18, fontWeight:500, color:'var(--fm-text-1)', margin:0, lineHeight:1.3 }}>{project.title}</h3>
           </div>
           <button onClick={onClose} style={{ background:'var(--fm-surface-hover)', border:'1px solid var(--fm-border)', borderRadius:10, padding:6, cursor:'pointer', color:'var(--fm-text-6)', display:'flex', alignItems:'center', justifyContent:'center' }}><IcX s={14}/></button>
         </div>
         <form onSubmit={submit} style={{ display:'flex', flexDirection:'column', gap:14 }}>
           <div>
             <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:6 }}>
-              <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:0 }}>{t('prp.delivery_period')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
+              <p style={{ fontSize:12, fontWeight:500, color:'var(--fm-text-7)', textTransform:'', letterSpacing:'0.06em', margin:0 }}>{t('prp.delivery_period')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
               {clientMaxDays !== undefined && (
-                <span style={{ fontSize:10, fontWeight:700, color:'var(--fm-warning)', background:'rgba(245,158,11,0.08)', border:'1px solid rgba(245,158,11,0.22)', borderRadius:6, padding:'2px 8px' }}>
+                <span style={{ fontSize:12, fontWeight:500, color:'var(--fm-warning)', background:'rgba(245,158,11,0.08)', border:'1px solid rgba(245,158,11,0.22)', borderRadius:6, padding:'2px 8px' }}>
                   {t('prp.max', { period: project.period })}
                 </span>
               )}
@@ -184,16 +184,16 @@ function ApplyModal({ project, user, onClose, onDone }) {
             <PeriodSelect value={period} onChange={setPeriod} maxDays={clientMaxDays}/>
           </div>
           <div>
-            <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.portfolio_link')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
+            <p style={{ fontSize:12, fontWeight:500, color:'var(--fm-text-7)', textTransform:'', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.portfolio_link')} <span style={{color:'var(--fm-danger)'}}>*</span></p>
             <input type="url" value={portfolio} onChange={e=>setPortfolio(e.target.value)} placeholder="https://monportfolio.com" style={MI} onFocus={onFoc} onBlur={onBlr}/>
           </div>
           <div>
-            <p style={{ fontSize:10, fontWeight:700, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.cover_letter')}</p>
+            <p style={{ fontSize:12, fontWeight:500, color:'var(--fm-text-7)', textTransform:'', letterSpacing:'0.06em', margin:'0 0 6px' }}>{t('prp.cover_letter')}</p>
             <textarea value={letter} onChange={e=>setLetter(e.target.value)} rows={4} placeholder={t('prp.cover_letter_placeholder')} style={{...MI,resize:'none',lineHeight:1.6}} onFocus={onFoc} onBlur={onBlr}/>
           </div>
-          {err && <p style={{ fontSize:12, color:'var(--fm-danger)', margin:0 }}>{err}</p>}
+          {err && <p style={{ fontSize:14, color:'var(--fm-danger)', margin:0 }}>{err}</p>}
           <button type="submit" disabled={sending}
-            style={{ padding:'12px', borderRadius:13, background:'#7c6cf6', border:'none', color:'#fff', fontSize:14, fontWeight:700, cursor:sending?'not-allowed':'pointer', opacity:sending?0.7:1, boxShadow:'0 6px 20px -4px rgba(124,108,246,0.5)', transition:'opacity .15s' }}>
+            style={{ padding:'12px', borderRadius:13, background:'#7c6cf6', border:'none', color:'#fff', fontSize:16, fontWeight:500, cursor:sending?'not-allowed':'pointer', opacity:sending?0.7:1, boxShadow:'0 6px 20px -4px rgba(124,108,246,0.5)', transition:'opacity .15s' }}>
             {sending ? t('prp.sending') : t('prp.send_application')}
           </button>
         </form>
@@ -255,18 +255,18 @@ function ProposalCard({ proposal, onAccept, accepting, onReject, rejecting, user
             <span aria-hidden="true" className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl ${isAccept ? 'bg-ds-accent-soft text-ds-accent' : 'bg-ds-bad/10 text-ds-bad'}`}>
               <Icon name={isAccept ? 'check' : 'close'} size={28} />
             </span>
-            <h3 id={`confirm-title-${proposal.id}`} className="m-0 mb-3 text-[20px] font-extrabold text-ds-ink">
+            <h3 id={`confirm-title-${proposal.id}`} className="m-0 mb-3 text-[20px] font-medium text-ds-ink">
               {isAccept ? t('prp.accept_application') : t('prp.reject_application')}
             </h3>
             <span className="mb-4 inline-flex items-center gap-2.5 rounded-full bg-ds-high py-1.5 ps-1.5 pe-3.5">
-              <span className="flex h-7 w-7 flex-none items-center justify-center overflow-hidden rounded-lg text-[11px] font-extrabold" style={{ background:tintBg, color:tintFg }}>
+              <span className="flex h-7 w-7 flex-none items-center justify-center overflow-hidden rounded-lg text-[13px] font-medium" style={{ background:tintBg, color:tintFg }}>
                 {photo
                   ? <img src={photo.startsWith('data:')?photo:cldImg(photo)} alt="" className="h-full w-full object-cover" onError={e=>{e.target.style.display='none';}}/>
                   : initials||'?'}
               </span>
-              <span className="text-[13px] font-bold text-ds-ink-2">{name}</span>
+              <span className="text-[15px] font-medium text-ds-ink-2">{name}</span>
             </span>
-            <p className="m-0 mb-6 text-[13.5px] leading-relaxed text-ds-mute">
+            <p className="m-0 mb-6 text-[15px] leading-relaxed text-ds-mute">
               {isAccept ? t('prp.accept_desc') : t('prp.reject_desc')}
             </p>
             <div className="flex gap-2.5">
@@ -289,7 +289,7 @@ function ProposalCard({ proposal, onAccept, accepting, onReject, rejecting, user
           to={profileTo}
           title={t('prp.view_profile')}
           aria-label={`${t('prp.view_profile')} — ${name}`}
-          style={{ width:40, height:40, borderRadius:12, background:tintBg, color:tintFg, display:'flex', alignItems:'center', justifyContent:'center', fontWeight:800, fontSize:13, flexShrink:0, border:`1.5px solid ${tintFg}35`, overflow:'hidden', cursor:'pointer', textDecoration:'none', transition:'transform .15s, box-shadow .15s' }}
+          style={{ width:40, height:40, borderRadius:12, background:tintBg, color:tintFg, display:'flex', alignItems:'center', justifyContent:'center', fontWeight: 500, fontSize: 15, flexShrink:0, border:`1.5px solid ${tintFg}35`, overflow:'hidden', cursor:'pointer', textDecoration:'none', transition:'transform .15s, box-shadow .15s' }}
           onMouseEnter={e => { e.currentTarget.style.transform='scale(1.1)'; e.currentTarget.style.boxShadow=`0 0 0 3px ${tintFg}35`; }}
           onMouseLeave={e => { e.currentTarget.style.transform='scale(1)'; e.currentTarget.style.boxShadow='none'; }}>
           {photo
@@ -301,18 +301,18 @@ function ProposalCard({ proposal, onAccept, accepting, onReject, rejecting, user
           {/* Name + actions row */}
           <div className="prp-proposal-row" style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:12, marginBottom:8 }}>
             <Link to={profileTo} style={{ cursor:'pointer', textDecoration:'none' }}>
-              <p style={{ fontSize:14, fontWeight:800, color:'var(--fm-text-2)', margin:'0 0 2px', transition:'color .15s' }}
+              <p style={{ fontSize:16, fontWeight:500, color:'var(--fm-text-2)', margin:'0 0 2px', transition:'color .15s' }}
                 onMouseEnter={e => e.currentTarget.style.color='#c4baff'}
                 onMouseLeave={e => e.currentTarget.style.color='var(--fm-text-2)'}>{name}</p>
             </Link>
             <div className="prp-proposal-actions" style={{ display:'flex', alignItems:'center', gap:7, flexShrink:0 }}>
               {isAccepted && (
-                <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:11, fontWeight:800, color:'var(--fm-success)', background:'rgba(16,185,129,0.1)', border:'1px solid rgba(16,185,129,0.28)', padding:'4px 12px', borderRadius:20 }}>
+                <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:13, fontWeight:500, color:'var(--fm-success)', background:'rgba(16,185,129,0.1)', border:'1px solid rgba(16,185,129,0.28)', padding:'4px 12px', borderRadius:20 }}>
                   <IcCheck s={11}/> {t('prp.accepted')}
                 </span>
               )}
               {isRejected && (
-                <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:11, fontWeight:800, color:'var(--fm-danger)', background:'rgba(248,113,113,0.1)', border:'1px solid rgba(248,113,113,0.25)', padding:'4px 12px', borderRadius:20 }}>
+                <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:13, fontWeight:500, color:'var(--fm-danger)', background:'rgba(248,113,113,0.1)', border:'1px solid rgba(248,113,113,0.25)', padding:'4px 12px', borderRadius:20 }}>
                   <IcX s={11}/> {t('prp.rejected')}
                 </span>
               )}
@@ -320,14 +320,14 @@ function ProposalCard({ proposal, onAccept, accepting, onReject, rejecting, user
                 <>
                   <button onClick={()=>setConfirm('reject')} disabled={rejecting || readOnly}
                     title={readOnly ? t("Your account is pending approval — you can browse, but this action isn't available yet.") : undefined}
-                    style={{ display:'inline-flex', alignItems:'center', gap:5, padding:'8px 14px', borderRadius:12, background:'rgba(248,113,113,0.08)', border:'1px solid rgba(248,113,113,0.22)', color:'var(--fm-danger)', fontSize:12.5, fontWeight:700, cursor:readOnly?'not-allowed':'pointer', opacity:readOnly?0.5:1, transition:'all .15s' }}
+                    style={{ display:'inline-flex', alignItems:'center', gap:5, padding:'8px 14px', borderRadius:12, background:'rgba(248,113,113,0.08)', border:'1px solid rgba(248,113,113,0.22)', color:'var(--fm-danger)', fontSize:14, fontWeight:500, cursor:readOnly?'not-allowed':'pointer', opacity:readOnly?0.5:1, transition:'all .15s' }}
                     onMouseEnter={e=>{if(!readOnly){e.currentTarget.style.background='rgba(248,113,113,0.15)';e.currentTarget.style.transform='translateY(-1px)';}}}
                     onMouseLeave={e=>{if(!readOnly){e.currentTarget.style.background='rgba(248,113,113,0.08)';e.currentTarget.style.transform='translateY(0)';}}}>
                     <IcX s={12}/>{rejecting?'…':t('prp.cancel_short')}
                   </button>
                   <button onClick={()=>setConfirm('accept')} disabled={accepting || readOnly}
                     title={readOnly ? t("Your account is pending approval — you can browse, but this action isn't available yet.") : undefined}
-                    style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'8px 16px', borderRadius:12, background:'#7c6cf6', border:'none', color:'#fff', fontSize:12.5, fontWeight:800, cursor:readOnly?'not-allowed':'pointer', opacity:(accepting||readOnly)?0.5:1, boxShadow:'0 4px 14px -4px rgba(124,108,246,0.5)', transition:'all .15s' }}
+                    style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'8px 16px', borderRadius:12, background:'#7c6cf6', border:'none', color:'#fff', fontSize:14, fontWeight:500, cursor:readOnly?'not-allowed':'pointer', opacity:(accepting||readOnly)?0.5:1, boxShadow:'0 4px 14px -4px rgba(124,108,246,0.5)', transition:'all .15s' }}
                     onMouseEnter={e=>{if(!readOnly){e.currentTarget.style.transform='translateY(-1px)';e.currentTarget.style.opacity='0.9';}}}
                     onMouseLeave={e=>{if(!readOnly){e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.opacity='1';}}}>
                     <IcCheck s={12}/>{accepting?'…':t('prp.accept')}
@@ -339,14 +339,14 @@ function ProposalCard({ proposal, onAccept, accepting, onReject, rejecting, user
           {/* Chips: period + portfolio */}
           <div style={{ display:'flex', flexWrap:'wrap', gap:8, marginBottom:10 }}>
             {period && (
-              <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:600, color:'var(--fm-primary-light)', background:'rgba(124,108,246,0.09)', border:'1px solid rgba(124,108,246,0.18)', borderRadius:8, padding:'4px 10px' }}>
-                <span style={{fontSize:10,fontWeight:700,opacity:0.8,letterSpacing:'0.03em'}}>{t('prp.duration')}</span>{optionLabel(t, 'period', period)}
+              <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:14, fontWeight:500, color:'var(--fm-primary-light)', background:'rgba(124,108,246,0.09)', border:'1px solid rgba(124,108,246,0.18)', borderRadius:8, padding:'4px 10px' }}>
+                <span style={{fontSize:12,fontWeight:500,opacity:0.8,letterSpacing:'0.03em'}}>{t('prp.duration')}</span>{optionLabel(t, 'period', period)}
               </span>
             )}
             {portfolio && (
               <a href={portfolio} target="_blank" rel="noopener noreferrer"
                 onClick={e => e.stopPropagation()}
-                style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:700, color:'var(--fm-cyan)', background:'rgba(62,194,232,0.08)', border:'1px solid rgba(62,194,232,0.22)', borderRadius:8, padding:'5px 11px', textDecoration:'none', transition:'all .15s' }}
+                style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:14, fontWeight:500, color:'var(--fm-cyan)', background:'rgba(62,194,232,0.08)', border:'1px solid rgba(62,194,232,0.22)', borderRadius:8, padding:'5px 11px', textDecoration:'none', transition:'all .15s' }}
                 onMouseEnter={e=>{ e.currentTarget.style.background='rgba(62,194,232,0.18)'; e.currentTarget.style.borderColor='rgba(62,194,232,0.4)'; e.currentTarget.style.transform='translateY(-1px)'; }}
                 onMouseLeave={e=>{ e.currentTarget.style.background='rgba(62,194,232,0.08)'; e.currentTarget.style.borderColor='rgba(62,194,232,0.22)'; e.currentTarget.style.transform='translateY(0)'; }}>
                 <IcLink s={11}/>
@@ -358,11 +358,11 @@ function ProposalCard({ proposal, onAccept, accepting, onReject, rejecting, user
           {/* Cover letter */}
           {coverLetter && (
             <div>
-              <p style={{ fontSize:12.5, color:'var(--fm-text-6)', margin:0, lineHeight:1.6 }}>
+              <p style={{ fontSize:14, color:'var(--fm-text-6)', margin:0, lineHeight:1.6 }}>
                 {showFull ? coverLetter : (coverLetter.length>150 ? coverLetter.slice(0,148)+'…' : coverLetter)}
               </p>
               {coverLetter.length>150 && (
-                <button onClick={()=>setShowFull(v=>!v)} style={{ background:'none', border:'none', color:'var(--fm-primary)', fontSize:11.5, fontWeight:700, cursor:'pointer', padding:'3px 0', marginTop:2 }}>
+                <button onClick={()=>setShowFull(v=>!v)} style={{ background:'none', border:'none', color:'var(--fm-primary)', fontSize:13, fontWeight:500, cursor:'pointer', padding:'3px 0', marginTop:2 }}>
                   {showFull?t('prp.see_less'):t('prp.see_more')}
                 </button>
               )}
@@ -402,12 +402,12 @@ function MyProjectCard({ project, proposals, expanded, focused, onExpand, onDele
         <div className="prp-myproject-toprow" style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:16, marginBottom:12 }}>
           <div style={{ flex:1, minWidth:0 }}>
             <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:8, flexWrap:'wrap' }}>
-              <span style={{ fontSize:11, fontWeight:800, color:st.color, background:st.bg, border:`1px solid ${st.border}`, padding:'3px 11px', borderRadius:20 }}>{stLabel}</span>
-              <span style={{ fontSize:11, color:'var(--fm-text-7)' }}>{t('prp.published_rel', { time: relativeAgo(project.created_at, i18n.language) })}</span>
+              <span style={{ fontSize: 13, fontWeight: 500, color:st.color, background:st.bg, border:`1px solid ${st.border}`, padding:'3px 11px', borderRadius:20 }}>{stLabel}</span>
+              <span style={{ fontSize:13, color:'var(--fm-text-7)' }}>{t('prp.published_rel', { time: relativeAgo(project.created_at, i18n.language) })}</span>
             </div>
-            <h3 style={{ fontSize:18, fontWeight:900, color:'var(--fm-text-1)', margin:'0 0 6px', letterSpacing:'-0.02em', lineHeight:1.3 }}>{project.title}</h3>
+            <h3 style={{ fontSize:20, fontWeight:500, color:'var(--fm-text-1)', margin:'0 0 6px', letterSpacing:'-0.02em', lineHeight:1.3 }}>{project.title}</h3>
             {project.description && (
-              <p style={{ fontSize:13, color:'var(--fm-text-6)', margin:0, lineHeight:1.6 }}>
+              <p style={{ fontSize:15, color:'var(--fm-text-6)', margin:0, lineHeight:1.6 }}>
                 {project.description.length>120 ? project.description.slice(0,118)+'…' : project.description}
               </p>
             )}
@@ -427,14 +427,14 @@ function MyProjectCard({ project, proposals, expanded, focused, onExpand, onDele
               </button>
             )}
             {!isLocked && wasEdited && (
-              <span style={{ display:'inline-flex', alignItems:'center', gap:4, fontSize:10, fontWeight:700, color:'var(--fm-primary)', background:'rgba(124,108,246,0.08)', border:'1px solid rgba(124,108,246,0.18)', padding:'4px 10px', borderRadius:8, whiteSpace:'nowrap' }}
+              <span style={{ display:'inline-flex', alignItems:'center', gap:4, fontSize:12, fontWeight:500, color:'var(--fm-primary)', background:'rgba(124,108,246,0.08)', border:'1px solid rgba(124,108,246,0.18)', padding:'4px 10px', borderRadius:8, whiteSpace:'nowrap' }}
                 title={t('prp.edited_title')}>
                 <IcEdit s={10}/> {t('prp.edited')}
               </span>
             )}
             {/* Delete button — replaced by lock badge when project is accepted */}
             {isLocked ? (
-              <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:11, fontWeight:700, color:'var(--fm-success)', background:'rgba(16,185,129,0.08)', border:'1px solid rgba(16,185,129,0.22)', padding:'5px 12px', borderRadius:20, whiteSpace:'nowrap' }}
+              <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:13, fontWeight:500, color:'var(--fm-success)', background:'rgba(16,185,129,0.08)', border:'1px solid rgba(16,185,129,0.22)', padding:'5px 12px', borderRadius:20, whiteSpace:'nowrap' }}
                 title={t('prp.locked_title')}>
                 <IcLock s={12}/> {t('prp.locked')}
               </span>
@@ -451,43 +451,43 @@ function MyProjectCard({ project, proposals, expanded, focused, onExpand, onDele
         {/* Meta chips */}
         <div style={{ display:'flex', flexWrap:'wrap', gap:6, marginBottom:12 }}>
           {budgetLabel(project.budget) && (
-            <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:800, color:'var(--fm-primary-light)', background:'rgba(124,108,246,0.09)', border:'1px solid rgba(124,108,246,0.18)', borderRadius:8, padding:'4px 10px' }}>
-              <span style={{fontSize:10,fontWeight:700,opacity:0.75,letterSpacing:'0.03em'}}>{t('prp.budget')}</span>{budgetLabel(project.budget)}
+            <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:14, fontWeight:500, color:'var(--fm-primary-light)', background:'rgba(124,108,246,0.09)', border:'1px solid rgba(124,108,246,0.18)', borderRadius:8, padding:'4px 10px' }}>
+              <span style={{fontSize:12,fontWeight:500,opacity:0.75,letterSpacing:'0.03em'}}>{t('prp.budget')}</span>{budgetLabel(project.budget)}
             </span>
           )}
-          {project.period && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:600, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:10,fontWeight:700,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.duration')}</span>{optionLabel(t, 'period', project.period)}</span>}
-          {project.experience && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:600, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:10,fontWeight:700,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.experience')}</span>{optionLabel(t, 'experience', project.experience)}</span>}
+          {project.period && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:14, fontWeight:500, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:12,fontWeight:500,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.duration')}</span>{optionLabel(t, 'period', project.period)}</span>}
+          {project.experience && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:14, fontWeight:500, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:12,fontWeight:500,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.experience')}</span>{optionLabel(t, 'experience', project.experience)}</span>}
         </div>
         {keywords.length>0 && (
           <div style={{ display:'flex', flexWrap:'wrap', gap:5, marginBottom:12 }}>
-            {keywords.map((kw,i)=><span key={i} style={{ fontSize:11, fontWeight:700, color:'var(--fm-primary)', background:'rgba(124,108,246,0.08)', border:'1px solid rgba(124,108,246,0.16)', borderRadius:20, padding:'2px 9px' }}>{kw}</span>)}
+            {keywords.map((kw,i)=><span key={i} style={{ fontSize:13, fontWeight:500, color:'var(--fm-primary)', background:'rgba(124,108,246,0.08)', border:'1px solid rgba(124,108,246,0.16)', borderRadius:20, padding:'2px 9px' }}>{kw}</span>)}
           </div>
         )}
         {/* Footer */}
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:12, flexWrap:'wrap' }}>
           <div style={{ display:'flex', alignItems:'center', gap:10 }}>
-            <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12.5, fontWeight:700, color:(proposals||[]).length>0?'var(--fm-primary-light)':'var(--fm-text-7)' }}>
-              <span style={{fontSize:10,fontWeight:700,opacity:0.75,letterSpacing:'0.03em'}}>{t('prp.applications')}</span>{(proposals||[]).length}
+            <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:14, fontWeight:500, color:(proposals||[]).length>0?'var(--fm-primary-light)':'var(--fm-text-7)' }}>
+              <span style={{fontSize:12,fontWeight:500,opacity:0.75,letterSpacing:'0.03em'}}>{t('prp.applications')}</span>{(proposals||[]).length}
             </span>
             {pendingN>0 && (
-              <span style={{ fontSize:11, fontWeight:800, color:'var(--fm-warning)', background:'rgba(245,158,11,0.1)', border:'1px solid rgba(245,158,11,0.25)', padding:'3px 10px', borderRadius:20 }}>
+              <span style={{ fontSize:13, fontWeight:500, color:'var(--fm-warning)', background:'rgba(245,158,11,0.1)', border:'1px solid rgba(245,158,11,0.25)', padding:'3px 10px', borderRadius:20 }}>
                 {t('prp.n_pending', { count: pendingN })}
               </span>
             )}
             {accepted && (
-              <span style={{ display:'inline-flex', alignItems:'center', gap:4, fontSize:11, fontWeight:800, color:'var(--fm-success)', background:'rgba(16,185,129,0.1)', border:'1px solid rgba(16,185,129,0.25)', padding:'3px 10px', borderRadius:20 }}>
+              <span style={{ display:'inline-flex', alignItems:'center', gap:4, fontSize:13, fontWeight:500, color:'var(--fm-success)', background:'rgba(16,185,129,0.1)', border:'1px solid rgba(16,185,129,0.25)', padding:'3px 10px', borderRadius:20 }}>
                 <IcCheck s={10}/> {t('prp.accepted')}
               </span>
             )}
             {rejectedN>0 && (
-              <span style={{ fontSize:11, fontWeight:800, color:'var(--fm-danger)', background:'rgba(248,113,113,0.08)', border:'1px solid rgba(248,113,113,0.2)', padding:'3px 10px', borderRadius:20 }}>
+              <span style={{ fontSize:13, fontWeight:500, color:'var(--fm-danger)', background:'rgba(248,113,113,0.08)', border:'1px solid rgba(248,113,113,0.2)', padding:'3px 10px', borderRadius:20 }}>
                 {t('prp.n_rejected', { count: rejectedN })}
               </span>
             )}
           </div>
           {(proposals||[]).length>0 && (
             <button onClick={()=>onExpand(expanded?null:project.id)}
-              style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'8px 16px', borderRadius:11, background:expanded?'rgba(124,108,246,0.15)':'var(--fm-border-soft)', border:`1px solid ${expanded?'rgba(124,108,246,0.35)':'var(--fm-border)'}`, color:expanded?'var(--fm-primary-light)':'var(--fm-text-6)', fontSize:12.5, fontWeight:700, cursor:'pointer', transition:'all .15s' }}>
+              style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'8px 16px', borderRadius:11, background:expanded?'rgba(124,108,246,0.15)':'var(--fm-border-soft)', border:`1px solid ${expanded?'rgba(124,108,246,0.35)':'var(--fm-border)'}`, color:expanded?'var(--fm-primary-light)':'var(--fm-text-6)', fontSize: 14, fontWeight: 500, cursor:'pointer', transition:'all .15s' }}>
               {expanded?t('prp.hide'):t('prp.view_applications')}
               <div style={{ transition:'transform .2s', transform:expanded?'rotate(90deg)':'none' }}><IcChevRight s={12}/></div>
             </button>
@@ -497,7 +497,7 @@ function MyProjectCard({ project, proposals, expanded, focused, onExpand, onDele
       {/* Proposals panel */}
       {expanded && (proposals||[]).length>0 && (
         <div style={{ borderTop:'1px solid var(--fm-border)', padding:'16px 24px', background:'rgba(0,0,0,0.18)', display:'flex', flexDirection:'column', gap:10 }}>
-          <p style={{ fontSize:10, fontWeight:800, color:'var(--fm-text-7)', textTransform:'uppercase', letterSpacing:'0.08em', margin:'0 0 4px' }}>{t('prp.applications_received')}</p>
+          <p style={{ fontSize:12, fontWeight:500, color:'var(--fm-text-7)', textTransform:'', letterSpacing:'0.08em', margin:'0 0 4px' }}>{t('prp.applications_received')}</p>
           {proposals.map(p=>(
             <ProposalCard key={p.id} proposal={p} onAccept={onAccept} accepting={acceptingId===p.id} onReject={onReject} rejecting={rejectingId===p.id} users={users} readOnly={readOnly}/>
           ))}
@@ -532,17 +532,17 @@ function ProjectCard({ project, clientUser, proposalCount, user, onApply, saved,
       {/* Top row */}
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:14 }}>
         <div style={{ display:'flex', alignItems:'center', gap:12 }}>
-          <div style={{ width:42, height:42, borderRadius:12, background:tintBg, color:tintFg, display:'flex', alignItems:'center', justifyContent:'center', fontWeight:900, fontSize:14, flexShrink:0, border:`1.5px solid ${tintFg}30` }}>{initials||'?'}</div>
+          <div style={{ width:42, height:42, borderRadius:12, background:tintBg, color:tintFg, display:'flex', alignItems:'center', justifyContent:'center', fontWeight: 500, fontSize: 16, flexShrink:0, border:`1.5px solid ${tintFg}30` }}>{initials||'?'}</div>
           <div>
             <div style={{ display:'flex', alignItems:'center', gap:6, flexWrap:'wrap' }}>
-              <span style={{ fontSize:14, fontWeight:800, color:'var(--fm-text-2)' }}>{displayName}</span>
-              {isVerified && <span style={{ display:'inline-flex', alignItems:'center', gap:3, fontSize:10, fontWeight:700, color:'var(--fm-cyan)', background:'rgba(62,194,232,0.08)', border:'1px solid rgba(62,194,232,0.2)', padding:'2px 7px', borderRadius:20 }}><IcVerified s={10}/> {t('prp.verified')}</span>}
-              {region && <span style={{ display:'inline-flex', alignItems:'center', gap:3, fontSize:11.5, color:'var(--fm-text-7)' }}><IcPin s={11}/>{region}</span>}
+              <span style={{ fontSize:16, fontWeight:500, color:'var(--fm-text-2)' }}>{displayName}</span>
+              {isVerified && <span style={{ display:'inline-flex', alignItems:'center', gap:3, fontSize:12, fontWeight:500, color:'var(--fm-cyan)', background:'rgba(62,194,232,0.08)', border:'1px solid rgba(62,194,232,0.2)', padding:'2px 7px', borderRadius:20 }}><IcVerified s={10}/> {t('prp.verified')}</span>}
+              {region && <span style={{ display:'inline-flex', alignItems:'center', gap:3, fontSize:13, color:'var(--fm-text-7)' }}><IcPin s={11}/>{region}</span>}
             </div>
           </div>
         </div>
         <div style={{ display:'flex', alignItems:'center', gap:8 }}>
-          <span style={{ fontSize:11.5, color:'var(--fm-text-7)' }}>{t('prp.time_ago', { time: timeAgo(project.created_at) })}</span>
+          <span style={{ fontSize:13, color:'var(--fm-text-7)' }}>{t('prp.time_ago', { time: timeAgo(project.created_at) })}</span>
           {isOwn && (
             <button onClick={()=>onDelete(project.id)}
               style={{ width:28, height:28, borderRadius:8, background:'rgba(239,68,68,0.08)', border:'1px solid rgba(239,68,68,0.18)', color:'var(--fm-danger)', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', transition:'background .15s' }}
@@ -553,30 +553,30 @@ function ProjectCard({ project, clientUser, proposalCount, user, onApply, saved,
           )}
         </div>
       </div>
-      <h3 style={{ fontSize:19, fontWeight:900, color:'var(--fm-text-1)', margin:'0 0 8px', letterSpacing:'-0.02em', lineHeight:1.25 }}>{project.title}</h3>
-      {project.description && <p style={{ fontSize:13, color:'var(--fm-text-6)', margin:'0 0 14px', lineHeight:1.65 }}>{project.description.length>120?project.description.slice(0,118)+'…':project.description}</p>}
+      <h3 style={{ fontSize:19, fontWeight:500, color:'var(--fm-text-1)', margin:'0 0 8px', letterSpacing:'-0.02em', lineHeight:1.25 }}>{project.title}</h3>
+      {project.description && <p style={{ fontSize:15, color:'var(--fm-text-6)', margin:'0 0 14px', lineHeight:1.65 }}>{project.description.length>120?project.description.slice(0,118)+'…':project.description}</p>}
       <div style={{ display:'flex', flexWrap:'wrap', alignItems:'center', gap:6, marginBottom:14 }}>
-        {budgetLabel(project.budget) && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:800, color:'var(--fm-primary-light)', background:'rgba(124,108,246,0.09)', border:'1px solid rgba(124,108,246,0.18)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:10,fontWeight:700,opacity:0.75,letterSpacing:'0.03em'}}>{t('prp.budget')}</span>{budgetLabel(project.budget)}</span>}
-        {project.period && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:600, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:10,fontWeight:700,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.duration')}</span>{project.period}</span>}
-        {project.experience && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:600, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:10,fontWeight:700,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.experience')}</span>{project.experience}</span>}
-        {proposalCount>0 && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:600, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:10,fontWeight:700,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.applications')}</span>{proposalCount}</span>}
+        {budgetLabel(project.budget) && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:14, fontWeight:500, color:'var(--fm-primary-light)', background:'rgba(124,108,246,0.09)', border:'1px solid rgba(124,108,246,0.18)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:12,fontWeight:500,opacity:0.75,letterSpacing:'0.03em'}}>{t('prp.budget')}</span>{budgetLabel(project.budget)}</span>}
+        {project.period && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:14, fontWeight:500, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:12,fontWeight:500,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.duration')}</span>{project.period}</span>}
+        {project.experience && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:14, fontWeight:500, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:12,fontWeight:500,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.experience')}</span>{project.experience}</span>}
+        {proposalCount>0 && <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:14, fontWeight:500, color:'var(--fm-text-7)', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:8, padding:'4px 10px' }}><span style={{fontSize:12,fontWeight:500,opacity:0.85,letterSpacing:'0.03em'}}>{t('prp.applications')}</span>{proposalCount}</span>}
       </div>
       {keywords.length>0 && (
         <div style={{ display:'flex', flexWrap:'wrap', gap:6, marginBottom:18 }}>
-          {keywords.map((kw,i)=><span key={i} style={{ fontSize:11.5, fontWeight:700, color:'var(--fm-primary)', background:'rgba(124,108,246,0.08)', border:'1px solid rgba(124,108,246,0.16)', borderRadius:20, padding:'3px 11px' }}>{kw}</span>)}
+          {keywords.map((kw,i)=><span key={i} style={{ fontSize:13, fontWeight:500, color:'var(--fm-primary)', background:'rgba(124,108,246,0.08)', border:'1px solid rgba(124,108,246,0.16)', borderRadius:20, padding:'3px 11px' }}>{kw}</span>)}
         </div>
       )}
       <div style={{ height:1, background:'var(--fm-surface-hover)', marginBottom:16 }}/>
       <div className="prp-browse-footer" style={{ display:'flex', alignItems:'center', justifyContent:'flex-end', gap:10 }}>
         <button onClick={()=>onSave(project.id)}
-          style={{ display:'inline-flex', alignItems:'center', gap:5, padding:'9px 18px', borderRadius:12, background:'none', border:`1px solid ${saved?'rgba(124,108,246,0.5)':'var(--fm-border-strong)'}`, color:saved?'var(--fm-primary-light)':'var(--fm-text-6)', fontSize:13, fontWeight:700, cursor:'pointer', transition:'all .2s' }}
+          style={{ display:'inline-flex', alignItems:'center', gap:5, padding:'9px 18px', borderRadius:12, background:'none', border:`1px solid ${saved?'rgba(124,108,246,0.5)':'var(--fm-border-strong)'}`, color:saved?'var(--fm-primary-light)':'var(--fm-text-6)', fontSize: 15, fontWeight: 500, cursor:'pointer', transition:'all .2s' }}
           onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(124,108,246,0.4)';e.currentTarget.style.color='var(--fm-primary-light)';}}
           onMouseLeave={e=>{if(!saved){e.currentTarget.style.borderColor='var(--fm-border-strong)';e.currentTarget.style.color='var(--fm-text-6)';}}}>
           <IcStar s={12} filled={saved}/> {saved?t('prp.saved'):t('prp.save')}
         </button>
         {!isOwn && isFreelancer && (
           <button onClick={()=>onApply(project)}
-            style={{ padding:'9px 22px', borderRadius:12, background:'#7c6cf6', border:'none', color:'#fff', fontSize:13, fontWeight:700, cursor:'pointer', boxShadow:'0 4px 16px -4px rgba(124,108,246,0.5)', transition:'opacity .15s' }}
+            style={{ padding:'9px 22px', borderRadius:12, background:'#7c6cf6', border:'none', color:'#fff', fontSize:15, fontWeight:500, cursor:'pointer', boxShadow:'0 4px 16px -4px rgba(124,108,246,0.5)', transition:'opacity .15s' }}
             onMouseEnter={e=>{e.currentTarget.style.opacity='0.85';}}
             onMouseLeave={e=>{e.currentTarget.style.opacity='1';}}>
             {t('prp.apply_btn')}
@@ -726,7 +726,7 @@ export default function ProjectsPage() {
   }
 
   return (
-    <div style={{ minHeight:'100vh', background:'var(--fm-bg)', paddingBottom:80, fontFamily:"'Plus Jakarta Sans','Inter',sans-serif" }}>
+    <div style={{ minHeight:'100vh', background:'var(--fm-bg)', paddingBottom:80, fontFamily:"'Hanken Grotesk','Inter',sans-serif" }}>
       <SEOHead
         title="Projets Freelance"
         url="/projects"
@@ -741,7 +741,7 @@ export default function ProjectsPage() {
         <div style={{ marginBottom:28 }}>
           <button onClick={()=>!readOnly && setShowPost(true)} disabled={readOnly}
             title={readOnly ? t("Your account is pending approval — you can browse, but this action isn't available yet.") : undefined}
-            style={{ flexShrink:0, display:'inline-flex', alignItems:'center', gap:7, padding:'11px 20px', borderRadius:13, background:'#7c6cf6', border:'none', color:'#fff', fontSize:13, fontWeight:700, cursor:readOnly?'not-allowed':'pointer', opacity:readOnly?0.5:1, boxShadow:'0 4px 18px -4px rgba(124,108,246,0.5)', whiteSpace:'nowrap', transition:'opacity .15s, transform .15s' }}
+            style={{ flexShrink:0, display:'inline-flex', alignItems:'center', gap:7, padding:'11px 20px', borderRadius:13, background:'#7c6cf6', border:'none', color:'#fff', fontSize:15, fontWeight:500, cursor:readOnly?'not-allowed':'pointer', opacity:readOnly?0.5:1, boxShadow:'0 4px 18px -4px rgba(124,108,246,0.5)', whiteSpace:'nowrap', transition:'opacity .15s, transform .15s' }}
             onMouseEnter={e=>{if(!readOnly){e.currentTarget.style.opacity='0.88';e.currentTarget.style.transform='translateY(-1px)';}}}
             onMouseLeave={e=>{if(!readOnly){e.currentTarget.style.opacity='1';e.currentTarget.style.transform='translateY(0)';}}}>
             <IcPlus s={14}/> {t('prp.publish')}
@@ -770,12 +770,12 @@ export default function ProjectsPage() {
                 <div style={{ width:60, height:60, borderRadius:18, background:'rgba(124,108,246,0.09)', border:'1px solid rgba(124,108,246,0.2)', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 16px', color:'var(--fm-primary-light)' }}>
                   <IcFolder s={26}/>
                 </div>
-                <p style={{ fontSize:16, fontWeight:700, color:'var(--fm-text-4)', margin:'0 0 6px' }}>{t('prp.no_projects')}</p>
-                <p style={{ fontSize:13, color:'var(--fm-text-7)', margin:0 }}>{t('prp.no_projects_sub')}</p>
+                <p style={{ fontSize:17, fontWeight:500, color:'var(--fm-text-4)', margin:'0 0 6px' }}>{t('prp.no_projects')}</p>
+                <p style={{ fontSize:15, color:'var(--fm-text-7)', margin:0 }}>{t('prp.no_projects_sub')}</p>
               </div>
             ) : (
               <>
-                <p style={{ fontSize:13, color:'var(--fm-text-7)', margin:'0 0 16px' }}>
+                <p style={{ fontSize:15, color:'var(--fm-text-7)', margin:'0 0 16px' }}>
                   {t('prp.n_projects_published', { count: myTotal })}
                 </p>
                 <div style={{ display:'flex', flexDirection:'column', gap:12 }}>

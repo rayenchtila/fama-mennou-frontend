@@ -89,7 +89,7 @@ export default function ProjectDetailPage({ onLogin }) {
   const isOwnProject = user?.email && project?.client_email && user.email.toLowerCase() === project.client_email.toLowerCase();
 
   return (
-    <div style={{ minHeight:'100vh', background:'var(--fm-bg)', fontFamily:"'Plus Jakarta Sans','Inter',sans-serif" }}>
+    <div style={{ minHeight:'100vh', background:'var(--fm-bg)', fontFamily:"'Hanken Grotesk','Inter',sans-serif" }}>
       {project && (
         <SEOHead
           title={project.title}
@@ -105,7 +105,7 @@ export default function ProjectDetailPage({ onLogin }) {
           and Back is the first thing in the column. */}
       <div id="project-detail" style={{ maxWidth:760, margin:'0 auto', padding:'clamp(84px,10vw,96px) clamp(16px,4vw,24px) 80px' }}>
         <button type="button" onClick={() => navigate(-1)}
-          style={{ display:'inline-flex', alignItems:'center', gap:6, background:'transparent', border:'1px solid var(--fm-border)', borderRadius:10, minHeight:40, padding:'0 14px', marginBottom:20, color:'var(--fm-text-5)', fontSize:12.5, fontWeight:700, cursor:'pointer' }}>
+          style={{ display:'inline-flex', alignItems:'center', gap:6, background:'transparent', border:'1px solid var(--fm-border)', borderRadius:10, minHeight:40, padding:'0 14px', marginBottom:20, color:'var(--fm-text-5)', fontSize:14, fontWeight:500, cursor:'pointer' }}>
           {Ic.back(13)} {t('prp.detail.back')}
         </button>
         {loading ? (
@@ -116,8 +116,8 @@ export default function ProjectDetailPage({ onLogin }) {
           </div>
         ) : notFound ? (
           <div style={{ textAlign:'center', padding:'80px 20px' }}>
-            <p style={{ fontSize:20, fontWeight:900, color:'var(--fm-text-1)', margin:'0 0 8px' }}>{t('prp.detail.not_found_title')}</p>
-            <p style={{ fontSize:14, color:'rgb(var(--ds-mute))', margin:'0 0 20px' }}>{t('prp.detail.not_found_sub')}</p>
+            <p style={{ fontSize:20, fontWeight:500, color:'var(--fm-text-1)', margin:'0 0 8px' }}>{t('prp.detail.not_found_title')}</p>
+            <p style={{ fontSize:16, color:'rgb(var(--ds-mute))', margin:'0 0 20px' }}>{t('prp.detail.not_found_sub')}</p>
             {/* Two ways out, not one — this page is reached via external/dead
                 share links, so "go home" alone leaves a visitor who actually
                 wanted to see open projects with nowhere relevant to go. */}
@@ -125,7 +125,7 @@ export default function ProjectDetailPage({ onLogin }) {
               <Link to="/" className="ds-btn ds-btn-primary">
                 {t('prp.detail.go_home')}
               </Link>
-              <Link to="/clients" style={{ display:'inline-flex', padding:'10px 20px', borderRadius:12, background:'var(--fm-surface-hover)', border:'1px solid var(--fm-border-strong)', color:'var(--fm-text-3)', fontWeight:600, fontSize:13, textDecoration:'none' }}>
+              <Link to="/clients" style={{ display:'inline-flex', padding:'10px 20px', borderRadius:12, background:'var(--fm-surface-hover)', border:'1px solid var(--fm-border-strong)', color:'var(--fm-text-3)', fontWeight:500, fontSize:15, textDecoration:'none' }}>
                 {t('home.ac.client.cta')}
               </Link>
             </div>
@@ -135,32 +135,32 @@ export default function ProjectDetailPage({ onLogin }) {
             {/* Header card */}
             <div style={{ borderRadius:24, background:'var(--fm-surface)', border:'1px solid var(--fm-primary-soft-strong)', boxShadow:'0 30px 80px -20px rgba(0,0,0,0.5)', padding:'clamp(22px,4vw,34px)', marginBottom:20 }}>
               <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:14, flexWrap:'wrap' }}>
-                <span style={{ fontSize:11, fontWeight:800, color:'rgb(var(--ds-accent))', background:'rgba(124,108,246,0.12)', border:'1px solid rgba(124,108,246,0.25)', padding:'4px 12px', borderRadius:20 }}>
+                <span style={{ fontSize:13, fontWeight:500, color:'rgb(var(--ds-accent))', background:'rgba(124,108,246,0.12)', border:'1px solid rgba(124,108,246,0.25)', padding:'4px 12px', borderRadius:20 }}>
                   {t('prp.detail.badge')}
                 </span>
-                <span style={{ fontSize:12, color:'rgb(var(--ds-faint))' }}>{timeAgo(t, project.created_at)}</span>
+                <span style={{ fontSize:14, color:'rgb(var(--ds-faint))' }}>{timeAgo(t, project.created_at)}</span>
               </div>
-              <h1 style={{ fontSize:'clamp(22px,4vw,30px)', fontWeight:900, color:'var(--fm-text-1)', margin:'0 0 16px', letterSpacing:'-0.02em', lineHeight:1.2 }}>
+              <h1 style={{ fontSize:'clamp(26px,4vw,40px)', fontWeight:400, color:'var(--fm-text-1)', margin:'0 0 16px', letterSpacing:'-0.02em', lineHeight:1.2 }}>
                 {project.title}
               </h1>
               <div style={{ display:'flex', flexWrap:'wrap', gap:8 }}>
                 {budgetLabel(project.budget) && (
-                  <span style={{ display:'inline-flex', alignItems:'center', gap:6, fontSize:13, fontWeight:800, color:'rgb(var(--ds-accent))', background:'rgba(124,108,246,0.1)', border:'1px solid rgba(124,108,246,0.22)', borderRadius:10, padding:'6px 13px' }}>
+                  <span style={{ display:'inline-flex', alignItems:'center', gap:6, fontSize:15, fontWeight:500, color:'rgb(var(--ds-accent))', background:'rgba(124,108,246,0.1)', border:'1px solid rgba(124,108,246,0.22)', borderRadius:10, padding:'6px 13px' }}>
                     {Ic.dollar(12)} {budgetLabel(project.budget)}
                   </span>
                 )}
                 {project.period && (
-                  <span style={{ display:'inline-flex', alignItems:'center', gap:6, fontSize:13, fontWeight:700, color:'rgb(var(--ds-mute))', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:10, padding:'6px 13px' }}>
+                  <span style={{ display:'inline-flex', alignItems:'center', gap:6, fontSize:15, fontWeight:500, color:'rgb(var(--ds-mute))', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:10, padding:'6px 13px' }}>
                     {Ic.clock(12)} {optionLabel(t, 'period', project.period)}
                   </span>
                 )}
                 {project.experience && (
-                  <span style={{ display:'inline-flex', alignItems:'center', gap:6, fontSize:13, fontWeight:700, color:'rgb(var(--ds-mute))', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:10, padding:'6px 13px' }}>
+                  <span style={{ display:'inline-flex', alignItems:'center', gap:6, fontSize:15, fontWeight:500, color:'rgb(var(--ds-mute))', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:10, padding:'6px 13px' }}>
                     {Ic.level(12)} {optionLabel(t, 'experience', project.experience)}
                   </span>
                 )}
                 {project.region && (
-                  <span style={{ display:'inline-flex', alignItems:'center', gap:6, fontSize:13, fontWeight:700, color:'rgb(var(--ds-mute))', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:10, padding:'6px 13px' }}>
+                  <span style={{ display:'inline-flex', alignItems:'center', gap:6, fontSize:15, fontWeight:500, color:'rgb(var(--ds-mute))', background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', borderRadius:10, padding:'6px 13px' }}>
                     {Ic.pin(12)} {project.region}
                   </span>
                 )}
@@ -170,8 +170,8 @@ export default function ProjectDetailPage({ onLogin }) {
             {/* Description */}
             {project.description && (
               <div style={{ borderRadius:20, background:'var(--fm-surface-hover-soft)', border:'1px solid var(--fm-border)', padding:'22px 24px', marginBottom:20 }}>
-                <p style={{ fontSize:11, fontWeight:800, color:'rgb(var(--ds-faint))', textTransform:'uppercase', letterSpacing:'0.07em', margin:'0 0 10px' }}>{t('prp.detail.description')}</p>
-                <p style={{ fontSize:14.5, color:'var(--fm-text-3)', lineHeight:1.7, margin:0, whiteSpace:'pre-wrap' }}>{project.description}</p>
+                <p style={{ fontSize:13, fontWeight:500, color:'rgb(var(--ds-faint))', textTransform:'', letterSpacing:'0.07em', margin:'0 0 10px' }}>{t('prp.detail.description')}</p>
+                <p style={{ fontSize:16, color:'var(--fm-text-3)', lineHeight:1.7, margin:0, whiteSpace:'pre-wrap' }}>{project.description}</p>
               </div>
             )}
 
@@ -179,26 +179,26 @@ export default function ProjectDetailPage({ onLogin }) {
             {keywords.length > 0 && (
               <div style={{ display:'flex', flexWrap:'wrap', gap:7, marginBottom:20 }}>
                 {keywords.map((kw, i) => (
-                  <span key={i} style={{ fontSize:12, fontWeight:700, color:'rgb(var(--ds-accent))', background:'rgba(124,108,246,0.08)', border:'1px solid rgba(124,108,246,0.16)', borderRadius:20, padding:'4px 12px' }}>{kw}</span>
+                  <span key={i} style={{ fontSize:14, fontWeight:500, color:'rgb(var(--ds-accent))', background:'rgba(124,108,246,0.08)', border:'1px solid rgba(124,108,246,0.16)', borderRadius:20, padding:'4px 12px' }}>{kw}</span>
                 ))}
               </div>
             )}
 
             {/* Client card */}
             <div style={{ display:'flex', alignItems:'center', gap:14, borderRadius:18, background:'var(--fm-surface-hover-soft)', border:'1px solid var(--fm-border)', padding:'16px 20px', marginBottom:28 }}>
-              <div style={{ width:44, height:44, borderRadius:14, background:clientTint.bg, color:clientTint.fg, display:'flex', alignItems:'center', justifyContent:'center', fontWeight:900, fontSize:15, flexShrink:0 }}>
+              <div style={{ width:44, height:44, borderRadius:14, background:clientTint.bg, color:clientTint.fg, display:'flex', alignItems:'center', justifyContent:'center', fontWeight:500, fontSize:16, flexShrink:0 }}>
                 {getInitials(project?.client_name)}
               </div>
               <div style={{ minWidth:0 }}>
-                <p style={{ fontSize:14, fontWeight:800, color:'var(--fm-text-1)', margin:'0 0 2px' }}>{firstWord(project?.client_name) || t('prp.detail.client_fallback')}</p>
-                <p style={{ fontSize:12, color:'rgb(var(--ds-faint))', margin:0 }}>{project?.client_region ? project.client_region : t('prp.detail.member')}</p>
+                <p style={{ fontSize:16, fontWeight:500, color:'var(--fm-text-1)', margin:'0 0 2px' }}>{firstWord(project?.client_name) || t('prp.detail.client_fallback')}</p>
+                <p style={{ fontSize:14, color:'rgb(var(--ds-faint))', margin:0 }}>{project?.client_region ? project.client_region : t('prp.detail.member')}</p>
               </div>
             </div>
 
             {/* CTA */}
             {isOwnProject ? (
               <Link to="/projects"
-                style={{ display:'flex', alignItems:'center', justifyContent:'center', width:'100%', padding:'15px', borderRadius:16, background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', color:'var(--fm-text-3)', fontWeight:800, fontSize:14.5, textDecoration:'none' }}>
+                style={{ display:'flex', alignItems:'center', justifyContent:'center', width:'100%', padding:'15px', borderRadius:16, background:'var(--fm-border-soft)', border:'1px solid var(--fm-border)', color:'var(--fm-text-3)', fontWeight:500, fontSize:16, textDecoration:'none' }}>
                 {t('prp.detail.view_in_my_projects')}
               </Link>
             ) : user?.role === 'client' || user?.isAdmin ? null : (
@@ -214,8 +214,8 @@ export default function ProjectDetailPage({ onLogin }) {
                 <ul className="m-0 grid list-none gap-4 p-0">
                   {[1, 2, 3].map(n => (
                     <li key={n}>
-                      <p className="m-0 mb-1 text-[14px] font-bold text-ds-ink">{t(`cp.trust${n}.title`)}</p>
-                      <p className="m-0 text-[13px] leading-relaxed text-ds-mute">{t(`cp.trust${n}.text`)}</p>
+                      <p className="m-0 mb-1 text-[16px] font-medium text-ds-ink">{t(`cp.trust${n}.title`)}</p>
+                      <p className="m-0 text-[15px] leading-relaxed text-ds-mute">{t(`cp.trust${n}.text`)}</p>
                     </li>
                   ))}
                 </ul>

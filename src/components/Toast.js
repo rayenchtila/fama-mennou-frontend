@@ -83,7 +83,7 @@ function ToastItem({ id, message, type = "info", title, onRemove }) {
  
       {/* Content */}
       <div className="flex-1 min-w-0 pt-0.5">
-        {title && <p className="text-xs font-bold mb-0.5">{title}</p>}
+        {title && <p className="text-xs font-medium mb-0.5">{title}</p>}
         <p className="text-xs leading-relaxed">{message}</p>
       </div>
  

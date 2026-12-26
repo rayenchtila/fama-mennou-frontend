@@ -29,7 +29,7 @@ export default function DirectoryHero({ title, subtitle, search, onSearch, onSub
       <div className="ds-wrap relative z-10">
         <div className="mx-auto mb-7 max-w-3xl text-center md:mb-9">
           <h1 className="mb-3 text-h-xl-m text-ds-ink md:text-h-lg lg:text-h-xl">{title}</h1>
-          <p className="mx-auto max-w-2xl text-[15px] leading-[1.6] text-ds-mute md:text-b-lg">{subtitle}</p>
+          <p className="mx-auto max-w-2xl text-[16px] leading-[1.6] text-ds-mute md:text-b-lg">{subtitle}</p>
         </div>
 
         {/* Search matrix */}
@@ -40,7 +40,7 @@ export default function DirectoryHero({ title, subtitle, search, onSearch, onSub
                 <Icon name="search" size={20} className="me-3 flex-none text-ds-faint" />
                 <input ref={inputRef} type="text" value={search} onChange={e => onSearch(e.target.value)} placeholder={placeholder}
                   aria-label={placeholder} enterKeyHint="search" autoComplete="off"
-                  className="w-full min-w-0 bg-transparent text-[15px] text-ds-ink placeholder:text-ds-faint focus:outline-none" />
+                  className="w-full min-w-0 bg-transparent text-[16px] text-ds-ink placeholder:text-ds-faint focus:outline-none" />
                 {search && (
                   <button type="button" className="ds-iconbtn !h-7 !w-7 flex-none" aria-label={t('Clear search')}
                     onClick={() => { onSearch(''); inputRef.current?.focus(); }}>
@@ -53,7 +53,7 @@ export default function DirectoryHero({ title, subtitle, search, onSearch, onSub
                 <label className={`ds-cell relative flex items-center px-3 py-2.5 lg:col-span-3 ${focusRing}`}>
                   <Icon name="location_on" size={18} className="me-2 flex-none text-ds-faint" />
                   <select value={region.value} onChange={e => region.onChange(e.target.value)} aria-label={region.label}
-                    className="w-full min-w-0 cursor-pointer appearance-none bg-transparent pe-6 text-sm font-semibold text-ds-ink focus:outline-none">
+                    className="w-full min-w-0 cursor-pointer appearance-none bg-transparent pe-6 text-sm font-medium text-ds-ink focus:outline-none">
                     <option value="">{region.allLabel}</option>
                     {region.options.map(r => <option key={r} value={r}>{r}</option>)}
                   </select>

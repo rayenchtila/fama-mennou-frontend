@@ -28,7 +28,7 @@ export default function MessagesPage() {
   if (!user || (wanted && !initialChat)) return null;
 
   return (
-    <div className="fm-fullchat-wrap" style={{ position:'fixed', left:0, right:0, bottom:0, overflow:'hidden', background:'var(--fm-bg)', fontFamily:"'Plus Jakarta Sans','Inter',sans-serif", display:'flex', flexDirection:'column' }}>
+    <div className="fm-fullchat-wrap" style={{ position:'fixed', left:0, right:0, bottom:0, overflow:'hidden', background:'var(--fm-bg)', fontFamily:"'Hanken Grotesk','Inter',sans-serif", display:'flex', flexDirection:'column' }}>
       <div style={{ flex:1, minHeight:0 }}>
         <MessengerChat currentUser={user} allUsers={users} initialChat={initialChat} fullScreen />
       </div>

@@ -24,16 +24,16 @@ function Line({ icon, title, sub, date, amount, amountTone = 'text-ds-ink', chip
       <div className="flex flex-wrap items-start gap-x-3 gap-y-2.5">
         <span aria-hidden="true" className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-ds-high text-ds-accent"><Icon name={icon} size={20} /></span>
         <div className="min-w-0 flex-1 basis-40">
-          <p className="m-0 truncate text-[14px] font-semibold text-ds-ink">{title}</p>
-          {sub && <p className="m-0 mt-0.5 text-[12px] text-ds-mute">{sub}</p>}
-          {date && <p className="m-0 mt-0.5 text-[12px] text-ds-faint">{date}</p>}
+          <p className="m-0 truncate text-[16px] font-medium text-ds-ink">{title}</p>
+          {sub && <p className="m-0 mt-0.5 text-[14px] text-ds-mute">{sub}</p>}
+          {date && <p className="m-0 mt-0.5 text-[14px] text-ds-faint">{date}</p>}
         </div>
         <div className="w-full ps-12 sm:w-auto sm:flex-none sm:ps-0 sm:text-end">
-          <p className={`m-0 text-[15px] font-extrabold tabular-nums ${amountTone}`} dir="ltr">{amount}</p>
-          {chip && <span className={`mt-1.5 inline-flex text-[12px] font-semibold ${chipTone || 'text-ds-mute'}`}>{chip}</span>}
+          <p className={`m-0 text-[16px] font-medium tabular-nums ${amountTone}`} dir="ltr">{amount}</p>
+          {chip && <span className={`mt-1.5 inline-flex text-[14px] font-medium ${chipTone || 'text-ds-mute'}`}>{chip}</span>}
         </div>
       </div>
-      {note && <p className="m-0 mt-3 border-t border-ds-line pt-3 text-[12px] leading-relaxed text-ds-mute">{note}</p>}
+      {note && <p className="m-0 mt-3 border-t border-ds-line pt-3 text-[14px] leading-relaxed text-ds-mute">{note}</p>}
     </li>
   );
 }
@@ -75,12 +75,12 @@ export default function EarningsTab({ user, overview }) {
       </FigureGrid>
 
       <section className="ds-tonal p-4 md:p-5" aria-labelledby="earn-how">
-        <h2 id="earn-how" className="m-0 mb-3 text-[14px] font-bold text-ds-ink">{t('fd.how_it_works')}</h2>
+        <h2 id="earn-how" className="m-0 mb-3 text-[20px] font-medium text-ds-ink">{t('fd.how_it_works')}</h2>
         <ol className="m-0 grid list-none gap-2.5 p-0">
           {['fd.how_step1', 'fd.how_step2', 'fd.how_step3'].map((k, i) => (
             <li key={k} className="flex items-start gap-3">
-              <span aria-hidden="true" className="flex h-6 w-6 flex-none items-center justify-center rounded-md bg-ds-high text-[12px] font-bold text-ds-accent">{i + 1}</span>
-              <p className="m-0 text-[13px] leading-relaxed text-ds-mute">{t(k)}</p>
+              <span aria-hidden="true" className="flex h-6 w-6 flex-none items-center justify-center rounded-md bg-ds-high text-[14px] font-medium text-ds-accent">{i + 1}</span>
+              <p className="m-0 text-[15px] leading-relaxed text-ds-mute">{t(k)}</p>
             </li>
           ))}
         </ol>
@@ -89,7 +89,7 @@ export default function EarningsTab({ user, overview }) {
       <section>
         <SectionHead title={t('fd.earnings_history_projects')} />
         {projectRows.length === 0 ? (
-          <p className="m-0 text-[14px] text-ds-mute">{t('fd.no_earnings')}</p>
+          <p className="m-0 text-[16px] text-ds-mute">{t('fd.no_earnings')}</p>
         ) : (
           <ul className="m-0 grid list-none gap-2.5 p-0">
             {projectRows.map(m => {
@@ -113,7 +113,7 @@ export default function EarningsTab({ user, overview }) {
       <section>
         <SectionHead title={t('fd.earnings_history_courses')} />
         {courseSold.length === 0 ? (
-          <p className="m-0 text-[14px] text-ds-mute">{t('fd.no_course_earnings')}</p>
+          <p className="m-0 text-[16px] text-ds-mute">{t('fd.no_course_earnings')}</p>
         ) : (
           <>
             <ul className="m-0 grid list-none gap-2.5 p-0">
@@ -124,8 +124,8 @@ export default function EarningsTab({ user, overview }) {
                   note={`${t('fd.gross', { amount: Number(g.gross_amount || 0).toFixed(2) })} · ${t('fd.commission_note', { amount: Number(g.commission || 0).toFixed(2) })}`} />
               ))}
             </ul>
-            <p className="m-0 mt-4 flex items-center justify-between gap-3 border-t border-ds-line pt-4 text-[13px] font-semibold text-ds-mute">
-              <span>{t('fd.total_earned_courses')}</span><span className="text-[16px] font-extrabold text-ds-ok" dir="ltr">{money(totalCourseGains)}</span>
+            <p className="m-0 mt-4 flex items-center justify-between gap-3 border-t border-ds-line pt-4 text-[15px] font-medium text-ds-mute">
+              <span>{t('fd.total_earned_courses')}</span><span className="text-[17px] font-medium text-ds-ok" dir="ltr">{money(totalCourseGains)}</span>
             </p>
           </>
         )}
@@ -134,7 +134,7 @@ export default function EarningsTab({ user, overview }) {
       <section>
         <SectionHead title={t('fd.payments_history_courses')} />
         {courseBought.length === 0 ? (
-          <p className="m-0 text-[14px] text-ds-mute">{t('fd.no_payments')}</p>
+          <p className="m-0 text-[16px] text-ds-mute">{t('fd.no_payments')}</p>
         ) : (
           <ul className="m-0 grid list-none gap-2.5 p-0">
             {courseBought.map(c => {

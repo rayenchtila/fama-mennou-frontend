@@ -36,7 +36,7 @@ function StatusBadge({ statusKey, map }) {
   const s = map[statusKey] || map.en_attente;
   const Icon = s.icon === 'check' ? IcCheck : IcClock;
   return (
-    <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:10.5, fontWeight:700, color:s.color, whiteSpace:'nowrap' }}>
+    <span style={{ display:'inline-flex', alignItems:'center', gap:5, fontSize:12, fontWeight:500, color:s.color, whiteSpace:'nowrap' }}>
       <Icon s={10}/>
       {t(s.labelKey)}
     </span>
@@ -52,16 +52,16 @@ function PaymentRow({ label, subLabel, date, amount, statusKey, statusMap }) {
       onMouseLeave={e=>{ e.currentTarget.style.borderColor=C.border; e.currentTarget.style.background=C.card; e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='none'; }}>
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', gap:16, marginBottom:8 }}>
         <div style={{ minWidth:0 }}>
-          <p style={{ fontSize:15, fontWeight:800, color:C.text, margin:'0 0 4px', letterSpacing:'-0.01em', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{label}</p>
-          {subLabel && <p style={{ fontSize:12, color:C.muted, margin:'0 0 3px' }}>{subLabel}</p>}
-          <span style={{ display:'inline-flex', alignItems:'center', gap:4, fontSize:11.5, color:C.muted }}><IcClock s={11}/>{date}</span>
+          <p style={{ fontSize:16, fontWeight:500, color:C.text, margin:'0 0 4px', letterSpacing:'-0.01em', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{label}</p>
+          {subLabel && <p style={{ fontSize:14, color:C.muted, margin:'0 0 3px' }}>{subLabel}</p>}
+          <span style={{ display:'inline-flex', alignItems:'center', gap:4, fontSize:13, color:C.muted }}><IcClock s={11}/>{date}</span>
         </div>
         <div style={{ textAlign:'right', flexShrink:0 }}>
-          <p style={{ fontSize:20, fontWeight:900, color:C.text, margin:'0 0 7px', letterSpacing:'-0.025em' }}>{Number(amount||0).toFixed(2)} <span style={{ fontSize:12, fontWeight:600, color:C.muted }}>TND</span></p>
+          <p style={{ fontSize:20, fontWeight:500, color:C.text, margin:'0 0 7px', letterSpacing:'-0.025em' }}>{Number(amount||0).toFixed(2)} <span style={{ fontSize:14, fontWeight:500, color:C.muted }}>TND</span></p>
           <StatusBadge statusKey={statusKey} map={statusMap}/>
         </div>
       </div>
-      <p style={{ fontSize:11.5, color:C.muted, margin:0, lineHeight:1.5 }}>{t(s.descKey)}</p>
+      <p style={{ fontSize:13, color:C.muted, margin:0, lineHeight:1.5 }}>{t(s.descKey)}</p>
     </div>
   );
 }
@@ -70,8 +70,8 @@ function SectionBlock({ title, count, children, loading }) {
   return (
     <div style={{ marginBottom:32 }}>
       <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:16 }}>
-        <p style={{ fontSize:11, fontWeight:800, color:C.muted, textTransform:'uppercase', letterSpacing:'0.09em', margin:0 }}>{title}</p>
-        <span style={{ padding:'2px 9px', borderRadius:8, background:C.accentDim, border:`1px solid ${C.borderAcc}`, color:C.accentMid, fontSize:10, fontWeight:800 }}>{count}</span>
+        <p style={{ fontSize:13, fontWeight:500, color:C.muted, textTransform:'', letterSpacing:'0.09em', margin:0 }}>{title}</p>
+        <span style={{ padding:'2px 9px', borderRadius:8, background:C.accentDim, border:`1px solid ${C.borderAcc}`, color:C.accentMid, fontSize: 12, fontWeight: 500 }}>{count}</span>
       </div>
       {loading ? (
         <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
@@ -86,7 +86,7 @@ function EmptyHistory({ text }) {
   return (
     <div style={{ textAlign:'center', padding:'36px 20px', background:C.card, border:`1px solid ${C.border}`, borderRadius:18 }}>
       <div style={{ color:C.muted, display:'flex', justifyContent:'center', margin:'0 0 8px' }}><IcReceipt s={36}/></div>
-      <p style={{ fontSize:13, fontWeight:600, color:C.muted, margin:0 }}>{text}</p>
+      <p style={{ fontSize:15, fontWeight:500, color:C.muted, margin:0 }}>{text}</p>
     </div>
   );
 }
@@ -122,7 +122,7 @@ export default function PaymentsPage() {
   const confirmedCnt= allItems.filter(x=>x.payment_status==='termine'||x.payment_status==='recu').length;
 
   return (
-    <div style={{ minHeight:'100vh', background:C.bg, fontFamily:"'Plus Jakarta Sans','Inter',sans-serif", paddingBottom:80 }}>
+    <div style={{ minHeight:'100vh', background:C.bg, fontFamily:"'Hanken Grotesk','Inter',sans-serif", paddingBottom:80 }}>
 
       {/* Blobs */}
       <div style={{ position:'fixed', inset:0, pointerEvents:'none', overflow:'hidden', zIndex:0 }}>
@@ -142,15 +142,15 @@ export default function PaymentsPage() {
             <div key={c.label} style={{ padding:'24px 22px', borderRadius:20, background:c.bg, border:`1px solid ${c.border}`, position:'relative', overflow:'hidden' }}>
               <div style={{ position:'absolute', top:0, right:0, width:80, height:80, borderRadius:'50%', background:`${c.color}18`, transform:'translate(20px,-20px)', pointerEvents:'none' }}/>
               <div style={{ width:46, height:46, borderRadius:14, background:`${c.color}20`, display:'flex', alignItems:'center', justifyContent:'center', marginBottom:16, color:c.color, border:`1px solid ${c.border}` }}>{c.icon}</div>
-              <p style={{ fontSize:24, fontWeight:900, color:c.color, margin:'0 0 4px', letterSpacing:'-0.03em' }}>{c.value}</p>
-              <p style={{ fontSize:10.5, fontWeight:700, color:c.color, opacity:0.75, margin:0, textTransform:'uppercase', letterSpacing:'0.06em' }}>{c.label}</p>
+              <p style={{ fontSize:24, fontWeight:400, color:c.color, margin:'0 0 4px', letterSpacing:'-0.03em' }}>{c.value}</p>
+              <p style={{ fontSize:12, fontWeight:500, color:c.color, opacity:0.75, margin:0, textTransform:'', letterSpacing:'0.06em' }}>{c.label}</p>
             </div>
           ))}
         </div>
 
         {/* How it works */}
         <div style={{ padding:'22px 26px', borderRadius:20, background:C.card, border:`1px solid ${C.border}`, marginBottom:32 }}>
-          <p style={{ fontSize:14, fontWeight:800, color:C.text, margin:'0 0 16px', letterSpacing:'-0.01em' }}>{t('ppg.how_it_works')}</p>
+          <p style={{ fontSize:16, fontWeight:500, color:C.text, margin:'0 0 16px', letterSpacing:'-0.01em' }}>{t('ppg.how_it_works')}</p>
           <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
             {[
               t('ppg.step1'),
@@ -158,8 +158,8 @@ export default function PaymentsPage() {
               t('ppg.step3'),
             ].map((step,i) => (
               <div key={i} style={{ display:'flex', gap:14, alignItems:'flex-start' }}>
-                <span style={{ width:24, height:24, borderRadius:8, background:C.accentDim, border:`1px solid ${C.borderAcc}`, color:C.accentMid, fontSize:11, fontWeight:900, display:'inline-flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>{i+1}</span>
-                <p style={{ fontSize:13.5, color:C.sub, margin:0, lineHeight:1.55 }}>{step}</p>
+                <span style={{ width:24, height:24, borderRadius:8, background:C.accentDim, border:`1px solid ${C.borderAcc}`, color:C.accentMid, fontSize: 13, fontWeight: 500, display:'inline-flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>{i+1}</span>
+                <p style={{ fontSize:15, color:C.sub, margin:0, lineHeight:1.55 }}>{step}</p>
               </div>
             ))}
           </div>

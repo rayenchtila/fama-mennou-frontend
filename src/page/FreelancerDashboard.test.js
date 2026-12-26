@@ -286,7 +286,7 @@ describe('settings and offers', () => {
     userEvent.type(screen.getByLabelText('Nouveau mot de passe'), 'abcdefgh');       // 8 letters: no digit or symbol
     userEvent.type(screen.getByLabelText('Confirmer le nouveau mot de passe'), 'abcdefgh');
     fireEvent.submit(screen.getByLabelText('Mot de passe actuel').closest('form'));
-    expect(await screen.findByRole('alert')).toHaveTextContent('au moins 8 caractères, dont un chiffre ou un caractère spécial');
+    expect(await screen.findByRole('alert')).toHaveTextContent('8 caractères minimum, dont un chiffre ou un caractère spécial');
     expect(calls.callsTo(/change-password/)).toHaveLength(0);
   });
 
@@ -301,7 +301,7 @@ describe('settings and offers', () => {
 
   test('the offers tab says plainly that offers are not shown publicly yet', async () => {
     signIn(ME); api([{ match: new RegExp(`^/api/projects/${key}$`), reply: [] }]); visit('/dashboard?tab=offers'); render(<App />);
-    expect(await screen.findByText(/ne sont pas encore affichées dans l'annuaire public/)).toBeInTheDocument();
+    expect(await screen.findByText(/pas encore visibles par le public/)).toBeInTheDocument();
     expect(await screen.findByText("Aucune offre pour l'instant")).toBeInTheDocument();
   });
 });

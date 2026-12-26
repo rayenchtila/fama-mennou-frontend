@@ -230,18 +230,18 @@ export default function AdvertisementsAdmin() {
     <div>
       {/* ── Create / edit ── */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 mb-6">
-        <h3 className="text-sm font-extrabold text-slate-800 dark:text-slate-100 mb-4">
+        <h3 className="text-sm font-medium text-slate-800 dark:text-slate-100 mb-4">
           {editingId ? 'Modifier la publicité' : 'Nouvelle publicité'}
         </h3>
 
         {/* Video */}
-        <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5" htmlFor="ad-video">Vidéo</label>
+        <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5" htmlFor="ad-video">Vidéo</label>
         <input
           id="ad-video" ref={fileRef} type="file" accept="video/mp4,video/webm,video/quicktime"
           onChange={e => uploadVideo(e.target.files?.[0])}
-          className="w-full text-sm text-slate-600 dark:text-slate-300 mb-2 file:mr-3 file:px-3 file:py-2 file:rounded-lg file:border-0 file:bg-indigo-600 file:text-white file:text-xs file:font-bold"
+          className="w-full text-sm text-slate-600 dark:text-slate-300 mb-2 file:mr-3 file:px-3 file:py-2 file:rounded-lg file:border-0 file:bg-indigo-600 file:text-white file:text-xs file:font-medium"
         />
-        {uploading && <p className="text-xs text-indigo-500 font-semibold mb-2">Envoi en cours…</p>}
+        {uploading && <p className="text-xs text-indigo-500 font-medium mb-2">Envoi en cours…</p>}
         {videoUrl && !uploading && (
           // cldVideo, not the raw URL: the upload response points at the
           // ORIGINAL file, and phone recordings are usually HEVC/H.265, which
@@ -252,7 +252,7 @@ export default function AdvertisementsAdmin() {
         )}
 
         {/* Profile picker */}
-        <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 mt-2" htmlFor="ad-user">Profil associé</label>
+        <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5 mt-2" htmlFor="ad-user">Profil associé</label>
         <div className="relative mb-3">
           <input
             id="ad-user" type="text" value={userQuery}
@@ -261,7 +261,7 @@ export default function AdvertisementsAdmin() {
             className={INPUT_CLS}
           />
           {userEmail && (
-            <p className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mt-1">Sélectionné : {userEmail}</p>
+            <p className="text-[12px] font-medium text-emerald-600 dark:text-emerald-400 mt-1">Sélectionné : {userEmail}</p>
           )}
           {suggestions.length > 0 && (
             <ul className="absolute z-20 mt-1 w-full max-h-56 overflow-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg">
@@ -272,8 +272,8 @@ export default function AdvertisementsAdmin() {
                     onClick={() => { setUserEmail(u.email); setUserQuery(u.name || u.email); }}
                     className="w-full text-left px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
                   >
-                    <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100">{u.name || u.email}</span>
-                    <span className="block text-[11px] text-slate-500">{u.email} · {u.role}</span>
+                    <span className="block text-sm font-medium text-slate-800 dark:text-slate-100">{u.name || u.email}</span>
+                    <span className="block text-[12px] text-slate-500">{u.email} · {u.role}</span>
                   </button>
                 </li>
               ))}
@@ -284,7 +284,7 @@ export default function AdvertisementsAdmin() {
         {/* Dates */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5" htmlFor="ad-start">Date de début</label>
+            <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5" htmlFor="ad-start">Date de début</label>
             <input id="ad-start" type="date" value={startsAt}
               onChange={e => {
                 setStartsAt(e.target.value);
@@ -295,27 +295,27 @@ export default function AdvertisementsAdmin() {
               className={INPUT_CLS}/>
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5" htmlFor="ad-end">Date de fin</label>
+            <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5" htmlFor="ad-end">Date de fin</label>
             <input id="ad-end" type="date" value={endsAt} min={startsAt}
               onChange={e => setEndsAt(e.target.value)} className={INPUT_CLS}/>
           </div>
         </div>
-        <p className="text-[11px] text-slate-500 mt-1.5">
-          Durée : <span className="font-bold">{days > 0 ? days : 0} jour{days > 1 ? 's' : ''}</span> (minimum 1 jour)
+        <p className="text-[12px] text-slate-500 mt-1.5">
+          Durée : <span className="font-medium">{days > 0 ? days : 0} jour{days > 1 ? 's' : ''}</span> (minimum 1 jour)
         </p>
 
-        {error && <p className="text-xs font-bold text-rose-500 mt-3">{error}</p>}
+        {error && <p className="text-xs font-medium text-rose-500 mt-3">{error}</p>}
 
         <div className="flex gap-2 mt-4">
           <button
             type="button" onClick={submit} disabled={busy || uploading}
-            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-bold"
+            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-medium"
           >
             {busy ? 'Enregistrement…' : editingId ? 'Enregistrer' : 'Publier'}
           </button>
           {editingId && (
             <button type="button" onClick={resetForm}
-              className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold">
+              className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-medium">
               Annuler
             </button>
           )}
@@ -337,27 +337,27 @@ export default function AdvertisementsAdmin() {
                   className="w-full sm:w-40 aspect-video rounded-xl object-cover bg-slate-100 dark:bg-slate-800 shrink-0"/>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${s.cls}`}>{s.label}</span>
-                    <span className="text-[11px] text-slate-500">#{ad.id}</span>
+                    <span className={`px-2 py-0.5 rounded-full text-[11px] font-medium ${s.cls}`}>{s.label}</span>
+                    <span className="text-[12px] text-slate-500">#{ad.id}</span>
                   </div>
-                  <p className="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">
+                  <p className="text-sm font-medium text-slate-800 dark:text-slate-100 truncate">
                     {ad.profile_name || ad.user_email}
                   </p>
-                  <p className="text-[11px] text-slate-500 truncate">{ad.user_email}</p>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-[12px] text-slate-500 truncate">{ad.user_email}</p>
+                  <p className="text-[12px] text-slate-500 mt-1">
                     {String(ad.starts_at).slice(0, 10)} → {String(ad.ends_at).slice(0, 10)}
                   </p>
                   <div className="flex flex-wrap gap-2 mt-3">
                     <button type="button" onClick={() => togglePause(ad)}
-                      className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200">
+                      className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[12px] font-medium text-slate-700 dark:text-slate-200">
                       {ad.paused ? 'Reprendre' : 'Mettre en pause'}
                     </button>
                     <button type="button" onClick={() => startEdit(ad)}
-                      className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200">
+                      className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[12px] font-medium text-slate-700 dark:text-slate-200">
                       Modifier
                     </button>
                     <button type="button" onClick={() => remove(ad)}
-                      className="px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[11px] font-bold">
+                      className="px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[12px] font-medium">
                       Supprimer
                     </button>
                   </div>

@@ -70,7 +70,7 @@ function parseBudget(budgetText) {
   return Number.isFinite(n) ? n : 0;
 }
 
-const LABEL = 'mb-1.5 block text-[11px] font-bold uppercase tracking-[0.06em] text-ds-mute';
+const LABEL = 'mb-1.5 block text-[13px] font-medium text-ds-mute';
 const BOX   = 'rounded-xl border border-ds-line bg-ds-high/60';
 
 export default function ProjectPaymentPanel({ project }) {
@@ -163,31 +163,31 @@ export default function ProjectPaymentPanel({ project }) {
   const activeNumber = activeMethod === 'd17' ? methods?.d17_number : activeMethod === 'flouci' ? methods?.flouci_number : activeMethod === 'rib' ? methods?.rib : null;
   const id = name => `${uid}-${name}`;
 
-  const captureBtn = 'flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-ds-line bg-ds-high/60 px-2 py-4 text-[12px] font-bold text-ds-ink-2 hover:bg-ds-high';
+  const captureBtn = 'flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-ds-line bg-ds-high/60 px-2 py-4 text-[14px] font-medium text-ds-ink-2 hover:bg-ds-high';
 
   return (
     // data-clarity-mask: the whole payment panel — amount, method, account
     // number shown to pay, proof screenshot — is payment detail, never sent
     // to session-replay.
     <div data-clarity-mask="true" className="ds border-t border-ds-line px-5 py-4 md:px-6" style={{ fontFamily: 'inherit' }}>
-      <p className="m-0 mb-3 text-[11px] font-extrabold uppercase tracking-[0.08em] text-ds-mute">{t('pp.title')}</p>
+      <p className="m-0 mb-3 text-[13px] font-medium text-ds-mute">{t('pp.title')}</p>
 
       {loadingStatus ? (
-        <p className="m-0 text-[13px] text-ds-mute" role="status">{t('pp.loading')}</p>
+        <p className="m-0 text-[15px] text-ds-mute" role="status">{t('pp.loading')}</p>
       ) : current?.status === 'approved' ? (
-        <p role="status" className="m-0 flex items-center gap-2 rounded-xl border border-ds-ok/30 bg-ds-ok/10 px-3.5 py-2.5 text-[13px] font-extrabold text-ds-ok">
+        <p role="status" className="m-0 flex items-center gap-2 rounded-xl border border-ds-ok/30 bg-ds-ok/10 px-3.5 py-2.5 text-[15px] font-medium text-ds-ok">
           <Icon name="check_circle" size={18} fill />{t('pp.verified', { amount: Number(current.amount).toFixed(2) })}
         </p>
       ) : current?.status === 'pending' ? (
-        <p role="status" className="m-0 flex items-center gap-2 rounded-xl border border-ds-warn/30 bg-ds-warn/10 px-3.5 py-2.5 text-[13px] font-extrabold text-ds-warn">
+        <p role="status" className="m-0 flex items-center gap-2 rounded-xl border border-ds-warn/30 bg-ds-warn/10 px-3.5 py-2.5 text-[15px] font-medium text-ds-warn">
           <Icon name="schedule" size={18} />{t('pp.pending')}
         </p>
       ) : showForm ? (
         <div className="flex max-w-[420px] flex-col gap-3.5">
           {current?.status === 'rejected' && (
             <div role="alert" className="rounded-xl border border-ds-bad/30 bg-ds-bad/10 px-3 py-2.5">
-              <p className="m-0 mb-0.5 text-[12px] font-bold text-ds-bad">{t('pp.rejected_title')}</p>
-              <p className="m-0 text-[12px] text-ds-ink-2">{t('pp.rejected_text', { reason: current.rejection_reason || t('pp.no_reason') })}</p>
+              <p className="m-0 mb-0.5 text-[14px] font-medium text-ds-bad">{t('pp.rejected_title')}</p>
+              <p className="m-0 text-[14px] text-ds-ink-2">{t('pp.rejected_text', { reason: current.rejection_reason || t('pp.no_reason') })}</p>
             </div>
           )}
 
@@ -195,8 +195,8 @@ export default function ProjectPaymentPanel({ project }) {
             <label htmlFor={id('amount')} className={LABEL}>{t('pp.amount')} <span aria-hidden="true" className="text-ds-bad">*</span></label>
             <input id={id('amount')} type="number" min={projectAmount} step="0.01" value={amount} onChange={e => setAmount(e.target.value)}
               aria-invalid={amountInvalid ? 'true' : undefined} aria-describedby={id('amount-hint')}
-              className={`ds-input text-[14px] font-bold tabular-nums ${amountInvalid ? '!border-ds-bad !text-ds-bad' : ''}`} />
-            <p id={id('amount-hint')} className={`m-0 mt-1.5 text-[12px] ${amountInvalid ? 'font-bold text-ds-bad' : 'text-ds-faint'}`}>
+              className={`ds-input text-[16px] font-medium tabular-nums ${amountInvalid ? '!border-ds-bad !text-ds-bad' : ''}`} />
+            <p id={id('amount-hint')} className={`m-0 mt-1.5 text-[14px] ${amountInvalid ? 'font-medium text-ds-bad' : 'text-ds-faint'}`}>
               {amountInvalid ? t('pp.amount_bad') : t('pp.amount_min', { amount: projectAmount.toFixed(2) })}
             </p>
           </div>
@@ -211,7 +211,7 @@ export default function ProjectPaymentPanel({ project }) {
                     onClick={() => { setActiveMethod(m.key); setCopied(false); }}
                     className={`flex flex-1 flex-col items-center gap-1.5 rounded-xl border-[1.5px] px-1.5 py-2.5 transition-colors ${on ? 'border-ds-accent bg-ds-accent-soft' : 'border-ds-line bg-ds-high/60 hover:bg-ds-high'}`}>
                     <img src={m.logo} alt="" className="h-9 object-contain" />
-                    <span className={`text-[11px] font-bold ${on ? 'text-ds-ink' : 'text-ds-mute'}`}>{methodLabel(m)}</span>
+                    <span className={`text-[13px] font-medium ${on ? 'text-ds-ink' : 'text-ds-mute'}`}>{methodLabel(m)}</span>
                   </button>
                 );
               })}
@@ -221,8 +221,8 @@ export default function ProjectPaymentPanel({ project }) {
           {activeMethod && (
             <div className={`flex items-center justify-between gap-3 px-3.5 py-2.5 ${BOX}`}>
               <div className="min-w-0">
-                <p className="m-0 mb-0.5 text-[11px] font-bold uppercase text-ds-mute">{methodLabel(activeMethodInfo)}</p>
-                <p className="m-0 break-all text-[14px] font-extrabold tracking-[0.02em] text-ds-ink" dir="ltr">{activeNumber || t('pp.not_configured')}</p>
+                <p className="m-0 mb-0.5 text-[13px] font-medium text-ds-mute">{methodLabel(activeMethodInfo)}</p>
+                <p className="m-0 break-all text-[16px] font-medium tracking-[0.02em] text-ds-ink" dir="ltr">{activeNumber || t('pp.not_configured')}</p>
               </div>
               {activeNumber && (
                 <button type="button" onClick={() => copyNumber(activeNumber)}
@@ -261,13 +261,13 @@ export default function ProjectPaymentPanel({ project }) {
               </div>
             ) : (
               <button type="button" onClick={() => setShowCaptureChoice(true)}
-                className="flex min-h-[90px] w-full flex-col items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-dashed border-ds-line-strong bg-ds-high/60 text-[12px] font-semibold text-ds-mute hover:bg-ds-high">
+                className="flex min-h-[90px] w-full flex-col items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-dashed border-ds-line-strong bg-ds-high/60 text-[14px] font-medium text-ds-mute hover:bg-ds-high">
                 <Icon name="upload" size={22} />{t('pp.add_proof')}
               </button>
             )}
           </div>
 
-          {err && <p role="alert" className="m-0 text-[12.5px] font-bold text-ds-bad">{err}</p>}
+          {err && <p role="alert" className="m-0 text-[14px] font-medium text-ds-bad">{err}</p>}
 
           <div className="flex gap-2.5">
             <button type="button" onClick={submit} disabled={sending} className="ds-btn ds-btn-lg flex-1 !bg-[#15803d] !text-white">

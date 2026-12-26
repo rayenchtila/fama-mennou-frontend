@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Home page — the "air" cut of the design system.
+   Large light titles, 16–18px reading text, hairlines instead of boxes, one solid main button.
+   Colours are untouched: everything still reads the --ds-* tokens, in both themes.
+   Scoped to .home-air (the root of Home.js), so no other page changes.
+   ========================================================================== */
+.home-air {
+  --home-rule: 1px solid rgb(var(--ds-line) / var(--ds-line-strong-a));
+}
+
+/* ── Titles ─────────────────────────────────────────────────────────────── */
+.home-air .home-h1 { font-size: clamp(3.25rem, 7.2vw, 5.5rem); line-height: 1.02; font-weight: 400; letter-spacing: -.03em; }
+.home-air .home-h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.12; font-weight: 400; letter-spacing: -.02em; text-wrap: balance; }
+.home-air .home-h3 { font-size: 1.375rem; line-height: 1.3; font-weight: 500; letter-spacing: -.01em; }
+.home-air .home-lead { font-size: 1.125rem; line-height: 1.55; }
+@media (min-width: 768px) { .home-air .home-lead { font-size: 1.25rem; } .home-air .home-h3 { font-size: 1.5rem; } }
+/* Arabic: joined letters must not be tightened, and tall marks need the room. */
+html[dir="rtl"] .home-air :is(.home-h1, .home-h2, .home-h3) { letter-spacing: 0; line-height: 1.35; }
+
+/* ── Space between sections ─────────────────────────────────────────────── */
+.home-air .home-sec { padding-top: 5rem; }
+@media (min-width: 768px)  { .home-air .home-sec { padding-top: 7rem; } }
+@media (min-width: 1024px) { .home-air .home-sec { padding-top: 8.5rem; } }
+
+/* ── A column told by a line, not by a box ──────────────────────────────── */
+.home-air .home-col { border-top: var(--home-rule); padding-top: 1.25rem; }
+@media (min-width: 768px) {
+  .home-air .home-col { border-top: 0; padding-top: 0; border-inline-start: var(--home-rule); padding-inline-start: 1.5rem; }
+}
+.home-air .home-row { border-top: var(--home-rule); }
+.home-air .home-row:last-child { border-bottom: var(--home-rule); }
+
+/* ── Shared pieces, calmer here ─────────────────────────────────────────── */
+.home-air .ds-card { border-radius: 12px; box-shadow: none; }
+.home-air .ds-btn { min-height: 46px; padding-inline: 1.25rem; border-radius: 8px; font-size: 1rem; font-weight: 500; letter-spacing: 0; box-shadow: none; }
+.home-air .ds-btn-sm { min-height: 40px; padding-inline: 1rem; font-size: .9375rem; }
+.home-air .ds-btn-lg { min-height: 54px; padding-inline: 1.75rem; font-size: 1.0625rem; }
+.home-air .ds-search { border-radius: 12px; box-shadow: none; }
+.home-air .ds-search input { font-size: 1.0625rem; }
+.home-air .ds-input { font-size: 1rem; min-height: 50px; border-radius: 8px; }
+.home-air .ds-tag, .home-air .ds-chip { font-size: .875rem; line-height: 1.25rem; font-weight: 500; letter-spacing: 0; }
+.home-air .ds-seg { font-size: .9375rem; line-height: 1.25rem; font-weight: 500; }
+.home-air label { font-size: .9375rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: rgb(var(--ds-ink-2)); }
+
+/* Without boxes, this text sits straight on the picture's coloured bands: it takes the stronger text token, softened. */
+.home-air :is(.home-lead, .home-col .text-ds-mute, .home-sec > ol .text-ds-mute, .home-row p).text-ds-mute { color: rgb(var(--ds-ink-2) / .84); }

@@ -17,7 +17,8 @@ import './homeBackground.css';
 // and only compositor properties move.
 //
 // Wide screens (≥ 1440px) get it fixed behind the whole page, standing in the margins of a narrower column.
-// Narrower screens get the paper and the sky changing behind the page, and the scene itself as a band after the hero.
+// Narrower screens get the paper and the sky changing behind the page, and the scene itself after the hero:
+// it takes the whole screen and stays there while the scroll tells the story (a plain band on very low screens).
 
 // ── plumbing ──────────────────────────────────────────────────────────────────────────────────────────────────────
 const WIDE = '(min-width: 1440px)';
@@ -37,9 +38,13 @@ function useMedia(query) {
   return on;
 }
 
-/** Where the story is, 0 → 1. `page`: how far the page has been scrolled. `band`: how far the band has travelled through the screen. */
+/** Where the story is, 0 → 1. `page`: how far the page has been scrolled. `band`: how far the held scene has been
+ *  scrolled, starting while it is still arriving; where it is not held, how far it has travelled through the screen. */
 export function storyTarget(kind, el) {
   if (kind === 'band' && el) {
+    const vh = window.innerHeight;
+    const hold = el.closest?.('.fm-call')?.getBoundingClientRect();
+    if (hold && hold.height > vh * 1.5) return Math.min(1, Math.max(0, (vh * 0.4 - hold.top) / ((hold.height - vh) * 0.92 + vh * 0.4)));
     const r = el.getBoundingClientRect();
     return Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight + r.height)));
   }
@@ -143,7 +148,7 @@ function Caller() {
   return (
     <svg className="fm-art" viewBox="0 0 260 430" focusable="false">
       <defs><pattern id={`c${id}`} width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.1" className="fm-dot-ink" /></pattern></defs>
-      <g className="fm-roof"><rect x="-70" y="402" width="400" height="16" rx="2" /><rect className="fm-roof-body" x="-70" y="418" width="400" height="120" /><rect x="-70" y="380" width="40" height="22" /></g>
+      <g className="fm-roof"><rect x="-70" y="402" width="400" height="16" rx="2" /><rect className="fm-roof-body" x="-70" y="418" width="400" height="900" /><rect x="-70" y="380" width="40" height="22" /></g>
       <ellipse className="fm-floor" cx="132" cy="403" rx="86" ry="6" />
       {/* legs + shoes */}
       <path className="fm-limb fm-jeans" d="M110 250L102 378" />
@@ -192,7 +197,15 @@ function Desk() {
       {stripes.map(i => <path key={i} className={i % 2 ? 'fm-awn-a' : 'fm-awn-b'} d={`M${24 + i * 41.4} 30h41.4v40h-41.4z`} />)}
       <path className="fm-awn-edge" d="M24 70h292" />
       <path className="fm-pole" d="M32 70V278M308 70V278" />
-      <g className="fm-roof"><rect x="-50" y="284" width="440" height="16" rx="2" /><rect className="fm-roof-body" x="-50" y="300" width="440" height="120" /><rect x="352" y="262" width="50" height="22" /></g>
+      <g className="fm-roof"><rect x="-50" y="284" width="440" height="16" rx="2" /><rect className="fm-roof-body" x="-50" y="300" width="440" height="1400" /><rect x="352" y="262" width="50" height="22" /></g>
+      {/* the front of the house under the desk: only seen on a tall screen, where the studio stands on the higher roof */}
+      <g className="fm-front">
+        <rect className="fm-shade" x="318" y="301" width="72" height="1398" fill={`url(#k${id})`} />
+        {[[196, 392, 1], [278, 392, 0], [196, 502, 0], [278, 502, 1], [196, 612, 1]].map(([x, y, lit]) => (
+          <g key={`${x}-${y}`}><path className={lit ? 'fm-pane fm-pane-lit' : 'fm-pane'} d={`M${x} ${y + 58}v-38a20 20 0 0 1 40 0v38z`} /><path className="fm-sill" d={`M${x - 6} ${y + 58}h52`} /></g>
+        ))}
+        <path className="fm-pane-door" d="M272 1690V638a26 26 0 0 1 52 0V1690z" />
+      </g>
       {/* desk */}
       <rect className="fm-wood" x="26" y="230" width="288" height="14" rx="3" />
       <rect className="fm-wood-d" x="48" y="244" width="12" height="40" />
@@ -255,7 +268,7 @@ function Words({ side }) {
 
 // ── the stage ──────────────────────────────────────────────────────────────────────────────────────────────────────
 //   fixed: wide screens, behind the whole page · wash: narrower screens, only the paper and the sky behind the page
-//   band:  narrower screens, the scene itself, as a band after the hero
+//   band:  narrower screens, the scene itself, full screen after the hero
 function Stage({ mode }) {
   const ref = useRef(null);
   useStory(ref, mode === 'band' ? 'band' : 'page');
@@ -282,5 +295,5 @@ export default function HomeBackground() {
 /** After the hero, on screens too narrow for the margins. */
 export function HomeCallBand() {
   const wide = useMedia(WIDE);
-  return wide ? null : <Stage mode="band" />;
+  return wide ? null : <div className="fm-call"><Stage mode="band" /></div>;
 }

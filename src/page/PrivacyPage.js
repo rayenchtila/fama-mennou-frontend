@@ -52,8 +52,8 @@ export default function PrivacyPage() {
       <div style={{ minHeight: '100vh', background: 'var(--fm-bg)', paddingTop: 100, paddingBottom: 80 }}>
         <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 24px' }}>
           <div style={{ textAlign: 'center', marginBottom: 52 }}>
-            <h1 style={{ fontSize: 42, fontWeight: 900, color: 'var(--fm-text-1)', margin: '0 0 16px', letterSpacing: '-0.02em' }}>{t('privacy.title')}</h1>
-            <p style={{ fontSize: 14, color: 'var(--fm-text-7)' }}>{t('privacy.last_updated')}</p>
+            <h1 style={{ fontSize: 'clamp(34px, 5vw, 56px)', fontWeight: 400, color: 'var(--fm-text-1)', margin: '0 0 16px', letterSpacing: '-0.02em' }}>{t('privacy.title')}</h1>
+            <p style={{ fontSize: 16, color: 'var(--fm-text-7)' }}>{t('privacy.last_updated')}</p>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -61,9 +61,9 @@ export default function PrivacyPage() {
               <div key={key} style={{ padding: '24px 28px', borderRadius: 16, background: 'var(--fm-surface-hover-soft)', border: '1px solid var(--fm-border)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
                   <span style={{ color, display: 'flex', alignItems: 'center', flexShrink: 0 }}>{icon}</span>
-                  <h2 style={{ fontSize: 16, fontWeight: 800, color: 'var(--fm-text-1)', margin: 0 }}>{t(`privacy.${key}.title`)}</h2>
+                  <h2 style={{ fontSize: 20, fontWeight: 500, color: 'var(--fm-text-1)', margin: 0 }}>{t(`privacy.${key}.title`)}</h2>
                 </div>
-                <p style={{ fontSize: 14, color: 'var(--fm-text-5)', lineHeight: 1.8, margin: 0 }}>{t(`privacy.${key}.content`)}</p>
+                <p style={{ fontSize: 16, color: 'var(--fm-text-5)', lineHeight: 1.8, margin: 0 }}>{t(`privacy.${key}.content`)}</p>
               </div>
             ))}
           </div>

@@ -14,12 +14,12 @@ export default function DirectoryToolbar({ category, onCategory, allCount, sortV
       <CategoryPills variant="tonal" value={category} onChange={onCategory} allCount={allCount} label={t('Category')} className="w-full min-w-0 xl:w-auto" />
       <div className="flex w-full flex-none items-center justify-between gap-4 xl:w-auto xl:justify-end">
         <label className="flex items-center gap-2">
-          <span className="whitespace-nowrap text-[11px] font-semibold text-ds-mute">{t('ds.sort_by')}</span>
+          <span className="whitespace-nowrap text-[13px] font-medium text-ds-mute">{t('ds.sort_by')}</span>
           <SortSelect variant="tonal" value={sortValue} onChange={onSort} options={sortOptions} label={t('ds.sort_by')} />
         </label>
         <span className="hidden h-4 w-px bg-ds-highest sm:block" aria-hidden="true" />
-        <span className="whitespace-nowrap text-[11px] font-semibold text-ds-mute">
-          <CountUp value={count} className="text-[13px] font-bold tabular-nums text-ds-ink" fallback="…" /> {countLabel}
+        <span className="whitespace-nowrap text-[13px] font-medium text-ds-mute">
+          <CountUp value={count} className="text-[15px] font-medium tabular-nums text-ds-ink" fallback="…" /> {countLabel}
         </span>
       </div>
     </div>

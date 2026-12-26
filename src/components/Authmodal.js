@@ -1152,14 +1152,14 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
 
           {/* Title — remounted with the mode/role so it fades in again */}
           <div key={`${mode}-${role}`} className="ds-auth-in mb-6">
-            <h1 id="auth-title" tabIndex={-1} className="m-0 scroll-mt-24 text-balance [word-spacing:.06em] text-[28px] font-extrabold leading-[1.15] tracking-tight text-ds-ink outline-none sm:text-[32px]">{title}</h1>
-            <p className="mb-0 mt-2 text-pretty text-[14.5px] leading-relaxed text-ds-mute">{subtitle}</p>
+            <h1 id="auth-title" tabIndex={-1} className="m-0 scroll-mt-24 text-balance [word-spacing:.06em] text-[28px] font-normal leading-[1.15] tracking-tight text-ds-ink outline-none sm:text-[32px]">{title}</h1>
+            <p className="mb-0 mt-2 text-pretty text-[16px] leading-relaxed text-ds-mute">{subtitle}</p>
           </div>
 
           {/* Just signed up: say so, on the log-in page the visitor has been taken to */}
           {isLogin && notice && (
             <AuthNotice tone="ok" icon="check_circle" role="status" className="mb-6">
-              <p className="m-0 font-semibold" data-testid="signup-notice">{notice.text}</p>
+              <p className="m-0 font-medium" data-testid="signup-notice">{notice.text}</p>
             </AuthNotice>
           )}
 
@@ -1170,9 +1170,9 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
           {/* Role picker — sign-up only */}
           {mode === "signup" && (
             <div className="mb-6">
-              <p className="mb-2.5 mt-0 text-center text-[11px] font-bold uppercase tracking-[0.14em] text-ds-faint">{t("auth.joining_as")}</p>
+              <p className="mb-2.5 mt-0 text-center text-[13px] font-medium text-ds-faint">{t("auth.joining_as")}</p>
               <Segmented value={role} onChange={switchRole} options={ROLES} label={t("auth.joining_as")} />
-              <p className="mb-0 mt-2.5 text-center text-[12.5px] font-medium text-ds-accent">
+              <p className="mb-0 mt-2.5 text-center text-[14px] font-medium text-ds-accent">
                 {isClient ? t("Looking to hire talent") : t("Looking for work & clients")}
               </p>
             </div>
@@ -1192,7 +1192,7 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
                 {googleLoading || loading ? <Spinner /> : <GoogleMark />}
                 {t(isLogin ? "Continue with Google" : "auth.google_signup_cta")}
               </button>
-              {googleOnly ? <p className="m-0 text-center text-[12.5px] leading-relaxed text-ds-mute">{t("auth.google_why")}</p> : <Divider>{t("auth.or_email")}</Divider>}
+              {googleOnly ? <p className="m-0 text-center text-[14px] leading-relaxed text-ds-mute">{t("auth.google_why")}</p> : <Divider>{t("auth.or_email")}</Divider>}
               {googleOnly && errors.email && <AuthNotice tone="bad" icon="error" role="alert">{errors.email}</AuthNotice>}
             </div>
           )}
@@ -1203,14 +1203,14 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
             <div className="mb-6 space-y-3">
               <AuthNotice tone="ok" icon="verified_user">
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                  <span className="font-semibold">{t("Signed in with Google")} — <bdi dir="ltr">{form.email}</bdi></span>
+                  <span className="font-medium">{t("Signed in with Google")} — <bdi dir="ltr">{form.email}</bdi></span>
                   <button type="button" onClick={() => { setGoogleProfile(null); setForm(f => ({ ...f, dob: "" })); }}
-                    className="-my-2 py-2 text-xs font-semibold underline">
+                    className="-my-2 py-2 text-xs font-medium underline">
                     {t("Change")}
                   </button>
                 </div>
               </AuthNotice>
-              <p className="m-0 text-[13px] leading-relaxed text-ds-mute">{t("auth.google_no_account")}</p>
+              <p className="m-0 text-[15px] leading-relaxed text-ds-mute">{t("auth.google_no_account")}</p>
               {errors.email && <AuthNotice tone="bad" icon="error" role="alert">{errors.email}</AuthNotice>}
             </div>
           )}
@@ -1229,12 +1229,12 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
                     <button type="button" aria-current={current ? "step" : undefined}
                       onClick={() => (s.n === 1 ? setStep(1) : (step === 1 ? goNextStep() : null))}
                       className={`flex w-full items-center gap-2.5 rounded-xl border px-2.5 py-2.5 text-start transition-colors sm:gap-3 sm:px-3 ${current ? "border-ds-accent-line bg-ds-accent-soft" : "border-ds-line bg-ds-low hover:bg-ds-high"}`}>
-                      <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-lg text-[13px] font-bold ${s.done ? "ds-verified bg-ds-ok text-white" : current ? "bg-ds-fill text-white" : "bg-ds-highest text-ds-mute"}`}>
+                      <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-lg text-[15px] font-medium ${s.done ? "ds-verified bg-ds-ok text-white" : current ? "bg-ds-fill text-white" : "bg-ds-highest text-ds-mute"}`}>
                         {s.done ? <Icon name="check" size={18} /> : s.n}
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[12.5px] font-semibold leading-tight text-ds-ink sm:text-[13px]">{s.title}</span>
-                        <span className={`hidden truncate text-[11.5px] sm:block ${current ? "text-ds-mute" : "text-ds-faint"}`}>{s.caption}</span>
+                        <span className="block text-[14px] font-medium leading-tight text-ds-ink sm:text-[15px]">{s.title}</span>
+                        <span className={`hidden truncate text-[13px] sm:block ${current ? "text-ds-mute" : "text-ds-faint"}`}>{s.caption}</span>
                       </span>
                     </button>
                   </li>
@@ -1270,7 +1270,7 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
                 placeholder={t("Enter your password")} icon="lock" required
                 value={form.password} onChange={set("password")} error={errors.password}
                 aside={
-                  <button type="button" onClick={() => setScreen("forgot")} className="-my-2.5 py-2.5 text-[12.5px] font-semibold text-ds-accent transition-colors hover:underline">
+                  <button type="button" onClick={() => setScreen("forgot")} className="-my-2.5 py-2.5 text-[14px] font-medium text-ds-accent transition-colors hover:underline">
                     {t("Forgot password?")}
                   </button>
                 } />
@@ -1307,7 +1307,7 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
                   value={form.dob} onChange={set("dob")} error={errors.dob} />
                 <div>
                   <div className="mb-1.5 flex items-center">
-                    <span className="text-[13px] font-semibold text-ds-ink-2">{t("Gender")}<span aria-hidden="true" className="ms-0.5 text-ds-bad">*</span></span>
+                    <span className="text-[15px] font-medium text-ds-ink-2">{t("Gender")}<span aria-hidden="true" className="ms-0.5 text-ds-bad">*</span></span>
                   </div>
                   <div data-invalid={errors.gender ? "true" : undefined} tabIndex={errors.gender ? -1 : undefined}>
                     <Segmented size="sm" className="min-h-12" label={t("Gender")} value={form.gender}
@@ -1368,7 +1368,7 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
 
             {/* A client signs up by agreeing in plain words, not with a box to tick: the button above is the whole step. */}
             {googleOnly && (
-              <p className="m-0 text-center text-[12px] leading-relaxed text-ds-faint" data-testid="google-consent">
+              <p className="m-0 text-center text-[14px] leading-relaxed text-ds-faint" data-testid="google-consent">
                 <Trans i18nKey="auth.google_consent"
                   components={{
                     terms:   <LegalLink href="/terms" />,
@@ -1397,35 +1397,35 @@ export default function AuthModal({ open, onClose, onAuth, onSignupComplete, def
           {/* Under the form */}
           {isLogin ? (
             <div className="mt-6 space-y-4 text-center">
-              <p className="m-0 text-[12px] leading-relaxed text-ds-faint">
+              <p className="m-0 text-[14px] leading-relaxed text-ds-faint">
                 <Trans i18nKey="auth.legal_login"
                   components={{
-                    terms:   <Link to="/terms" onClick={onClose} className="font-semibold text-ds-accent underline underline-offset-2" />,
-                    privacy: <Link to="/privacy" onClick={onClose} className="font-semibold text-ds-accent underline underline-offset-2" />,
+                    terms:   <Link to="/terms" onClick={onClose} className="font-medium text-ds-accent underline underline-offset-2" />,
+                    privacy: <Link to="/privacy" onClick={onClose} className="font-medium text-ds-accent underline underline-offset-2" />,
                   }} />
               </p>
-              <p className="m-0 text-[13.5px] text-ds-mute">
+              <p className="m-0 text-[15px] text-ds-mute">
                 {t("auth.no_account")}{" "}
-                <button type="button" onClick={() => switchMode("signup")} className="-my-2 py-2 font-semibold text-ds-ink underline underline-offset-2 transition-colors hover:text-ds-accent">{t("auth.go_signup")}</button>
+                <button type="button" onClick={() => switchMode("signup")} className="-my-2 py-2 font-medium text-ds-ink underline underline-offset-2 transition-colors hover:text-ds-accent">{t("auth.go_signup")}</button>
               </p>
             </div>
           ) : (
-            <p className="mb-0 mt-6 text-center text-[13.5px] text-ds-mute">
+            <p className="mb-0 mt-6 text-center text-[15px] text-ds-mute">
               {t("auth.have_account")}{" "}
-              <button type="button" onClick={() => switchMode("login")} className="-my-2 py-2 font-semibold text-ds-ink underline underline-offset-2 transition-colors hover:text-ds-accent">{t("auth.go_login")}</button>
+              <button type="button" onClick={() => switchMode("login")} className="-my-2 py-2 font-medium text-ds-ink underline underline-offset-2 transition-colors hover:text-ds-accent">{t("auth.go_login")}</button>
             </p>
           )}
 
           {/* What the platform checks — the brand panel is hidden on a phone, so the three points are summed up here */}
-          <ul className="m-0 mt-7 flex list-none flex-wrap justify-center gap-x-5 gap-y-2 border-t border-ds-line p-0 pt-5 text-[12px] font-medium text-ds-faint lg:hidden">
+          <ul className="m-0 mt-7 flex list-none flex-wrap justify-center gap-x-5 gap-y-2 border-t border-ds-line p-0 pt-5 text-[14px] font-medium text-ds-faint lg:hidden">
             {[["badge", "ap.t1.title"], ["payments", "ap.t2.title"], ["percent", "ap.t3.title"]].map(([icon, key]) => (
               <li key={key} className="inline-flex items-center gap-1.5"><Icon name={icon} size={15} className="text-ds-accent" />{t(key)}</li>
             ))}
           </ul>
 
-          <p className="mb-0 mt-5 flex items-center justify-center gap-1.5 text-[12.5px] text-ds-faint">
+          <p className="mb-0 mt-5 flex items-center justify-center gap-1.5 text-[14px] text-ds-faint">
             <Icon name="support_agent" size={16} />{t("auth.help_prefix")}{" "}
-            <Link to="/help" onClick={onClose} className="font-semibold text-ds-accent hover:underline">{t("auth.help_link")}</Link>
+            <Link to="/help" onClick={onClose} className="font-medium text-ds-accent hover:underline">{t("auth.help_link")}</Link>
           </p>
         </div>
       )}

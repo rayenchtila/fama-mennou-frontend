@@ -20,11 +20,11 @@ export default function MissionRow({ mission: m, clientName, payments, payout, s
     <li className="ds-card p-4 md:p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="m-0 truncate text-[15px] font-bold text-ds-ink">{m.title}</h3>
-          <p className="m-0 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-ds-faint">
+          <h3 className="m-0 truncate text-[16px] font-medium text-ds-ink">{m.title}</h3>
+          <p className="m-0 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-ds-faint">
             <span className={status === 'in_progress' ? 'ds-chip ds-chip-accent' : 'ds-chip'}>{t(`fd.status.${status}`)}</span>
             <span>{clientName}</span>
-            <span className="font-semibold text-ds-mute" dir={budget ? 'ltr' : undefined}>{budget || t('fd.no_budget')}</span>
+            <span className="font-medium text-ds-mute" dir={budget ? 'ltr' : undefined}>{budget || t('fd.no_budget')}</span>
             <span>{formatDate(m.accepted_at || m.created_at, i18n.language)}</span>
           </p>
         </div>
@@ -39,14 +39,14 @@ export default function MissionRow({ mission: m, clientName, payments, payout, s
       {progress && (
         <>
           <div className="mt-5"><ProjectRail steps={progress.steps} labelPrefix="fl.step_" ariaLabelKey="fl.rail_label" /></div>
-          <p className="m-0 mt-3 text-[13px] leading-relaxed text-ds-mute">
-            <span className="font-semibold text-ds-ink-2">{t('cdash.next_label')} : </span>{t(`fl.next_${progress.stage}`)}
+          <p className="m-0 mt-3 text-[15px] leading-relaxed text-ds-mute">
+            <span className="font-medium text-ds-ink-2">{t('cdash.next_label')} : </span>{t(`fl.next_${progress.stage}`)}
           </p>
         </>
       )}
 
       {m.status === 'completed' && payout !== null && payout !== undefined && (
-        <p className="m-0 mt-3 flex items-center gap-2 text-[13px] font-semibold text-ds-ok">
+        <p className="m-0 mt-3 flex items-center gap-2 text-[15px] font-medium text-ds-ok">
           <Icon name="check_circle" size={18} fill />
           <span>{t('fd.gain_confirmed')} · <span dir="ltr">+{Number(payout).toFixed(2)} TND</span></span>
         </p>

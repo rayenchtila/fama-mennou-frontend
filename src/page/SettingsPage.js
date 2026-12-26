@@ -43,7 +43,7 @@ function SectionCard({ title, icon, children }) {
     <div style={{ marginBottom:18, borderRadius:22, background:C.card, border:`1px solid ${C.border}` }}>
       <div style={{ display:'flex', alignItems:'center', gap:10, padding:'18px 24px', borderBottom:`1px solid ${C.border}` }}>
         <div style={{ color:C.accentMid }}>{icon}</div>
-        <p style={{ fontSize:12, fontWeight:800, color:C.text, margin:0, textTransform:'uppercase', letterSpacing:'0.08em' }}>{title}</p>
+        <p style={{ fontSize:14, fontWeight:500, color:C.text, margin:0, textTransform:'', letterSpacing:'0.08em' }}>{title}</p>
       </div>
       <div style={{ padding:'20px 24px' }}>{children}</div>
     </div>
@@ -53,10 +53,10 @@ function SectionCard({ title, icon, children }) {
 function InfoRow({ label, value, badge }) {
   return (
     <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', paddingBlock:12, borderBottom:`1px solid ${C.border}` }}>
-      <p style={{ fontSize:13, fontWeight:500, color:C.sub, margin:0 }}>{label}</p>
+      <p style={{ fontSize:15, fontWeight:500, color:C.sub, margin:0 }}>{label}</p>
       {badge
-        ? <span style={{ fontSize:11.5, fontWeight:800, color:badge.color, background:badge.bg, border:`1px solid ${badge.border}`, padding:'3px 12px', borderRadius:20 }}>{value}</span>
-        : <p style={{ fontSize:13, fontWeight:600, color:C.muted, margin:0 }}>{value}</p>
+        ? <span style={{ fontSize: 13, fontWeight: 500, color:badge.color, background:badge.bg, border:`1px solid ${badge.border}`, padding:'3px 12px', borderRadius:20 }}>{value}</span>
+        : <p style={{ fontSize:15, fontWeight:500, color:C.muted, margin:0 }}>{value}</p>
       }
     </div>
   );
@@ -67,8 +67,8 @@ function ToggleRow({ label, hint, checked, disabled, onChange }) {
   return (
     <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:16, paddingBlock:12, borderBottom:`1px solid ${C.border}`, opacity: disabled ? 0.5 : 1 }}>
       <div style={{ minWidth:0 }}>
-        <p style={{ fontSize:13, fontWeight:600, color:C.text, margin:0 }}>{label}</p>
-        {hint && <p style={{ fontSize:11.5, color:C.muted, margin:'3px 0 0' }}>{hint}</p>}
+        <p style={{ fontSize:15, fontWeight:500, color:C.text, margin:0 }}>{label}</p>
+        {hint && <p style={{ fontSize:13, color:C.muted, margin:'3px 0 0' }}>{hint}</p>}
       </div>
       <button
         type="button"
@@ -240,7 +240,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <div style={{ minHeight:'100vh', background:C.bg, fontFamily:"'Plus Jakarta Sans','Inter',sans-serif", paddingBottom:80 }}>
+    <div style={{ minHeight:'100vh', background:C.bg, fontFamily:"'Hanken Grotesk','Inter',sans-serif", paddingBottom:80 }}>
 
       {/* Blobs */}
       <div style={{ position:'fixed', inset:0, pointerEvents:'none', overflow:'hidden', zIndex:0 }}>
@@ -272,7 +272,7 @@ export default function SettingsPage() {
               { label:t('sp.confirm_pw'), show:showConf, setShow:setShowConf, val:confirm, setVal:setConfirm },
             ].map(({ label, show, setShow, val, setVal }) => (
               <div key={label}>
-                <p style={{ fontSize:10.5, fontWeight:700, color:C.muted, textTransform:'uppercase', letterSpacing:'0.07em', margin:'0 0 7px' }}>{label}</p>
+                <p style={{ fontSize:12, fontWeight:500, color:C.muted, textTransform:'', letterSpacing:'0.07em', margin:'0 0 7px' }}>{label}</p>
                 <div style={{ position:'relative' }}>
                   <input
                     type={show ? 'text' : 'password'}
@@ -305,16 +305,16 @@ export default function SettingsPage() {
             ))}
             {passErr && (
               <div style={{ padding:'11px 16px', borderRadius:12, background:C.roseDim, border:`1px solid ${C.roseBord}` }}>
-                <p style={{ fontSize:12.5, color:C.rose, margin:0, fontWeight:600 }}>{passErr}</p>
+                <p style={{ fontSize:14, color:C.rose, margin:0, fontWeight:500 }}>{passErr}</p>
               </div>
             )}
             {passMsg && (
               <div style={{ display:'flex', alignItems:'center', gap:10, padding:'11px 16px', borderRadius:12, background:C.emeraldDim, border:`1px solid ${C.emeraldBord}` }}>
-                <IcCheck s={14}/> <p style={{ fontSize:12.5, color:C.emerald, margin:0, fontWeight:700 }}>{passMsg}</p>
+                <IcCheck s={14}/> <p style={{ fontSize:14, color:C.emerald, margin:0, fontWeight:500 }}>{passMsg}</p>
               </div>
             )}
             <button type="submit" disabled={loading}
-              style={{ display:'inline-flex', alignItems:'center', justifyContent:'center', gap:8, padding:'13px 28px', borderRadius:14, background:'#7c6cf6', border:'none', color:'#fff', fontWeight:800, fontSize:14, cursor:loading?'not-allowed':'pointer', opacity:loading?0.7:1, boxShadow:'0 8px 24px -6px rgba(124,108,246,0.55)', transition:'opacity .15s, transform .15s', letterSpacing:'0.01em', alignSelf:'flex-start' }}
+              style={{ display:'inline-flex', alignItems:'center', justifyContent:'center', gap:8, padding:'13px 28px', borderRadius:14, background:'#7c6cf6', border:'none', color:'#fff', fontWeight:500, fontSize:16, cursor:loading?'not-allowed':'pointer', opacity:loading?0.7:1, boxShadow:'0 8px 24px -6px rgba(124,108,246,0.55)', transition:'opacity .15s, transform .15s', letterSpacing:'0.01em', alignSelf:'flex-start' }}
               onMouseEnter={e=>{if(!loading){e.currentTarget.style.opacity='0.88';e.currentTarget.style.transform='translateY(-1px)';}}}
               onMouseLeave={e=>{e.currentTarget.style.opacity='1';e.currentTarget.style.transform='translateY(0)';}}>
               {loading ? t('sp.saving') : t('sp.update_password')}
@@ -325,16 +325,16 @@ export default function SettingsPage() {
         {/* Push notifications */}
         <SectionCard title={t('sp.push_title')} icon={<IcBell s={16}/>}>
           {!pushSupported() ? (
-            <p style={{ fontSize:13, color:C.muted, margin:0 }}>{t('sp.push_unsupported')}</p>
+            <p style={{ fontSize:15, color:C.muted, margin:0 }}>{t('sp.push_unsupported')}</p>
           ) : (
             <>
               <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:16, paddingBottom:14, borderBottom:`1px solid ${C.border}` }}>
                 <div style={{ minWidth:0 }}>
-                  <p style={{ fontSize:13, fontWeight:700, color:C.text, margin:0 }}>{t('sp.push_master')}</p>
-                  <p style={{ fontSize:11.5, color:C.muted, margin:'3px 0 0' }}>{t('sp.push_master_hint')}</p>
+                  <p style={{ fontSize:15, fontWeight:500, color:C.text, margin:0 }}>{t('sp.push_master')}</p>
+                  <p style={{ fontSize:13, color:C.muted, margin:'3px 0 0' }}>{t('sp.push_master_hint')}</p>
                 </div>
                 <span style={{
-                  flex:'none', fontSize:11, fontWeight:800, padding:'3px 12px', borderRadius:20,
+                  flex:'none', fontSize: 13, fontWeight: 500, padding:'3px 12px', borderRadius:20,
                   color:  pushPerm === 'granted' ? 'var(--fm-success)' : pushPerm === 'denied' ? 'var(--fm-danger)' : C.muted,
                   background: pushPerm === 'granted' ? 'rgba(16,185,129,0.1)' : pushPerm === 'denied' ? 'rgba(239,68,68,0.1)' : 'var(--fm-surface-hover)',
                   border:`1px solid ${pushPerm === 'granted' ? 'rgba(16,185,129,0.28)' : pushPerm === 'denied' ? 'rgba(239,68,68,0.28)' : C.border}`,
@@ -349,7 +349,7 @@ export default function SettingsPage() {
                   disabled={pushBusy || pushPerm === 'denied'}
                   onClick={() => togglePush(!(prefs?.push_enabled && pushPerm === 'granted'))}
                   style={{
-                    width:'100%', padding:'11px 18px', borderRadius:12, border:'none', fontSize:13, fontWeight:700,
+                    width:'100%', padding:'11px 18px', borderRadius:12, border:'none', fontSize: 15, fontWeight: 500,
                     fontFamily:'inherit', cursor: (pushBusy || pushPerm === 'denied') ? 'not-allowed' : 'pointer',
                     color:'#fff', opacity: (pushBusy || pushPerm === 'denied') ? 0.55 : 1,
                     background: (prefs?.push_enabled && pushPerm === 'granted')
@@ -363,17 +363,17 @@ export default function SettingsPage() {
                 {/* Permission denial cannot be undone from JS — tell the user
                     where to fix it instead of letting the button silently fail. */}
                 {pushPerm === 'denied' && (
-                  <p style={{ fontSize:11.5, color:'var(--fm-danger)', margin:'10px 0 0', lineHeight:1.5 }}>
+                  <p style={{ fontSize:13, color:'var(--fm-danger)', margin:'10px 0 0', lineHeight:1.5 }}>
                     {t('sp.push_denied_help')}
                   </p>
                 )}
                 {pushMsg && (
-                  <p style={{ fontSize:12, color:C.sub, margin:'10px 0 0' }}>{pushMsg}</p>
+                  <p style={{ fontSize:14, color:C.sub, margin:'10px 0 0' }}>{pushMsg}</p>
                 )}
               </div>
 
               <div style={{ marginTop:6 }}>
-                <p style={{ fontSize:11, fontWeight:800, color:C.muted, textTransform:'uppercase', letterSpacing:'0.08em', margin:'14px 0 2px' }}>
+                <p style={{ fontSize:13, fontWeight:500, color:C.muted, textTransform:'', letterSpacing:'0.08em', margin:'14px 0 2px' }}>
                   {t('sp.push_categories')}
                 </p>
                 <ToggleRow
@@ -399,7 +399,7 @@ export default function SettingsPage() {
         {/* Session */}
         <SectionCard title={t('sp.session')} icon={<IcLogout s={16}/>}>
           <button onClick={()=>setLogoutModal(true)}
-            style={{ display:'inline-flex', alignItems:'center', gap:9, padding:'12px 26px', borderRadius:13, background:C.roseDim, border:`1.5px solid ${C.roseBord}`, color:C.rose, fontWeight:700, fontSize:13.5, cursor:'pointer', transition:'all .18s' }}
+            style={{ display:'inline-flex', alignItems:'center', gap:9, padding:'12px 26px', borderRadius:13, background:C.roseDim, border:`1.5px solid ${C.roseBord}`, color:C.rose, fontWeight: 500, fontSize: 15, cursor:'pointer', transition:'all .18s' }}
             onMouseEnter={e=>{e.currentTarget.style.background='rgba(248,113,113,0.18)';e.currentTarget.style.transform='translateY(-1px)';}}
             onMouseLeave={e=>{e.currentTarget.style.background=C.roseDim;e.currentTarget.style.transform='translateY(0)';}}>
             <IcLogout s={15}/> {t('sp.logout')}
@@ -421,17 +421,17 @@ export default function SettingsPage() {
               </button>
             </div>
             <div style={{ padding:'16px 24px 22px' }}>
-              <p style={{ fontSize:16, fontWeight:900, color:C.text, margin:'0 0 6px' }}>{t('sp.logout_confirm')}</p>
-              <p style={{ fontSize:13, color:C.muted, margin:'0 0 24px', lineHeight:1.5 }}>{t('sp.logout_redirect')}</p>
+              <p style={{ fontSize:17, fontWeight:500, color:C.text, margin:'0 0 6px' }}>{t('sp.logout_confirm')}</p>
+              <p style={{ fontSize:15, color:C.muted, margin:'0 0 24px', lineHeight:1.5 }}>{t('sp.logout_redirect')}</p>
               <div style={{ display:'flex', gap:12 }}>
                 <button onClick={()=>setLogoutModal(false)}
-                  style={{ flex:1, padding:'12px', borderRadius:13, border:`1px solid ${C.border}`, background:'none', color:C.sub, fontWeight:700, fontSize:13, cursor:'pointer', transition:'background .15s' }}
+                  style={{ flex:1, padding:'12px', borderRadius:13, border:`1px solid ${C.border}`, background:'none', color:C.sub, fontWeight: 500, fontSize: 15, cursor:'pointer', transition:'background .15s' }}
                   onMouseEnter={e=>{e.currentTarget.style.background='var(--fm-surface-hover-soft)';}}
                   onMouseLeave={e=>{e.currentTarget.style.background='none';}}>
                   {t('sp.cancel')}
                 </button>
                 <button onClick={()=>{logout();setLogoutModal(false);}}
-                  style={{ flex:1, padding:'12px', borderRadius:13, background:'#dc2626', border:'none', color:'#fff', fontWeight:700, fontSize:13, cursor:'pointer', boxShadow:'0 4px 14px -3px rgba(239,68,68,0.45)' }}>
+                  style={{ flex:1, padding:'12px', borderRadius:13, background:'#dc2626', border:'none', color:'#fff', fontWeight:500, fontSize:15, cursor:'pointer', boxShadow:'0 4px 14px -3px rgba(239,68,68,0.45)' }}>
                   {t('sp.yes_logout')}
                 </button>
               </div>

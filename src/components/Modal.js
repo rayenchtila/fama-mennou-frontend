@@ -66,7 +66,7 @@ export default function Modal({
                       {title && (
                         <h2
                           key={String(title)}
-                          className="text-2xl sm:text-3xl font-bold leading-tight animate-[authTitleIn_0.35s_cubic-bezier(0.22,1,0.36,1)_both]"
+                          className="text-2xl sm:text-3xl font-normal leading-tight animate-[authTitleIn_0.35s_cubic-bezier(0.22,1,0.36,1)_both]"
                           style={{ color: 'var(--fm-text-1)' }}
                         >
                           {title}
@@ -203,7 +203,7 @@ export default function Modal({
           <div className="flex items-start justify-between px-6 pt-6 pb-0 shrink-0">
             <div>
               {title && (
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white leading-tight">
+                <h2 className="text-xl font-medium text-slate-900 dark:text-white leading-tight">
                   {title}
                 </h2>
               )}

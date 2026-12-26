@@ -50,7 +50,7 @@ export default function ModalShell({ onClose, maxWidth = 480, labelledBy, childr
   );
 }
 
-// Small uppercase caption above a form control; `extra` sits at the far end.
+// Small caption above a form control; `extra` sits at the far end.
 // Give it `htmlFor` (the control's id) and it is a real <label>, so the control
 // is announced with its name and a click on the caption focuses it; `id` lets a
 // custom control (a listbox button) point back at it with aria-labelledby.
@@ -58,7 +58,7 @@ export function FieldLabel({ children, required, extra, htmlFor, id }) {
   const Tag = htmlFor ? 'label' : 'span';
   return (
     <div className="mb-1.5 flex items-center justify-between gap-2">
-      <Tag id={id} htmlFor={htmlFor} className="text-[11px] font-bold uppercase tracking-[0.06em] text-ds-mute">
+      <Tag id={id} htmlFor={htmlFor} className="text-[13px] font-medium text-ds-mute">
         {children}{required && <span aria-hidden="true" className="ms-1 text-ds-bad">*</span>}
       </Tag>
       {extra}

@@ -34,7 +34,7 @@ function BrandMark({ linked, onClose }) {
   const inner = (
     <>
       <img src="/logo.png" alt="" className="block h-[30px] w-auto flex-none min-[360px]:h-[34px] sm:h-[38px]" style={{ mixBlendMode: 'var(--fm-logo-blend)' }} />
-      <span className="whitespace-nowrap text-[15px] font-bold tracking-[-0.01em] text-ds-ink min-[360px]:text-[16px] sm:text-[17px]">
+      <span className="whitespace-nowrap text-[16px] font-medium tracking-[-0.01em] text-ds-ink min-[360px]:text-[17px] sm:text-[18px]">
         Fama<span className="ds-brand-accent">&nbsp;Mennou</span>
       </span>
     </>
@@ -66,7 +66,7 @@ function LangMenu() {
     <div className="relative" ref={ref}>
       {/* The accessible name starts from the visible text, so a screen reader and a sighted visitor hear/see the same word. */}
       <button type="button" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-haspopup="menu" aria-label={`${active.label} — ${t('nav.languages')}`}
-        className="ds-iconbtn ds-iconbtn-boxed !w-auto gap-1.5 !px-2.5 text-[13px] font-semibold min-[480px]:!px-3">
+        className="ds-iconbtn ds-iconbtn-boxed !w-auto gap-1.5 !px-2.5 text-[15px] font-medium min-[480px]:!px-3">
         <Icon name="language" size={17} />
         {/* On a narrow phone the header only has room for the globe: the name is in the menu, ticked. */}
         <span lang={active.code} className="hidden max-w-[6.5rem] truncate min-[480px]:inline">{active.label}</span>
@@ -78,7 +78,7 @@ function LangMenu() {
             <button key={l.code} type="button" role="menuitemradio" aria-checked={lang === l.code}
               onClick={() => { i18n.changeLanguage(l.code); setOpen(false); }}
               className="ds-menuitem !px-3.5 !py-2.5">
-              <span lang={l.code} className="flex-1 text-[13.5px] font-semibold">{l.label}</span>
+              <span lang={l.code} className="flex-1 text-[15px] font-medium">{l.label}</span>
               {lang === l.code && <Icon name="check" size={16} className="text-ds-accent" />}
             </button>
           ))}
@@ -148,8 +148,8 @@ function BrandPanel({ variant }) {
           first the live figures, then the sentence under each point, then the points themselves. */}
       <div className="relative space-y-6">
         <div key={variant} className="ds-auth-in space-y-3.5">
-          <h2 className="m-0 text-balance [word-spacing:.06em] text-[2rem] font-extrabold leading-[1.12] tracking-[-0.025em] text-ap-ink xl:text-[2.25rem]">{t(`ap.${variant}.h1`)}</h2>
-          <p className="m-0 max-w-lg text-pretty text-[14.5px] leading-relaxed text-ap-mute">{t(`ap.${variant}.sub`)}</p>
+          <h2 className="m-0 text-balance [word-spacing:.06em] text-[2.25rem] font-normal leading-[1.12] tracking-[-0.025em] text-ap-ink xl:text-[2.75rem]">{t(`ap.${variant}.h1`)}</h2>
+          <p className="m-0 max-w-lg text-pretty text-[16px] leading-relaxed text-ap-mute">{t(`ap.${variant}.sub`)}</p>
         </div>
 
         <ul className="ap-points m-0 list-none space-y-2.5 p-0">
@@ -157,8 +157,8 @@ function BrandPanel({ variant }) {
             <li key={p.title} className="flex items-start gap-3.5 rounded-xl border border-ap-line bg-ap-tint p-3.5">
               <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-ap-chip text-ap-accent"><Icon name={p.icon} size={20} /></span>
               <span className="min-w-0 self-center">
-                <span className="block text-[14px] font-semibold text-ap-ink">{p.title}</span>
-                <span className="ap-point-text mt-0.5 block text-[12.5px] leading-snug text-ap-mute">{p.text}</span>
+                <span className="block text-[16px] font-medium text-ap-ink">{p.title}</span>
+                <span className="ap-point-text mt-0.5 block text-[14px] leading-snug text-ap-mute">{p.text}</span>
               </span>
             </li>
           ))}
@@ -168,15 +168,15 @@ function BrandPanel({ variant }) {
         <dl className="ap-stats m-0 grid grid-cols-3 overflow-hidden rounded-xl border border-ap-line bg-ap-tint">
           {tiles.map((tile, i) => (
             <div key={tile.label} className={`px-4 py-3 ${i ? 'border-s border-ap-line' : ''}`}>
-              <dd className="m-0"><CountUp value={tile.value} fallback={fallback} className="block text-[22px] font-extrabold leading-none tabular-nums text-ap-ink" /></dd>
-              <dt className="mt-1.5 text-[11px] font-medium leading-tight text-ap-mute">{tile.label}</dt>
+              <dd className="m-0"><CountUp value={tile.value} fallback={fallback} className="block text-[22px] font-normal leading-none tabular-nums text-ap-ink" /></dd>
+              <dt className="mt-1.5 text-[13px] font-medium leading-tight text-ap-mute">{tile.label}</dt>
             </div>
           ))}
         </dl>
       </div>
 
       <div className="relative border-t border-ap-line pt-6">
-        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ap-mute">{t('ap.rails')}</p>
+        <p className="mb-3 text-[13px] font-medium text-ap-mute">{t('ap.rails')}</p>
         <div className="flex flex-wrap gap-2">
           {['D17', 'Flouci', t('footer.bank_transfer')].map(m => <span key={m} className="ds-foot-chip">{m}</span>)}
         </div>

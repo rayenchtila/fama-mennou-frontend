@@ -5,33 +5,34 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        syne:    ["Syne", "sans-serif"],
-        dm:      ["DM Sans", "sans-serif"],
-        inter:   ["Inter", "sans-serif"],
-        poppins: ["Poppins", "sans-serif"],
-        jakarta: ["Plus Jakarta Sans", "sans-serif"],
-        // Plus Jakarta Sans has no Arabic glyphs; Noto Sans Arabic picks those
-        // up per-character so FR/EN and AR copy share one visual weight.
-        ds:      ["Plus Jakarta Sans", "Noto Sans Arabic", "sans-serif"],
+        // One family for the whole site. Hanken Grotesk has no Arabic glyphs; Noto Sans Arabic
+        // picks those up per-character so FR/EN and AR copy share one visual weight.
+        ds:      ["Hanken Grotesk", "Noto Sans Arabic", "sans-serif"],
+        inter:   ["Hanken Grotesk", "Noto Sans Arabic", "sans-serif"],
+        poppins: ["Hanken Grotesk", "Noto Sans Arabic", "sans-serif"],
         mono:    ["JetBrains Mono", "ui-monospace", "monospace"],
       },
       // Typographic scale from DESIGN.md (headline-xl … label-sm). `-m` = the
       // mobile cut of the same role. Weight/tracking travel with the size so a
       // single `text-h-xl` class reproduces the whole token.
       fontSize: {
-        "h-xl":   ["3.5rem",    { lineHeight: "4rem",    letterSpacing: "-0.03em",  fontWeight: "800" }],
-        "h-xl-m": ["2.25rem",   { lineHeight: "2.75rem", letterSpacing: "-0.025em", fontWeight: "800" }],
-        "h-lg":   ["2.5rem",    { lineHeight: "3rem",    letterSpacing: "-0.025em", fontWeight: "700" }],
-        "h-lg-m": ["1.75rem",   { lineHeight: "2.25rem", letterSpacing: "-0.02em",  fontWeight: "700" }],
-        "h-md":   ["1.75rem",   { lineHeight: "2.25rem", letterSpacing: "-0.02em",  fontWeight: "700" }],
-        "h-md-m": ["1.5rem",    { lineHeight: "2rem",    letterSpacing: "-0.02em",  fontWeight: "700" }],
-        "h-sm":   ["1.25rem",   { lineHeight: "1.75rem", letterSpacing: "-0.015em", fontWeight: "600" }],
-        "t-md":   ["1.0625rem", { lineHeight: "1.5rem",  letterSpacing: "-0.01em",  fontWeight: "600" }],
-        "b-lg":   ["1.125rem",  { lineHeight: "1.75rem", letterSpacing: "-0.01em",  fontWeight: "400" }],
-        "b-md":   ["0.9375rem", { lineHeight: "1.375rem", letterSpacing: "-0.005em", fontWeight: "400" }],
-        "b-sm":   ["0.8125rem", { lineHeight: "1.125rem", letterSpacing: "0",        fontWeight: "400" }],
-        "l-md":   ["0.875rem",  { lineHeight: "1.25rem", letterSpacing: "0.01em",   fontWeight: "600" }],
-        "l-sm":   ["0.6875rem", { lineHeight: "1rem",    letterSpacing: "0.02em",   fontWeight: "600" }],
+        // Large and light: titles are regular weight, the hierarchy comes from size. Labels are medium.
+        "xs":     ["0.8125rem", { lineHeight: "1.125rem" }],
+        "sm":     ["0.9375rem", { lineHeight: "1.375rem" }],
+        "base":   ["1.0625rem", { lineHeight: "1.5rem" }],
+        "h-xl":   ["4.5rem",    { lineHeight: "4.75rem", letterSpacing: "-0.03em",  fontWeight: "400" }],
+        "h-xl-m": ["2.75rem",   { lineHeight: "3rem",    letterSpacing: "-0.025em", fontWeight: "400" }],
+        "h-lg":   ["3rem",      { lineHeight: "3.375rem", letterSpacing: "-0.02em", fontWeight: "400" }],
+        "h-lg-m": ["2.125rem",  { lineHeight: "2.5rem",  letterSpacing: "-0.02em",  fontWeight: "400" }],
+        "h-md":   ["2.25rem",   { lineHeight: "2.625rem", letterSpacing: "-0.02em", fontWeight: "400" }],
+        "h-md-m": ["1.75rem",   { lineHeight: "2.125rem", letterSpacing: "-0.015em", fontWeight: "400" }],
+        "h-sm":   ["1.375rem",  { lineHeight: "1.75rem", letterSpacing: "-0.01em",  fontWeight: "500" }],
+        "t-md":   ["1.125rem",  { lineHeight: "1.5rem",  letterSpacing: "-0.005em", fontWeight: "500" }],
+        "b-lg":   ["1.25rem",   { lineHeight: "1.875rem", letterSpacing: "0",       fontWeight: "400" }],
+        "b-md":   ["1.0625rem", { lineHeight: "1.5rem",  letterSpacing: "0",        fontWeight: "400" }],
+        "b-sm":   ["0.9375rem", { lineHeight: "1.375rem", letterSpacing: "0",       fontWeight: "400" }],
+        "l-md":   ["0.9375rem", { lineHeight: "1.25rem", letterSpacing: "0",        fontWeight: "500" }],
+        "l-sm":   ["0.8125rem", { lineHeight: "1.125rem", letterSpacing: "0",       fontWeight: "500" }],
       },
       boxShadow: {
         "ds-card": "var(--ds-shadow-card)",

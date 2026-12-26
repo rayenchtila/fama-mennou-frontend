@@ -67,7 +67,7 @@ function StarRating({rating=0,interactive=false,onRate,size=17}){
 /* ── Avatar ── */
 function Avatar({name,photo,size=40}){
   return(
-    <div style={{width:size,height:size,borderRadius:size*0.26,background:C.accent,display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',fontWeight:800,fontSize:size*0.38,flexShrink:0,overflow:'hidden'}}>
+    <div style={{width:size,height:size,borderRadius:size*0.26,background:C.accent,display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',fontWeight:500,fontSize:size*0.38,flexShrink:0,overflow:'hidden'}}>
       {photo?<img src={cldImg(photo)} alt="" style={{width:'100%',height:'100%',objectFit:'cover'}}/>:(name||'?')[0].toUpperCase()}
     </div>
   );
@@ -75,7 +75,7 @@ function Avatar({name,photo,size=40}){
 
 /* ── Chip ── */
 function Chip({label,col}){
-  return <span style={{display:'inline-block',padding:'2px 9px',borderRadius:20,background:`${col}1a`,border:`1px solid ${col}44`,color:col,fontSize:11,fontWeight:700,flexShrink:0}}>{label}</span>;
+  return <span style={{display:'inline-block',padding:'2px 9px',borderRadius:20,background:`${col}1a`,border:`1px solid ${col}44`,color:col,fontSize:11,fontWeight: 500,flexShrink:0}}>{label}</span>;
 }
 
 /* ── LockIcon ── */
@@ -309,7 +309,7 @@ export default function CourseDetailPage({ onLogin }) {
     <div style={{minHeight:'100vh',background:C.bg,display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column',gap:16}}>
       <style>{GS}</style>
       <div style={{width:42,height:42,borderRadius:'50%',border:`3px solid ${C.border}`,borderTopColor:C.accent,animation:'cdSpin .85s linear infinite'}}/>
-      <p style={{color:C.muted,fontSize:14,fontWeight:600}}>{t('cdp.loading')}</p>
+      <p style={{color:C.muted,fontSize:16,fontWeight:500}}>{t('cdp.loading')}</p>
     </div>
   );
 
@@ -319,8 +319,8 @@ export default function CourseDetailPage({ onLogin }) {
       <div style={{width:72,height:72,borderRadius:20,background:'rgba(124,108,246,.1)',border:'1px solid rgba(124,108,246,.25)',display:'flex',alignItems:'center',justifyContent:'center'}}>
         <svg width={34} height={34} fill="none" viewBox="0 0 24 24" stroke="rgba(124,108,246,0.7)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       </div>
-      <p style={{color:C.text,fontWeight:700,fontSize:18}}>{t('cdp.not_found')}</p>
-      <button onClick={()=>navigate('/courses')} style={{color:C.accent,background:'none',border:'none',cursor:'pointer',fontSize:14,fontWeight:600}}>{t('cdp.browse_courses')}</button>
+      <p style={{color:C.text,fontWeight:500,fontSize:20}}>{t('cdp.not_found')}</p>
+      <button onClick={()=>navigate('/courses')} style={{color:C.accent,background:'none',border:'none',cursor:'pointer',fontSize:16,fontWeight:500}}>{t('cdp.browse_courses')}</button>
     </div>
   );
 
@@ -366,19 +366,19 @@ export default function CourseDetailPage({ onLogin }) {
 
             {/* Left */}
             <div style={{flex:'1 1 480px',minWidth:0,animation:'cdUp .5s ease both'}}>
-              <button onClick={()=>navigate('/courses')} style={{display:'flex',alignItems:'center',gap:6,background:'none',border:'none',color:C.accent,fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:22,padding:0}}>
+              <button onClick={()=>navigate('/courses')} style={{display:'flex',alignItems:'center',gap:6,background:'none',border:'none',color:C.accent,fontWeight:500,fontSize:15,cursor:'pointer',marginBottom:22,padding:0}}>
                 <svg width={16} height={16} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 {t('cdp.all_courses')}
               </button>
 
-              <span style={{display:'inline-flex',alignItems:'center',padding:'4px 12px',borderRadius:20,background:'rgba(124,108,246,.16)',border:'1px solid rgba(124,108,246,.32)',color:C.accent,fontSize:11,fontWeight:800,letterSpacing:.5,textTransform:'uppercase',marginBottom:16}}>
+              <span style={{display:'inline-flex',alignItems:'center',padding:'4px 12px',borderRadius:20,background:'rgba(124,108,246,.16)',border:'1px solid rgba(124,108,246,.32)',color:C.accent,fontSize:13,fontWeight:500,letterSpacing:.5,textTransform:'',marginBottom:16}}>
                 {course.category}
               </span>
 
-              <h1 style={{fontSize:'clamp(22px,4vw,34px)',fontWeight:900,color:'#fff',lineHeight:1.2,margin:'0 0 14px',letterSpacing:'-.4px'}}>
+              <h1 style={{fontSize:'clamp(28px,4.6vw,48px)',fontWeight:400,color:'#fff',lineHeight:1.2,margin:'0 0 14px',letterSpacing:'-.4px'}}>
                 {course.title}
               </h1>
-              <p style={{color:C.muted,fontSize:15,lineHeight:1.7,marginBottom:22,maxWidth:640}}>
+              <p style={{color:C.muted,fontSize:16,lineHeight:1.7,marginBottom:22,maxWidth:640}}>
                 {course.description}
               </p>
 
@@ -386,8 +386,8 @@ export default function CourseDetailPage({ onLogin }) {
               <div style={{display:'flex',alignItems:'center',gap:18,flexWrap:'wrap',marginBottom:26}}>
                 <div style={{display:'flex',alignItems:'center',gap:6}}>
                   <svg width={15} height={15} fill={C.amber} viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69L9.049 2.927z"/></svg>
-                  <span style={{color:'#fff',fontWeight:800,fontSize:14}}>{Number(course.avg_rating).toFixed(1)}</span>
-                  <span style={{color:C.muted,fontSize:13}}>({t('cdp.reviews_count',{count:reviews.length})})</span>
+                  <span style={{color:'#fff',fontWeight:500,fontSize:16}}>{Number(course.avg_rating).toFixed(1)}</span>
+                  <span style={{color:C.muted,fontSize:15}}>({t('cdp.reviews_count',{count:reviews.length})})</span>
                 </div>
                 {[
                     ['users',fmtNum(course.total_students),t('cdp.students')],
@@ -398,8 +398,8 @@ export default function CourseDetailPage({ onLogin }) {
                     {ic==='users' && <svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke={C.muted} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>}
                     {ic==='book'  && <svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke={C.muted} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>}
                     {ic==='clock' && <svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke={C.muted} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>}
-                    <span style={{color:'#fff',fontWeight:700,fontSize:14}}>{v}</span>
-                    <span style={{color:C.dim,fontSize:13}}>{lb}</span>
+                    <span style={{color:'#fff',fontWeight:500,fontSize:16}}>{v}</span>
+                    <span style={{color:C.dim,fontSize:15}}>{lb}</span>
                   </div>
                 ))}
               </div>
@@ -408,8 +408,8 @@ export default function CourseDetailPage({ onLogin }) {
               <div onClick={() => navigate(`/profile/${encodeURIComponent(course.creator_email)}`)} style={{display:'inline-flex',alignItems:'center',gap:13,padding:'11px 18px',borderRadius:14,background:C.card,border:`1px solid ${C.border}`,cursor:'pointer'}}>
                 <Avatar name={course.instructor_name||shownEmail(course.creator_email)} photo={course.instructor_photo} size={42}/>
                 <div>
-                  <p style={{color:C.muted,fontSize:11,fontWeight:600,letterSpacing:.3,textTransform:'uppercase',marginBottom:2}}>{t('cdp.instructor')}</p>
-                  <p style={{color:'#fff',fontSize:14,fontWeight:700}}>{firstWord(course.instructor_name)||shownEmail(course.creator_email)}</p>
+                  <p style={{color:C.muted,fontSize:13,fontWeight:500,letterSpacing:.3,textTransform:'',marginBottom:2}}>{t('cdp.instructor')}</p>
+                  <p style={{color:'#fff',fontSize:16,fontWeight:500}}>{firstWord(course.instructor_name)||shownEmail(course.creator_email)}</p>
                 </div>
               </div>
             </div>
@@ -431,21 +431,21 @@ export default function CourseDetailPage({ onLogin }) {
                   {/* price */}
                   <div style={{marginBottom:18}}>
                     {isFree?(
-                      <p style={{fontSize:30,fontWeight:900,color:C.emerald,margin:0}}>{t('cdp.free')}</p>
+                      <p style={{fontSize:30,fontWeight:400,color:C.emerald,margin:0}}>{t('cdp.free')}</p>
                     ):hasDisc?(
                       <div style={{display:'flex',alignItems:'baseline',gap:10,flexWrap:'wrap'}}>
-                        <p style={{fontSize:30,fontWeight:900,color:C.rose,margin:0}}>{finalPrice.toFixed(2)} TND</p>
-                        <p style={{fontSize:14,color:C.dim,textDecoration:'line-through',margin:0}}>{Number(course.full_price).toFixed(2)} TND</p>
-                        <span style={{padding:'2px 9px',borderRadius:20,background:'rgba(244,63,94,.15)',border:'1px solid rgba(244,63,94,.35)',color:C.rose,fontSize:11,fontWeight:800}}>-{discPct}%</span>
+                        <p style={{fontSize:30,fontWeight:400,color:C.rose,margin:0}}>{finalPrice.toFixed(2)} TND</p>
+                        <p style={{fontSize:16,color:C.dim,textDecoration:'line-through',margin:0}}>{Number(course.full_price).toFixed(2)} TND</p>
+                        <span style={{padding:'2px 9px',borderRadius:20,background:'rgba(244,63,94,.15)',border:'1px solid rgba(244,63,94,.35)',color:C.rose,fontSize:13,fontWeight:500}}>-{discPct}%</span>
                       </div>
                     ):(
-                      <p style={{fontSize:30,fontWeight:900,color:C.text,margin:0}}>{Number(course.full_price).toFixed(2)} TND</p>
+                      <p style={{fontSize:30,fontWeight:400,color:C.text,margin:0}}>{Number(course.full_price).toFixed(2)} TND</p>
                     )}
                   </div>
 
                   {/* buy msg */}
                   {buyMsg&&(
-                    <div style={{display:'flex',alignItems:'center',gap:8,padding:'10px 13px',borderRadius:10,marginBottom:14,background:buyMsgOk?'rgba(16,185,129,.1)':'rgba(244,63,94,.1)',border:`1px solid ${buyMsgOk?'rgba(16,185,129,.3)':'rgba(244,63,94,.3)'}`,color:buyMsgOk?C.emerald:C.rose,fontSize:12,fontWeight:600}}>
+                    <div style={{display:'flex',alignItems:'center',gap:8,padding:'10px 13px',borderRadius:10,marginBottom:14,background:buyMsgOk?'rgba(16,185,129,.1)':'rgba(244,63,94,.1)',border:`1px solid ${buyMsgOk?'rgba(16,185,129,.3)':'rgba(244,63,94,.3)'}`,color:buyMsgOk?C.emerald:C.rose,fontSize:12,fontWeight: 500}}>
                       {buyMsgOk
                         ? <svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} style={{flexShrink:0}}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
                         : <svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} style={{flexShrink:0}}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -457,37 +457,37 @@ export default function CourseDetailPage({ onLogin }) {
                   {/* CTAs */}
                   {isInstructor?(
                     <div style={{display:'flex',flexDirection:'column',gap:10}}>
-                      <div style={{padding:'10px 13px',borderRadius:10,background:'rgba(124,108,246,.1)',border:'1px solid rgba(124,108,246,.25)',color:C.accent,fontSize:12,fontWeight:600,textAlign:'center'}}>
+                      <div style={{padding:'10px 13px',borderRadius:10,background:'rgba(124,108,246,.1)',border:'1px solid rgba(124,108,246,.25)',color:C.accent,fontSize:14,fontWeight:500,textAlign:'center'}}>
                         {t('cdp.you_are_instructor')}
                       </div>
                       {!isFree&&(
                         <>
                           {discPct>0&&(
-                            <div style={{display:'flex',justifyContent:'space-between',fontSize:12,padding:'0 2px'}}>
-                              <span style={{display:'flex',alignItems:'center',gap:5,color:C.rose,fontWeight:700}}><svg width={12} height={12} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>{t('cdp.discount_active',{pct:discPct})}</span>
+                            <div style={{display:'flex',justifyContent:'space-between',fontSize:14,padding:'0 2px'}}>
+                              <span style={{display:'flex',alignItems:'center',gap:5,color:C.rose,fontWeight:500}}><svg width={12} height={12} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>{t('cdp.discount_active',{pct:discPct})}</span>
                               <span style={{color:C.dim}}>{finalPrice.toFixed(2)} TND</span>
                             </div>
                           )}
                           <button onClick={()=>{setShowDisc(v=>!v);setDiscInput(discPct>0?String(discPct):'');}}
-                            style={{padding:'11px 13px',borderRadius:10,background:discPct>0?'rgba(244,63,94,.1)':'var(--fm-surface-hover)',border:`1px solid ${discPct>0?'rgba(244,63,94,.3)':'var(--fm-border)'}`,color:discPct>0?C.rose:C.muted,fontWeight:700,fontSize:12,cursor:'pointer'}}>
+                            style={{padding:'11px 13px',borderRadius:10,background:discPct>0?'rgba(244,63,94,.1)':'var(--fm-surface-hover)',border:`1px solid ${discPct>0?'rgba(244,63,94,.3)':'var(--fm-border)'}`,color:discPct>0?C.rose:C.muted,fontWeight: 500,fontSize:12,cursor:'pointer'}}>
                             <svg width={12} height={12} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0}}><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                             {discPct>0?t('cdp.edit_discount',{pct:discPct}):t('cdp.apply_discount')}
                           </button>
                           {showDisc&&(
                             <div style={{padding:'14px',borderRadius:12,background:'var(--fm-border-soft)',border:`1px solid ${C.border}`}}>
-                              <p style={{color:C.dim,fontSize:11,fontWeight:700,textTransform:'uppercase',letterSpacing:.4,marginBottom:10}}>{t('cdp.discount_pct')}</p>
+                              <p style={{color:C.dim,fontSize:13,fontWeight:500,textTransform:'',letterSpacing:.4,marginBottom:10}}>{t('cdp.discount_pct')}</p>
                               <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:8}}>
                                 <input type="number" min="0" max="100" step="1" value={discInput} onChange={e=>setDiscInput(e.target.value)} placeholder={t('cdp.discount_placeholder')}
-                                  style={{width:64,textAlign:'center',padding:'8px',borderRadius:8,border:`1px solid ${C.border}`,background:'var(--fm-border-soft)',color:C.text,fontWeight:800,fontSize:14,outline:'none'}}/>
-                                <span style={{color:C.dim,fontSize:13}}>%</span>
-                                {discInput!==''&&Number(discInput)>0&&<span style={{color:C.emerald,fontWeight:700,fontSize:12}}>→ {(Number(course.full_price)*(1-Number(discInput)/100)).toFixed(2)} TND</span>}
+                                  style={{width:64,textAlign:'center',padding:'8px',borderRadius:8,border:`1px solid ${C.border}`,background:'var(--fm-border-soft)',color:C.text,fontWeight: 500,fontSize:14,outline:'none'}}/>
+                                <span style={{color:C.dim,fontSize:15}}>%</span>
+                                {discInput!==''&&Number(discInput)>0&&<span style={{color:C.emerald,fontWeight:500,fontSize:14}}>→ {(Number(course.full_price)*(1-Number(discInput)/100)).toFixed(2)} TND</span>}
                               </div>
-                              <p style={{color:C.dim,fontSize:11,marginBottom:10}}>{t('cdp.discount_hint')}</p>
+                              <p style={{color:C.dim,fontSize:13,marginBottom:10}}>{t('cdp.discount_hint')}</p>
                               <div style={{display:'flex',gap:8}}>
-                                <button onClick={saveDisc} disabled={discSaving||discInput===''} style={{flex:1,padding:'9px',borderRadius:9,background:'#f43f5e',color:'#fff',fontWeight:700,fontSize:12,border:'none',cursor:'pointer',opacity:(discSaving||discInput==='')?0.5:1}}>
+                                <button onClick={saveDisc} disabled={discSaving||discInput===''} style={{flex:1,padding:'9px',borderRadius:9,background:'#f43f5e',color:'#fff',fontWeight:500,fontSize:14,border:'none',cursor:'pointer',opacity:(discSaving||discInput==='')?0.5:1}}>
                                   {discSaving?t('cdp.saving'):t('cdp.apply')}
                                 </button>
-                                <button onClick={()=>{setShowDisc(false);setDiscInput('');}} style={{padding:'9px 13px',borderRadius:9,background:'var(--fm-border-soft)',border:`1px solid ${C.border}`,color:C.muted,fontWeight:600,fontSize:12,cursor:'pointer'}}>
+                                <button onClick={()=>{setShowDisc(false);setDiscInput('');}} style={{padding:'9px 13px',borderRadius:9,background:'var(--fm-border-soft)',border:`1px solid ${C.border}`,color:C.muted,fontWeight: 500,fontSize:12,cursor:'pointer'}}>
                                   {t('cdp.cancel')}
                                 </button>
                               </div>
@@ -498,30 +498,30 @@ export default function CourseDetailPage({ onLogin }) {
                     </div>
                   ):hasFull||requestStatus==='approved'?(
                     <button onClick={()=>document.getElementById('curr-sec')?.scrollIntoView({behavior:'smooth'})}
-                      style={{width:'100%',padding:'14px',borderRadius:12,background:'#10b981',color:'#fff',fontWeight:800,fontSize:14,border:'none',cursor:'pointer',marginBottom:12,boxShadow:'0 8px 24px rgba(16,185,129,.3)'}}>
+                      style={{width:'100%',padding:'14px',borderRadius:12,background:'#10b981',color:'#fff',fontWeight:500,fontSize:16,border:'none',cursor:'pointer',marginBottom:12,boxShadow:'0 8px 24px rgba(16,185,129,.3)'}}>
                       {t('cdp.view_course')}
                     </button>
                   ):requestStatus==='pending'?(
                     paymentStatus==='en_cours'?(
-                      <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:8,padding:'14px',borderRadius:12,background:'rgba(14,165,233,.1)',border:'1px solid rgba(14,165,233,.3)',color:C.sky,fontWeight:700,fontSize:13,marginBottom:12}}><svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M12 22C6.48 22 2 17.52 2 12S6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z"/><path d="M12 6v6l4 2"/></svg>{t('cdp.payment_processing')}</div>
+                      <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:8,padding:'14px',borderRadius:12,background:'rgba(14,165,233,.1)',border:'1px solid rgba(14,165,233,.3)',color:C.sky,fontWeight:500,fontSize:15,marginBottom:12}}><svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M12 22C6.48 22 2 17.52 2 12S6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z"/><path d="M12 6v6l4 2"/></svg>{t('cdp.payment_processing')}</div>
                     ):(
-                      <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:8,padding:'14px',borderRadius:12,background:'rgba(245,158,11,.1)',border:'1px solid rgba(245,158,11,.3)',color:C.amber,fontWeight:700,fontSize:13,marginBottom:12}}><svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{t('cdp.request_pending')}</div>
+                      <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:8,padding:'14px',borderRadius:12,background:'rgba(245,158,11,.1)',border:'1px solid rgba(245,158,11,.3)',color:C.amber,fontWeight:500,fontSize:15,marginBottom:12}}><svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{t('cdp.request_pending')}</div>
                     )
                   ):requestStatus==='rejected'?(
                     <>
-                      <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:8,padding:'10px',borderRadius:10,background:'rgba(244,63,94,.1)',border:'1px solid rgba(244,63,94,.3)',color:C.rose,fontSize:12,marginBottom:10}}><svg width={13} height={13} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><path d="M6 18L18 6M6 6l12 12"/></svg>{t('cdp.request_rejected')}</div>
-                      <button onClick={buyFull} disabled={requesting||readOnly} title={readOnly?t("Your account is pending approval — you can browse, but this action isn't available yet."):undefined} style={{width:'100%',padding:'14px',borderRadius:12,background:'#7c6cf6',color:'#fff',fontWeight:800,fontSize:14,border:'none',cursor:readOnly?'not-allowed':'pointer',marginBottom:12,opacity:(requesting||readOnly)?.6:1,boxShadow:'0 8px 24px rgba(124,108,246,.3)'}}>
+                      <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:8,padding:'10px',borderRadius:10,background:'rgba(244,63,94,.1)',border:'1px solid rgba(244,63,94,.3)',color:C.rose,fontSize:14,marginBottom:10}}><svg width={13} height={13} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><path d="M6 18L18 6M6 6l12 12"/></svg>{t('cdp.request_rejected')}</div>
+                      <button onClick={buyFull} disabled={requesting||readOnly} title={readOnly?t("Your account is pending approval — you can browse, but this action isn't available yet."):undefined} style={{width:'100%',padding:'14px',borderRadius:12,background:'#7c6cf6',color:'#fff',fontWeight:500,fontSize:16,border:'none',cursor:readOnly?'not-allowed':'pointer',marginBottom:12,opacity:(requesting||readOnly)?.6:1,boxShadow:'0 8px 24px rgba(124,108,246,.3)'}}>
                         {requesting?t('cdp.sending'):t('cdp.resend_request')}
                       </button>
                     </>
                   ):(
-                    <button onClick={buyFull} disabled={buying||requesting||readOnly} title={readOnly?t("Your account is pending approval — you can browse, but this action isn't available yet."):undefined} style={{width:'100%',padding:'14px',borderRadius:12,background:'#7c6cf6',color:'#fff',fontWeight:800,fontSize:14,border:'none',cursor:readOnly?'not-allowed':'pointer',marginBottom:12,opacity:(buying||requesting||readOnly)?.6:1,boxShadow:'0 8px 24px rgba(124,108,246,.35)'}}>
+                    <button onClick={buyFull} disabled={buying||requesting||readOnly} title={readOnly?t("Your account is pending approval — you can browse, but this action isn't available yet."):undefined} style={{width:'100%',padding:'14px',borderRadius:12,background:'#7c6cf6',color:'#fff',fontWeight:500,fontSize:16,border:'none',cursor:readOnly?'not-allowed':'pointer',marginBottom:12,opacity:(buying||requesting||readOnly)?.6:1,boxShadow:'0 8px 24px rgba(124,108,246,.35)'}}>
                       {requesting?t('cdp.sending_progress'):buying?t('cdp.processing'):isFree?t('cdp.enroll_free'):t('cdp.buy_course')}
                     </button>
                   )}
 
                   {!user&&(
-                    <p data-testid="cdp-login-hint" style={{margin:'0 0 12px',textAlign:'center',color:C.dim,fontSize:12,lineHeight:1.5}}>{t('cdp.login_hint')}</p>
+                    <p data-testid="cdp-login-hint" style={{margin:'0 0 12px',textAlign:'center',color:C.dim,fontSize:14,lineHeight:1.5}}>{t('cdp.login_hint')}</p>
                   )}
 
                   {/* perks */}
@@ -535,12 +535,12 @@ export default function CourseDetailPage({ onLogin }) {
                           ? <svg width={13} height={13} fill="none" viewBox="0 0 24 24" stroke={C.emerald} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l4 4L19 7"/></svg>
                           : <svg width={13} height={13} fill="none" viewBox="0 0 24 24" stroke={C.muted} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
                         }
-                        <span style={{color:C.dim,fontSize:12}}>{tx}</span>
+                        <span style={{color:C.dim,fontSize:14}}>{tx}</span>
                       </div>
                     ))}
                     {!isInstructor&&(
                       <button onClick={()=>{const to=`/messages?with=${encodeURIComponent(course.creator_email)}`;if(!user){askLogin(to);return;}navigate(to);}}
-                        style={{width:'100%',marginTop:6,padding:'11px',borderRadius:12,background:'var(--fm-border-soft)',border:`1px solid ${C.border}`,color:C.muted,fontWeight:700,fontSize:13,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:8,transition:'all .2s'}}
+                        style={{width:'100%',marginTop:6,padding:'11px',borderRadius:12,background:'var(--fm-border-soft)',border:`1px solid ${C.border}`,color:C.muted,fontWeight: 500,fontSize:13,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:8,transition:'all .2s'}}
                         onMouseEnter={e=>{e.currentTarget.style.background='rgba(124,108,246,.1)';e.currentTarget.style.borderColor='rgba(124,108,246,.4)';e.currentTarget.style.color=C.accent;}}
                         onMouseLeave={e=>{e.currentTarget.style.background='var(--fm-border-soft)';e.currentTarget.style.borderColor=C.border;e.currentTarget.style.color=C.muted;}}>
                         <svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
@@ -559,7 +559,7 @@ export default function CourseDetailPage({ onLogin }) {
           <div style={{maxWidth:1200,margin:'0 auto',padding:'0 24px',display:'flex',gap:2}}>
             {TABS.map(tab=>(
               <button key={tab.id} onClick={()=>setActiveTab(tab.id)}
-                style={{padding:'15px 20px',background:'none',border:'none',borderBottom:`2px solid ${activeTab===tab.id?C.accent:'transparent'}`,color:activeTab===tab.id?C.accent:C.muted,fontSize:13,fontWeight:700,cursor:'pointer',transition:'all .2s',whiteSpace:'nowrap'}}>
+                style={{padding:'15px 20px',background:'none',border:'none',borderBottom:`2px solid ${activeTab===tab.id?C.accent:'transparent'}`,color:activeTab===tab.id?C.accent:C.muted,fontSize:13,fontWeight: 500,cursor:'pointer',transition:'all .2s',whiteSpace:'nowrap'}}>
                 {tab.label}
               </button>
             ))}
@@ -576,8 +576,8 @@ export default function CourseDetailPage({ onLogin }) {
                 <div style={{display:'flex',gap:13,alignItems:'flex-start',padding:16,borderRadius:14,background:'rgba(245,158,11,.1)',border:'1px solid rgba(245,158,11,.25)',marginBottom:16}}>
                   <svg width={20} height={20} fill="none" viewBox="0 0 24 24" stroke={C.amber} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0,marginTop:1}}><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
                   <div>
-                    <p style={{color:'var(--fm-warning)',fontWeight:800,fontSize:14,margin:0}}>{t('cdp.lesson_sent_admin')}</p>
-                    <p style={{color:'#d97706',fontSize:12,marginTop:4,margin:0}}>{t('cdp.lesson_sent_desc')}</p>
+                    <p style={{color:'var(--fm-warning)',fontWeight:500,fontSize:16,margin:0}}>{t('cdp.lesson_sent_admin')}</p>
+                    <p style={{color:'#d97706',fontSize:14,marginTop:4,margin:0}}>{t('cdp.lesson_sent_desc')}</p>
                   </div>
                 </div>
               )}
@@ -587,7 +587,7 @@ export default function CourseDetailPage({ onLogin }) {
                 <div style={{marginBottom:20}}>
                   {!showAdd?(
                     <button onClick={()=>setShowAdd(true)}
-                      style={{width:'100%',display:'flex',alignItems:'center',justifyContent:'center',gap:9,padding:'16px',borderRadius:16,border:'2px dashed rgba(124,108,246,.35)',background:'rgba(124,108,246,.05)',color:C.accent,fontSize:13,fontWeight:700,cursor:'pointer',transition:'all .25s',boxSizing:'border-box'}}
+                      style={{width:'100%',display:'flex',alignItems:'center',justifyContent:'center',gap:9,padding:'16px',borderRadius:16,border:'2px dashed rgba(124,108,246,.35)',background:'rgba(124,108,246,.05)',color:C.accent,fontSize:15,fontWeight:500,cursor:'pointer',transition:'all .25s',boxSizing:'border-box'}}
                       onMouseEnter={e=>{e.currentTarget.style.background='rgba(124,108,246,.11)';e.currentTarget.style.borderColor='rgba(124,108,246,.65)';e.currentTarget.style.transform='translateY(-1px)';e.currentTarget.style.boxShadow='0 8px 24px -6px rgba(124,108,246,0.2)';}}
                       onMouseLeave={e=>{e.currentTarget.style.background='rgba(124,108,246,.05)';e.currentTarget.style.borderColor='rgba(124,108,246,.35)';e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='none';}}>
                       <svg width={16} height={16} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4"/></svg>
@@ -595,27 +595,27 @@ export default function CourseDetailPage({ onLogin }) {
                     </button>
                   ):(
                     <form onSubmit={addLesson} style={{padding:24,borderRadius:20,background:'rgba(124,108,246,0.04)',border:'1px solid rgba(124,108,246,.28)',boxShadow:'0 8px 32px -8px rgba(124,108,246,0.12)'}}>
-                      <p style={{fontWeight:900,fontSize:16,color:C.text,margin:'0 0 20px',letterSpacing:'-0.01em'}}>{t('cdp.new_lesson')}</p>
+                      <p style={{fontWeight:500,fontSize:17,color:C.text,margin:'0 0 20px',letterSpacing:'-0.01em'}}>{t('cdp.new_lesson')}</p>
                       <input type="file" accept="video/mp4,video/*" style={{display:'none'}} ref={r=>{muxRef.current=r;}} onChange={e=>{const f=e.target.files?.[0];if(f)handleUpload(f);}}/>
 
-                      <p style={{color:C.muted,fontSize:10.5,fontWeight:700,textTransform:'uppercase',letterSpacing:'.08em',marginBottom:10}}>{t('cdp.type_label')}</p>
+                      <p style={{color:C.muted,fontSize:12,fontWeight:500,textTransform:'',letterSpacing:'.08em',marginBottom:10}}>{t('cdp.type_label')}</p>
                       <div style={{display:'flex',gap:8,marginBottom:18,padding:4,borderRadius:14,background:'var(--fm-border-soft)'}}>
                         {[{v:true,lb:t('cdp.free'),col:C.emerald},{v:false,lb:t('cdp.paid'),col:C.accent}].map(({v,lb,col})=>(
                           <button key={String(v)} type="button" onClick={()=>setNewLesson(p=>({...p,is_free_preview:v,...(v&&{price:0})}))}
-                            style={{flex:1,padding:'11px 10px',borderRadius:11,border:`2px solid ${newLesson.is_free_preview===v?col:'transparent'}`,background:newLesson.is_free_preview===v?`${col}18`:C.bg,color:newLesson.is_free_preview===v?col:C.muted,fontWeight:800,fontSize:13,cursor:'pointer',transition:'all .22s',boxShadow:newLesson.is_free_preview===v?`0 4px 14px -4px ${col}55`:'none'}}>
+                            style={{flex:1,padding:'11px 10px',borderRadius:11,border:`2px solid ${newLesson.is_free_preview===v?col:'transparent'}`,background:newLesson.is_free_preview===v?`${col}18`:C.bg,color:newLesson.is_free_preview===v?col:C.muted,fontWeight: 500,fontSize:13,cursor:'pointer',transition:'all .22s',boxShadow:newLesson.is_free_preview===v?`0 4px 14px -4px ${col}55`:'none'}}>
                             {lb}
                           </button>
                         ))}
                       </div>
 
-                      <p style={{color:C.muted,fontSize:10.5,fontWeight:700,textTransform:'uppercase',letterSpacing:'.08em',marginBottom:8}}>{t('cdp.title_label')}</p>
+                      <p style={{color:C.muted,fontSize:12,fontWeight:500,textTransform:'',letterSpacing:'.08em',marginBottom:8}}>{t('cdp.title_label')}</p>
                       <input required placeholder={t('cdp.lesson_title_placeholder')} value={newLesson.title} onChange={e=>setNewLesson(p=>({...p,title:e.target.value}))}
                         style={{width:'100%',padding:'12px 15px',borderRadius:12,border:`1.5px solid ${C.border}`,background:'var(--fm-border-soft)',color:C.text,fontSize:14,outline:'none',boxSizing:'border-box',marginBottom:16,fontFamily:'inherit',transition:'border-color .2s, background .2s'}}
                         onFocus={e=>{e.target.style.borderColor='rgba(124,108,246,0.55)';e.target.style.background='rgba(124,108,246,0.04)';}} onBlur={e=>{e.target.style.borderColor=C.border;e.target.style.background='var(--fm-border-soft)';}}/>
 
                       {upState==='idle'&&(
                         <button type="button" onClick={()=>{warmVideoUpload();muxRef.current?.click();}}
-                          style={{width:'100%',padding:'16px',borderRadius:12,border:'2px dashed rgba(124,108,246,.35)',background:'rgba(124,108,246,.04)',color:C.accent,fontWeight:700,fontSize:13,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:9,marginBottom:16,transition:'all .22s',boxSizing:'border-box'}}
+                          style={{width:'100%',padding:'16px',borderRadius:12,border:'2px dashed rgba(124,108,246,.35)',background:'rgba(124,108,246,.04)',color:C.accent,fontWeight:500,fontSize:15,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:9,marginBottom:16,transition:'all .22s',boxSizing:'border-box'}}
                           onMouseEnter={e=>{e.currentTarget.style.background='rgba(124,108,246,.1)';e.currentTarget.style.borderColor='rgba(124,108,246,.65)';e.currentTarget.style.transform='translateY(-1px)';}}
                           onMouseLeave={e=>{e.currentTarget.style.background='rgba(124,108,246,.04)';e.currentTarget.style.borderColor='rgba(124,108,246,.35)';e.currentTarget.style.transform='translateY(0)';}}>
                           <svg width={18} height={18} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
@@ -625,8 +625,8 @@ export default function CourseDetailPage({ onLogin }) {
                       {upState==='uploading'&&(
                         <div style={{borderRadius:10,border:`1px solid ${C.border}`,padding:'12px 14px',marginBottom:12}}>
                           <div style={{display:'flex',justifyContent:'space-between',marginBottom:8}}>
-                            <span style={{color:C.muted,fontSize:12,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',flex:1,marginRight:8}}>{upFile}</span>
-                            <span style={{color:C.accent,fontWeight:700,fontSize:12}}>{upPct}%</span>
+                            <span style={{color:C.muted,fontSize:14,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',flex:1,marginRight:8}}>{upFile}</span>
+                            <span style={{color:C.accent,fontWeight:500,fontSize:14}}>{upPct}%</span>
                           </div>
                           <div style={{height:5,borderRadius:4,background:'var(--fm-border)',overflow:'hidden'}}>
                             <div style={{height:'100%',width:`${upPct}%`,background:C.accent,borderRadius:4,transition:'width .3s ease'}}/>
@@ -636,15 +636,15 @@ export default function CourseDetailPage({ onLogin }) {
                       {upState==='processing'&&(
                         <div style={{display:'flex',alignItems:'center',gap:10,padding:'12px 14px',borderRadius:10,background:'rgba(245,158,11,.1)',border:'1px solid rgba(245,158,11,.25)',marginBottom:12}}>
                           <svg width={16} height={16} fill="none" viewBox="0 0 24 24" style={{animation:'cdSpin .9s linear infinite',flexShrink:0}}><circle cx="12" cy="12" r="10" stroke={C.amber} strokeWidth="4" strokeOpacity=".25"/><path fill={C.amber} d="M4 12a8 8 0 018-8v8z"/></svg>
-                          <div><p style={{color:C.amber,fontWeight:700,fontSize:13,margin:0}}>{t('cdp.processing')}</p><p style={{color:'#d97706',fontSize:11,margin:0}}>{t('cdp.processing_time')}</p></div>
+                          <div><p style={{color:C.amber,fontWeight:500,fontSize:15,margin:0}}>{t('cdp.processing')}</p><p style={{color:'#d97706',fontSize:13,margin:0}}>{t('cdp.processing_time')}</p></div>
                         </div>
                       )}
                       {upState==='done'&&(
                         <div style={{display:'flex',alignItems:'center',gap:10,padding:'12px 14px',borderRadius:10,background:'rgba(16,185,129,.1)',border:'1px solid rgba(16,185,129,.25)',marginBottom:12}}>
                           <svg width={15} height={15} fill="none" viewBox="0 0 24 24" stroke={C.emerald} strokeWidth={2.5} style={{flexShrink:0}}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
                           <div style={{flex:1,minWidth:0}}>
-                            <p style={{color:C.emerald,fontWeight:700,fontSize:13,margin:0}}>{t('cdp.video_ready')}</p>
-                            <p style={{color:'var(--fm-success)',fontSize:11,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',margin:0}}>{upFile}</p>
+                            <p style={{color:C.emerald,fontWeight:500,fontSize:15,margin:0}}>{t('cdp.video_ready')}</p>
+                            <p style={{color:'var(--fm-success)',fontSize:13,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',margin:0}}>{upFile}</p>
                           </div>
                           <button type="button" onClick={()=>{setUpState('idle');setUpPct(0);setUpFile('');setNewLesson(p=>({...p,video_url:''}));if(muxRef.current)muxRef.current.value='';}} style={{background:'none',border:'none',cursor:'pointer',color:C.dim,padding:0}}>
                             <svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -655,10 +655,10 @@ export default function CourseDetailPage({ onLogin }) {
                         <div style={{marginBottom:12}}>
                           <div style={{display:'flex',alignItems:'center',gap:10,padding:'12px 14px',borderRadius:10,background:'rgba(244,63,94,.1)',border:'1px solid rgba(244,63,94,.25)',marginBottom:8}}>
                             <svg width={15} height={15} fill="none" viewBox="0 0 24 24" stroke={C.rose} strokeWidth={2} style={{flexShrink:0}}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            <div><p style={{color:C.rose,fontWeight:700,fontSize:13,margin:0}}>{t('cdp.upload_failed')}</p><p style={{color:'#e11d48',fontSize:11,margin:0}}>{t(uploadErrorKey(upErr))}</p></div>
+                            <div><p style={{color:C.rose,fontWeight:500,fontSize:15,margin:0}}>{t('cdp.upload_failed')}</p><p style={{color:'#e11d48',fontSize:13,margin:0}}>{t(uploadErrorKey(upErr))}</p></div>
                           </div>
                           <button type="button" onClick={()=>{setUpState('idle');setUpPct(0);setUpFile('');setNewLesson(p=>({...p,video_url:''}));if(muxRef.current)muxRef.current.value='';}}
-                            style={{width:'100%',padding:'10px',borderRadius:10,background:C.accent,color:'#fff',fontWeight:700,fontSize:13,border:'none',cursor:'pointer'}}>
+                            style={{width:'100%',padding:'10px',borderRadius:10,background:C.accent,color:'#fff',fontWeight:500,fontSize:15,border:'none',cursor:'pointer'}}>
                             {t('cdp.reimport_video')}
                           </button>
                         </div>
@@ -666,13 +666,13 @@ export default function CourseDetailPage({ onLogin }) {
 
                       <div style={{display:'flex',gap:10,marginTop:8}}>
                         <button type="button" onClick={()=>{setShowAdd(false);setUpFile('');setUpState('idle');setUpPct(0);setNewLesson({title:'',video_url:'',is_free_preview:true,price:0});if(muxRef.current)muxRef.current.value='';}}
-                          style={{flex:1,padding:'12px',borderRadius:12,border:`1.5px solid ${C.border}`,background:'transparent',color:C.muted,fontWeight:700,fontSize:13,cursor:'pointer',transition:'all .18s'}}
+                          style={{flex:1,padding:'12px',borderRadius:12,border:`1.5px solid ${C.border}`,background:'transparent',color:C.muted,fontWeight: 500,fontSize:13,cursor:'pointer',transition:'all .18s'}}
                           onMouseEnter={e=>{e.currentTarget.style.borderColor='var(--fm-border-strong)';e.currentTarget.style.color=C.text;}}
                           onMouseLeave={e=>{e.currentTarget.style.borderColor=C.border;e.currentTarget.style.color=C.muted;}}>
                           {t('cdp.cancel')}
                         </button>
                         <button type="submit" disabled={addingL||!newLesson.title.trim()||(!IS_DEV&&!newLesson.video_url)||upState==='uploading'||upState==='processing'}
-                          style={{flex:1,padding:'12px',borderRadius:12,background:C.accent,color:'#fff',fontWeight:800,fontSize:13,border:'none',cursor:'pointer',transition:'opacity .18s, transform .18s',opacity:(addingL||!newLesson.title.trim()||(!IS_DEV&&!newLesson.video_url)||upState==='uploading'||upState==='processing')?.45:1,boxShadow:'0 6px 20px -4px rgba(124,108,246,0.5)'}}
+                          style={{flex:1,padding:'12px',borderRadius:12,background:C.accent,color:'#fff',fontWeight:500,fontSize:15,border:'none',cursor:'pointer',transition:'opacity .18s, transform .18s',opacity:(addingL||!newLesson.title.trim()||(!IS_DEV&&!newLesson.video_url)||upState==='uploading'||upState==='processing')?.45:1,boxShadow:'0 6px 20px -4px rgba(124,108,246,0.5)'}}
                           onMouseEnter={e=>{if(!(addingL||!newLesson.title.trim()||(!IS_DEV&&!newLesson.video_url)))e.currentTarget.style.opacity='0.88';}}
                           onMouseLeave={e=>{e.currentTarget.style.opacity=(addingL||!newLesson.title.trim()||(!IS_DEV&&!newLesson.video_url))?.45:'1';}}>
                           {addingL?t('cdp.adding'):upState==='uploading'?t('cdp.upload_short'):upState==='processing'?t('cdp.processing'):t('cdp.add')}
@@ -687,7 +687,7 @@ export default function CourseDetailPage({ onLogin }) {
               {lockedMsg&&(
                 <div style={{display:'flex',alignItems:'center',gap:12,padding:'12px 16px',borderRadius:12,background:'rgba(124,108,246,.12)',border:'1px solid rgba(124,108,246,.3)',marginBottom:12,animation:'cdPls 1.5s ease infinite'}}>
                   <LockSvg/>
-                  <p style={{color:C.accent,fontSize:13,fontWeight:600,margin:0}}>{t('cdp.locked_msg')}</p>
+                  <p style={{color:C.accent,fontSize:15,fontWeight:500,margin:0}}>{t('cdp.locked_msg')}</p>
                 </div>
               )}
 
@@ -697,7 +697,7 @@ export default function CourseDetailPage({ onLogin }) {
                   <div style={{display:'flex',justifyContent:'center',marginBottom:14}}>
                     <svg width={44} height={44} fill="none" viewBox="0 0 24 24" stroke="var(--fm-border-strong)" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                   </div>
-                  <p style={{color:C.dim,fontSize:14}}>{lessons.length===0?t('cdp.no_lessons_added'):t('cdp.no_lessons_available')}</p>
+                  <p style={{color:C.dim,fontSize:16}}>{lessons.length===0?t('cdp.no_lessons_added'):t('cdp.no_lessons_available')}</p>
                 </div>
               ):(
                 <div style={{display:'flex',flexDirection:'column',gap:8}}>
@@ -711,22 +711,22 @@ export default function CourseDetailPage({ onLogin }) {
                         onMouseLeave={e=>{e.currentTarget.style.background=w?C.card:'var(--fm-surface-hover-soft)';e.currentTarget.style.borderColor=w?C.border:'var(--fm-border-soft)';}}>
 
                         <div style={{width:34,height:34,borderRadius:9,background:w?'rgba(124,108,246,.18)':'var(--fm-border-soft)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
-                          {w?<PlaySvg size={17} col={C.accent}/>:<span style={{color:C.dim,fontSize:12,fontWeight:700}}>{idx+1}</span>}
+                          {w?<PlaySvg size={17} col={C.accent}/>:<span style={{color:C.dim,fontSize:14,fontWeight:500}}>{idx+1}</span>}
                         </div>
 
                         <div style={{flex:1,minWidth:0}}>
                           <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-                            <p style={{color:w?C.text:C.muted,fontSize:14,fontWeight:600,margin:0,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{lesson.title}</p>
+                            <p style={{color:w?C.text:C.muted,fontSize:16,fontWeight:500,margin:0,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{lesson.title}</p>
                             {lesson.status==='pending'&&<Chip label={t('cdp.chip_pending')} col={C.amber}/>}
                             {lesson.status==='rejected'&&<Chip label={t('cdp.chip_rejected')} col={C.rose}/>}
                           </div>
-                          {lesson.description&&<p style={{color:C.dim,fontSize:12,margin:'3px 0 0',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{lesson.description}</p>}
+                          {lesson.description&&<p style={{color:C.dim,fontSize:14,margin:'3px 0 0',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{lesson.description}</p>}
                         </div>
 
                         <div style={{display:'flex',alignItems:'center',gap:8,flexShrink:0}}>
                           {lesson.is_free_preview&&<Chip label={t('cdp.free')} col={C.emerald}/>}
                           {!lesson.is_free_preview&&!w&&<Chip label={t('cdp.paid')} col={C.muted}/>}
-                          {lesson.duration_min>0&&<span style={{color:C.dim,fontSize:12}}>{lesson.duration_min}m</span>}
+                          {lesson.duration_min>0&&<span style={{color:C.dim,fontSize:14}}>{lesson.duration_min}m</span>}
                           {!w&&<LockSvg/>}
                         </div>
                       </div>
@@ -743,9 +743,9 @@ export default function CourseDetailPage({ onLogin }) {
               {/* rating summary */}
               <div style={{display:'flex',alignItems:'center',gap:30,padding:'22px 26px',borderRadius:18,background:C.card,border:`1px solid ${C.border}`,flexWrap:'wrap'}}>
                 <div style={{textAlign:'center',minWidth:80}}>
-                  <p style={{fontSize:50,fontWeight:900,color:'#fff',lineHeight:1,margin:0}}>{Number(course.avg_rating).toFixed(1)}</p>
+                  <p style={{fontSize:50,fontWeight:400,color:'#fff',lineHeight:1,margin:0}}>{Number(course.avg_rating).toFixed(1)}</p>
                   <div style={{marginTop:8}}><StarRating rating={course.avg_rating} size={15}/></div>
-                  <p style={{color:C.muted,fontSize:12,marginTop:6}}>{t('cdp.reviews_count',{count:reviews.length})}</p>
+                  <p style={{color:C.muted,fontSize:14,marginTop:6}}>{t('cdp.reviews_count',{count:reviews.length})}</p>
                 </div>
                 <div style={{flex:1,minWidth:160,display:'flex',flexDirection:'column',gap:7}}>
                   {[5,4,3,2,1].map(s=>{
@@ -753,12 +753,12 @@ export default function CourseDetailPage({ onLogin }) {
                     const pct=reviews.length?Math.round(cnt/reviews.length*100):0;
                     return(
                       <div key={s} style={{display:'flex',alignItems:'center',gap:9}}>
-                        <span style={{color:C.muted,fontSize:12,width:10}}>{s}</span>
+                        <span style={{color:C.muted,fontSize:14,width:10}}>{s}</span>
                         <svg width={12} height={12} fill={C.amber} viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69L9.049 2.927z"/></svg>
                         <div style={{flex:1,height:5,borderRadius:3,background:'var(--fm-border)',overflow:'hidden'}}>
                           <div style={{height:'100%',width:`${pct}%`,background:C.amber,borderRadius:3,transition:'width .6s ease'}}/>
                         </div>
-                        <span style={{color:C.dim,fontSize:11,width:28,textAlign:'right'}}>{pct}%</span>
+                        <span style={{color:C.dim,fontSize:13,width:28,textAlign:'right'}}>{pct}%</span>
                       </div>
                     );
                   })}
@@ -768,18 +768,18 @@ export default function CourseDetailPage({ onLogin }) {
               {/* review form */}
               {hasFull&&!isInstructor&&!reviews.some(r=>r.reviewer_email===user?.email)&&(
                 <div style={{padding:'22px',borderRadius:18,background:C.card,border:`1px solid ${C.border}`}}>
-                  <p style={{fontWeight:800,fontSize:15,marginBottom:14}}>{t('cdp.leave_review')}</p>
+                  <p style={{fontWeight:500,fontSize:16,marginBottom:14}}>{t('cdp.leave_review')}</p>
                   <StarRating rating={myRating} interactive onRate={setMyRating} size={24}/>
                   <textarea value={myReview} onChange={e=>setMyReview(e.target.value)} rows={3} placeholder={t('cdp.share_experience')}
                     style={{marginTop:13,width:'100%',padding:'11px 15px',borderRadius:11,border:`1px solid ${C.border}`,background:'var(--fm-border-soft)',color:C.text,fontSize:14,resize:'none',outline:'none',boxSizing:'border-box'}}
                     onFocus={e=>e.target.style.borderColor=C.accent} onBlur={e=>e.target.style.borderColor=C.border}/>
                   <div style={{display:'flex',gap:10,marginTop:12}}>
                     <button onClick={submitReview} disabled={!myRating||submitting}
-                      style={{padding:'10px 22px',borderRadius:10,background:C.accent,color:'#fff',fontWeight:700,fontSize:13,border:'none',cursor:'pointer',opacity:(!myRating||submitting)?.5:1}}>
+                      style={{padding:'10px 22px',borderRadius:10,background:C.accent,color:'#fff',fontWeight:500,fontSize:15,border:'none',cursor:'pointer',opacity:(!myRating||submitting)?.5:1}}>
                       {submitting?t('cdp.sending'):t('cdp.send_review')}
                     </button>
                     <button onClick={()=>{setMyRating(0);setMyReview('');}}
-                      style={{padding:'10px 22px',borderRadius:10,background:'var(--fm-surface-hover)',border:`1px solid ${C.border}`,color:C.muted,fontWeight:600,fontSize:13,cursor:'pointer'}}>
+                      style={{padding:'10px 22px',borderRadius:10,background:'var(--fm-surface-hover)',border:`1px solid ${C.border}`,color:C.muted,fontWeight: 500,fontSize:13,cursor:'pointer'}}>
                       {t('cdp.cancel')}
                     </button>
                   </div>
@@ -792,7 +792,7 @@ export default function CourseDetailPage({ onLogin }) {
                   <div style={{display:'flex',justifyContent:'center',marginBottom:14}}>
                     <svg width={42} height={42} fill="none" viewBox="0 0 24 24" stroke="var(--fm-border-strong)" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                   </div>
-                  <p style={{color:C.dim,fontSize:14}}>{t('cdp.no_reviews_yet')}</p>
+                  <p style={{color:C.dim,fontSize:16}}>{t('cdp.no_reviews_yet')}</p>
                 </div>
               ):reviews.map(r=>(
                 <div key={r.id} id={`review-${r.id}`} style={{display:'flex',gap:15,padding:'18px 22px',borderRadius:18,background:C.card,border:`1px solid ${C.border}`,scrollMarginTop:80}}>
@@ -801,11 +801,11 @@ export default function CourseDetailPage({ onLogin }) {
                   </div>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:6,flexWrap:'wrap'}}>
-                      <span onClick={() => navigate(`/profile/${encodeURIComponent(r.reviewer_email)}`)} style={{color:'#fff',fontWeight:700,fontSize:14,cursor:'pointer'}}>{firstWord(r.reviewer_name)||shownEmail(r.reviewer_email)}</span>
+                      <span onClick={() => navigate(`/profile/${encodeURIComponent(r.reviewer_email)}`)} style={{color:'#fff',fontWeight:500,fontSize:16,cursor:'pointer'}}>{firstWord(r.reviewer_name)||shownEmail(r.reviewer_email)}</span>
                       <StarRating rating={r.rating} size={13}/>
-                      <span style={{color:C.dim,fontSize:11,marginLeft:'auto'}}>{relTime(r.created_at)}</span>
+                      <span style={{color:C.dim,fontSize:13,marginLeft:'auto'}}>{relTime(r.created_at)}</span>
                     </div>
-                    {r.review_text&&<p style={{color:C.muted,fontSize:14,lineHeight:1.65,margin:0}}>{r.review_text}</p>}
+                    {r.review_text&&<p style={{color:C.muted,fontSize:16,lineHeight:1.65,margin:0}}>{r.review_text}</p>}
 
                     {r.instructor_reply&&(
                       <div style={{marginTop:13,paddingLeft:13,borderLeft:'2px solid rgba(124,108,246,.4)',display:'flex',gap:11}}>
@@ -813,9 +813,9 @@ export default function CourseDetailPage({ onLogin }) {
                           <Avatar name={course?.instructor_name||shownEmail(course?.creator_email)} photo={course?.instructor_photo} size={30}/>
                         </div>
                         <div style={{flex:1,minWidth:0}}>
-                          <p onClick={() => navigate(`/profile/${encodeURIComponent(course?.creator_email)}`)} style={{color:C.accent,fontSize:12,fontWeight:700,marginBottom:4,cursor:'pointer'}}>{firstWord(course?.instructor_name)||shownEmail(course?.creator_email)}</p>
-                          <p style={{color:C.muted,fontSize:13,lineHeight:1.6,margin:0}}>{r.instructor_reply}</p>
-                          <p style={{color:C.dim,fontSize:11,marginTop:4}}>{relTime(r.replied_at)}</p>
+                          <p onClick={() => navigate(`/profile/${encodeURIComponent(course?.creator_email)}`)} style={{color:C.accent,fontSize:14,fontWeight:500,marginBottom:4,cursor:'pointer'}}>{firstWord(course?.instructor_name)||shownEmail(course?.creator_email)}</p>
+                          <p style={{color:C.muted,fontSize:15,lineHeight:1.6,margin:0}}>{r.instructor_reply}</p>
+                          <p style={{color:C.dim,fontSize:13,marginTop:4}}>{relTime(r.replied_at)}</p>
                         </div>
                       </div>
                     )}
@@ -828,18 +828,18 @@ export default function CourseDetailPage({ onLogin }) {
                             onFocus={e=>e.target.style.borderColor=C.accent} onBlur={e=>e.target.style.borderColor=C.border}/>
                           <div style={{display:'flex',gap:8,marginTop:8}}>
                             <button onClick={()=>submitReply(r.id,replyDraft[r.id])} disabled={!replyDraft[r.id]?.trim()||replySend}
-                              style={{padding:'7px 15px',borderRadius:8,background:C.accent,color:'#fff',fontWeight:700,fontSize:12,border:'none',cursor:'pointer',opacity:(!replyDraft[r.id]?.trim()||replySend)?.5:1}}>
+                              style={{padding:'7px 15px',borderRadius:8,background:C.accent,color:'#fff',fontWeight:500,fontSize:14,border:'none',cursor:'pointer',opacity:(!replyDraft[r.id]?.trim()||replySend)?.5:1}}>
                               {replySend?t('cdp.sending'):t('cdp.reply')}
                             </button>
                             <button onClick={()=>{setReplyingId(null);setReplyDraft(p=>{const n={...p};delete n[r.id];return n;});}}
-                              style={{padding:'7px 15px',borderRadius:8,background:'var(--fm-surface-hover)',border:`1px solid ${C.border}`,color:C.muted,fontWeight:600,fontSize:12,cursor:'pointer'}}>
+                              style={{padding:'7px 15px',borderRadius:8,background:'var(--fm-surface-hover)',border:`1px solid ${C.border}`,color:C.muted,fontWeight: 500,fontSize:12,cursor:'pointer'}}>
                               {t('cdp.cancel')}
                             </button>
                           </div>
                         </div>
                       ):(
                         <button onClick={()=>setReplyingId(r.id)}
-                          style={{background:'none',border:'none',color:C.accent,fontSize:12,fontWeight:600,cursor:'pointer',marginTop:8,padding:0}}>
+                          style={{background:'none',border:'none',color:C.accent,fontSize:14,fontWeight:500,cursor:'pointer',marginTop:8,padding:0}}>
                           {t('cdp.reply_arrow')}
                         </button>
                       )
@@ -856,13 +856,13 @@ export default function CourseDetailPage({ onLogin }) {
               <div style={{display:'inline-flex',alignItems:'center',justifyContent:'center',width:76,height:76,borderRadius:'50%',background:'rgba(124,108,246,.12)',border:'1px solid rgba(124,108,246,.25)',marginBottom:22}}>
                 <svg width={32} height={32} fill="none" viewBox="0 0 24 24" stroke="rgba(124,108,246,0.8)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M1 6c0 0 4-4 11-4s11 4 11 4"/><path d="M5 10c0 0 2.5-2.5 7-2.5S19 10 19 10"/><path d="M9 14c0 0 1-1 3-1s3 1 3 1"/><line x1="12" y1="18" x2="12" y2="18" strokeWidth={2.5}/></svg>
               </div>
-              <p style={{fontSize:22,fontWeight:900,color:'#fff',letterSpacing:.4}}>
+              <p style={{fontSize:22,fontWeight:400,color:'#fff',letterSpacing:.4}}>
                 {t('cdp.coming_soon')}
                 <span style={{animation:'soonDot 1.4s infinite',marginLeft:2,animationDelay:'0s'}}>.</span>
                 <span style={{animation:'soonDot 1.4s infinite',animationDelay:'.2s'}}>.</span>
                 <span style={{animation:'soonDot 1.4s infinite',animationDelay:'.4s'}}>.</span>
               </p>
-              <p style={{color:C.muted,fontSize:14,marginTop:8}}>{t('cdp.live_coming')}</p>
+              <p style={{color:C.muted,fontSize:16,marginTop:8}}>{t('cdp.live_coming')}</p>
             </div>
           )}
 

@@ -13,9 +13,9 @@ export default function StatCard({ value, label, loading = false, accent = false
       <CountUp
         value={value}
         fallback={loading ? '…' : '—'}
-        className={`block font-extrabold leading-none tracking-tight tabular-nums ${tonal ? 'mb-1 text-[26px] sm:text-[28px]' : 'text-[24px] sm:text-[30px]'} ${accent ? 'text-ds-accent' : 'text-ds-ink'}`}
+        className={`block font-normal leading-none tracking-tight tabular-nums ${tonal ? 'mb-1 text-[26px] sm:text-[28px]' : 'text-[24px] sm:text-[30px]'} ${accent ? 'text-ds-accent' : 'text-ds-ink'}`}
       />
-      <span className={`block font-semibold uppercase leading-[1.3] text-ds-mute ${tonal ? 'mt-1 text-[11px] tracking-wider' : `mt-2 tracking-[0.06em] ${compact ? 'text-[10px] sm:text-xs' : 'text-[11px] sm:text-xs'}`}`}>
+      <span className={`block font-medium leading-[1.3] text-ds-mute ${tonal ? 'mt-1 text-[13px] tracking-wider' : `mt-2 tracking-[0.06em] ${compact ? 'text-[12px] sm:text-xs' : 'text-[13px] sm:text-xs'}`}`}>
         {label}
       </span>
     </div>

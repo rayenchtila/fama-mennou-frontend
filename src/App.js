@@ -106,7 +106,7 @@ function PrivateRoute({ children, onLogin }) {
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
             </svg>
           </div>
-          <h2 className="text-xl font-extrabold mb-2" style={{ color: 'var(--fm-text-1)' }}>Compte en attente</h2>
+          <h2 className="text-xl font-medium mb-2" style={{ color: 'var(--fm-text-1)' }}>Compte en attente</h2>
           <p className="text-sm mb-6" style={{ color: 'var(--fm-text-5)' }}>
             Votre compte est en cours de vérification par l'administrateur.<br />
             Vous serez notifié dès que votre compte sera approuvé.
@@ -134,7 +134,7 @@ function PrivateRoute({ children, onLogin }) {
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </div>
-          <h2 className="text-xl font-extrabold mb-2" style={{ color: 'var(--fm-text-1)' }}>Compte refusé</h2>
+          <h2 className="text-xl font-medium mb-2" style={{ color: 'var(--fm-text-1)' }}>Compte refusé</h2>
           <p className="text-sm mb-3" style={{ color: 'var(--fm-text-5)' }}>
             Votre demande de vérification a été refusée par l'administrateur.
           </p>
@@ -183,7 +183,8 @@ function AppInner() {
   // and not what this finding was about.
   const showFooter        = ['/', '/about', '/blog', '/careers', '/help', '/privacy', '/terms', '/freelancers', '/clients', '/courses'].includes(location.pathname);
   // The brand strip the supplied screens open with: the four main pages only.
-  const showTopBar        = ['/', '/freelancers', '/clients', '/courses'].includes(location.pathname);
+  // Not on the home page: the admin's announcement is the one bar there.
+  const showTopBar        = ['/freelancers', '/clients', '/courses'].includes(location.pathname);
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState("login");

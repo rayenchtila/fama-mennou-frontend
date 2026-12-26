@@ -49,7 +49,7 @@ export default function Footer() {
             <Link to="/" className="inline-flex items-center gap-2.5" aria-label="Fama Mennou">
               {/* The footer is dark in both themes, so the logo's black plate is always screened away. */}
               <img src="/logo.png" alt="" className="block h-9 w-auto" style={{ mixBlendMode: 'screen' }} />
-              <span className="text-lg font-bold tracking-tight" style={{ color: 'rgb(var(--ds-foot-ink))' }}>
+              <span className="text-lg font-bold tracking-tight" style={{ color: "rgb(var(--ds-foot-ink))" }}>
                 Fama<span className="ds-brand-accent">&nbsp;Mennou</span>
               </span>
             </Link>
@@ -71,7 +71,7 @@ export default function Footer() {
             {/* Payment methods — the real options from the project payment flow
                 (src/components/ProjectPaymentPanel.js): D17, Flouci, bank transfer. */}
             <div className="mt-6">
-              <p className="mb-2.5 text-[11px] font-bold tracking-wide" style={{ color: 'rgb(var(--ds-foot-ink))' }}>{t('footer.payment_methods')}</p>
+              <p className="mb-2.5 text-[13px] font-medium" style={{ color: 'rgb(var(--ds-foot-ink))' }}>{t('footer.payment_methods')}</p>
               <div className="flex flex-wrap gap-2">
                 {[t('footer.bank_transfer'), 'Flouci', 'D17'].map(label => (
                   <span key={label} className="ds-foot-chip">{label}</span>

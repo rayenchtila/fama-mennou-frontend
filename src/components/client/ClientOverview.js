@@ -20,8 +20,8 @@ function TodoItem({ item }) {
           <Icon name={item.icon} size={20} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[14px] font-semibold leading-snug text-ds-ink">{item.title}</span>
-          {item.sub && <span className="mt-0.5 block truncate text-[12px] text-ds-mute">{item.sub}</span>}
+          <span className="block text-[16px] font-medium leading-snug text-ds-ink">{item.title}</span>
+          {item.sub && <span className="mt-0.5 block truncate text-[14px] text-ds-mute">{item.sub}</span>}
         </span>
         <Icon name="chevron_right" size={20} flip className="flex-none text-ds-faint" />
       </Link>
@@ -83,7 +83,7 @@ export default function ClientOverview({ overview, canPost }) {
   if (status === 'error') {
     return (
       <div role="alert" className="ds-tonal flex flex-col items-start gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="m-0 text-[14px] text-ds-ink-2">{t('cdash.load_error')}</p>
+        <p className="m-0 text-[16px] text-ds-ink-2">{t('cdash.load_error')}</p>
         <button type="button" onClick={reload} className="ds-btn ds-btn-tonal ds-btn-sm">{t('cdash.retry')}</button>
       </div>
     );
@@ -109,7 +109,7 @@ export default function ClientOverview({ overview, canPost }) {
         <section>
           <SectionHead title={t('cdash.todo_title')} />
           {todo.length === 0 ? (
-            <p className="m-0 text-[14px] text-ds-mute">{t('cdash.todo_empty')}</p>
+            <p className="m-0 text-[16px] text-ds-mute">{t('cdash.todo_empty')}</p>
           ) : (
             <ul className="m-0 grid list-none gap-2.5 p-0">{todo.map(i => <TodoItem key={i.key} item={i} />)}</ul>
           )}
@@ -122,8 +122,8 @@ export default function ClientOverview({ overview, canPost }) {
           {projects.length === 0 ? (
             <div className="ds-tonal px-5 py-10 text-center">
               <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-ds-high text-ds-accent" aria-hidden="true"><Icon name="folder_open" size={24} /></span>
-              <p className="m-0 text-[15px] font-bold text-ds-ink">{t('cdash.projects_empty_title')}</p>
-              <p className="mx-auto mb-5 mt-1.5 max-w-sm text-[13px] leading-relaxed text-ds-mute">{t('cdash.projects_empty_text')}</p>
+              <p className="m-0 text-[16px] font-medium text-ds-ink">{t('cdash.projects_empty_title')}</p>
+              <p className="mx-auto mb-5 mt-1.5 max-w-sm text-[15px] leading-relaxed text-ds-mute">{t('cdash.projects_empty_text')}</p>
               {canPost && <Link to="/projects?post=1" className="ds-btn ds-btn-primary">{t('nav.cta_project')}</Link>}
             </div>
           ) : (
@@ -134,11 +134,11 @@ export default function ClientOverview({ overview, canPost }) {
                   <li key={p.id} className="ds-card p-4 md:p-5">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h3 className="m-0 truncate text-[15px] font-bold text-ds-ink">{p.title}</h3>
-                        <p className="m-0 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-ds-faint">
+                        <h3 className="m-0 truncate text-[16px] font-medium text-ds-ink">{p.title}</h3>
+                        <p className="m-0 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-ds-faint">
                           <span className={statusChip(p.status)}>{t(`fd.status.${p.status}`)}</span>
                           {/* A figure like "300 TND" keeps its left-to-right order inside Arabic text. */}
-                          <span className="font-semibold text-ds-mute" dir={budget ? 'ltr' : undefined}>{budget || t('prp.budget_unset')}</span>
+                          <span className="font-medium text-ds-mute" dir={budget ? 'ltr' : undefined}>{budget || t('prp.budget_unset')}</span>
                           <span>{timeAgo(p.created_at, i18n.language)}</span>
                         </p>
                       </div>
@@ -147,8 +147,8 @@ export default function ClientOverview({ overview, canPost }) {
                     {progress && (
                       <>
                         <div className="mt-5"><ProjectRail steps={progress.steps} /></div>
-                        <p className="m-0 mt-3 text-[13px] leading-relaxed text-ds-mute">
-                          <span className="font-semibold text-ds-ink-2">{t('cdash.next_label')} : </span>{t(`cdash.next_${progress.stage}`)}
+                        <p className="m-0 mt-3 text-[15px] leading-relaxed text-ds-mute">
+                          <span className="font-medium text-ds-ink-2">{t('cdash.next_label')} : </span>{t(`cdash.next_${progress.stage}`)}
                         </p>
                       </>
                     )}
@@ -157,14 +157,14 @@ export default function ClientOverview({ overview, canPost }) {
               })}
             </ul>
           )}
-          {capped && <p className="m-0 mt-3 text-[12px] text-ds-faint">{t('cdash.capped')}</p>}
+          {capped && <p className="m-0 mt-3 text-[14px] text-ds-faint">{t('cdash.capped')}</p>}
 
           {model.done.length > 0 && (
             <ul className="m-0 mt-4 grid list-none gap-2 p-0">
               {model.done.slice(0, 3).map(p => (
                 <li key={p.id}>
                   <Link to={projectLink(p.id)} className="ds-tonal ds-tonal-hover flex items-center justify-between gap-3 px-4 py-3">
-                    <span className="min-w-0 truncate text-[14px] font-semibold text-ds-ink-2">{p.title}</span>
+                    <span className="min-w-0 truncate text-[16px] font-medium text-ds-ink-2">{p.title}</span>
                     <span className="ds-chip flex-none">{t('fd.status.completed')}</span>
                   </Link>
                 </li>
@@ -179,7 +179,7 @@ export default function ClientOverview({ overview, canPost }) {
           <SectionHead title={t('cdash.conv_title')}
             aside={<Link to="/messages" className={SECTION_LINK}>{t('cdash.conv_all')}</Link>} />
           {conversations.length === 0 ? (
-            <p className="m-0 text-[14px] text-ds-mute">{t('cdash.conv_empty')}</p>
+            <p className="m-0 text-[16px] text-ds-mute">{t('cdash.conv_empty')}</p>
           ) : (
             <ul className="m-0 grid list-none gap-1 p-0">
               {conversations.slice(0, 4).map(c => {
@@ -189,20 +189,20 @@ export default function ClientOverview({ overview, canPost }) {
                   <li key={c.other_email}>
                     <Link to={`/messages?with=${encodeURIComponent(c.other_email)}`}
                       className="flex items-center gap-3 rounded-xl p-2.5 hover:bg-ds-high">
-                      <span className="flex h-10 w-10 flex-none items-center justify-center overflow-hidden rounded-full bg-ds-high text-[14px] font-bold text-ds-accent" aria-hidden="true">
+                      <span className="flex h-10 w-10 flex-none items-center justify-center overflow-hidden rounded-full bg-ds-high text-[16px] font-medium text-ds-accent" aria-hidden="true">
                         {c.user_photo
                           ? <img src={c.user_photo.startsWith('data:') ? c.user_photo : cldImg(c.user_photo)} alt="" className="h-full w-full object-cover" />
                           : getInitials(c.user_name || 'F')}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-baseline justify-between gap-2">
-                          <span className={`truncate text-[14px] ${unread ? 'font-bold text-ds-ink' : 'font-semibold text-ds-ink-2'}`}>{name}</span>
-                          <span className="flex-none text-[11px] text-ds-faint">{timeAgo(c.created_at, i18n.language)}</span>
+                          <span className={`truncate text-[16px] ${unread ? 'font-medium text-ds-ink' : 'font-medium text-ds-ink-2'}`}>{name}</span>
+                          <span className="flex-none text-[13px] text-ds-faint">{timeAgo(c.created_at, i18n.language)}</span>
                         </span>
                         <span className="flex items-center justify-between gap-2">
-                          <span className={`truncate text-[12.5px] ${unread ? 'text-ds-ink-2' : 'text-ds-mute'}`}>{c.last_message}</span>
+                          <span className={`truncate text-[14px] ${unread ? 'text-ds-ink-2' : 'text-ds-mute'}`}>{c.last_message}</span>
                           {unread > 0 && (
-                            <span className="flex h-5 min-w-5 flex-none items-center justify-center rounded-full bg-ds-accent px-1.5 text-[11px] font-bold text-ds-on-accent"
+                            <span className="flex h-5 min-w-5 flex-none items-center justify-center rounded-full bg-ds-accent px-1.5 text-[11px] font-medium text-ds-on-accent"
                               aria-label={t('cdash.todo_unread', { count: unread })}>{unread}</span>
                           )}
                         </span>
@@ -217,8 +217,8 @@ export default function ClientOverview({ overview, canPost }) {
 
         <section className="ds-tonal p-5">
           <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-ds-high text-ds-accent" aria-hidden="true"><Icon name="group" size={22} /></span>
-          <h2 className="m-0 text-[15px] font-bold text-ds-ink">{t('cdash.find_title')}</h2>
-          <p className="mb-4 mt-1.5 text-[13px] leading-relaxed text-ds-mute">{t('cdash.find_text')}</p>
+          <h2 className="m-0 text-[20px] font-medium text-ds-ink">{t('cdash.find_title')}</h2>
+          <p className="mb-4 mt-1.5 text-[15px] leading-relaxed text-ds-mute">{t('cdash.find_text')}</p>
           <Link to="/freelancers" className="ds-btn ds-btn-tonal ds-btn-sm">{t('cdash.find_cta')}</Link>
         </section>
       </aside>

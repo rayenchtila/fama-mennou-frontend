@@ -4,13 +4,13 @@ import { Children } from 'react';
 
 // A text link in a section header. The negative margin keeps the header's height while the link's own box is
 // 40 px tall — a comfortable touch target instead of a 20 px line of text.
-export const SECTION_LINK = 'inline-flex min-h-10 items-center -my-2.5 text-[13px] font-semibold text-ds-accent hover:underline';
+export const SECTION_LINK = 'inline-flex min-h-10 items-center -my-2.5 text-[15px] font-medium text-ds-accent hover:underline';
 
 // A section title on a hairline rule, with an optional link or control at the far end.
 export function SectionHead({ title, aside, id }) {
   return (
     <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-ds-line pb-2.5">
-      <h2 id={id} className="m-0 text-[15px] font-bold text-ds-ink">{title}</h2>
+      <h2 id={id} className="m-0 text-[20px] font-medium text-ds-ink">{title}</h2>
       {aside}
     </div>
   );
@@ -24,10 +24,10 @@ export function Figure({ value, label, attention, text, unit }) {
   const shown = text !== undefined ? text : value;
   return (
     <div className="min-w-0 bg-ds-card p-4 md:p-5">
-      <span className={`block truncate font-extrabold leading-none tabular-nums ${unit ? 'text-[24px] md:text-[26px]' : 'text-[28px] md:text-[32px]'} ${attention && value > 0 ? 'text-ds-accent' : 'text-ds-ink'}`}>
-        {shown}{unit && <>{' '}<span className="text-[14px] font-bold text-ds-mute">{unit}</span></>}
+      <span className={`block truncate font-medium leading-none tabular-nums ${unit ? 'text-[24px] md:text-[26px]' : 'text-[28px] md:text-[32px]'} ${attention && value > 0 ? 'text-ds-accent' : 'text-ds-ink'}`}>
+        {shown}{unit && <>{' '}<span className="text-[16px] font-medium text-ds-mute">{unit}</span></>}
       </span>
-      <span className="mt-2 block text-[12px] font-semibold leading-snug text-ds-mute">{label}</span>
+      <span className="mt-2 block text-[14px] font-medium leading-snug text-ds-mute">{label}</span>
     </div>
   );
 }

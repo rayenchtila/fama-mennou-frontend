@@ -106,7 +106,7 @@ function UserAvatar({ user, size = 'md', online }) {
     <div className="relative shrink-0">
       {user?.photo
         ? <img src={cldImg(user.photo)} alt={user?.name || ''} className={`${sz} rounded-full object-cover`} />
-        : <div className={`${sz} ${avatarColor(user?.email)} rounded-full flex items-center justify-center text-white font-bold`}>
+        : <div className={`${sz} ${avatarColor(user?.email)} rounded-full flex items-center justify-center text-white font-medium`}>
             {(user?.name || user?.email || '?').slice(0, 2).toUpperCase()}
           </div>
       }
@@ -203,7 +203,7 @@ function VoiceBubble({ url, duration, isMine }) {
             }} />
           ))}
         </div>
-        <span className="text-[10.5px] tabular-nums" style={{ color: isMine ? 'rgba(255,255,255,0.75)' : 'var(--fm-text-7)' }}>
+        <span className="text-[12px] tabular-nums" style={{ color: isMine ? 'rgba(255,255,255,0.75)' : 'var(--fm-text-7)' }}>
           {fmtVoiceTime(playing || curTime > 0 ? curTime : totalDur)}
         </span>
       </div>
@@ -1008,10 +1008,10 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
         <div className="px-4 pt-5 pb-3">
           <div className="flex items-center justify-between mb-3.5">
             <div className="flex items-center gap-2.5">
-              <h2 className="text-lg font-extrabold tracking-tight" style={{ color: 'var(--fm-text-1)', letterSpacing:'-0.02em' }}>{t('msg.page_title')}</h2>
+              <h2 className="text-lg font-medium tracking-tight" style={{ color: 'var(--fm-text-1)', letterSpacing:'-0.02em' }}>{t('msg.page_title')}</h2>
             </div>
             {conversations.length > 0 && (
-              <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 20, background: 'var(--fm-primary-soft)', border: '1px solid var(--fm-primary-border)', color: 'var(--fm-primary-light)' }}>
+              <span style={{ fontSize: 11, fontWeight: 500, padding: '2px 8px', borderRadius: 20, background: 'var(--fm-primary-soft)', border: '1px solid var(--fm-primary-border)', color: 'var(--fm-primary-light)' }}>
                 {conversations.length}
               </span>
             )}
@@ -1062,10 +1062,10 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                 <UserAvatar user={u} size="md" online={status.online} />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-baseline justify-between gap-1">
-                    <p className="text-sm truncate font-semibold" style={{ color: unread > 0 ? 'var(--fm-text-1)' : 'var(--fm-text-4)', fontWeight: unread > 0 ? 700 : 600 }}>
+                    <p className="text-sm truncate font-medium" style={{ color: unread > 0 ? 'var(--fm-text-1)' : 'var(--fm-text-4)', fontWeight: unread > 0 ? 500 : 400 }}>
                       {shownName(u?.name, shownEmail(conv.other_email))}
                     </p>
-                    <span className="text-[11px] shrink-0 tabular-nums" style={{ color: 'var(--fm-text-7)' }}>{fmtConvTime(conv.created_at)}</span>
+                    <span className="text-[12px] shrink-0 tabular-nums" style={{ color: 'var(--fm-text-7)' }}>{fmtConvTime(conv.created_at)}</span>
                   </div>
                   <div className="flex items-center gap-1 mt-0.5">
                     <p className="text-xs truncate flex-1" style={{ color: unread > 0 ? 'var(--fm-text-5)' : 'var(--fm-text-6)', fontWeight: unread > 0 ? 500 : 400 }}>
@@ -1077,7 +1077,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                       )}
                     </p>
                     {unread > 0 && (
-                      <span className="shrink-0 min-w-[18px] h-[18px] text-white text-[10px] font-extrabold rounded-full flex items-center justify-center px-1 leading-none" style={{ background: 'var(--fm-primary)' }}>
+                      <span className="shrink-0 min-w-[18px] h-[18px] text-white text-[10px] font-medium rounded-full flex items-center justify-center px-1 leading-none" style={{ background: 'var(--fm-primary)' }}>
                         {unread > 9 ? '9+' : unread}
                       </span>
                     )}
@@ -1098,7 +1098,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
             if (newUsers.length === 0) return null;
             return (
               <>
-                <p className="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--fm-text-7)' }}>{t('mgc.start_new_chat')}</p>
+                <p className="px-3 pt-2 pb-1 text-[12px] font-medium " style={{ color: 'var(--fm-text-7)' }}>{t('mgc.start_new_chat')}</p>
                 {newUsers.map(u => (
                   <button key={u.email} onClick={() => { selectChat(u.email); setConvSearch(''); }}
                     className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-left transition-colors"
@@ -1108,7 +1108,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                   >
                     <UserAvatar user={u} size="md" />
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold truncate" style={{ color: 'var(--fm-text-1)' }}>{shownName(u.name, shownEmail(u.email))}</p>
+                      <p className="text-sm font-medium truncate" style={{ color: 'var(--fm-text-1)' }}>{shownName(u.name, shownEmail(u.email))}</p>
                       <p className="text-xs truncate capitalize" style={{ color: 'var(--fm-text-6)' }}>{u.role || 'user'}</p>
                     </div>
                     <svg className="w-4 h-4 ml-auto shrink-0" style={{ color: 'var(--fm-primary-light)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1140,7 +1140,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
             </div>
           </div>
           <div className="text-center" style={{ maxWidth: 240 }}>
-            <p className="font-bold text-base" style={{ color: 'var(--fm-text-1)', letterSpacing: '-0.01em' }}>{t('mgc.your_messages')}</p>
+            <p className="font-medium text-base" style={{ color: 'var(--fm-text-1)', letterSpacing: '-0.01em' }}>{t('mgc.your_messages')}</p>
             <p className="text-xs mt-1.5 leading-relaxed" style={{ color: 'var(--fm-text-6)' }}>{t('mgc.select_conversation_hint')}</p>
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
@@ -1171,7 +1171,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                     <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
                   </svg>
                 </div>
-                <p className="font-bold text-sm" style={{ color: 'var(--fm-primary-light)' }}>{t('mgc.drop_to_send')}</p>
+                <p className="font-medium text-sm" style={{ color: 'var(--fm-primary-light)' }}>{t('mgc.drop_to_send')}</p>
                 <p className="text-xs mt-1" style={{ color: 'var(--fm-text-7)' }}>{t('mgc.release_to_upload')}</p>
               </div>
             </div>
@@ -1203,7 +1203,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                 onClick={() => goToProfile(selectedChat)}
                 style={{ background: 'none', border: 'none', padding: 0, cursor: selectedChat !== ADMIN_EMAIL ? 'pointer' : 'default', textAlign: 'left', maxWidth: '100%' }}
               >
-                <p className="font-bold truncate text-sm" style={{ color: 'var(--fm-text-1)', letterSpacing: '-0.01em' }}>
+                <p className="font-medium truncate text-sm" style={{ color: 'var(--fm-text-1)', letterSpacing: '-0.01em' }}>
                   {shownName(otherUser?.name, selectedChat)}
                 </p>
               </button>
@@ -1219,11 +1219,11 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
           {/* Admin: course payment status (3 buttons) */}
           {currentUser?.isAdmin && userCourseReq && (
             <div className="shrink-0 flex flex-wrap items-center gap-2 px-3 sm:px-4 py-2 z-10" style={{ borderBottom: '1px solid var(--fm-border)', background: 'var(--fm-surface-hover-soft)' }}>
-              <span className="text-[11px] font-bold truncate max-w-[160px]" style={{ color: 'var(--fm-text-5)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <span className="text-[12px] font-medium truncate max-w-[160px]" style={{ color: 'var(--fm-text-5)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                 <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
                 {userCourseReq.course_title}
               </span>
-              <span className="text-xs font-bold px-2 py-1 rounded-lg" style={{ border: '1px solid var(--fm-border-strong)', background: 'var(--fm-surface-hover)', color: 'var(--fm-text-4)' }}>
+              <span className="text-xs font-medium px-2 py-1 rounded-lg" style={{ border: '1px solid var(--fm-border-strong)', background: 'var(--fm-surface-hover)', color: 'var(--fm-text-4)' }}>
                 {Number(reqAmount || 0).toFixed(2)} TND
               </span>
               {[
@@ -1234,7 +1234,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                 const isActive = userCourseReq.payment_status === s.id;
                 return (
                   <button key={s.id} disabled={statusSaving} onClick={() => setPaymentStatus(s.id)}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 20, border: `1px solid ${isActive ? s.dot : 'var(--fm-border)'}`, background: isActive ? s.dot + '20' : 'var(--fm-surface-hover-soft)', color: isActive ? s.dot : 'var(--fm-text-6)', cursor: 'pointer', transition: 'all 0.15s' }}>
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 500, padding: '3px 10px', borderRadius: 20, border: `1px solid ${isActive ? s.dot : 'var(--fm-border)'}`, background: isActive ? s.dot + '20' : 'var(--fm-surface-hover-soft)', color: isActive ? s.dot : 'var(--fm-text-6)', cursor: 'pointer', transition: 'all 0.15s' }}>
                     <span style={{ width: 6, height: 6, borderRadius: '50%', background: s.dot, display: 'inline-block', flexShrink: 0 }} />
                     {s.label}
                   </button>
@@ -1252,11 +1252,11 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
             if (!proj) return null;
             return (
               <div className="shrink-0 flex flex-wrap items-center gap-2 px-3 sm:px-4 py-2 z-10" style={{ borderBottom: '1px solid var(--fm-border)', background: 'var(--fm-surface-hover-soft)' }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 700, color: 'var(--fm-text-5)', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 500, color: 'var(--fm-text-5)', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
                   {proj.title}
                 </span>
-                <span style={{ fontSize: 11, fontWeight: 700, padding: '3px 8px', borderRadius: 8, border: '1px solid var(--fm-border-strong)', background: 'var(--fm-surface-hover)', color: 'var(--fm-text-4)' }}>
+                <span style={{ fontSize: 12, fontWeight: 500, padding: '3px 8px', borderRadius: 8, border: '1px solid var(--fm-border-strong)', background: 'var(--fm-surface-hover)', color: 'var(--fm-text-4)' }}>
                   {proj.amount ? `${Number(proj.amount).toFixed(2)} TND` : '— TND'}
                 </span>
                 {[
@@ -1268,7 +1268,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                   const isActive = proj.payment_status === s.id;
                   return (
                     <button key={s.id} disabled={projSavingId === proj.id} onClick={() => setProjectPaymentStatus(s.id, proj.id)}
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 20, border: `1px solid ${isActive ? s.dot : 'var(--fm-border)'}`, background: isActive ? s.dot + '20' : 'var(--fm-surface-hover-soft)', color: isActive ? s.dot : 'var(--fm-text-6)', cursor: 'pointer', opacity: projSavingId === proj.id ? 0.5 : 1, transition: 'all 0.15s' }}>
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 500, padding: '3px 10px', borderRadius: 20, border: `1px solid ${isActive ? s.dot : 'var(--fm-border)'}`, background: isActive ? s.dot + '20' : 'var(--fm-surface-hover-soft)', color: isActive ? s.dot : 'var(--fm-text-6)', cursor: 'pointer', opacity: projSavingId === proj.id ? 0.5 : 1, transition: 'all 0.15s' }}>
                       <span style={{ width: 6, height: 6, borderRadius: '50%', background: s.dot, display: 'inline-block', flexShrink: 0 }} />
                       {s.label}
                     </button>
@@ -1299,7 +1299,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                 <div key={gi} className="flex flex-col">
                   {group.showSeparator && (
                     <div style={{ display: 'flex', justifyContent: 'center', margin: '12px 0' }}>
-                      <span style={{ padding: '3px 12px', borderRadius: 20, background: 'var(--fm-surface-hover)', border: '1px solid var(--fm-border)', color: 'var(--fm-text-7)', fontSize: 10, fontWeight: 600, letterSpacing: '0.02em' }}>
+                      <span style={{ padding: '3px 12px', borderRadius: 20, background: 'var(--fm-surface-hover)', border: '1px solid var(--fm-border)', color: 'var(--fm-text-7)', fontSize: 11, fontWeight: 500, letterSpacing: '0.02em' }}>
                         {fmtDateSeparator(group.messages[0].created_at)}
                       </span>
                     </div>
@@ -1441,7 +1441,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                                 className="text-sm px-3 py-2 rounded-xl border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none ring-2 ring-indigo-300 dark:ring-indigo-800 w-full"
                               />
                               <div className="flex items-center gap-3 text-xs px-1">
-                                <button onClick={saveEdit} className="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">{t('mgc.save')}</button>
+                                <button onClick={saveEdit} className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline">{t('mgc.save')}</button>
                                 <button onClick={() => { setEditingId(null); setEditText(''); setEditStagedFile(null); }} className="text-slate-400 hover:underline">{t('mgc.cancel')}</button>
                               </div>
                             </div>
@@ -1463,7 +1463,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                                 {/* Reply preview */}
                                 {m.reply_to_id && (
                                   <div className={`mb-2 pl-2.5 border-l-[3px] rounded-lg pr-2 py-1 ${isMine ? 'border-white/40 bg-white/10' : 'border-indigo-400 bg-indigo-50 dark:bg-indigo-900/20'}`}>
-                                    <p className={`text-[11px] font-bold mb-0.5 ${isMine ? 'text-white/80' : 'text-indigo-500'}`}>
+                                    <p className={`text-[12px] font-medium mb-0.5 ${isMine ? 'text-white/80' : 'text-indigo-500'}`}>
                                       {shownName(resolveUser(m.reply_sender)?.name, m.reply_sender) || 'Reply'}
                                     </p>
                                     <p className={`text-xs truncate ${isMine ? 'text-white/70' : 'text-slate-500 dark:text-slate-400'}`}>
@@ -1516,7 +1516,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                                   m.flagged ? (
                                     <span className="block">
                                       <span className="break-words leading-relaxed whitespace-pre-wrap blur-sm select-none">{m.content}</span>
-                                      <span className="block mt-1 text-[11px] font-bold" style={{ color: 'var(--fm-danger)', display: 'flex', alignItems: 'center', gap: 4 }}>
+                                      <span className="block mt-1 text-[12px] font-medium" style={{ color: 'var(--fm-danger)', display: 'flex', alignItems: 'center', gap: 4 }}>
                                         <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
                                         Pour votre sécurité, la communication hors plateforme est interdite.
                                       </span>
@@ -1550,8 +1550,8 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                                     </svg>
                                   </button>
                                 )}
-                                {m.edited_at && <span className="text-[10px] italic" style={{ color: 'var(--fm-text-7)' }}>{t('mgc.edited')}</span>}
-                                <span className="text-[10px] tabular-nums" style={{ color: 'var(--fm-text-7)' }}>{fmtTime(m.created_at)}</span>
+                                {m.edited_at && <span className="text-[11px] italic" style={{ color: 'var(--fm-text-7)' }}>{t('mgc.edited')}</span>}
+                                <span className="text-[11px] tabular-nums" style={{ color: 'var(--fm-text-7)' }}>{fmtTime(m.created_at)}</span>
                                 {isMine && isLast && (
                                   m.is_read
                                     ? <svg className="w-4 h-4 shrink-0" style={{ color: 'var(--fm-primary-light)' }} viewBox="0 0 20 10" fill="none"><path d="M1 5l3.5 3.5L12 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M7 5l3.5 3.5L18 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -1567,7 +1567,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                                     return (
                                       <button key={emoji}
                                         onClick={e => { e.stopPropagation(); reactMsg(m.id, emoji); }}
-                                        className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-semibold border shadow-sm transition-colors ${
+                                        className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-medium border shadow-sm transition-colors ${
                                           mine
                                             ? 'bg-indigo-100 dark:bg-indigo-900/50 border-indigo-300 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300'
                                             : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
@@ -1684,7 +1684,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                 onClick={e => e.stopPropagation()}>
                 {/* Header */}
                 <div className="flex items-center justify-between px-4 py-3 shrink-0" style={{ borderBottom: '1px solid var(--fm-border)' }}>
-                  <span className="font-semibold text-sm" style={{ color: 'var(--fm-text-1)' }}>{t('mgc.forward_message')}</span>
+                  <span className="font-medium text-sm" style={{ color: 'var(--fm-text-1)' }}>{t('mgc.forward_message')}</span>
                   <button onClick={() => { setForwardMsg(null); setFwdSearch(''); }}
                     className="w-7 h-7 rounded-full flex items-center justify-center" style={{ color: 'var(--fm-text-6)' }}>
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -1742,7 +1742,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                         onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
                         {u.photo
                           ? <img src={cldImg(u.photo)} alt="" className="w-10 h-10 rounded-full object-cover shrink-0"/>
-                          : <div className="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0"
+                          : <div className="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-medium shrink-0"
                               style={{ background: `hsl(${[...u.email].reduce((a,c)=>a+c.charCodeAt(0),0)%360},55%,50%)` }}>
                               {u.name[0]?.toUpperCase()}
                             </div>
@@ -1769,10 +1769,10 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
             {replyTo && (
               <div className="flex items-center gap-2 px-3 sm:px-4 pt-2.5 pb-0">
                 <div style={{ flex: 1, paddingLeft: 10, borderLeft: '3px solid var(--fm-primary-light)', background: 'var(--fm-primary-soft)', paddingRight: 10, paddingTop: 6, paddingBottom: 6, borderRadius: 8, minWidth: 0 }}>
-                  <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--fm-primary-light)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <p style={{ fontSize: 12, fontWeight: 500, color: 'var(--fm-primary-light)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {shownName(resolveUser(replyTo.sender_email)?.name, replyTo.sender_email)}
                   </p>
-                  <p style={{ fontSize: 11, color: 'var(--fm-text-6)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <p style={{ fontSize: 12, color: 'var(--fm-text-6)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {parseVoice(replyTo.content) != null ? (
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4"/></svg>{t('mgc.voice_message')}</span>
                     ) : replyTo.attachment_url && !replyTo.content ? (
@@ -1794,7 +1794,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
             {/* Mic error banner */}
             {micError && (
               <div className="flex items-center justify-between gap-2 px-3 sm:px-4 pt-2.5 pb-0">
-                <p className="flex-1 text-xs font-bold px-3 py-1.5 rounded-lg" style={{ color: 'var(--fm-danger)', background: 'var(--fm-danger-bg)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <p className="flex-1 text-xs font-medium px-3 py-1.5 rounded-lg" style={{ color: 'var(--fm-danger)', background: 'var(--fm-danger-bg)', display: 'flex', alignItems: 'center', gap: 6 }}>
                   <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
                   {micError}
                 </p>
@@ -1813,7 +1813,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                 <div className="relative">
                   <img src={stagedFile.previewUrl} alt="" className="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-xl ring-2 ring-indigo-300" />
                   <button onClick={() => setStagedFile(null)}
-                    className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-slate-700 hover:bg-slate-900 text-white flex items-center justify-center text-[11px] font-bold transition-colors shadow">
+                    className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-slate-700 hover:bg-slate-900 text-white flex items-center justify-center text-[11px] font-medium transition-colors shadow">
                     ×
                   </button>
                 </div>
@@ -1846,7 +1846,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                   animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
                   style={{ width: 9, height: 9, borderRadius: '50%', background: 'var(--fm-danger)', flexShrink: 0 }}
                 />
-                <span className="text-sm font-semibold tabular-nums" style={{ color: 'var(--fm-text-2)', minWidth: 36 }}>
+                <span className="text-sm font-medium tabular-nums" style={{ color: 'var(--fm-text-2)', minWidth: 36 }}>
                   {fmtVoiceTime(recordingSecs)}
                 </span>
 
@@ -1886,7 +1886,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                   <div style={{ position:'absolute', bottom:'calc(100% + 8px)', left:0, background:'var(--fm-surface)', border:'1px solid var(--fm-border)', borderRadius:14, padding:'6px', display:'flex', flexDirection:'column', gap:4, minWidth:190, boxShadow:'0 8px 32px var(--fm-shadow)', zIndex:50 }}>
                     <button
                       onClick={() => { setShowAttachMenu(false); fileRef.current?.click(); }}
-                      style={{ display:'flex', alignItems:'center', gap:10, padding:'9px 12px', borderRadius:10, background:'none', border:'none', color:'var(--fm-text-4)', fontSize:13, fontWeight:600, cursor:'pointer', transition:'background .15s', textAlign:'left', width:'100%' }}
+                      style={{ display:'flex', alignItems:'center', gap:10, padding:'9px 12px', borderRadius:10, background:'none', border:'none', color:'var(--fm-text-4)', fontSize:14, fontWeight:500, cursor:'pointer', transition:'background .15s', textAlign:'left', width:'100%' }}
                       onMouseEnter={e=>e.currentTarget.style.background='var(--fm-surface-hover)'}
                       onMouseLeave={e=>e.currentTarget.style.background='none'}>
                       <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" style={{ color:'var(--fm-primary-light)', flexShrink:0 }}>
@@ -1896,7 +1896,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                     </button>
                     <button
                       onClick={() => { setShowAttachMenu(false); const c = document.createElement('input'); c.type='file'; c.accept='image/*'; c.capture='environment'; c.onchange=handleFileSelect; c.click(); }}
-                      style={{ display:'flex', alignItems:'center', gap:10, padding:'9px 12px', borderRadius:10, background:'none', border:'none', color:'var(--fm-text-4)', fontSize:13, fontWeight:600, cursor:'pointer', transition:'background .15s', textAlign:'left', width:'100%' }}
+                      style={{ display:'flex', alignItems:'center', gap:10, padding:'9px 12px', borderRadius:10, background:'none', border:'none', color:'var(--fm-text-4)', fontSize:14, fontWeight:500, cursor:'pointer', transition:'background .15s', textAlign:'left', width:'100%' }}
                       onMouseEnter={e=>e.currentTarget.style.background='var(--fm-surface-hover)'}
                       onMouseLeave={e=>e.currentTarget.style.background='none'}>
                       <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" style={{ color:'var(--fm-cyan)', flexShrink:0 }}>

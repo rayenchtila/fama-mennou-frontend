@@ -9,30 +9,32 @@
 // tokens; the video frame itself stays permanently dark (with white text and
 // icons drawn on it), like any video player, in both themes.
 import { useTranslation } from 'react-i18next';
-import Approach from './home/Approach';
+import useScrollScene from './home/useScrollScene';
+import './home/scrollScenes.css';
 
 const DEMO_VIDEO_ID = 'Ern0_oRKSKE';
 const DEMO_VIDEO_URL = `https://youtu.be/${DEMO_VIDEO_ID}`;
 
 export default function DemoVideoSection() {
   const { t } = useTranslation();
+  const [openRef] = useScrollScene({ mode: 'enter' }); // a small window that opens (scrollScenes.css: OPEN)
 
   return (
     // This section sits immediately under the hero, which already carries the
     // spacing above it, so it only adds a little top padding of its own.
-    <section className="ds ds-wrap relative pt-2 md:pt-4">
-      <div className="relative mb-6 text-center md:mb-8">
-        <h2 className="text-h-md-m text-ds-ink md:text-h-md">{t('home.demo.title')}</h2>
-        <p className="mx-auto mt-2 max-w-md text-b-md text-ds-mute md:text-base">{t('home.demo.sub')}</p>
+    <section className="ds-wrap home-sec relative">
+      <div className="relative mb-8 md:mb-12">
+        <h2 className="home-h2 text-ds-ink">{t('home.demo.title')}</h2>
+        <p className="home-lead mt-3 max-w-xl text-ds-mute">{t('home.demo.sub')}</p>
       </div>
 
-      <Approach>
+      <div ref={openRef}><div className="fm-open">
         <a
           href={DEMO_VIDEO_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${t('home.demo.cta')} — ${t('home.demo.title')}`}
-          className="ds-demo group relative mx-auto block aspect-[4/3] w-full max-w-[56rem] overflow-hidden rounded-[20px] border border-white/10 sm:aspect-video sm:rounded-[22px]"
+          className="ds-demo group relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10 sm:aspect-video"
           style={{ background: '#182236', boxShadow: '0 24px 60px -24px rgba(0,0,0,.6)' }}
         >
           {/* YouTube's own poster frame for this video, shown un-cropped
@@ -58,7 +60,7 @@ export default function DemoVideoSection() {
             style={{ background: 'rgba(6,9,16,.4)' }} />
 
           {/* Top-start "recording" badge */}
-          <span className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[rgba(6,9,16,.55)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[.04em] text-white backdrop-blur-md sm:start-4 sm:top-4">
+          <span className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[rgba(6,9,16,.55)] px-2.5 py-1 text-[13px] font-medium text-white backdrop-blur-md sm:start-4 sm:top-4">
             <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
             {t('home.demo.badge')}
           </span>
@@ -75,8 +77,8 @@ export default function DemoVideoSection() {
 
           {/* Bottom CTA strip */}
           <span className="absolute inset-x-3.5 bottom-3 flex items-center justify-between gap-3 sm:inset-x-4 sm:bottom-3.5">
-            <span className="text-[13px] font-bold text-white sm:text-[15px]">{t('home.demo.cta')}</span>
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-white/75">
+            <span className="text-[13px] font-medium text-white sm:text-[15px]">{t('home.demo.cta')}</span>
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white/75">
               {t('home.demo.cta_sub')}
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M7 17L17 7M7 7h10v10" />
@@ -84,7 +86,7 @@ export default function DemoVideoSection() {
             </span>
           </span>
         </a>
-      </Approach>
+      </div></div>
     </section>
   );
 }

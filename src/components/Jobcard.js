@@ -25,14 +25,14 @@ export default function JobCard({ title, company, location, salary, type, tags =
       {/* Header */}
       <div className="flex items-start gap-3 mb-3">
         {/* Company logo */}
-        <div className={["w-11 h-11 rounded-xl flex items-center justify-center text-white font-bold text-sm shrink-0 shadow-sm", LOGO_COLORS[index % LOGO_COLORS.length]].join(" ")}>
+        <div className={["w-11 h-11 rounded-xl flex items-center justify-center text-white font-medium text-sm shrink-0 shadow-sm", LOGO_COLORS[index % LOGO_COLORS.length]].join(" ")}>
           {logo || company?.[0]}
         </div>
  
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h3 className="font-bold text-slate-900 dark:text-white text-sm leading-tight line-clamp-1">{title}</h3>
+              <h3 className="font-medium text-slate-900 dark:text-white text-sm leading-tight line-clamp-1">{title}</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{company}</p>
             </div>
             {/* Save button */}

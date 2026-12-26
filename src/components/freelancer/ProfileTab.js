@@ -114,7 +114,7 @@ export default function ProfileTab({ user, updateUser }) {
       <section className="ds-card overflow-hidden">
         <div className="flex flex-wrap items-center gap-4 p-5 md:p-6">
           <div className="relative flex-none">
-            <Avatar className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-ds-high text-[26px] font-bold text-ds-accent"
+            <Avatar className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-ds-high text-[26px] font-normal text-ds-accent"
               src={avatar ? (avatar.startsWith('data:') || avatar.startsWith('blob:') ? avatar : cldImg(avatar)) : ''} initial={getInitials(user.name || user.email)} />
             <button type="button" onClick={() => photoRef.current?.click()} aria-label={t('fd.change_photo')} disabled={photoBusy} aria-busy={photoBusy}
               className="absolute -bottom-1.5 -end-1.5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-ds-card bg-ds-accent text-ds-on-accent disabled:opacity-60">
@@ -123,9 +123,9 @@ export default function ProfileTab({ user, updateUser }) {
             <input type="file" accept="image/*" ref={photoRef} className="hidden" onChange={handlePhotoFile} tabIndex={-1} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="m-0 truncate text-[18px] font-bold text-ds-ink">{firstWord(user.name) || '—'}</p>
-            {(title || user.title) && <p className="m-0 mt-0.5 truncate text-[13px] font-semibold text-ds-accent">{title || user.title}</p>}
-            <p className="m-0 mt-0.5 truncate text-[13px] text-ds-mute" dir="ltr">{user.email}</p>
+            <p className="m-0 truncate text-[20px] font-medium text-ds-ink">{firstWord(user.name) || '—'}</p>
+            {(title || user.title) && <p className="m-0 mt-0.5 truncate text-[15px] font-medium text-ds-accent">{title || user.title}</p>}
+            <p className="m-0 mt-0.5 truncate text-[15px] text-ds-mute" dir="ltr">{user.email}</p>
           </div>
           <Link to={`/profile/${encodeURIComponent(user.email)}`} className="ds-btn ds-btn-tonal ds-btn-sm flex-none">
             {t('fd.view_public_profile')}<Icon name="open_in_new" size={16} flip />
@@ -134,8 +134,8 @@ export default function ProfileTab({ user, updateUser }) {
 
         <div className="border-t border-ds-line px-5 py-4 md:px-6">
           <div className="mb-2 flex items-center justify-between gap-3">
-            <p className={`m-0 text-[13px] font-semibold ${progress.complete ? 'text-ds-ok' : 'text-ds-ink-2'}`}>{progress.complete ? t('cd.profile_complete') : t('cd.complete_profile')}</p>
-            <span className="text-[13px] font-bold tabular-nums text-ds-ink">{progress.pct}%</span>
+            <p className={`m-0 text-[15px] font-medium ${progress.complete ? 'text-ds-ok' : 'text-ds-ink-2'}`}>{progress.complete ? t('cd.profile_complete') : t('cd.complete_profile')}</p>
+            <span className="text-[15px] font-medium tabular-nums text-ds-ink">{progress.pct}%</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-ds-high" role="progressbar" aria-valuenow={progress.pct} aria-valuemin={0} aria-valuemax={100} aria-label={t('cd.complete_profile')}>
             <div className={`h-full rounded-full transition-[width] duration-500 ${progress.complete ? 'bg-ds-ok' : 'bg-ds-accent'}`} style={{ width: `${progress.pct}%` }} />
@@ -150,24 +150,24 @@ export default function ProfileTab({ user, updateUser }) {
         <Icon name={cin === 'approved' ? 'verified_user' : cin === 'pending' ? 'schedule' : 'error'} size={22} fill={cin === 'approved'}
           className={`mt-0.5 flex-none ${cin === 'approved' ? 'text-ds-ok' : cin === 'pending' ? 'text-ds-warn' : 'text-ds-bad'}`} />
         <div className="min-w-0">
-          <p className="m-0 text-[14px] font-bold text-ds-ink">{cin === 'approved' ? t('dash.identity.verified') : cin === 'pending' ? t('dash.identity.verifying') : t('dash.identity.not_verified')}</p>
-          <p className="m-0 mt-1 text-[13px] leading-relaxed text-ds-mute">{cin === 'approved' ? t('fd.identity.verified_desc') : cin === 'pending' ? t('fd.identity.pending_desc') : t('fd.identity.none_desc')}</p>
+          <p className="m-0 text-[16px] font-medium text-ds-ink">{cin === 'approved' ? t('dash.identity.verified') : cin === 'pending' ? t('dash.identity.verifying') : t('dash.identity.not_verified')}</p>
+          <p className="m-0 mt-1 text-[15px] leading-relaxed text-ds-mute">{cin === 'approved' ? t('fd.identity.verified_desc') : cin === 'pending' ? t('fd.identity.pending_desc') : t('fd.identity.none_desc')}</p>
         </div>
       </section>
 
       <form onSubmit={handleSave} noValidate className="ds-card overflow-hidden">
         <div className="border-b border-ds-line px-5 py-4 md:px-6">
-          <h2 className="m-0 text-[15px] font-bold text-ds-ink">{t('fd.profile_info')}</h2>
-          <p className="m-0 mt-0.5 text-[12px] text-ds-mute">{t('fd.visible_clients')}</p>
+          <h2 className="m-0 text-[20px] font-medium text-ds-ink">{t('fd.profile_info')}</h2>
+          <p className="m-0 mt-0.5 text-[14px] text-ds-mute">{t('fd.visible_clients')}</p>
         </div>
         <div className="space-y-5 px-5 py-5 md:px-6">
           <div>
-            <label htmlFor="fl-title" className="mb-1.5 block text-[13px] font-semibold text-ds-ink-2">{t('fd.title')}</label>
+            <label htmlFor="fl-title" className="mb-1.5 block text-[15px] font-medium text-ds-ink-2">{t('fd.title')}</label>
             <input id="fl-title" type="text" className="ds-input" maxLength={120} value={title} onChange={edit('title', setTitle)} placeholder={t('fd.title_placeholder')} />
           </div>
 
           <div>
-            <label htmlFor="fl-region" className="mb-1.5 block text-[13px] font-semibold text-ds-ink-2">{t('cd.region')}</label>
+            <label htmlFor="fl-region" className="mb-1.5 block text-[15px] font-medium text-ds-ink-2">{t('cd.region')}</label>
             <div className="relative">
               <select id="fl-region" className="ds-input pe-10" value={region} onChange={edit('region', setRegion)}>
                 <option value="">{t('cd.select_region')}</option>
@@ -179,30 +179,30 @@ export default function ProfileTab({ user, updateUser }) {
 
           <div>
             <div className="mb-1.5 flex items-baseline justify-between gap-3">
-              <label htmlFor="fl-bio" className="text-[13px] font-semibold text-ds-ink-2">{t('fd.bio')}</label>
-              <span className={`text-[12px] tabular-nums ${bio.length > 260 ? 'text-ds-warn' : 'text-ds-faint'}`}>{bio.length}/300</span>
+              <label htmlFor="fl-bio" className="text-[15px] font-medium text-ds-ink-2">{t('fd.bio')}</label>
+              <span className={`text-[14px] tabular-nums ${bio.length > 260 ? 'text-ds-warn' : 'text-ds-faint'}`}>{bio.length}/300</span>
             </div>
             <textarea id="fl-bio" className="ds-input resize-none leading-relaxed" rows={4} maxLength={300} value={bio} onChange={edit('bio', setBio)} placeholder={t('fd.bio_placeholder')} />
           </div>
 
           <div>
-            <label htmlFor="fl-portfolio" className="mb-1.5 block text-[13px] font-semibold text-ds-ink-2">{t('fd.portfolio_label')}</label>
+            <label htmlFor="fl-portfolio" className="mb-1.5 block text-[15px] font-medium text-ds-ink-2">{t('fd.portfolio_label')}</label>
             <input id="fl-portfolio" type="url" dir="ltr" className="ds-input" maxLength={300} value={portfolioUrl} onChange={edit('portfolio', setPortfolioUrl)} placeholder="https://yourportfolio.com" aria-describedby="fl-portfolio-hint" />
-            <p id="fl-portfolio-hint" className="m-0 mt-1.5 text-[12px] text-ds-faint">{t('fd.portfolio_hint')}</p>
+            <p id="fl-portfolio-hint" className="m-0 mt-1.5 text-[14px] text-ds-faint">{t('fd.portfolio_hint')}</p>
           </div>
 
           <div>
-            <label htmlFor="fl-skills" className="mb-1.5 block text-[13px] font-semibold text-ds-ink-2">{t('fd.skills')}</label>
+            <label htmlFor="fl-skills" className="mb-1.5 block text-[15px] font-medium text-ds-ink-2">{t('fd.skills')}</label>
             <input id="fl-skills" type="text" className="ds-input" maxLength={2000} value={skills} onChange={edit('skills', setSkills)} placeholder={t('fl.skills_ph')} aria-describedby="fl-skills-hint" />
-            <p id="fl-skills-hint" className="m-0 mt-1.5 text-[12px] text-ds-faint">{t('fl.skills_hint')}</p>
+            <p id="fl-skills-hint" className="m-0 mt-1.5 text-[14px] text-ds-faint">{t('fl.skills_hint')}</p>
           </div>
         </div>
 
         <div className="border-t border-ds-line bg-ds-low px-5 py-4 md:px-6">
-          {error && <p role="alert" className="m-0 mb-3 rounded-lg border border-ds-bad/40 bg-ds-bad/10 px-3.5 py-2.5 text-[13px] font-semibold text-ds-bad">{error}</p>}
-          {notice && <p role="status" className="m-0 mb-3 flex items-start gap-2 rounded-lg border border-ds-ok/40 bg-ds-ok/10 px-3.5 py-2.5 text-[13px] font-semibold text-ds-ok"><Icon name="check_circle" size={18} className="mt-px flex-none" />{notice}</p>}
+          {error && <p role="alert" className="m-0 mb-3 rounded-lg border border-ds-bad/40 bg-ds-bad/10 px-3.5 py-2.5 text-[15px] font-medium text-ds-bad">{error}</p>}
+          {notice && <p role="status" className="m-0 mb-3 flex items-start gap-2 rounded-lg border border-ds-ok/40 bg-ds-ok/10 px-3.5 py-2.5 text-[15px] font-medium text-ds-ok"><Icon name="check_circle" size={18} className="mt-px flex-none" />{notice}</p>}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="m-0 text-[12px] text-ds-mute">{t('cd.changes_immediate')}</p>
+            <p className="m-0 text-[14px] text-ds-mute">{t('cd.changes_immediate')}</p>
             <button type="submit" disabled={saving} className="ds-btn ds-btn-primary">{saving ? t('cd.saving') : t('cd.save_profile')}</button>
           </div>
         </div>

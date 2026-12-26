@@ -54,7 +54,7 @@ function PeriodSelect({ value, onChange, maxDays, id, labelId }) {
     <div className="relative">
       <button type="button" id={id} onClick={() => setOpen(o => !o)} onBlur={() => setTimeout(() => setOpen(false), 150)}
         aria-haspopup="listbox" aria-expanded={open} aria-labelledby={labelId && id ? `${labelId} ${id}` : undefined}
-        className={`ds-input flex items-center justify-between text-start text-[14px] ${value ? '' : '!text-ds-faint'}`}
+        className={`ds-input flex items-center justify-between text-start text-[16px] ${value ? '' : '!text-ds-faint'}`}
         style={open ? { borderColor: 'rgb(var(--ds-accent))' } : undefined}>
         <span>{value ? optionLabel(t, 'period', value) : t('prp.period_select')}</span>
         <Icon name="expand_more" size={20} className={`ms-2 flex-none text-ds-faint transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -66,9 +66,9 @@ function PeriodSelect({ value, onChange, maxDays, id, labelId }) {
             return (
               <button key={o} type="button" role="option" aria-selected={value === o} disabled={tooLong}
                 onMouseDown={() => { if (!tooLong) { onChange(o); setOpen(false); } }}
-                className={`ds-menuitem !justify-between !px-3.5 !py-2.5 text-[13.5px] ${value === o ? '!text-ds-accent font-bold' : ''} ${tooLong ? 'cursor-not-allowed opacity-50' : ''}`}>
+                className={`ds-menuitem !justify-between !px-3.5 !py-2.5 text-[15px] ${value === o ? '!text-ds-accent font-medium' : ''} ${tooLong ? 'cursor-not-allowed opacity-50' : ''}`}>
                 <span>{optionLabel(t, 'period', o)}</span>
-                {tooLong && <span className="ms-2 flex-none rounded-md bg-ds-bad/10 px-1.5 py-0.5 text-[10px] font-bold text-ds-bad">{t('prp.too_long')}</span>}
+                {tooLong && <span className="ms-2 flex-none rounded-md bg-ds-bad/10 px-1.5 py-0.5 text-[12px] font-medium text-ds-bad">{t('prp.too_long')}</span>}
               </button>
             );
           })}
@@ -127,25 +127,25 @@ function ApplyModal({ project, user, onClose, onDone }) {
     <ModalShell onClose={onClose} labelledBy="apply-title">
       <div className="mb-5 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ds-accent">{t('clp.apply_to_project')}</p>
-          <h3 id="apply-title" className="m-0 text-[17px] font-extrabold leading-[1.3] text-ds-ink">{project.title}</h3>
+          <p className="mb-1 text-[13px] font-medium text-ds-accent">{t('clp.apply_to_project')}</p>
+          <h3 id="apply-title" className="m-0 text-[18px] font-medium leading-[1.3] text-ds-ink">{project.title}</h3>
         </div>
         <button type="button" onClick={onClose} aria-label={t('Cancel')} className="ds-iconbtn ds-iconbtn-boxed"><Icon name="close" size={20} /></button>
       </div>
       <form onSubmit={submit} className="flex flex-col gap-4">
         <div>
           <FieldLabel required id="apply-period-label" extra={clientMaxDays !== undefined && (
-            <span className="rounded-md border border-ds-warn/25 bg-ds-warn/10 px-2 py-0.5 text-[11px] font-bold text-ds-warn">{t('prp.max', { period: optionLabel(t, 'period', project.period) })}</span>
+            <span className="rounded-md border border-ds-warn/25 bg-ds-warn/10 px-2 py-0.5 text-[13px] font-medium text-ds-warn">{t('prp.max', { period: optionLabel(t, 'period', project.period) })}</span>
           )}>{t('prp.delivery_period')}</FieldLabel>
           <PeriodSelect value={period} onChange={setPeriod} maxDays={clientMaxDays} id="apply-period" labelId="apply-period-label" />
         </div>
         <div>
           <FieldLabel required htmlFor="apply-portfolio">{t('prp.portfolio_link')}</FieldLabel>
-          <input id="apply-portfolio" type="url" value={portfolio} onChange={e => setPortfolio(e.target.value)} placeholder="https://monportfolio.com" className="ds-input text-[14px]" />
+          <input id="apply-portfolio" type="url" value={portfolio} onChange={e => setPortfolio(e.target.value)} placeholder="https://monportfolio.com" className="ds-input text-[16px]" />
         </div>
         <div>
           <FieldLabel htmlFor="apply-letter">{t('prp.cover_letter')}</FieldLabel>
-          <textarea id="apply-letter" value={letter} onChange={e => setLetter(e.target.value)} rows={4} placeholder={t('clp.cover_letter_placeholder')} className="ds-input resize-none text-[14px] leading-[1.6]" />
+          <textarea id="apply-letter" value={letter} onChange={e => setLetter(e.target.value)} rows={4} placeholder={t('clp.cover_letter_placeholder')} className="ds-input resize-none text-[16px] leading-[1.6]" />
         </div>
         {err && <p role="alert" className="m-0 text-xs text-ds-bad">{err}</p>}
         <button type="submit" disabled={loading} className="ds-btn ds-btn-primary ds-btn-lg w-full">
@@ -187,8 +187,8 @@ function ReviewModal({ client, user, onClose, onDone }) {
     <ModalShell onClose={onClose} maxWidth={440} labelledBy="review-title">
       <div className="mb-5 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ds-warn">{t('Leave a review')}</p>
-          <h3 id="review-title" className="m-0 text-base font-extrabold text-ds-ink">{firstWord(client.name) || shownEmail(client.email)}</h3>
+          <p className="mb-1 text-[13px] font-medium text-ds-warn">{t('Leave a review')}</p>
+          <h3 id="review-title" className="m-0 text-base font-medium text-ds-ink">{firstWord(client.name) || shownEmail(client.email)}</h3>
         </div>
         <button type="button" onClick={onClose} aria-label={t('Cancel')} className="ds-iconbtn ds-iconbtn-boxed"><Icon name="close" size={20} /></button>
       </div>
@@ -207,7 +207,7 @@ function ReviewModal({ client, user, onClose, onDone }) {
         </div>
         <div>
           <FieldLabel>{t('clp.comment')}</FieldLabel>
-          <textarea value={comment} onChange={e => setComment(e.target.value)} rows={4} placeholder={t('clp.review_placeholder')} className="ds-input resize-none text-[14px] leading-[1.6]" />
+          <textarea value={comment} onChange={e => setComment(e.target.value)} rows={4} placeholder={t('clp.review_placeholder')} className="ds-input resize-none text-[16px] leading-[1.6]" />
         </div>
         {err && <p role="alert" className="m-0 text-xs text-ds-bad">{err}</p>}
         <button type="submit" disabled={loading} className="ds-btn ds-btn-lg w-full text-white hover:brightness-110"
@@ -260,7 +260,7 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
   // A visitor may press "Apply" (it leads to login first); a client never applies.
   const canApply    = !isOwn && !isTaken && (isFreelancer || !user);
   const payChip     = (
-    <span className="inline-flex items-center gap-1.5 rounded-lg bg-ds-accent-soft px-2.5 py-1.5 text-[11px] font-semibold text-ds-accent">
+    <span className="inline-flex items-center gap-1.5 rounded-lg bg-ds-accent-soft px-2.5 py-1.5 text-[13px] font-medium text-ds-accent">
       <Icon name="verified_user" size={14} fill />{t('cp.pay_chip')}
     </span>
   );
@@ -275,14 +275,14 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
             {photoUrl ? (
               <img src={photoUrl} alt="" className="h-12 w-12 rounded-xl object-cover lg:h-14 lg:w-14" />
             ) : (
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl text-base font-extrabold lg:h-14 lg:w-14 lg:text-lg"
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl text-base font-medium lg:h-14 lg:w-14 lg:text-lg"
                 style={{ background: tintBg, color: tintFg }}>
                 {initials || '?'}
               </span>
             )}
           </Link>
           <div className="min-w-0">
-            <Link to={profileHref} dir="auto" className="block truncate py-0.5 text-[16px] font-bold leading-tight text-ds-ink transition-colors hover:text-ds-accent">{displayName}</Link>
+            <Link to={profileHref} dir="auto" className="block truncate py-0.5 text-[17px] font-medium leading-tight text-ds-ink transition-colors hover:text-ds-accent">{displayName}</Link>
             <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ds-mute">
               {region && <span className="inline-flex items-center gap-0.5"><Icon name="location_on" size={14} />{region}</span>}
               {region && <span aria-hidden="true">•</span>}
@@ -290,7 +290,7 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
               {avgRating > 0 && (
                 <span className="inline-flex items-center gap-1">
                   <Icon name="star" size={14} fill className="text-ds-warn" />
-                  <strong className="font-bold tabular-nums text-ds-warn">{avgRating.toFixed(1)}</strong>
+                  <strong className="font-medium tabular-nums text-ds-warn">{avgRating.toFixed(1)}</strong>
                   <span className="tabular-nums text-ds-faint">({myReviews.length})</span>
                 </span>
               )}
@@ -330,20 +330,20 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
           phone it gets a row of its own, pushed to the end of the line and filled with the
           accent colour so the amount is the first thing the eye finds. */}
       <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-6">
-        <h3 dir="auto" className="m-0 min-w-0 text-[19px] font-extrabold leading-[1.25] tracking-[-0.02em] text-ds-ink lg:text-[22px]">{project.title}</h3>
+        <h3 dir="auto" className="m-0 min-w-0 text-[19px] font-medium leading-[1.25] tracking-[-0.02em] text-ds-ink lg:text-[22px]">{project.title}</h3>
         {budgetText ? (
-          <span dir="auto" className="inline-flex max-w-full flex-none items-center gap-1.5 self-end whitespace-nowrap rounded-xl border border-transparent bg-ds-accent px-4 py-2.5 text-[14px] font-semibold text-ds-on-accent shadow-ds-btn md:self-start md:rounded-lg md:border-ds-accent-line md:bg-ds-accent-soft md:px-3 md:py-1.5 md:text-[13px] md:text-ds-accent md:shadow-none">
-            {t('prp.budget')}{colon}<bdi className="min-w-0 truncate text-[17px] font-extrabold tabular-nums md:text-[13px]">{budgetText}</bdi>
+          <span dir="auto" className="inline-flex max-w-full flex-none items-center gap-1.5 self-end whitespace-nowrap rounded-xl border border-transparent bg-ds-accent px-4 py-2.5 text-[16px] font-medium text-ds-on-accent shadow-ds-btn md:self-start md:rounded-lg md:border-ds-accent-line md:bg-ds-accent-soft md:px-3 md:py-1.5 md:text-[15px] md:text-ds-accent md:shadow-none">
+            {t('prp.budget')}{colon}<bdi className="min-w-0 truncate text-[18px] font-medium tabular-nums md:text-[15px]">{budgetText}</bdi>
           </span>
         ) : (
-          <span className="inline-flex flex-none items-center self-end whitespace-nowrap rounded-xl border border-ds-line bg-ds-low px-4 py-2.5 text-[13px] font-medium text-ds-mute md:self-start md:rounded-lg md:px-3 md:py-1.5 md:text-[12.5px]">
+          <span className="inline-flex flex-none items-center self-end whitespace-nowrap rounded-xl border border-ds-line bg-ds-low px-4 py-2.5 text-[15px] font-medium text-ds-mute md:self-start md:rounded-lg md:px-3 md:py-1.5 md:text-[14px]">
             {t('prp.budget_unset')}
           </span>
         )}
       </div>
 
       {project.description && (
-        <p dir="auto" className="m-0 mt-2.5 line-clamp-3 text-[14px] leading-[1.65] text-ds-mute md:line-clamp-2">{project.description}</p>
+        <p dir="auto" className="m-0 mt-2.5 line-clamp-3 text-[16px] leading-[1.65] text-ds-mute md:line-clamp-2">{project.description}</p>
       )}
 
       {keywords.length > 0 && (
@@ -359,21 +359,21 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
             <div className="ds-cell inline-flex items-center gap-1.5 !rounded-lg px-3 py-1.5 text-xs">
               <Icon name="schedule" size={15} className="text-ds-faint" />
               <dt className="font-medium text-ds-mute">{t('prp.duration')}{colon}</dt>
-              <dd dir="auto" className="m-0 font-bold text-ds-ink">{period}</dd>
+              <dd dir="auto" className="m-0 font-medium text-ds-ink">{period}</dd>
             </div>
           )}
           {project.experience && (
             <div className="ds-cell inline-flex items-center gap-1.5 !rounded-lg px-3 py-1.5 text-xs">
               <Icon name="workspace_premium" size={15} className="text-ds-faint" />
               <dt className="font-medium text-ds-mute">{t('prp.experience')}{colon}</dt>
-              <dd dir="auto" className="m-0 font-bold text-ds-ink">{optionLabel(t, 'experience', project.experience)}</dd>
+              <dd dir="auto" className="m-0 font-medium text-ds-ink">{optionLabel(t, 'experience', project.experience)}</dd>
             </div>
           )}
           {proposalCount != null && (
             <div className="ds-cell inline-flex items-center gap-1.5 !rounded-lg px-3 py-1.5 text-xs">
               <Icon name="group" size={15} className="text-ds-faint" />
               <dt className="font-medium text-ds-mute">{t('prp.applications')}{colon}</dt>
-              <dd className="m-0 font-bold tabular-nums text-ds-ink">{t('cp.n_received', { count: proposalCount })}</dd>
+              <dd className="m-0 font-medium tabular-nums text-ds-ink">{t('cp.n_received', { count: proposalCount })}</dd>
             </div>
           )}
         </dl>
@@ -384,7 +384,7 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
           </Link>
           {canApply && (
             hasApplied ? (
-              <span className="ds-chip !px-3.5 !py-2.5 text-[12.5px] text-ds-ok" style={{ background: 'rgb(var(--ds-ok) / .1)', borderColor: 'rgb(var(--ds-ok) / .28)' }}>
+              <span className="ds-chip !px-3.5 !py-2.5 text-[14px] text-ds-ok" style={{ background: 'rgb(var(--ds-ok) / .1)', borderColor: 'rgb(var(--ds-ok) / .28)' }}>
                 <Icon name="check" size={15} />{t('clp.application_sent')}
               </span>
             ) : (
@@ -594,8 +594,8 @@ export default function ClientsPage({ onLogin }) {
                   <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-ds-high text-ds-accent">
                     <Icon name="search_off" size={26} />
                   </span>
-                  <p className="m-0 text-[15px] font-extrabold text-ds-ink-2">{t('clp.no_projects_found')}</p>
-                  <p className="mb-5 mt-1.5 text-[13px] text-ds-mute">{(search || region) ? t('clp.try_different_search') : t('clp.no_open_projects')}</p>
+                  <p className="m-0 text-[16px] font-medium text-ds-ink-2">{t('clp.no_projects_found')}</p>
+                  <p className="mb-5 mt-1.5 text-[15px] text-ds-mute">{(search || region) ? t('clp.try_different_search') : t('clp.no_open_projects')}</p>
                   {(search || region) && (
                     <button type="button" onClick={() => { setSearch(''); setRegion(''); }} className="ds-btn ds-btn-tonal ds-btn-sm">{t('Clear search')}</button>
                   )}

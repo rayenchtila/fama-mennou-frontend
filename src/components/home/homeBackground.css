@@ -97,6 +97,10 @@
 .fm-voice path + path { animation-delay: .35s; }
 @keyframes fm-voice { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
 
+.fm-front { display: none; }
+.fm-pane { fill: rgb(var(--ink) / .12); stroke: rgb(var(--ink) / .4); stroke-width: 1.4; } .fm-pane-lit { fill: var(--win-lit-n); }
+.fm-sill { stroke: rgb(var(--ink) / .45); stroke-width: 3; stroke-linecap: round; } .fm-pane-door { fill: var(--door); stroke: rgb(var(--ink) / .4); stroke-width: 1.4; }
+
 /* ── the freelancer's studio ──────────────────────────────────────────────────────────────────────── */
 .fm-awn-a { fill: var(--awn-a); } .fm-awn-b { fill: var(--awn-b); }
 .fm-awn-edge { stroke: rgb(var(--ink) / .5); stroke-width: 1.6; fill: none; }
@@ -169,7 +173,8 @@
 .fm-stage-fixed .fm-say-a, .fm-stage-fixed .fm-say-dots { bottom: calc(100% + 18px); inset-inline-end: -8px; }
 .fm-stage-fixed .fm-say-a { width: calc(100% + 16px); } .fm-stage-fixed .fm-say-dots { width: auto; }
 
-/* ══ narrower: the paper and the sky change behind the page; the scene is a band after the hero ═══════ */
+/* ══ narrower: the paper and the sky change behind the page; the scene comes after the hero ═══════════ */
+/* very low screens (a phone on its side): a plain band */
 .fm-stage-band { position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; max-height: 440px; --say: clamp(10px, 2.5vw, 14px); --cube: min(7vw, 66px); background: var(--paper); margin: .5rem 0 2.5rem; }
 @media (max-width: 700px) { .fm-stage-band { aspect-ratio: 5 / 4; --cube: 11vw; } }
 .fm-stage-band .fm-par-city { height: 34%; }
@@ -180,6 +185,38 @@
 .fm-stage-band .fm-say-a, .fm-stage-band .fm-say-dots { bottom: calc(100% + 14px); inset-inline-end: 0; }
 .fm-stage-band .fm-say-a { width: 70%; } .fm-stage-band .fm-say-dots { width: auto; }
 @media (max-width: 700px) { .fm-stage-band .fm-par-left { width: 27%; } .fm-stage-band .fm-par-right { width: 50%; } .fm-stage-band .fm-say-q, .fm-stage-band .fm-say-thanks { width: 175%; } .fm-stage-band .fm-say-a { width: 64%; } }
+
+/* everywhere else: the scene fills the screen and is held there while the scroll tells the story */
+@media (min-height: 540px) {
+  /* --u: 1% of the screen with the phone's address bar showing; --bar: what that bar hides at the bottom */
+  .fm-call { --u: 1vh; --bar: 0px; height: calc(var(--u) * 290); margin: 1.5rem 0 3rem; }
+  @supports (height: 1lvh) { .fm-call { --u: 1svh; --bar: calc(100lvh - 100svh); } }
+  .fm-call .fm-stage-band { position: sticky; top: 0; height: calc(var(--u) * 100 + var(--bar)); max-height: none; aspect-ratio: auto; margin: 0; --say: clamp(14px, 1.5vw, 19px); }
+  .fm-call .fm-say-q, .fm-call .fm-say-thanks { width: max-content; max-width: min(76vw, 21em); inset-inline-start: 0; }
+  .fm-call .fm-say-a { width: max-content; bottom: 96%; } .fm-call .fm-say-dots { bottom: 96%; }
+
+  /* landscape: face to face across the roofs */
+  .fm-call .fm-par-city { height: 44%; }
+  .fm-call .fm-par-sun { inset-inline-start: 36%; bottom: 22%; width: calc(var(--u) * 44); }
+  .fm-call .fm-par-left { --w: min(24vw, var(--u) * 36); width: var(--w); inset-inline-start: 8%; bottom: calc(var(--bar) + var(--u) * 5); }
+  .fm-call .fm-par-right { --w: min(44vw, var(--u) * 74); width: var(--w); inset-inline-end: 6%; bottom: calc(var(--bar) + var(--u) * 5); }
+  .fm-call .fm-stage-band { --cube: min(8vw, var(--u) * 14); }
+
+  /* portrait: the freelancer on the higher roof, the caller in front, below */
+  @media (max-aspect-ratio: 1/1) {
+    .fm-call .fm-stage-band { --cube: min(13vw, var(--u) * 7); }
+    .fm-front { display: inline; }
+    .fm-call .fm-par-city { height: 46%; }
+    .fm-call .fm-par-sun { inset-inline-start: -6%; bottom: 36%; width: min(58vw, var(--u) * 34); }
+    .fm-call .fm-par-left { --w: min(42vw, var(--u) * 22); inset-inline-start: 7%; bottom: calc(var(--bar) + var(--u) * 3); z-index: 1; }
+    .fm-call .fm-par-right { --w: min(70vw, var(--u) * 35); inset-inline-end: 7%; bottom: calc(var(--bar) + var(--u) * 46); }
+  }
+}
+@media (min-height: 540px) and (max-height: 740px) and (max-aspect-ratio: 1/1) { /* small phones: the answer must stay clear of the announcement */
+  .fm-call .fm-par-left { --w: min(42vw, var(--u) * 19); }
+  .fm-call .fm-par-right { --w: min(70vw, var(--u) * 31); bottom: calc(var(--bar) + var(--u) * 41); }
+}
+@media (prefers-reduced-motion: reduce) { .fm-call { height: auto; } .fm-call .fm-stage-band { position: relative; } }
 
 /* right to left: the caller stands on the right and still faces the page; the studio is on the left */
 html[dir="rtl"] .fm-caller, html[dir="rtl"] .fm-desk { transform: scaleX(-1); }

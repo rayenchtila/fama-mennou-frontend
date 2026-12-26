@@ -30,7 +30,7 @@ function Stars({ value }) {
 
 const Section = ({ id, title, children }) => (
   <section aria-labelledby={id} className="mt-8">
-    <h2 id={id} className="m-0 mb-3 border-b border-ds-line pb-2.5 text-[15px] font-bold text-ds-ink">{title}</h2>
+    <h2 id={id} className="m-0 mb-3 border-b border-ds-line pb-2.5 text-[20px] font-medium text-ds-ink">{title}</h2>
     {children}
   </section>
 );
@@ -85,7 +85,7 @@ export default function PublicProfilePage() {
     return shell(
       <div className="mx-auto max-w-3xl px-5 pt-16 text-center">
         <span aria-hidden="true" className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-ds-high text-ds-accent"><Icon name="person_off" size={28} /></span>
-        <p className="m-0 text-[17px] font-bold text-ds-ink-2">{t('Profile not found')}</p>
+        <p className="m-0 text-[18px] font-medium text-ds-ink-2">{t('Profile not found')}</p>
         <button type="button" onClick={() => navigate(-1)} className="ds-btn ds-btn-tonal mt-5"><Icon name="arrow_back" size={18} flip />{t('Back')}</button>
       </div>
     );
@@ -122,23 +122,23 @@ export default function PublicProfilePage() {
 
       <article aria-labelledby="pp-name" className="ds-card mt-5 p-5 md:p-7">
         <div className="flex items-start gap-4 md:gap-5">
-          <div className="flex h-20 w-20 flex-none items-center justify-center overflow-hidden rounded-2xl bg-ds-high text-[28px] font-bold text-ds-accent md:h-24 md:w-24">
+          <div className="flex h-20 w-20 flex-none items-center justify-center overflow-hidden rounded-2xl bg-ds-high text-[28px] font-normal text-ds-accent md:h-24 md:w-24">
             {profile.photo && !photoFailed
               ? <img src={profile.photo.startsWith('data:') ? profile.photo : cldImg(profile.photo)} alt="" className="h-full w-full object-cover" onError={() => setPhotoFailed(true)} />
               : getInitials(profile.name || emailName(profile.email))}
           </div>
           <div className="min-w-0 flex-1">
-            <h1 id="pp-name" className="m-0 text-[24px] font-extrabold leading-tight tracking-tight text-ds-ink md:text-[28px]">{shownName}</h1>
-            {profile.title && <p className="m-0 mt-1 text-[14px] font-semibold text-ds-accent">{profile.title}</p>}
-            <ul className="m-0 mt-3 flex list-none flex-wrap items-center gap-x-4 gap-y-2 p-0 text-[13px] text-ds-mute">
+            <h1 id="pp-name" className="m-0 text-[30px] font-normal leading-tight tracking-tight text-ds-ink md:text-[40px]">{shownName}</h1>
+            {profile.title && <p className="m-0 mt-1 text-[16px] font-medium text-ds-accent">{profile.title}</p>}
+            <ul className="m-0 mt-3 flex list-none flex-wrap items-center gap-x-4 gap-y-2 p-0 text-[15px] text-ds-mute">
               {isOwn && <li dir="ltr" className="flex items-center gap-1.5"><Icon name="mail" size={16} />{profile.email}</li>}
               {profile.region && <li className="flex items-center gap-1.5"><Icon name="location_on" size={16} />{profile.region}</li>}
-              {isFreelancer && <li className={`flex items-center gap-1.5 font-semibold ${availCls}`}><span aria-hidden="true" className={`h-2 w-2 rounded-full ${availDot}`} />{t(avail === 'busy' ? 'Busy' : avail === 'unavailable' ? 'Unavailable' : 'Available')}</li>}
+              {isFreelancer && <li className={`flex items-center gap-1.5 font-medium ${availCls}`}><span aria-hidden="true" className={`h-2 w-2 rounded-full ${availDot}`} />{t(avail === 'busy' ? 'Busy' : avail === 'unavailable' ? 'Unavailable' : 'Available')}</li>}
               {memberYear && <li className="flex items-center gap-1.5"><Icon name="calendar_month" size={16} />{t('Since {{year}}', { year: memberYear })}</li>}
             </ul>
           </div>
         </div>
-        <p dir="auto" className={`m-0 mt-5 border-t border-ds-line pt-5 text-[14.5px] leading-relaxed ${profile.bio ? 'text-ds-ink-2' : 'italic text-ds-faint'}`}>
+        <p dir="auto" className={`m-0 mt-5 border-t border-ds-line pt-5 text-[16px] leading-relaxed ${profile.bio ? 'text-ds-ink-2' : 'italic text-ds-faint'}`}>
           {profile.bio || t('No bio added yet.')}
         </p>
       </article>
@@ -150,8 +150,8 @@ export default function PublicProfilePage() {
           [t('Member since'), memberYear || '—'],
         ].map(([label, value]) => (
           <div key={label} className="bg-ds-card p-4 text-center">
-            <dd className="m-0 text-[22px] font-extrabold tabular-nums text-ds-ink">{value}</dd>
-            <dt className="mt-1 text-[12px] font-semibold text-ds-mute">{label}</dt>
+            <dd className="m-0 text-[22px] font-normal tabular-nums text-ds-ink">{value}</dd>
+            <dt className="mt-1 text-[14px] font-medium text-ds-mute">{label}</dt>
           </div>
         ))}
       </dl>
@@ -160,7 +160,7 @@ export default function PublicProfilePage() {
         <Section id="pp-skills" title={t('Skills & Expertise')}>
           {skills.length > 0
             ? <ul className="m-0 flex list-none flex-wrap gap-2 p-0">{skills.map((s, i) => <li key={i} className="ds-chip ds-chip-accent !text-[13px]">{s}</li>)}</ul>
-            : <p className="m-0 text-[14px] text-ds-faint">{t('No skills added yet.')}</p>}
+            : <p className="m-0 text-[16px] text-ds-faint">{t('No skills added yet.')}</p>}
         </Section>
       )}
 
@@ -170,36 +170,36 @@ export default function PublicProfilePage() {
             <a href={portfolioHref} target="_blank" rel="noopener noreferrer" className="ds-tonal ds-tonal-hover flex items-center gap-3 p-4">
               <span aria-hidden="true" className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-ds-high text-ds-accent"><Icon name="link" size={22} /></span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-semibold text-ds-ink">{t('fd.portfolio_open')}</span>
-                <span dir="ltr" className="block truncate text-[12.5px] text-ds-mute">{portfolioHref}</span>
+                <span className="block text-[15px] font-medium text-ds-ink">{t('fd.portfolio_open')}</span>
+                <span dir="ltr" className="block truncate text-[14px] text-ds-mute">{portfolioHref}</span>
               </span>
               <Icon name="open_in_new" size={18} flip className="flex-none text-ds-faint" />
             </a>
-          ) : <p className="m-0 text-[14px] text-ds-faint">{t('No portfolio link added yet.')}</p>}
+          ) : <p className="m-0 text-[16px] text-ds-faint">{t('No portfolio link added yet.')}</p>}
         </Section>
       )}
 
       <Section id="pp-reviews" title={t('Reviews & Ratings')}>
         {loadingReviews ? (
-          <p role="status" aria-busy="true" className="m-0 text-[14px] text-ds-mute">{t('Loading…')}</p>
+          <p role="status" aria-busy="true" className="m-0 text-[16px] text-ds-mute">{t('Loading…')}</p>
         ) : reviews.length === 0 ? (
-          <p className="m-0 text-[14px] text-ds-faint">{t('No reviews yet.')}</p>
+          <p className="m-0 text-[16px] text-ds-faint">{t('No reviews yet.')}</p>
         ) : (
           <>
             <p className="m-0 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="text-[28px] font-extrabold tabular-nums text-ds-ink">{avgRating.toFixed(1)}</span>
+              <span className="text-[28px] font-normal tabular-nums text-ds-ink">{avgRating.toFixed(1)}</span>
               <Stars value={avgRating} />
-              <span className="text-[13px] text-ds-mute">{t('ppp.reviews_count', { count: reviews.length })}</span>
+              <span className="text-[15px] text-ds-mute">{t('ppp.reviews_count', { count: reviews.length })}</span>
             </p>
             <ul className="m-0 grid list-none gap-3 p-0">
               {reviews.map((r, i) => (
                 <li key={i} className="ds-tonal p-4">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="text-[14px] font-bold text-ds-ink">{firstWord(r.clientName || r.client_name) || '—'}</span>
+                    <span className="text-[16px] font-medium text-ds-ink">{firstWord(r.clientName || r.client_name) || '—'}</span>
                     <Stars value={r.rating} />
-                    {r.created_at && <span className="text-[12px] text-ds-faint">{formatDate(r.created_at, i18n.language)}</span>}
+                    {r.created_at && <span className="text-[14px] text-ds-faint">{formatDate(r.created_at, i18n.language)}</span>}
                   </div>
-                  {r.comment && <p dir="auto" className="m-0 mt-2 text-[14px] leading-relaxed text-ds-ink-2">{r.comment}</p>}
+                  {r.comment && <p dir="auto" className="m-0 mt-2 text-[16px] leading-relaxed text-ds-ink-2">{r.comment}</p>}
                 </li>
               ))}
             </ul>
@@ -212,8 +212,8 @@ export default function PublicProfilePage() {
         {isOwn ? (
           <div className="ds-tonal flex flex-wrap items-center justify-between gap-3 p-3 md:p-4">
             <div className="min-w-0">
-              <p className="m-0 text-[13px] font-bold text-ds-ink">{t('This is your profile')}</p>
-              <p className="m-0 hidden text-[12px] text-ds-mute md:block">{t('Update your info from the dashboard')}</p>
+              <p className="m-0 text-[15px] font-medium text-ds-ink">{t('This is your profile')}</p>
+              <p className="m-0 hidden text-[14px] text-ds-mute md:block">{t('Update your info from the dashboard')}</p>
             </div>
             <Link to="/dashboard?tab=profile" className="ds-btn ds-btn-primary flex-none"><Icon name="edit" size={18} />{t('Edit profile')}</Link>
           </div>

@@ -58,7 +58,7 @@ export default function ProfilePage() {
   return (
     <div className="pt-24 pb-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-2">
+        <h1 className="text-2xl font-normal text-slate-900 dark:text-white mb-8 flex items-center gap-2">
           <svg className="w-6 h-6 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
           {t('pp.title')}
         </h1>
@@ -70,7 +70,7 @@ export default function ProfilePage() {
               {user.photo ? (
                 <img src={cldImg(user.photo)} alt={user.name} className="w-20 h-20 rounded-2xl object-cover shadow-md" />
               ) : (
-                <div className={`w-20 h-20 rounded-2xl ${color} flex items-center justify-center text-white text-2xl font-bold shadow-md`}>
+                <div className={`w-20 h-20 rounded-2xl ${color} flex items-center justify-center text-white text-2xl font-normal shadow-md`}>
                   {user.name?.slice(0, 2).toUpperCase()}
                 </div>
               )}
@@ -80,10 +80,10 @@ export default function ProfilePage() {
             </div>
             <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handlePhoto} />
             <div>
-              <p className="text-xl font-bold text-slate-900 dark:text-white">{user.name}</p>
+              <p className="text-xl font-medium text-slate-900 dark:text-white">{user.name}</p>
               <p className="text-sm text-slate-500 dark:text-slate-400">{user.email}</p>
               <div className="flex gap-2 mt-2">
-                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 capitalize">{user.role}</span>
+                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 capitalize">{user.role}</span>
               </div>
             </div>
           </div>
@@ -97,8 +97,8 @@ export default function ProfilePage() {
               { label: t('pp.status'), value: user.cinStatus },
             ].filter(f => f.value).map(({ label, value }) => (
               <div key={label} className="bg-slate-50 dark:bg-slate-800 rounded-xl p-3">
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{label}</p>
-                <p className="text-sm font-semibold text-slate-700 dark:text-slate-200 capitalize">{value}</p>
+                <p className="text-[12px] font-medium text-slate-400 mb-0.5">{label}</p>
+                <p className="text-sm font-medium text-slate-700 dark:text-slate-200 capitalize">{value}</p>
               </div>
             ))}
           </div>
@@ -107,7 +107,7 @@ export default function ProfilePage() {
           <div className="space-y-4">
             {user.role === 'freelancer' && (
               <div>
-                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">{t('pp.skills')}</label>
+                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">{t('pp.skills')}</label>
                 <input
                   type="text"
                   value={skills}
@@ -119,8 +119,8 @@ export default function ProfilePage() {
             )}
             <div>
               <div className="flex items-baseline justify-between gap-3 mb-1.5">
-                <label htmlFor="pp-bio" className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{t('pp.bio')}</label>
-                <span className={`text-[11px] font-semibold tabular-nums ${bio.length > BIO_MAX - 40 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400'}`}>{bio.length}/{BIO_MAX}</span>
+                <label htmlFor="pp-bio" className="block text-xs font-medium text-slate-500 dark:text-slate-400 ">{t('pp.bio')}</label>
+                <span className={`text-[13px] font-medium tabular-nums ${bio.length > BIO_MAX - 40 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400'}`}>{bio.length}/{BIO_MAX}</span>
               </div>
               <textarea
                 id="pp-bio"
@@ -138,7 +138,7 @@ export default function ProfilePage() {
             <button
               onClick={handleSave}
               disabled={saving}
-              className="w-full py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white transition-colors"
+              className="w-full py-2.5 rounded-xl text-sm font-medium bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white transition-colors"
             >
               {saved
                 ? <span className="flex items-center justify-center gap-1.5"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><polyline points="20 6 9 17 4 12"/></svg>{t('pp.saved')}</span>

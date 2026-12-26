@@ -7,7 +7,11 @@ import HomeAdVideo from '../components/HomeAdVideo';
 import HomeAddProject from '../components/HomeAddProject';
 import HomeBackground, { HomeCallBand } from '../components/home/HomeBackground';
 import Approach, { useReveal } from '../components/home/Approach';
+import TalentScene from '../components/home/TalentScene';
+import { PaymentStamp, RoleStack, SidewaysSteps } from '../components/home/ScrollScenes';
+import useScrollScene from '../components/home/useScrollScene';
 import Tally from '../components/home/Tally';
+import '../components/home/homeAir.css';
 import DemoVideoSection from '../components/DemoVideoSection';
 import Icon from '../components/ds/Icon';
 import CategoryPills from '../components/ds/CategoryPills';
@@ -22,9 +26,9 @@ import { emailName } from '../utils/memberId';
 
 const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 const nf = new Intl.NumberFormat('fr-TN');
-// One rectangle per word of the hero promise, one colour per audience: clients · freelancers · learners
-// (the same three colours the background scenes use). White on each is 5.1:1 or better.
-const HERO_CHIPS = ['#5B4FE9', '#0F766E', '#C2410C'];
+// The full stop of each word of the hero promise, one colour per audience: clients · freelancers · learners
+// (the same three colours the background scenes use). Decoration only: the words themselves are in the text colour.
+const HERO_DOTS = ['#5B4FE9', '#0F766E', '#C2410C'];
 
 // Direction (stated up front, per the frontend-design skill): the supplied
 // "Dark Precision Minimalist" system — obsidian slate-indigo canvas, hairline
@@ -57,12 +61,12 @@ const COURSE_GRADIENTS = {
 const DEFAULT_COURSE_GRADIENT = '#818cf8';
 
 // ── Shared section pieces ─────────────────────────────────────────────────────
-function SectionHeader({ title, sub, to, cta, center = false }) {
+function SectionHeader({ title, sub, to, cta }) {
   return (
-    <div className={`mb-6 flex flex-wrap items-end gap-4 md:mb-9 ${center ? 'justify-center text-center' : 'justify-between'}`}>
-      <div className={center ? 'mx-auto max-w-2xl' : 'min-w-0 max-w-2xl'}>
-        <h2 className="text-h-md-m text-ds-ink md:text-h-md">{title}</h2>
-        {sub && <p className="mt-1.5 text-b-md text-ds-mute md:text-base">{sub}</p>}
+    <div className={`mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-12`}>
+      <div className="min-w-0 max-w-3xl">
+        <h2 className="home-h2 text-ds-ink">{title}</h2>
+        {sub && <p className="home-lead mt-3 text-ds-mute">{sub}</p>}
       </div>
       {to && (
         <Link to={to} className="ds-btn ds-btn-glass ds-btn-sm flex-none">
@@ -89,7 +93,7 @@ function SkeletonCard({ height = 220 }) {
 }
 function StateMessage({ text }) {
   return (
-    <div className="ds-card w-full px-6 py-10 text-center text-[14.5px] text-ds-mute md:col-span-full">
+    <div className="ds-card w-full px-6 py-10 text-center text-[17px] text-ds-mute md:col-span-full">
       {text}
     </div>
   );
@@ -115,43 +119,47 @@ function HeroSection() {
 
   const title = t('home.hero.title');
   const words = title.split(/\s+/).filter(Boolean);
+  const goToForm = (e) => {
+    const form = document.getElementById('add-project');
+    if (!form) return;
+    e.preventDefault();
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    form.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    form.querySelector('input')?.focus({ preventScroll: true });
+  };
   const heroRef = useReveal(); // the copy column plays its arrival once, the first time it is seen
 
   return (
     <section className="relative overflow-hidden">
       <div className="ds-ambient" aria-hidden="true" />
-      <div className="ds-wrap home-hero-grid relative grid items-center gap-10 pb-12 pt-9 md:pb-16 md:pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:pb-24 lg:pt-16">
+      <div className="ds-wrap home-hero-grid relative grid items-center gap-10 pb-14 pt-12 md:pb-20 md:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-24 lg:pt-24">
 
         {/* Copy column — each part arrives from its own side and docks (homeMotion.css: .fm-hero) */}
         <div ref={heroRef} className="fm-hero min-w-0">
-          {/* Each word of the promise sits in its own rectangle, a different colour for each, and arrives from
-              its own side: clients from the start, freelancers from the end, learners from below. The subtitle
-              is stamped last. The h1 keeps the whole sentence for screen readers. */}
-          <h1 aria-label={title} className="m-0 flex flex-col items-start gap-2.5 md:gap-3">
-            {words.map((w, i) => (
-              <span key={i} aria-hidden="true"
-                className={`fm-h fm-h${Math.min(i + 1, 3)} inline-block rounded-2xl px-5 py-1.5 text-h-xl-m text-white md:px-7 md:text-[2.75rem] md:leading-[1.1] xl:text-h-xl xl:leading-[1.08]`}
-                style={{ background: HERO_CHIPS[i % HERO_CHIPS.length] }}>
-                {w}
-              </span>
-            ))}
-          </h1>
-          <p className="fm-h fm-seal m-0 mt-4 inline-block rounded-xl px-4 py-2 text-[17px] font-bold leading-[1.3] md:text-lg"
+          {/* The promise, large and light: one word per line, each closed by a full stop in the colour of its
+              audience. Words arrive from their own side. The h1 keeps the whole sentence for screen readers. */}
+          <p className="fm-h fm-seal m-0 mb-6 inline-block rounded-md px-2.5 py-1 text-base font-medium leading-snug"
             style={{ background: '#FACC15', color: '#1B1B2F' }}>
             {t('home.hero.subtitle')}
           </p>
+          <h1 aria-label={title} className="home-h1 m-0 flex flex-col items-start text-ds-ink">
+            {words.map((w, i) => (
+              <span key={i} aria-hidden="true" className={`fm-h fm-h${Math.min(i + 1, 3)} block`}>
+                {w.replace(/\.$/, '')}{w.endsWith('.') && <span style={{ color: HERO_DOTS[i % HERO_DOTS.length] }}>.</span>}
+              </span>
+            ))}
+          </h1>
 
-          {/* Post-a-project shortcut — client accounts only, new or old,
-              approved or still pending (the /projects page itself already
-              disables the actual Publier button and explains why for a
-              pending client, so no extra gating is needed here). */}
-          {user?.role === 'client' && (
-            <div className="fm-h fm-more mt-6">
-              <Link to="/projects?post=1" className="ds-btn ds-btn-primary ds-btn-lg">
-                {t('home.publish_cta')}
-              </Link>
-            </div>
-          )}
+          {/* One main action. A visitor or a client goes to the form just below; a freelancer, who does not post
+              projects (the form is not drawn for one), goes to the open projects. */}
+          <div className="fm-h fm-more mt-9 flex flex-col gap-3 sm:flex-row">
+            {user && user.role !== 'client' ? (
+              <Link to="/clients" className="ds-btn ds-btn-primary ds-btn-lg">{t('home.ac.client.cta')}</Link>
+            ) : (
+              <a href="#add-project" onClick={goToForm} className="ds-btn ds-btn-primary ds-btn-lg">{t('home.final.post')}</a>
+            )}
+            <Link to="/freelancers" className="ds-btn ds-btn-glass ds-btn-lg">{t('home.final.explore')}</Link>
+          </div>
 
           {/* Type tabs + search */}
           <div className="fm-h fm-more mt-8 w-full max-w-xl">
@@ -159,7 +167,7 @@ function HeroSection() {
               className="mb-3 flex w-full rounded-xl border border-ds-line bg-ds-low p-1 sm:inline-flex sm:w-auto">
               {SEARCH_LABELS.map((label, i) => (
                 <button key={label} type="button" role="tab" aria-selected={typeIdx === i} onClick={() => setTypeIdx(i)}
-                  className={`flex-1 rounded-lg px-4 py-2 text-[13px] font-semibold transition-all sm:flex-none sm:px-5 ${
+                  className={`flex-1 rounded-lg px-4 py-2 text-[15px] font-medium transition-all sm:flex-none sm:px-5 ${
                     typeIdx === i ? 'bg-ds-fill text-white shadow-ds-btn' : 'text-ds-mute hover:text-ds-ink'}`}>
                   {label}
                 </button>
@@ -185,7 +193,6 @@ function HeroSection() {
         </div>
 
       </div>
-      <HomeCallBand />
     </section>
   );
 }
@@ -209,160 +216,14 @@ function TrustStripSection() {
     { value: data?.proposals,     desc: t('home.trust.t4d') },
   ];
   return (
-    <section className="border-y border-ds-line bg-ds-low py-8 md:py-10">
-      <div className="ds-wrap grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+    <section className="home-sec">
+      <div className="ds-wrap grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-0 lg:grid-cols-4">
         {tiles.map((tile, i) => (
-          <Approach key={i} index={i} count={tiles.length} className="ds-card p-4 sm:p-5">
-            <Tally value={tile.value} fallback={loading ? '…' : '—'} className={`block text-[28px] font-extrabold leading-none tracking-tight tabular-nums sm:text-[34px] ${tile.accent ? 'text-ds-accent' : 'text-ds-ink'}`} />
-            <p className="mt-2.5 text-[12.5px] leading-[1.45] text-ds-mute sm:text-[13px]">{tile.desc}</p>
+          <Approach key={i} index={i} count={tiles.length} className="home-col md:pe-6">
+            <Tally value={tile.value} fallback={loading ? '…' : '—'} className={`block text-[44px] font-normal leading-none tracking-tight tabular-nums sm:text-[60px] ${tile.accent ? 'text-ds-accent' : 'text-ds-ink'}`} />
+            <p className="mt-3 text-base leading-[1.45] text-ds-mute">{tile.desc}</p>
           </Approach>
         ))}
-      </div>
-    </section>
-  );
-}
-
-// ── Section: Action Cards ─────────────────────────────────────────────────────
-function ActionCardsSection() {
-  const { t } = useTranslation();
-  const cards = [
-    { to: '/freelancers', icon: 'group', title: t('home.ac.hire.title'), desc: t('home.ac.hire.desc'), cta: t('home.ac.hire.cta') },
-    { to: '/clients', icon: 'work', title: t('home.ac.client.title'), desc: t('home.ac.client.desc'), cta: t('home.ac.client.cta') },
-    { to: '/courses', icon: 'school', title: t('home.ac.learn.title'), desc: t('home.ac.learn.desc'), cta: t('home.ac.learn.cta') },
-  ];
-  return (
-    <section className="ds-wrap pt-12 md:pt-16 lg:pt-20">
-      <div className="grid gap-3 md:grid-cols-3 md:gap-5">
-        {cards.map((card, i) => (
-          <Approach key={card.to} index={i} count={cards.length}>
-            <Link to={card.to}
-              className="ds-card ds-card-hover flex h-full items-center gap-4 p-4 md:flex-col md:items-start md:gap-3.5 md:p-6">
-              <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl border border-ds-accent-line bg-ds-accent-soft text-ds-accent">
-                <Icon name={card.icon} size={24} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[16px] font-bold text-ds-ink md:text-lg">{card.title}</span>
-                <span className="mt-0.5 block text-[13.5px] leading-[1.5] text-ds-mute md:mt-1 md:text-sm">{card.desc}</span>
-              </span>
-              <span className="hidden items-center gap-1.5 text-[13.5px] font-semibold text-ds-accent md:mt-auto md:flex">
-                {card.cta} <Icon name="arrow_forward" size={16} flip />
-              </span>
-              <Icon name="chevron_right" size={22} flip className="flex-none text-ds-faint md:hidden" />
-            </Link>
-          </Approach>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-// ── Section: How It Works ─────────────────────────────────────────────────────
-function HowItWorksSection() {
-  const { t } = useTranslation();
-  const rowRef = useReveal();
-  const steps = [
-    { num: '1', title: t('home.hiw.s1t'), desc: t('home.hiw.s1d') },
-    { num: '2', title: t('home.hiw.s2t'), desc: t('home.hiw.s2d') },
-    { num: '3', title: t('home.hiw.s3t'), desc: t('home.hiw.s3d') },
-  ];
-  return (
-    <section className="ds-wrap pt-14 md:pt-20">
-      <SectionHeader center title={t('home.hiw.title')} sub={t('home.hiw.sub')} />
-      <ol ref={rowRef} className="fm-reveal relative m-0 grid list-none gap-0 p-0 md:grid-cols-3 md:gap-8">
-        {/* Desktop connector between the three number tiles — a thread, drawn when the row is first seen */}
-        <span className="fm-thread-x pointer-events-none absolute start-[16.66%] end-[16.66%] top-6 hidden h-0.5 rounded-full bg-ds-line-strong md:block" aria-hidden="true" />
-        {steps.map((step, i) => (
-          <Approach as="li" key={step.num} index={i} count={steps.length} className="relative flex gap-4 pb-8 last:pb-0 md:flex-col md:items-center md:gap-0 md:pb-0 md:text-center">
-            {/* Phone: vertical connector down the number column */}
-            {i < steps.length - 1 && <span className="absolute start-6 top-12 bottom-0 w-px -translate-x-1/2 bg-ds-line-strong md:hidden" aria-hidden="true" />}
-            <span className="relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-ds-fill font-mono text-lg font-bold text-white shadow-ds-btn md:mb-4"
-              style={{ background: 'rgb(var(--ds-fill))' }}>
-              {step.num}
-            </span>
-            <div className="min-w-0 pt-1 md:pt-0">
-              <h3 className="text-[17px] font-bold text-ds-ink">{step.title}</h3>
-              <p className="mt-1.5 text-[14px] leading-[1.55] text-ds-mute md:mx-auto md:max-w-[17rem]">{step.desc}</p>
-            </div>
-          </Approach>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-// ── Section: Payment verification — the real flow, laid out like the supplied
-// "contract" card: a header, three steps (done · current · next) and a footer row.
-// The card is an illustration of the process and says so ("example"); it carries no
-// amounts, dates or reference numbers. ─────────────────────────────────────────────
-const STEP_STYLE = {
-  done:    { row: 'border-ds-accent-line bg-ds-accent-soft', bubble: 'ds-verified bg-ds-fill text-white', chip: 'bg-ds-high text-ds-ok' },
-  current: { row: 'border-transparent bg-ds-high', bubble: 'bg-ds-highest text-ds-ink', chip: 'bg-ds-accent-soft text-ds-accent' },
-  next:    { row: 'border-ds-line bg-transparent', bubble: 'bg-ds-high text-ds-mute', chip: 'bg-ds-high text-ds-faint' },
-};
-
-function PaymentVerificationSection() {
-  const { t } = useTranslation();
-  const steps = [
-    { state: 'done',    icon: 'check', title: t('home.trust2.s1t'), desc: t('home.trust2.s1d'), badge: t('home.trust2.st_done') },
-    { state: 'current', icon: null,    title: t('home.trust2.s2t'), desc: t('home.trust2.s2d'), badge: t('home.trust2.st_now') },
-    { state: 'next',    icon: null,    title: t('home.trust2.s3t'), desc: t('home.trust2.s3d'), badge: t('home.trust2.st_next') },
-  ];
-  return (
-    <section className="ds-wrap pt-14 md:pt-20">
-      <div className="grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
-        <div className="lg:sticky lg:top-24">
-          <h2 className="text-h-md-m text-ds-ink md:text-h-md">{t('home.trust2.title')}</h2>
-          <p className="mt-3 max-w-md text-[15.5px] leading-[1.6] text-ds-mute">{t('home.trust2.sub')}</p>
-          <p className="mt-6 hidden items-start gap-2.5 text-[13.5px] leading-[1.5] text-ds-mute lg:flex">
-            <Icon name="shield" size={18} className="mt-px flex-none text-ds-accent" />
-            <span>{t('home.trust2.note')}</span>
-          </p>
-        </div>
-
-        <div className="ds-card p-4 md:p-6">
-          <div className="mb-4 flex items-center justify-between gap-3 border-b border-ds-line pb-4">
-            <div className="min-w-0">
-              <p className="m-0 text-[11.5px] font-semibold text-ds-faint">{t('home.trust2.example')}</p>
-              <p className="m-0 mt-0.5 text-[15px] font-bold text-ds-ink">{t('home.trust2.card_title')}</p>
-            </div>
-            <span className="ds-chip ds-chip-accent flex-none"><Icon name="verified" size={14} />{t('home.trust2.verified')}</span>
-          </div>
-
-          <ol className="m-0 flex list-none flex-col gap-3 p-0">
-            {steps.map((step, i) => {
-              const st = STEP_STYLE[step.state];
-              return (
-                <Approach as="li" key={step.title} index={i} className={`flex items-start gap-4 rounded-xl border p-4 ${st.row}`}>
-                  <span className={`flex h-9 w-9 flex-none items-center justify-center rounded-lg text-sm font-bold ${st.bubble}`}>
-                    {step.icon ? <Icon name={step.icon} size={20} /> : <span className="font-mono">{i + 1}</span>}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-                      <h3 className="m-0 text-[15px] font-bold text-ds-ink">{step.title}</h3>
-                      <span className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${st.chip}`}>{step.badge}{step.state === 'current' && <span className="fm-ellipsis" aria-hidden="true"><i style={{ '--k': 0 }} /><i style={{ '--k': 1 }} /><i style={{ '--k': 2 }} /></span>}</span>
-                    </div>
-                    <p className="m-0 mt-1 text-[13.5px] leading-[1.55] text-ds-mute">{step.desc}</p>
-                  </div>
-                </Approach>
-              );
-            })}
-          </ol>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-xl bg-ds-high px-4 py-3.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[12px] font-semibold text-ds-mute">{t('home.trust2.methods')}</span>
-              {['D17', 'Flouci', t('footer.bank_transfer')].map(m => <span key={m} className="ds-tag !bg-ds-highest font-mono">{m}</span>)}
-            </div>
-            <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ds-ink-2">
-              <Icon name="verified" size={16} className="text-ds-accent" />{t('home.trust2.reviewed')}
-            </span>
-          </div>
-
-          <p className="mb-0 mt-3 flex items-start gap-2.5 rounded-xl bg-ds-high px-4 py-3.5 text-[13px] leading-[1.5] text-ds-mute lg:hidden">
-            <Icon name="shield" size={18} className="mt-px flex-none text-ds-accent" />
-            <span>{t('home.trust2.note')}</span>
-          </p>
-        </div>
       </div>
     </section>
   );
@@ -422,7 +283,7 @@ function TalentCard({ f, index }) {
             <img src={cldImg(f.photo)} alt="" loading="lazy" className="h-14 w-14 rounded-xl bg-ds-high object-cover"
               onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'flex'; }} />
           ) : null}
-          <span className="h-14 w-14 items-center justify-center rounded-xl text-base font-bold text-white"
+          <span className="h-14 w-14 items-center justify-center rounded-xl text-base font-medium text-white"
             style={{ background: pickGradient(f.email || f.name), display: f.photo ? 'none' : 'flex' }}>
             {getInitials(f.name)}
           </span>
@@ -431,17 +292,17 @@ function TalentCard({ f, index }) {
           </span>
         </span>
         <div className="min-w-0 flex-1">
-          <h3 dir="auto" className="m-0 truncate text-[16px] font-bold text-ds-ink">{firstWord(f.name)}</h3>
-          {role && <p dir="auto" className="m-0 mt-0.5 line-clamp-2 text-[13px] font-semibold leading-[1.35] text-ds-accent">{role}</p>}
+          <h3 dir="auto" className="m-0 truncate text-[16px] font-medium text-ds-ink">{firstWord(f.name)}</h3>
+          {role && <p dir="auto" className="m-0 mt-0.5 line-clamp-2 text-[15px] font-medium leading-[1.35] text-ds-accent">{role}</p>}
         </div>
       </div>
 
-      <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+      <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         {f.region && <span className="inline-flex items-center gap-1 text-ds-faint"><Icon name="location_on" size={14} />{f.region}</span>}
-        <span className={`inline-flex items-center gap-1.5 font-semibold ${availCls}`}><span className="ds-dot" />{availLabel}</span>
+        <span className={`inline-flex items-center gap-1.5 font-medium ${availCls}`}><span className="ds-dot" />{availLabel}</span>
       </div>
 
-      {f.bio && <p dir="auto" className="m-0 mt-3 line-clamp-3 text-[13.5px] leading-5 text-ds-mute">{f.bio}</p>}
+      {f.bio && <p dir="auto" className="m-0 mt-3 line-clamp-3 text-[16px] leading-5 text-ds-mute">{f.bio}</p>}
 
       {skills.length > 0 && (
         <div className="mt-3.5 flex flex-wrap gap-1.5">
@@ -452,15 +313,15 @@ function TalentCard({ f, index }) {
       <div className="mt-auto pt-[18px]">
         <div className="flex items-end justify-between gap-3 border-t border-ds-line pt-4">
           <div className="min-w-0">
-            <span className="block text-[11px] font-semibold text-ds-faint">{t('home.tl.rating')}</span>
+            <span className="block text-[13px] font-medium text-ds-faint">{t('home.tl.rating')}</span>
             {f.aggRating > 0 ? (
-              <span className="inline-flex items-center gap-1 text-[15px] font-bold text-ds-ink">
+              <span className="inline-flex items-center gap-1 text-[17px] font-medium text-ds-ink">
                 <Icon name="star" size={16} fill className="text-ds-warn" />
                 <span className="tabular-nums">{f.aggRating.toFixed(1)}</span>
-                {f.aggReviews > 0 && <span className="text-xs font-medium tabular-nums text-ds-faint">({f.aggReviews})</span>}
+                {f.aggReviews > 0 && <span className="text-sm font-medium tabular-nums text-ds-faint">({f.aggReviews})</span>}
               </span>
             ) : (
-              <span className="text-[15px] font-bold text-ds-ink">{t('home.ff.new')}</span>
+              <span className="text-[17px] font-medium text-ds-ink">{t('home.ff.new')}</span>
             )}
           </div>
           {/* The whole card is the link target (stretched): a single tab stop. */}
@@ -481,11 +342,11 @@ function TalentsSection() {
   const empty = !loading && !error && items.length === 0;
 
   return (
-    <section className="ds-wrap pt-14 md:pt-20">
+    <section className="ds-wrap home-sec">
       <div className="mb-6 flex flex-col gap-4 md:mb-9 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
         <div className="min-w-0 max-w-xl">
-          <h2 className="text-h-md-m text-ds-ink md:text-h-md">{t('home.tl.title')}</h2>
-          <p className="mt-1.5 text-b-md text-ds-mute md:text-base">{t('home.tl.sub')}</p>
+          <h2 className="home-h2 text-ds-ink">{t('home.tl.title')}</h2>
+          <p className="home-lead mt-3 text-ds-mute">{t('home.tl.sub')}</p>
         </div>
         <CategoryPills variant="tonal" value={category} onChange={setCategory} label={t('Category')}
           className="-mx-5 px-5 lg:mx-0 lg:max-w-[44rem] lg:justify-end lg:px-0" />
@@ -545,19 +406,19 @@ function MissionCard({ p, index, client }) {
     <Approach as="article" index={index} count={MISSION_COUNT} className={`ds-card ds-card-hover relative flex flex-col gap-3.5 p-5 ${RAIL_ITEM}`}>
       <div className="flex items-center justify-between gap-3">
         <span dir="auto" className="ds-tag min-w-0 max-w-[68%] font-mono"><span className="truncate">{place}</span></span>
-        {p.period && <span dir="auto" className="flex-none text-xs text-ds-faint">{String(optionLabel(t, 'period', p.period)).replace(/^de\s+/i, '')}</span>}
+        {p.period && <span dir="auto" className="flex-none text-sm text-ds-faint">{String(optionLabel(t, 'period', p.period)).replace(/^de\s+/i, '')}</span>}
       </div>
 
-      <h3 dir="auto" className="m-0 line-clamp-2 text-[17px] font-bold leading-[1.3] tracking-[-0.01em] text-ds-ink">{p.title}</h3>
-      {p.description && <p dir="auto" className="m-0 line-clamp-3 text-[13.5px] leading-[1.6] text-ds-mute">{p.description}</p>}
+      <h3 dir="auto" className="m-0 line-clamp-2 text-[17px] font-medium leading-[1.3] tracking-[-0.01em] text-ds-ink">{p.title}</h3>
+      {p.description && <p dir="auto" className="m-0 line-clamp-3 text-[16px] leading-[1.6] text-ds-mute">{p.description}</p>}
 
       <div className="mt-auto flex items-end justify-between gap-3 border-t border-ds-line pt-4">
         {budgetText ? (
           <div className="min-w-0">
-            <span className="block text-[11px] font-semibold text-ds-faint">{t('prp.budget')}</span>
-            <bdi className="block truncate text-[18px] font-extrabold tabular-nums text-ds-accent">{budgetText}</bdi>
+            <span className="block text-[13px] font-medium text-ds-faint">{t('prp.budget')}</span>
+            <bdi className="block truncate text-[18px] font-medium tabular-nums text-ds-accent">{budgetText}</bdi>
           </div>
-        ) : <span className="min-w-0 text-[12.5px] font-medium text-ds-faint">{t('prp.budget_unset')}</span>}
+        ) : <span className="min-w-0 text-[15px] font-medium text-ds-faint">{t('prp.budget_unset')}</span>}
         {/* The public project page carries the apply flow (it asks visitors to log in first). */}
         <Link to={`/project/${p.id}`} className="ds-btn ds-btn-accent ds-btn-sm after:absolute after:inset-0 after:content-['']">
           {t('home.tp.apply')}
@@ -576,10 +437,10 @@ function MissionsSection({ users }) {
   const getClient = email => (users || []).find(u => u.email?.toLowerCase() === email?.toLowerCase());
 
   return (
-    <section className="ds-wrap pt-14 md:pt-20">
+    <section className="ds-wrap home-sec">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-1 md:mb-9">
-        <h2 className="text-h-md-m text-ds-ink md:text-h-md">{t('home.mi.title')}</h2>
-        <Link to="/clients" className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-ds-accent transition-colors hover:text-ds-ink">
+        <h2 className="home-h2 text-ds-ink">{t('home.mi.title')}</h2>
+        <Link to="/clients" className="inline-flex items-center gap-1.5 py-2 text-[16px] font-medium text-ds-ink underline decoration-1 underline-offset-[6px] hover:decoration-2">
           <span>{open > 0 ? t('home.mi.view_all', { count: open }) : t('home.tp.view_all')}</span>
           <Icon name="arrow_forward" size={16} flip />
         </Link>
@@ -652,28 +513,28 @@ function CoursePreviewCard({ c, index }) {
       <div className="relative flex h-32 items-center justify-center md:h-36" style={{ background: cover }}>
         {c.thumbnail_url && <img src={cldImg(c.thumbnail_url)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
         {c.category && (
-          <span className="absolute start-3 top-3 rounded-md bg-black/45 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">{t(c.category)}</span>
+          <span className="absolute start-3 top-3 rounded-md bg-black/45 px-2.5 py-1 text-[13px] font-medium text-white backdrop-blur-sm">{t(c.category)}</span>
         )}
         {!c.thumbnail_url && <Icon name="school" size={32} className="text-white/90" />}
         {pct > 0 && !isFree && (
-          <span className="absolute end-3 top-3 rounded-md bg-red-500 px-2 py-1 text-[11px] font-extrabold text-white">-{pct}%</span>
+          <span className="absolute end-3 top-3 rounded-md bg-red-500 px-2 py-1 text-[13px] font-medium text-white">-{pct}%</span>
         )}
       </div>
       <div className="flex flex-1 flex-col p-4 md:p-5">
-        <h3 dir="auto" className="line-clamp-2 min-h-[2.6em] text-[15px] font-bold leading-[1.35] text-ds-ink">{c.title}</h3>
-        {instructor && <p dir="auto" className="mt-1.5 truncate text-[13px] text-ds-mute">{instructor}</p>}
+        <h3 dir="auto" className="line-clamp-2 min-h-[2.6em] text-[17px] font-medium leading-[1.35] text-ds-ink">{c.title}</h3>
+        {instructor && <p dir="auto" className="mt-1.5 truncate text-[15px] text-ds-mute">{instructor}</p>}
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-          <span className="inline-flex items-center gap-1.5 text-[13px] text-ds-mute">
+          <span className="inline-flex items-center gap-1.5 text-[15px] text-ds-mute">
             {rating > 0 ? (
-              <><Icon name="star" size={15} fill className="text-ds-warn" /><strong className="font-bold tabular-nums text-ds-ink">{rating.toFixed(1)}</strong></>
+              <><Icon name="star" size={15} fill className="text-ds-warn" /><strong className="font-medium tabular-nums text-ds-ink">{rating.toFixed(1)}</strong></>
             ) : (
-              <span className="font-semibold">{t('home.ff.new')}</span>
+              <span className="font-medium">{t('home.ff.new')}</span>
             )}
             {students > 0 && <span className="tabular-nums">· {nf.format(students)}</span>}
           </span>
           <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
-            {pct > 0 && !isFree && <span className="text-xs tabular-nums text-ds-faint line-through">{full.toFixed(0)}</span>}
-            <bdi className="text-[15px] font-bold tabular-nums text-ds-ink">{isFree ? t('cc.free') : `${final.toFixed(0)} TND`}</bdi>
+            {pct > 0 && !isFree && <span className="text-sm tabular-nums text-ds-faint line-through">{full.toFixed(0)}</span>}
+            <bdi className="text-[17px] font-medium tabular-nums text-ds-ink">{isFree ? t('cc.free') : `${final.toFixed(0)} TND`}</bdi>
           </span>
         </div>
       </div>
@@ -686,7 +547,7 @@ function CoursesPreviewSection({ items, loading, error }) {
   const { t } = useTranslation();
   const empty = !loading && !error && items.length === 0;
   return (
-    <section className="ds-wrap pt-14 md:pt-20">
+    <section className="ds-wrap home-sec">
       <SectionHeader title={t('home.cp.title')} sub={t('home.cp.sub')} to="/courses" cta={t('home.cp.view_all')} />
       <CardRail>
         {loading && [0, 1, 2].map(i => <SkeletonCard key={i} height={260} />)}
@@ -709,6 +570,7 @@ function splitLead(text) {
 
 function DualTrustSection() {
   const { t, i18n } = useTranslation();
+  const [meetRef] = useScrollScene({ mode: 'enter' }); // the two sides come together (scrollScenes.css: MEET)
   const colon = i18n.language === 'fr' ? '\u00a0: ' : ': ';
   const columns = [
     {
@@ -721,28 +583,28 @@ function DualTrustSection() {
     },
   ];
   return (
-    <section className="ds-wrap pt-14 md:pt-20">
-      <SectionHeader center title={t('home.dual.title')} />
-      <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-        {columns.map((col, i) => (
-          <Approach key={col.title} index={i} count={columns.length} className="ds-card p-5 md:p-7">
+    <section className="ds-wrap home-sec">
+      <SectionHeader title={t('home.dual.title')} />
+      <div ref={meetRef} className="fm-meet grid gap-10 md:grid-cols-2 md:gap-0">
+        {columns.map(col => (
+          <div key={col.title} className="home-col md:pe-8">
             <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-ds-line bg-ds-high text-ds-accent">
               <Icon name={col.icon} size={24} />
             </span>
-            <h3 className="text-lg font-bold text-ds-ink">{col.title}</h3>
-            <p className="mb-5 mt-1.5 text-sm leading-[1.55] text-ds-mute">{col.sub}</p>
+            <h3 className="home-h3 text-ds-ink">{col.title}</h3>
+            <p className="mb-6 mt-2 text-[18px] leading-[1.55] text-ds-mute">{col.sub}</p>
             <ul className="m-0 flex list-none flex-col gap-3 p-0">
               {col.bullets.map(b => {
                 const { lead, rest } = splitLead(b);
                 return (
-                  <li key={b} className="flex items-start gap-2.5 text-[13.5px] leading-[1.55] text-ds-mute">
+                  <li key={b} className="flex items-start gap-2.5 text-[16px] leading-[1.55] text-ds-mute">
                     <Icon name="check_circle" size={18} fill className="mt-px flex-none text-ds-accent" />
-                    <span>{lead && <strong className="font-semibold text-ds-ink">{lead}{colon}</strong>}{rest}</span>
+                    <span>{lead && <strong className="font-medium text-ds-ink">{lead}{colon}</strong>}{rest}</span>
                   </li>
                 );
               })}
             </ul>
-          </Approach>
+          </div>
         ))}
       </div>
     </section>
@@ -760,20 +622,20 @@ function FAQSection() {
   const faqItems = Array.from({ length: FAQ_COUNT }, (_, i) => ({ question: t(`home.faq.q${i + 1}`), answer: t(`home.faq.a${i + 1}`) }));
 
   return (
-    <section className="ds-wrap max-w-[56rem] pt-14 md:pt-20">
-      <SectionHeader center title={t('home.faq.title')} />
-      <div className="flex flex-col gap-2.5 md:gap-3">
+    <section className="ds-wrap home-sec max-w-[60rem]">
+      <SectionHeader title={t('home.faq.title')} />
+      <div className="flex flex-col">
         {faqItems.map((q, i) => {
           const isOpen = openIdx === i;
           return (
             <Approach key={q.question} index={i}
-              className={`overflow-hidden rounded-xl border bg-ds-card transition-colors ${isOpen ? 'border-ds-accent-line' : 'border-ds-line'}`}>
+              className="home-row">
               <h3 className="m-0">
                 <button type="button" onClick={() => setOpenIdx(isOpen ? null : i)}
                   aria-expanded={isOpen} aria-controls={`faq-answer-${i}`} id={`faq-q-${i}`}
-                  className="flex w-full items-center justify-between gap-4 px-4 py-4 text-start md:px-5">
-                  <span className="text-[15px] font-bold text-ds-ink md:text-[15.5px]">{q.question}</span>
-                  <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg border border-ds-accent-line bg-ds-accent-soft text-ds-accent">
+                  className="flex w-full items-center justify-between gap-6 py-6 text-start">
+                  <span className="text-[19px] font-medium leading-snug text-ds-ink md:text-[21px]">{q.question}</span>
+                  <span className="flex h-7 w-7 flex-none items-center justify-center text-ds-accent">
                     <Icon name="expand_more" size={18} className={`transition-transform duration-[460ms] ease-[cubic-bezier(.2,.8,.2,1)] ${isOpen ? 'rotate-180' : ''}`} />
                   </span>
                 </button>
@@ -782,7 +644,7 @@ function FAQSection() {
               <div id={`faq-answer-${i}`} role="region" aria-labelledby={`faq-q-${i}`}
                 className={`grid transition-[grid-template-rows] duration-[460ms] ease-[cubic-bezier(.2,.8,.2,1)] ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
                 <div className="overflow-hidden">
-                  <p className="m-0 px-4 pb-5 text-[14.5px] leading-[1.65] text-ds-mute md:px-5">{q.answer}</p>
+                  <p className="m-0 max-w-[46rem] pb-7 text-[17px] leading-[1.6] text-ds-mute">{q.answer}</p>
                 </div>
               </div>
             </Approach>
@@ -797,15 +659,15 @@ function FAQSection() {
 function CTASection() {
   const { t } = useTranslation();
   return (
-    <section className="mt-16 md:mt-24">
+    <section className="mt-20 md:mt-36">
       <Approach y={24} className="relative overflow-hidden"
         style={{ background: '#4338ca' }}>
-        <div className="ds-wrap relative grid items-center gap-8 py-14 text-center md:py-20 lg:grid-cols-[1fr_auto] lg:gap-14 lg:text-start">
+        <div className="ds-wrap relative grid items-center gap-8 py-16 text-start md:py-28 lg:grid-cols-[1fr_auto] lg:gap-14 lg:text-start">
           <div>
-            <h2 className="text-h-md-m text-white md:text-h-lg">{t('home.final.title')}</h2>
-            <p className="mx-auto mt-3 max-w-lg text-[16px] leading-[1.55] text-white/85 md:text-[17px] lg:mx-0">{t('home.final.sub')}</p>
+            <h2 className="home-h2 text-white">{t('home.final.title')}</h2>
+            <p className="home-lead mt-4 max-w-lg text-white/85">{t('home.final.sub')}</p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <Approach as={Link} to="/projects?post=1" index={0} count={2} className="ds-btn ds-btn-white ds-btn-lg">{t('home.final.post')}</Approach>
             <Approach as={Link} to="/freelancers" index={1} count={2} className="ds-btn ds-btn-outline-white ds-btn-lg">{t('home.final.explore')}</Approach>
           </div>
@@ -832,7 +694,7 @@ export default function Home({ onLogin }) {
 
   return (
     // pt-[66px] clears the fixed header. The brand strip above it (TopBar) lives in App.js.
-    <div className="ds fm-page relative isolate min-h-screen overflow-x-clip pt-[66px] text-ds-ink [clip-path:inset(0_0_1px_0)]">
+    <div className="ds home-air fm-page relative isolate min-h-screen overflow-x-clip pt-[66px] text-ds-ink [clip-path:inset(0_0_1px_0)]">
       <SEOHead
         url="/"
         description="FamaMennou — La plateforme tunisienne de freelance. Trouvez des freelancers, publiez vos projets et suivez des formations en ligne."
@@ -844,16 +706,19 @@ export default function Home({ onLogin }) {
       <FAQJsonLd faqs={faqs} />
       {/* "Allô ?" — the picture behind the page, told by the scroll (components/home/HomeBackground.js) */}
       <HomeBackground />
-      {/* The add-project form leads the page, the hero promise + search follows it. */}
-      <HomeAddProject onLogin={onLogin} />
+      {/* The promise leads the page; the add-project form comes right after it. */}
       <HeroSection />
+      <HomeAddProject onLogin={onLogin} />
+      <HomeCallBand />
       <DemoVideoSection />
+      <TalentScene />
       <TrustStripSection />
-      <ActionCardsSection />
-      <HowItWorksSection />
-      <PaymentVerificationSection />
+      {/* From here a section that moves with the scroll is always followed by one that rests. */}
+      <RoleStack />
       <TalentsSection />
+      <SidewaysSteps />
       <MissionsSection users={users} />
+      <PaymentStamp />
       <CoursesPreviewSection {...courses} />
       <DualTrustSection />
       <FAQSection />

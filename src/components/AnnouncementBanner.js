@@ -162,7 +162,7 @@ export default function AnnouncementBanner() {
                   <circle cx="12" cy="12" r="10" /><path d="M12 11v5" /><path d="M12 8h.01" />
                 </svg>
               </span>
-              <p style={{ flex: 1, minWidth: 0, fontSize: 'clamp(12.5px,3vw,13.5px)', fontWeight: 600, lineHeight: 1.5, margin: 0, color: '#fff', overflowWrap: 'break-word' }}>
+              <p style={{ flex: 1, minWidth: 0, fontSize: 'clamp(12.5px,3vw,13.5px)', fontWeight: 500, lineHeight: 1.5, margin: 0, color: '#fff', overflowWrap: 'break-word' }}>
                 {a.message}
               </p>
               <button
