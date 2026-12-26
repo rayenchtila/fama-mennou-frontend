@@ -44,3 +44,8 @@ html[dir="rtl"] .home-air :is(.home-h1, .home-h2, .home-h3) { letter-spacing: 0;
 
 /* Without boxes, this text sits straight on the picture's coloured bands: it takes the stronger text token, softened. */
 .home-air :is(.home-lead, .home-col .text-ds-mute, .home-sec > ol .text-ds-mute, .home-row p).text-ds-mute { color: rgb(var(--ds-ink-2) / .84); }
+
+/* 1% of the screen height that is always visible on a phone (address bar showing). Browsers from before 2022 only know vh. */
+/* --under: where the header and the announcement (whose height follows its text) end. */
+.home-air { --svh: 1vh; --under: calc(66px + var(--fm-topbar-offset, 0px) + var(--fm-announcement-h, 0px)); }
+@supports (height: 1svh) { .home-air { --svh: 1svh; } }

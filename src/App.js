@@ -170,7 +170,8 @@ function AppInner() {
   // until the visitor makes their own choice with the toggle.
   const inCourses = location.pathname.startsWith('/courses');
   usePageTheme(inCourses ? 'light' : null);
-  usePageAccent(inCourses ? 'emerald' : null);
+  // One place decides, from the address: a page that set its own colour would remove the next page's on leaving.
+  usePageAccent(inCourses ? 'emerald' : location.pathname === '/clients' ? 'clay' : null);
 
   const isAdminDashboard = location.pathname === "/admin/dashboard";
   const isUserDashboard  = location.pathname === "/dashboard" || location.pathname === "/messages";

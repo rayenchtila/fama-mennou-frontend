@@ -153,6 +153,23 @@
   --ds-ambient: rgb(240 253 244);
 }
 
+/* ── One colour per section, the same everywhere ─────────────────────────
+     hire    Freelancers  violet (the brand)
+     client  Clients      clay
+     learn   Courses      green
+   A page takes its colour with html[data-accent]; a part of another page (a menu link, a Home
+   section) takes it with [data-sec]. Nothing else on the site picks a colour of its own. */
+:root[data-theme="dark"] [data-sec="hire"] { --ds-accent: 129 140 248; --ds-fill: 79 70 229; --ds-fill-2: 124 58 237; --ds-accent-soft-a: .14; --ds-accent-line-a: .32; --ds-on-accent: 15 23 42; }
+:root[data-theme="light"] [data-sec="hire"] { --ds-accent: 79 70 229; --ds-fill: 79 70 229; --ds-fill-2: 124 58 237; --ds-accent-soft-a: .09; --ds-accent-line-a: .28; --ds-on-accent: 255 255 255; }
+:root[data-theme="dark"][data-accent="clay"],
+:root[data-theme="dark"] [data-sec="client"] { --ds-accent: 251 146 90; --ds-fill: 194 65 12; --ds-fill-2: 154 52 18; --ds-accent-soft-a: .13; --ds-accent-line-a: .32; --ds-on-accent: 67 20 7; }
+:root[data-theme="light"][data-accent="clay"],
+:root[data-theme="light"] [data-sec="client"] { --ds-accent: 194 65 12; --ds-fill: 194 65 12; --ds-fill-2: 154 52 18; --ds-accent-soft-a: .08; --ds-accent-line-a: .28; --ds-on-accent: 255 255 255; }
+:root[data-accent="clay"] { --ds-ambient: rgb(194 65 12 / .04); }
+:root[data-theme="dark"] [data-sec="learn"] { --ds-accent: 74 222 128; --ds-fill: 21 128 61; --ds-fill-2: 22 101 52; --ds-accent-soft-a: .13; --ds-accent-line-a: .3; --ds-on-accent: 5 46 22; }
+:root[data-theme="light"] [data-sec="learn"] { --ds-accent: 21 128 61; --ds-fill: 21 128 61; --ds-fill-2: 22 101 52; --ds-accent-soft-a: .1; --ds-accent-line-a: .3; --ds-on-accent: 255 255 255; }
+[data-sec] { --ds-shadow-btn: inset 0 1px 0 rgb(255 255 255 / .18), 0 8px 20px -8px rgb(var(--ds-fill) / .6); }
+
 /* Display gradient (hero headline): white-indigo → violet → cyan on dark,
    deeper stops on light so large type keeps its contrast. */
 :root, :root[data-theme="dark"] { --ds-grad-a: 165 180 252; --ds-grad-b: 196 181 253; --ds-grad-c: 103 232 249; }
@@ -442,6 +459,7 @@ select.ds-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
   color: rgb(var(--ds-mute));
   transition: color .15s, background-color .15s, border-color .15s;
 }
+@media (max-width: 1399px) { .ds-navlink { padding-inline: .5rem; } }
 .ds-navlink:hover { color: rgb(var(--ds-ink)); background: rgb(var(--ds-line) / .07); }
 .ds-navlink[aria-current="page"] {
   color: rgb(var(--ds-accent));

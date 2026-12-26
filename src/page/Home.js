@@ -15,6 +15,7 @@ import '../components/home/homeAir.css';
 import DemoVideoSection from '../components/DemoVideoSection';
 import Icon from '../components/ds/Icon';
 import CategoryPills from '../components/ds/CategoryPills';
+import CourseTile from '../components/CourseTile';
 import { cldImg } from '../utils/cloudinary';
 import { firstWord, getInitials } from '../utils/names';
 import { normalizeUser } from '../utils/normalizeUser';
@@ -25,10 +26,9 @@ import { loadFreelancerStats, loadProjectStats } from '../utils/liveStats';
 import { emailName } from '../utils/memberId';
 
 const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
-const nf = new Intl.NumberFormat('fr-TN');
-// The full stop of each word of the hero promise, one colour per audience: clients · freelancers · learners
-// (the same three colours the background scenes use). Decoration only: the words themselves are in the text colour.
-const HERO_DOTS = ['#5B4FE9', '#0F766E', '#C2410C'];
+// The full stop of each word of the hero promise, in the colour of the page it leads to:
+// hire → Freelancers, work → Clients, learn → Courses (--ds-fill per section, styles/design.css). Decoration only: the words themselves are in the text colour.
+const HERO_DOTS = ['hire', 'client', 'learn'];
 
 // Direction (stated up front, per the frontend-design skill): the supplied
 // "Dark Precision Minimalist" system — obsidian slate-indigo canvas, hairline
@@ -39,26 +39,6 @@ const HERO_DOTS = ['#5B4FE9', '#0F766E', '#C2410C'];
 // trust has one visual vocabulary. Desktop and phone are laid out separately:
 // the phone gets a stacked search, scroll-snap rails instead of tall stacks and
 // a vertical timeline for the steps.
-
-const AVATAR_GRADIENTS = [
-  '#818cf8',
-  '#7c3aed',
-  '#4f46e5',
-];
-function pickGradient(seed) {
-  const code = (seed || '').charCodeAt(0) || 0;
-  return AVATAR_GRADIENTS[code % AVATAR_GRADIENTS.length];
-}
-
-const COURSE_GRADIENTS = {
-  Technology: '#818cf8',
-  Design: '#7c3aed',
-  Marketing: '#4f46e5',
-  Writing: '#818cf8',
-  'E-commerce': '#06b6d4',
-  Finance: '#7c3aed',
-};
-const DEFAULT_COURSE_GRADIENT = '#818cf8';
 
 // ── Shared section pieces ─────────────────────────────────────────────────────
 function SectionHeader({ title, sub, to, cta }) {
@@ -145,7 +125,7 @@ function HeroSection() {
           <h1 aria-label={title} className="home-h1 m-0 flex flex-col items-start text-ds-ink">
             {words.map((w, i) => (
               <span key={i} aria-hidden="true" className={`fm-h fm-h${Math.min(i + 1, 3)} block`}>
-                {w.replace(/\.$/, '')}{w.endsWith('.') && <span style={{ color: HERO_DOTS[i % HERO_DOTS.length] }}>.</span>}
+                {w.replace(/\.$/, '')}{w.endsWith('.') && <span data-sec={HERO_DOTS[i % HERO_DOTS.length]} className="text-ds-accent">.</span>}
               </span>
             ))}
           </h1>
@@ -166,14 +146,14 @@ function HeroSection() {
             <div role="tablist" aria-label={t('home.search.btn')}
               className="mb-3 flex w-full rounded-xl border border-ds-line bg-ds-low p-1 sm:inline-flex sm:w-auto">
               {SEARCH_LABELS.map((label, i) => (
-                <button key={label} type="button" role="tab" aria-selected={typeIdx === i} onClick={() => setTypeIdx(i)}
+                <button key={label} type="button" role="tab" data-sec={HERO_DOTS[i]} aria-selected={typeIdx === i} onClick={() => setTypeIdx(i)}
                   className={`flex-1 rounded-lg px-4 py-2 text-[15px] font-medium transition-all sm:flex-none sm:px-5 ${
                     typeIdx === i ? 'bg-ds-fill text-white shadow-ds-btn' : 'text-ds-mute hover:text-ds-ink'}`}>
                   {label}
                 </button>
               ))}
             </div>
-            <form onSubmit={handleSearch} className="ds-search ps-4" role="search">
+            <form onSubmit={handleSearch} data-sec={HERO_DOTS[typeIdx]} className="ds-search ps-4" role="search">
               <Icon name="search" size={20} className="flex-none text-ds-faint" />
               <input value={query} onChange={e => setQuery(e.target.value)} placeholder={SEARCH_PLACEHOLDERS[typeIdx]}
                 aria-label={SEARCH_PLACEHOLDERS[typeIdx]} />
@@ -283,8 +263,8 @@ function TalentCard({ f, index }) {
             <img src={cldImg(f.photo)} alt="" loading="lazy" className="h-14 w-14 rounded-xl bg-ds-high object-cover"
               onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'flex'; }} />
           ) : null}
-          <span className="h-14 w-14 items-center justify-center rounded-xl text-base font-medium text-white"
-            style={{ background: pickGradient(f.email || f.name), display: f.photo ? 'none' : 'flex' }}>
+          <span className="h-14 w-14 items-center justify-center rounded-xl bg-ds-high text-base font-medium text-ds-ink-2"
+            style={{ display: f.photo ? 'none' : 'flex' }}>
             {getInitials(f.name)}
           </span>
           <span className="ds-verified absolute -bottom-1 -end-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#4338ca] text-white ring-2 ring-ds-card" title={t('Verified')}>
@@ -437,7 +417,7 @@ function MissionsSection({ users }) {
   const getClient = email => (users || []).find(u => u.email?.toLowerCase() === email?.toLowerCase());
 
   return (
-    <section className="ds-wrap home-sec">
+    <section className="ds-wrap home-sec" data-sec="client">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-1 md:mb-9">
         <h2 className="home-h2 text-ds-ink">{t('home.mi.title')}</h2>
         <Link to="/clients" className="inline-flex items-center gap-1.5 py-2 text-[16px] font-medium text-ds-ink underline decoration-1 underline-offset-[6px] hover:decoration-2">
@@ -498,47 +478,9 @@ function useTopCourses() {
 
 // ── Section: Courses Preview ──────────────────────────────────────────────────
 function CoursePreviewCard({ c, index }) {
-  const { t } = useTranslation();
-  const instructor = firstWord(c.instructor_name) || emailName(c.creator_email) || '';
-  const rating   = Number(c.avg_rating || 0);
-  const students = Number(c.total_students || 0);
-  const full     = Number(c.full_price || 0);
-  const pct      = Number(c.discount_pct || 0);
-  const final    = pct > 0 ? full * (1 - pct / 100) : full;
-  const isFree   = full === 0;
-  const cover    = COURSE_GRADIENTS[c.category] || DEFAULT_COURSE_GRADIENT;
-
   return (
-    <Approach as="article" index={index} count={3} className={`ds-card ds-card-hover relative flex flex-col overflow-hidden ${RAIL_ITEM}`}>
-      <div className="relative flex h-32 items-center justify-center md:h-36" style={{ background: cover }}>
-        {c.thumbnail_url && <img src={cldImg(c.thumbnail_url)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
-        {c.category && (
-          <span className="absolute start-3 top-3 rounded-md bg-black/45 px-2.5 py-1 text-[13px] font-medium text-white backdrop-blur-sm">{t(c.category)}</span>
-        )}
-        {!c.thumbnail_url && <Icon name="school" size={32} className="text-white/90" />}
-        {pct > 0 && !isFree && (
-          <span className="absolute end-3 top-3 rounded-md bg-red-500 px-2 py-1 text-[13px] font-medium text-white">-{pct}%</span>
-        )}
-      </div>
-      <div className="flex flex-1 flex-col p-4 md:p-5">
-        <h3 dir="auto" className="line-clamp-2 min-h-[2.6em] text-[17px] font-medium leading-[1.35] text-ds-ink">{c.title}</h3>
-        {instructor && <p dir="auto" className="mt-1.5 truncate text-[15px] text-ds-mute">{instructor}</p>}
-        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-          <span className="inline-flex items-center gap-1.5 text-[15px] text-ds-mute">
-            {rating > 0 ? (
-              <><Icon name="star" size={15} fill className="text-ds-warn" /><strong className="font-medium tabular-nums text-ds-ink">{rating.toFixed(1)}</strong></>
-            ) : (
-              <span className="font-medium">{t('home.ff.new')}</span>
-            )}
-            {students > 0 && <span className="tabular-nums">· {nf.format(students)}</span>}
-          </span>
-          <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
-            {pct > 0 && !isFree && <span className="text-sm tabular-nums text-ds-faint line-through">{full.toFixed(0)}</span>}
-            <bdi className="text-[17px] font-medium tabular-nums text-ds-ink">{isFree ? t('cc.free') : `${final.toFixed(0)} TND`}</bdi>
-          </span>
-        </div>
-      </div>
-      <Link to={`/courses/${c.id}`} aria-label={c.title} className="absolute inset-0" />
+    <Approach as="article" index={index} count={3} className={`ds-card ds-card-hover relative p-2 ${RAIL_ITEM}`}>
+      <CourseTile course={c} />
     </Approach>
   );
 }
@@ -547,7 +489,7 @@ function CoursesPreviewSection({ items, loading, error }) {
   const { t } = useTranslation();
   const empty = !loading && !error && items.length === 0;
   return (
-    <section className="ds-wrap home-sec">
+    <section className="ds-wrap home-sec" data-sec="learn">
       <SectionHeader title={t('home.cp.title')} sub={t('home.cp.sub')} to="/courses" cta={t('home.cp.view_all')} />
       <CardRail>
         {loading && [0, 1, 2].map(i => <SkeletonCard key={i} height={260} />)}
@@ -661,7 +603,7 @@ function CTASection() {
   return (
     <section className="mt-20 md:mt-36">
       <Approach y={24} className="relative overflow-hidden"
-        style={{ background: '#4338ca' }}>
+        style={{ background: 'rgb(var(--ds-fill))' }}>
         <div className="ds-wrap relative grid items-center gap-8 py-16 text-start md:py-28 lg:grid-cols-[1fr_auto] lg:gap-14 lg:text-start">
           <div>
             <h2 className="home-h2 text-white">{t('home.final.title')}</h2>

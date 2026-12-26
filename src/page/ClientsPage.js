@@ -5,10 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import Pagination from '../components/Pagination';
 import NoticeBar from '../components/ds/NoticeBar';
-import DirectoryHero from '../components/ds/DirectoryHero';
+import DirectoryStage from '../components/directory/DirectoryStage';
 import DirectoryToolbar from '../components/ds/DirectoryToolbar';
 import TrustBand from '../components/ds/TrustBand';
-import StatCard from '../components/ds/StatCard';
 import Icon from '../components/ds/Icon';
 import ModalShell, { FieldLabel } from '../components/ds/ModalShell';
 import useLivePoll from '../hooks/useLivePoll';
@@ -26,25 +25,12 @@ import { emailName, shownEmail } from '../utils/memberId';
 
 const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
-// Direction (frontend-design skill, steps 1–3): the same anchor as the Freelancers
-// page — the user's supplied Stitch system, "Dark Precision Minimalist", an
-// Aurora-family dark canvas with indigo/lilac accents — applied to the supplied
-// Find-Clients screen: a payment note, a large title, one search "matrix"
-// (keywords · region · action), four live figures, a boxed toolbar and then one
-// full-width row per project. Depth comes from stacked surface tiers rather than
-// hairlines. Every figure is live from production; the facts on a row (duration,
-// experience, applications) are the project's own fields.
+// Clay is this page's colour and the only one: the panel, the pegs, the budget and "Apply".
+// Projects read like the lines of a ledger: the title and the budget are large, the facts are quiet.
+// Every figure is live from production; the facts on a line are the project's own fields.
 
 const PERIOD_OPTIONS = ['De 1 à 3 jours','De 4 à 7 jours','De 1 à 2 semaines','De 2 à 4 semaines','De 1 à 3 mois','Plus de 3 mois'];
 const PERIOD_DAYS    = {'De 1 à 3 jours':2,'De 4 à 7 jours':5,'De 1 à 2 semaines':10,'De 2 à 4 semaines':21,'De 1 à 3 mois':60,'Plus de 3 mois':90};
-
-const TINTS = [
-  ['#818cf8','rgba(129,140,248,0.18)'], ['#6366f1','rgba(99,102,241,0.18)'],
-  ['#10b981','rgba(16,185,129,0.18)'],  ['#f59e0b','rgba(245,158,11,0.18)'],
-  ['#ec4899','rgba(236,72,153,0.18)'],  ['#8b5cf6','rgba(139,92,246,0.18)'],
-  ['#06b6d4','rgba(6,182,212,0.18)'],   ['#f97316','rgba(249,115,22,0.18)'],
-];
-const getTint = s => TINTS[((s||'').charCodeAt(0)||0) % TINTS.length];
 
 /* ── Period dropdown (custom, so the "too long" options can be disabled) ── */
 function PeriodSelect({ value, onChange, maxDays, id, labelId }) {
@@ -228,8 +214,8 @@ function ReviewModal({ client, user, onClose, onDone }) {
 function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, onApply, onGuestApply, onReview, myReviews, hasApplied }) {
   const { t, i18n } = useTranslation();
   const navigate  = useNavigate();
+  const [photoOk, setPhotoOk] = useState(true);
   const colon     = i18n.language === 'fr' ? '\u00a0:' : ':';
-  const [tintFg, tintBg] = getTint(project.client_email);
   // Falling back to the raw email prefix (e.g. "mckhnan") was previously the
   // ONLY fallback, including while the account list simply hadn't finished
   // loading yet (accounts/users always start empty on a fresh page load) —
@@ -260,37 +246,36 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
   // A visitor may press "Apply" (it leads to login first); a client never applies.
   const canApply    = !isOwn && !isTaken && (isFreelancer || !user);
   const payChip     = (
-    <span className="inline-flex items-center gap-1.5 rounded-lg bg-ds-accent-soft px-2.5 py-1.5 text-[13px] font-medium text-ds-accent">
-      <Icon name="verified_user" size={14} fill />{t('cp.pay_chip')}
+    <span className="inline-flex items-center gap-1.5 text-[14px] text-ds-mute">
+      <Icon name="verified_user" size={15} />{t('cp.pay_chip')}
     </span>
   );
 
   return (
-    <article className="ds-tonal ds-tonal-hover p-5 lg:p-7">
+    <article className="dir-row">
 
       {/* Client identity · corner actions */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3.5">
           <Link to={profileHref} className="flex-none" aria-label={displayName}>
-            {photoUrl ? (
-              <img src={photoUrl} alt="" className="h-12 w-12 rounded-xl object-cover lg:h-14 lg:w-14" />
+            {photoUrl && photoOk ? (
+              <img src={photoUrl} alt="" className="h-11 w-11 rounded-[10px] bg-ds-high object-cover" onError={() => setPhotoOk(false)} />
             ) : (
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl text-base font-medium lg:h-14 lg:w-14 lg:text-lg"
-                style={{ background: tintBg, color: tintFg }}>
+              <span className="flex h-11 w-11 items-center justify-center rounded-[10px] bg-ds-high text-[15px] font-medium text-ds-ink-2">
                 {initials || '?'}
               </span>
             )}
           </Link>
           <div className="min-w-0">
             <Link to={profileHref} dir="auto" className="block truncate py-0.5 text-[17px] font-medium leading-tight text-ds-ink transition-colors hover:text-ds-accent">{displayName}</Link>
-            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ds-mute">
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[14px] text-ds-mute">
               {region && <span className="inline-flex items-center gap-0.5"><Icon name="location_on" size={14} />{region}</span>}
               {region && <span aria-hidden="true">•</span>}
               <span>{posted}</span>
               {avgRating > 0 && (
                 <span className="inline-flex items-center gap-1">
-                  <Icon name="star" size={14} fill className="text-ds-warn" />
-                  <strong className="font-medium tabular-nums text-ds-warn">{avgRating.toFixed(1)}</strong>
+                  <Icon name="star" size={14} fill className="text-ds-ink" />
+                  <strong className="font-medium tabular-nums text-ds-ink">{avgRating.toFixed(1)}</strong>
                   <span className="tabular-nums text-ds-faint">({myReviews.length})</span>
                 </span>
               )}
@@ -308,7 +293,7 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
               </button>
               {!alreadyReviewed && (
                 <button type="button" onClick={() => onReview(project)}
-                  className="ds-iconbtn ds-iconbtn-boxed !text-ds-warn" title={t('clp.review')} aria-label={t('clp.review')}>
+                  className="ds-iconbtn ds-iconbtn-boxed" title={t('clp.review')} aria-label={t('clp.review')}>
                   <Icon name="star" size={18} fill />
                 </button>
               )}
@@ -326,24 +311,22 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
         {!isTaken && <span className="lg:hidden">{payChip}</span>}
       </div>
 
-      {/* Title · budget. Beside the title from tablet up (as on the supplied screen); on a
-          phone it gets a row of its own, pushed to the end of the line and filled with the
-          accent colour so the amount is the first thing the eye finds. */}
-      <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-6">
-        <h3 dir="auto" className="m-0 min-w-0 text-[19px] font-medium leading-[1.25] tracking-[-0.02em] text-ds-ink lg:text-[22px]">{project.title}</h3>
+      {/* Title · budget: the two things a freelancer compares from one line to the next. */}
+      <div className="mt-4 flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-10">
+        <h3 dir="auto" className="m-0 min-w-0 text-[24px] font-normal leading-[1.15] tracking-[-0.025em] text-ds-ink [text-wrap:pretty] lg:text-[32px]">
+          <Link to={`/project/${project.id}`} className="transition-colors hover:text-ds-accent">{project.title}</Link>
+        </h3>
         {budgetText ? (
-          <span dir="auto" className="inline-flex max-w-full flex-none items-center gap-1.5 self-end whitespace-nowrap rounded-xl border border-transparent bg-ds-accent px-4 py-2.5 text-[16px] font-medium text-ds-on-accent shadow-ds-btn md:self-start md:rounded-lg md:border-ds-accent-line md:bg-ds-accent-soft md:px-3 md:py-1.5 md:text-[15px] md:text-ds-accent md:shadow-none">
-            {t('prp.budget')}{colon}<bdi className="min-w-0 truncate text-[18px] font-medium tabular-nums md:text-[15px]">{budgetText}</bdi>
-          </span>
+          <p className="m-0 flex-none whitespace-nowrap text-[24px] leading-[1.15] tracking-[-0.02em] text-ds-accent lg:text-[32px]">
+            <span className="sr-only">{t('prp.budget')}{colon} </span><bdi className="tabular-nums">{budgetText}</bdi>
+          </p>
         ) : (
-          <span className="inline-flex flex-none items-center self-end whitespace-nowrap rounded-xl border border-ds-line bg-ds-low px-4 py-2.5 text-[15px] font-medium text-ds-mute md:self-start md:rounded-lg md:px-3 md:py-1.5 md:text-[14px]">
-            {t('prp.budget_unset')}
-          </span>
+          <p className="m-0 flex-none text-[16px] text-ds-mute">{t('prp.budget_unset')}</p>
         )}
       </div>
 
       {project.description && (
-        <p dir="auto" className="m-0 mt-2.5 line-clamp-3 text-[16px] leading-[1.65] text-ds-mute md:line-clamp-2">{project.description}</p>
+        <p dir="auto" className="m-0 mt-3 line-clamp-3 max-w-[72ch] text-[16px] leading-[1.6] text-ds-mute md:line-clamp-2">{project.description}</p>
       )}
 
       {keywords.length > 0 && (
@@ -353,33 +336,33 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
       )}
 
       {/* Facts · actions */}
-      <div className="mt-5 flex flex-col gap-4 border-t border-ds-line pt-4 md:flex-row md:items-center md:justify-between md:gap-6">
-        <dl className="m-0 flex flex-wrap gap-2">
+      <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
+        <dl className="m-0 flex flex-wrap gap-x-6 gap-y-1.5 text-[14px]">
           {period && (
-            <div className="ds-cell inline-flex items-center gap-1.5 !rounded-lg px-3 py-1.5 text-xs">
+            <div className="inline-flex items-center gap-1.5">
               <Icon name="schedule" size={15} className="text-ds-faint" />
-              <dt className="font-medium text-ds-mute">{t('prp.duration')}{colon}</dt>
+              <dt className="text-ds-mute">{t('prp.duration')}{colon}</dt>
               <dd dir="auto" className="m-0 font-medium text-ds-ink">{period}</dd>
             </div>
           )}
           {project.experience && (
-            <div className="ds-cell inline-flex items-center gap-1.5 !rounded-lg px-3 py-1.5 text-xs">
+            <div className="inline-flex items-center gap-1.5">
               <Icon name="workspace_premium" size={15} className="text-ds-faint" />
-              <dt className="font-medium text-ds-mute">{t('prp.experience')}{colon}</dt>
+              <dt className="text-ds-mute">{t('prp.experience')}{colon}</dt>
               <dd dir="auto" className="m-0 font-medium text-ds-ink">{optionLabel(t, 'experience', project.experience)}</dd>
             </div>
           )}
           {proposalCount != null && (
-            <div className="ds-cell inline-flex items-center gap-1.5 !rounded-lg px-3 py-1.5 text-xs">
+            <div className="inline-flex items-center gap-1.5">
               <Icon name="group" size={15} className="text-ds-faint" />
-              <dt className="font-medium text-ds-mute">{t('prp.applications')}{colon}</dt>
+              <dt className="text-ds-mute">{t('prp.applications')}{colon}</dt>
               <dd className="m-0 font-medium tabular-nums text-ds-ink">{t('cp.n_received', { count: proposalCount })}</dd>
             </div>
           )}
         </dl>
 
         <div className="flex flex-wrap items-center gap-2 md:flex-none md:flex-nowrap">
-          <Link to={`/project/${project.id}`} className="ds-btn ds-btn-tonal !rounded-xl flex-1 md:flex-none">
+          <Link to={`/project/${project.id}`} className="ds-btn ds-btn-tonal !rounded-[10px] flex-1 md:flex-none">
             <Icon name="visibility" size={16} />{t('cp.view_details')}
           </Link>
           {canApply && (
@@ -389,7 +372,7 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
               </span>
             ) : (
               <button type="button" onClick={() => (isFreelancer ? onApply(project) : onGuestApply(project))}
-                className="ds-btn ds-btn-accent !rounded-xl flex-1 md:flex-none">
+                className="ds-btn ds-btn-primary !rounded-[10px] flex-1 md:flex-none">
                 <Icon name="send" size={16} />{t('clp.apply_to_project')}
               </button>
             )
@@ -529,6 +512,12 @@ export default function ClientsPage({ onLogin }) {
   useEffect(() => { loadData(); }, [loadData]);
   useEffect(() => { if (projects.length) loadReviews(); }, [loadReviews, projects.length]);
 
+  const resultsRef = useRef(null);
+  const toResults = () => {
+    const calm = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    resultsRef.current?.scrollIntoView?.({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  };
+
   function getClient(email) {
     return (users || []).find(u => u.email?.toLowerCase() === email?.toLowerCase());
   }
@@ -555,23 +544,23 @@ export default function ClientsPage({ onLogin }) {
 
       <NoticeBar title={t('ds.pay_notice_title')} to="/help" cta={t('ds.learn_more')}>{t('ds.pay_notice_text')}</NoticeBar>
 
-      <DirectoryHero
+      <DirectoryStage
+        scene="line"
         title={t('cp.page_title')}
         subtitle={t('cp.page_sub')}
-        search={search} onSearch={setSearch} onSubmit={() => setDebSearch(search)}
+        search={search} onSearch={setSearch} onSubmit={() => { setDebSearch(search); toResults(); }} onSkip={toResults}
         placeholder={t('cp.search_ph')}
         region={{ value: region, onChange: setRegion, options: TUNISIAN_REGIONS, allLabel: t('fp.all_regions'), label: t('fp.region') }}
         filterLabel={t('cp.filter_btn')}
-        stats={[
-          <StatCard key="o" variant="tonal" value={stats?.openProjects}   label={t('clp.stat_open_projects')}  loading={statsLoading} accent />,
-          <StatCard key="c" variant="tonal" value={stats?.activeClients}  label={t('clp.stat_active_clients')} loading={statsLoading} />,
-          <StatCard key="r" variant="tonal" value={stats?.regionsCovered} label={t('Regions covered')}         loading={statsLoading} />,
-          <StatCard key="p" variant="tonal" value={stats?.proposalsSent}  label={t('clp.stat_proposals_sent')} loading={statsLoading} />,
+        facts={[
+          { value: stats?.openProjects,   label: t('clp.stat_open_projects'),  loading: statsLoading },
+          { value: stats?.activeClients,  label: t('clp.stat_active_clients'), loading: statsLoading },
+          { value: stats?.proposalsSent,  label: t('clp.stat_proposals_sent'), loading: statsLoading },
         ]}
       />
 
       {/* ── Directory ── */}
-      <section className="w-full pb-14">
+      <section ref={resultsRef} className="w-full scroll-mt-[calc(130px+var(--fm-announcement-h,0px))] pb-14 pt-8 lg:pt-10">
         <div className="ds-wrap">
           <DirectoryToolbar
             category={category} onCategory={setCategory} allCount={allTotal}
@@ -586,9 +575,9 @@ export default function ClientsPage({ onLogin }) {
             <motion.div key={page}
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="flex flex-col gap-4 lg:gap-5">
+              className="flex flex-col">
               {loading && projects.length === 0 ? (
-                [0, 1, 2].map(i => <div key={i} className="ds-tonal ds-skeleton h-[230px]" aria-hidden="true" />)
+                [0, 1, 2].map(i => <div key={i} className="ds-tonal ds-skeleton mb-4 h-[210px]" aria-hidden="true" />)
               ) : projects.length === 0 ? (
                 <div className="ds-tonal px-5 py-16 text-center">
                   <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-ds-high text-ds-accent">
@@ -621,7 +610,7 @@ export default function ClientsPage({ onLogin }) {
           </AnimatePresence>
 
           <Pagination page={page} totalPages={totalPages} total={total || 0} limit={PAGE_SIZE}
-            onPageChange={pg => { setPage(pg); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            onPageChange={pg => { setPage(pg); toResults(); }}
             loading={loading} itemLabel={t('clp.projects_count', { count: total || 0 })} />
         </div>
       </section>

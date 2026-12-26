@@ -1,11 +1,11 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation, Trans } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import CreateCourseModal from '../components/CreateCourseModal';
-import Pagination from '../components/Pagination';
+import CourseTile from '../components/CourseTile';
 import MarketHero from '../components/ds/MarketHero';
 import StatCard from '../components/ds/StatCard';
 import SortSelect from '../components/ds/SortSelect';
@@ -17,43 +17,13 @@ import ModalShell, { FieldLabel } from '../components/ds/ModalShell';
 import useLivePoll from '../hooks/useLivePoll';
 import { loadCourseStats } from '../utils/liveStats';
 import SEOHead from '../components/Seohead';
-import { firstWord } from '../utils/names';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
-import { emailName } from '../utils/memberId';
 
 const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
-// Direction: the supplied Courses screen — light, white and emerald (brand-50 wash
-// behind the hero, brand-700 actions, hairline green borders); in dark mode the same
-// layout runs on the slate canvas with a bright-emerald accent. A search console
-// (keywords · category · action), four live figures, chips + price + sort, then
-// text cards in two columns: instructor (initials, verified tick, role • city),
-// title, rating · video length · chapters, price, and the two actions "Programme" and
-// "Suivre ce cours". Everything on a card is a field the course really has — there is
-// no level, no tag list and no refund promise to show, so none is invented. The
-// owner tools (edit once, delete) and the discount display the page already had stay.
-
-function fmtNum(n) {
-  const v = Number(n||0);
-  if (v >= 1000) return (v/1000).toFixed(1).replace(/\.0$/,'')+'k';
-  return String(v);
-}
-
-// 840 min → "14h", 570 min → "9h30", 45 min → "45 min".
-function fmtDuration(min) {
-  const m = Math.round(Number(min) || 0);
-  if (m < 60) return `${m} min`;
-  const h = Math.floor(m / 60), rest = m % 60;
-  return rest ? `${h}h${String(rest).padStart(2, '0')}` : `${h}h`;
-}
-
-const getTint = s => {
-  const c = (s||'').charCodeAt(0) % 6;
-  return ['#14b8a6','#0ea5e9','#10b981','#f59e0b','#8b5cf6','#06b6d4'][c];
-};
-const getInits = n => (n||'').trim().split(/\s+/).map(w=>w[0]?.toUpperCase()||'').slice(0,2).join('');
-
-const Dot = () => <span aria-hidden="true" className="text-ds-faint">•</span>;
+// Direction: a course catalogue you scan with your eyes. Search first, then plain white cards, four in a row: picture,
+// teacher, title, one line of facts, price (CourseTile). On a phone each course is a compact row. "Show more" adds the
+// next courses under the ones already there. The owner tools (edit once, delete) stay in the card's menu.
 
 /* ══════════════════════════════════════════════════════════════════
    Course Card
@@ -98,49 +68,14 @@ function CourseCard({ course, onDeleted }) {
     onDeleted?.(course.id);
   }
 
-  const full       = Number(course.full_price||0);
-  const pct        = Number(course.discount_pct||0);
-  const final      = pct > 0 ? full*(1-pct/100) : full;
-  const isFree     = full === 0;
-  const hasDisc    = !isFree && pct > 0;
-  const instructor = firstWord(course.instructor_name) || emailName(course.creator_email, '') || t('csp.instructor');
-  const iColor     = getTint(instructor);
-  // "Role • city" — each half only when the instructor's profile has it.
-  const subline    = [course.instructor_title, course.instructor_region].filter(Boolean).join(' • ');
-  const rating     = Number(course.avg_rating||0);
-  const students   = Number(course.total_students||0);
-  // Lesson, review and duration figures only exist on responses from a backend that
-  // computes them; when a field is absent, show nothing rather than a made-up "0".
-  const lessons    = course.lesson_count == null ? null : Number(course.lesson_count);
-  const reviews    = course.review_count == null ? null : Number(course.review_count);
-  const minutes    = course.total_duration_min == null ? null : Number(course.total_duration_min);
-  const detailHref = `/courses/${course.id}`;
-
   return (
-    <article className="ds-card ds-card-hover relative flex flex-col p-5 lg:p-6">
-
-      {/* Instructor · owner menu */}
-      <div className="flex items-start justify-between gap-3">
-        <Link to={`/profile/${encodeURIComponent(course.creator_email)}`} className="flex min-w-0 items-center gap-3">
-          <span className="relative flex-none">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl text-sm font-medium"
-              style={{ background: iColor + '28', color: iColor, boxShadow: `inset 0 0 0 1px ${iColor}45` }}>
-              {getInits(instructor) || '?'}
-            </span>
-            <span className="ds-verified absolute -bottom-1 -end-1 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-ds-fill text-white ring-2 ring-ds-card" title={t('Verified')}>
-              <Icon name="check" size={12} />
-            </span>
-          </span>
-          <span className="min-w-0">
-            <span dir="auto" className="block truncate text-[16px] font-medium leading-tight text-ds-ink">{instructor}</span>
-            {subline && <span dir="auto" className="mt-0.5 block truncate text-xs text-ds-mute">{subline}</span>}
-          </span>
-        </Link>
+    <article className="ds-card ds-card-hover relative p-2.5 sm:p-2">
+      <CourseTile course={course} row />
 
         {isOwner && (
-          <div className="relative z-[3] flex-none">
+          <div className="absolute end-3 top-3 z-[3]">
             <button type="button" onClick={() => setMenuOpen(v => !v)} aria-haspopup="menu" aria-expanded={menuOpen}
-              aria-label={t('Edit course')} className="ds-iconbtn ds-iconbtn-boxed !h-8 !w-8">
+              aria-label={t('Edit course')} className="ds-iconbtn ds-iconbtn-boxed !h-9 !w-9 !bg-ds-card">
               <Icon name="more_vert" size={18} />
             </button>
             {menuOpen && (
@@ -162,58 +97,6 @@ function CourseCard({ course, onDeleted }) {
             )}
           </div>
         )}
-      </div>
-
-      {/* Title */}
-      <h3 dir="auto" className="m-0 mt-4 text-[20px] font-medium leading-[1.3] tracking-[-0.015em] text-ds-ink lg:text-[19px]">
-        <Link to={detailHref} className="transition-colors hover:text-ds-accent">{course.title}</Link>
-      </h3>
-
-      {/* Rating · video length · chapters · learners */}
-      <p className="m-0 mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-ds-mute">
-        {rating > 0 ? (
-          <span className="inline-flex items-center gap-1">
-            <Icon name="star" size={15} fill className="text-ds-warn" />
-            <strong className="font-medium tabular-nums text-ds-ink">{rating.toFixed(1)}</strong>
-            {reviews != null && <span className="tabular-nums text-ds-faint">({t('fp.reviews', { count: reviews })})</span>}
-          </span>
-        ) : (
-          <span className="font-medium text-ds-accent">{t('home.ff.new')}</span>
-        )}
-        {minutes > 0 && <><Dot /><span>{t('csp.video_length', { duration: fmtDuration(minutes) })}</span></>}
-        {lessons > 0 && <><Dot /><span>{t('csp.chapters', { count: lessons })}</span></>}
-        {students > 0 && <><Dot /><span>{t('csp.learners', { count: students, formatted: fmtNum(students) })}</span></>}
-      </p>
-
-      {course.category && (
-        <div className="mt-3 flex flex-wrap gap-2">
-          <span className="ds-tag">{t(course.category)}</span>
-        </div>
-      )}
-
-      {/* Price · actions */}
-      <div className="mt-auto pt-5">
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-t border-ds-line pt-4">
-        <div className="min-w-0 pt-1">
-          <span className="block text-[13px] font-medium text-ds-faint">{t('csp.price_label')}</span>
-          {isFree ? (
-            <span className="text-[20px] font-medium leading-tight text-ds-accent">{t('cc.free')}</span>
-          ) : hasDisc ? (
-            <span className="inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <bdi className="text-[20px] font-medium leading-tight tabular-nums text-ds-bad">{final.toFixed(0)} <span className="text-[14px] font-medium">TND</span></bdi>
-              <span className="text-xs tabular-nums text-ds-faint line-through">{full.toFixed(0)}</span>
-              <span className="rounded-md bg-red-500 px-1.5 py-0.5 text-[12px] font-medium text-white">-{pct}%</span>
-            </span>
-          ) : (
-            <bdi className="text-[20px] font-medium leading-tight tabular-nums text-ds-ink">{full.toFixed(0)} <span className="text-[14px] font-medium">TND</span></bdi>
-          )}
-        </div>
-        <div className="flex w-full items-center gap-2 sm:w-auto sm:flex-none">
-          <Link to={`${detailHref}?tab=curriculum`} className="ds-btn ds-btn-tonal ds-btn-sm flex-1 !rounded-lg sm:flex-none">{t('csp.programme')}</Link>
-          <Link to={detailHref} className="ds-btn ds-btn-primary ds-btn-sm flex-1 !rounded-lg sm:flex-none">{t('csp.follow')}</Link>
-        </div>
-      </div>
-      </div>
 
       {/* ── Delete confirmation ── */}
       {confirmDel && createPortal(
@@ -290,20 +173,18 @@ function CourseCard({ course, onDeleted }) {
   );
 }
 
+const GRID = 'grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4 xl:gap-5';
+
 /* ── Skeleton card ── */
 function SkeletonCard() {
   return (
-    <div className="ds-card flex flex-col gap-4 p-5 lg:p-6" aria-hidden="true">
-      <div className="flex items-center gap-3">
-        <div className="ds-skeleton h-11 w-11 rounded-xl" />
-        <div className="flex-1 space-y-2">
-          <div className="ds-skeleton h-3.5 w-1/3 rounded-md" />
-          <div className="ds-skeleton h-3 w-1/2 rounded-md" />
-        </div>
+    <div className="ds-card flex gap-3 p-2.5 sm:flex-col sm:p-2" aria-hidden="true">
+      <div className="ds-skeleton h-24 w-24 flex-none rounded-[10px] sm:aspect-video sm:h-auto sm:w-full" />
+      <div className="flex flex-1 flex-col gap-3 sm:px-2 sm:pb-3">
+        <div className="ds-skeleton h-4 w-1/2 rounded-md" />
+        <div className="ds-skeleton h-5 w-11/12 rounded-md" />
+        <div className="ds-skeleton h-3 w-2/3 rounded-md" />
       </div>
-      <div className="ds-skeleton h-5 w-4/5 rounded-md" />
-      <div className="ds-skeleton h-3 w-3/5 rounded-md" />
-      <div className="ds-skeleton mt-2 h-10 w-full rounded-lg" />
     </div>
   );
 }
@@ -327,7 +208,8 @@ export default function CoursesPage() {
   const [sort,            setSort]            = useState('rating');
   const [priceFilter,     setPriceFilter]     = useState('all');
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const PAGE_SIZE = 10;
+  const PAGE_SIZE = 12;
+  const lastRequest = useRef(0); // only the newest request may change the list
 
   // Catalog-wide figures (courses, categories, instructors, enrollments) come from the
   // public stats endpoint — not from the filtered list, so they no longer change when a
@@ -343,6 +225,7 @@ export default function CoursesPage() {
   useEffect(() => { setPage(1); }, [debSearch, category, sort, priceFilter]);
 
   const fetchCourses = useCallback(async () => {
+    const mine = ++lastRequest.current;
     setLoading(true);
     try {
       const p = new URLSearchParams({ sort, page: String(page), limit: String(PAGE_SIZE) });
@@ -359,13 +242,15 @@ export default function CoursesPage() {
         await new Promise(res => setTimeout(res, 2000));
         d = await fetch(url).then(r => r.json());
       }
+      if (mine !== lastRequest.current) return;
       if (d && Array.isArray(d.rows)) {
-        setCourses(d.rows);
+        // page 1 starts the list again; the next pages are added under it, never twice the same course
+        setCourses(prev => (page === 1 ? d.rows : [...prev, ...d.rows.filter(r => !prev.some(x => x.id === r.id))]));
         setTotal(d.total || 0);
         setTotalPages(d.totalPages || 1);
       }
     } catch { /* leave existing courses in place rather than wiping to empty */ }
-    finally  { setLoading(false); }
+    finally  { if (mine === lastRequest.current) setLoading(false); }
   }, [debSearch, category, sort, priceFilter, page]);
 
   useEffect(() => { fetchCourses(); }, [fetchCourses]);
@@ -415,8 +300,10 @@ export default function CoursesPage() {
   );
   // "Affichage de 1 à 10 sur 28 cours" — the caption the supplied screen puts at the
   // end of the section header.
-  const from = total ? (page - 1) * PAGE_SIZE + 1 : 0;
-  const to   = total ? Math.min(page * PAGE_SIZE, total) : 0;
+  const from = total ? 1 : 0;
+  const to   = Math.min(courses.length, total || 0);
+  const left = Math.max(0, (total || 0) - courses.length);
+  const starting = loading && page === 1;
   const caption = total > 0 && (
     <p className="m-0 text-[15px] text-ds-mute">
       <Trans i18nKey="ds.showing" values={{ from, to, total }} components={{ b: <strong className="font-medium text-ds-ink" /> }} /> {t('csp.courses_lower')}
@@ -488,17 +375,13 @@ export default function CoursesPage() {
           {caption}
         </div>
 
-        {/* key={`${page}-${loading}`}: a fresh key on every page change (and on
-            the loading->loaded flip) makes AnimatePresence smoothly cross-fade
-            in whatever replaces it, instead of the grid just snapping to the
-            new page instantly. */}
         <AnimatePresence mode="wait">
-          <motion.div key={`${page}-${loading}`}
+          <motion.div key={String(starting)}
             initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0, y:-10 }}
             transition={{ duration:0.25, ease:'easeOut' }}>
-            {loading ? (
-              <div className="grid gap-4 md:grid-cols-2 md:gap-5">
-                {[...Array(4)].map((_, i) => <SkeletonCard key={i} />)}
+            {starting ? (
+              <div className={GRID}>
+                {[...Array(8)].map((_, i) => <SkeletonCard key={i} />)}
               </div>
             ) : courses.length === 0 ? (
               <div className="ds-card px-5 py-16 text-center">
@@ -517,7 +400,7 @@ export default function CoursesPage() {
                 )}
               </div>
             ) : (
-              <div className="grid gap-4 md:grid-cols-2 md:gap-5">
+              <div className={GRID}>
                 {courses.map(c => (
                   <CourseCard key={c.id} course={c} onDeleted={id => setCourses(prev => prev.filter(x => x.id !== id))} />
                 ))}
@@ -526,9 +409,11 @@ export default function CoursesPage() {
           </motion.div>
         </AnimatePresence>
 
-        <Pagination page={page} totalPages={totalPages} total={total || 0} limit={PAGE_SIZE} showCaption={false}
-          onPageChange={p => { setPage(p); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          loading={loading} />
+        {!starting && page < totalPages && left > 0 && (
+          <button type="button" onClick={() => setPage(p => p + 1)} disabled={loading} className="ds-btn ds-btn-glass mt-5 w-full !rounded-lg sm:w-auto">
+            {t('csp.show_more', { n: Math.min(PAGE_SIZE, left) })}
+          </button>
+        )}
       </div>
 
       <TrustBand

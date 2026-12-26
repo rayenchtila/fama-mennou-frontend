@@ -30,6 +30,14 @@ describe('useScrollScene', () => {
     expect(p(el)).toBe(1);
   });
 
+  test('a small phone held upright keeps the movement', async () => {
+    const wide = window.innerWidth;
+    window.innerWidth = 320; window.innerHeight = 440;
+    const { container: { firstChild: el } } = render(<Probe mode="held" />);
+    expect(el).not.toHaveAttribute('data-still');
+    window.innerWidth = wide;
+  });
+
   test('a very low screen gets the finished picture in normal flow', async () => {
     window.innerHeight = 375;
     const { container: { firstChild: el } } = render(<Probe mode="held" />);

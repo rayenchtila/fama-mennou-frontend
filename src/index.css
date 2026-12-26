@@ -179,6 +179,8 @@ input::-webkit-contacts-auto-fill-button { visibility: hidden; pointer-events: n
    for browsers that predate `clip`. */
 html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; background: var(--body-bg); }
 body { overflow-x: hidden; overflow-x: clip; background: var(--body-bg); color: var(--body-color); font-family: 'Hanken Grotesk', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease, color 0.25s ease; }
+/* Safari before 16: overflow-x hidden on body would make it a scroll box of its own, and nothing inside could stick. html already clips. */
+@supports not (overflow-x: clip) { body { overflow-x: visible; } }
 
 /* ── Dark mode: remap Tailwind slate → Fama Mennou purple dark theme ────── */
 .dark .dark\:bg-slate-950  { background-color: #0a0817 !important; }

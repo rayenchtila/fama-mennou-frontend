@@ -49,6 +49,7 @@ if (process.env.NODE_ENV === "production") {
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   document.documentElement.classList.toggle('dark', dark);
   if (inCourses) document.documentElement.setAttribute('data-accent', 'emerald');
+  if (window.location.pathname === '/clients') document.documentElement.setAttribute('data-accent', 'clay');
   document.body.style.backgroundColor = dark ? '#090d16' : (inCourses ? '#ffffff' : '#f8fafc');
 })();
 

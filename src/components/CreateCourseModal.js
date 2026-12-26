@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
+import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { uploadImage } from '../utils/upload';
@@ -39,14 +40,7 @@ export default function CreateCourseModal({ user, initialType = 'free', onClose,
   const [success,      setSuccess]      = useState(false);
   const [createdCourse,setCreatedCourse]= useState(null);
 
-  useEffect(() => {
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
-    };
-  }, []);
+  useBodyScrollLock(true);
 
   function set(key, val) { setForm(f => ({ ...f, [key]: val })); }
 
