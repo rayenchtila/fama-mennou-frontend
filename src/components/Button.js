@@ -48,7 +48,7 @@ const Button = forwardRef(
         onClick={onClick}
         disabled={disabled || loading}
         className={[
-          "inline-flex items-center justify-center font-semibold",
+          "inline-flex items-center justify-center font-medium",
           "transition-all duration-200 ease-out",
           "active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-1",
           "dark:focus:ring-offset-slate-900 select-none",

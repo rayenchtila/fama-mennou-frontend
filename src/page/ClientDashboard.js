@@ -151,7 +151,7 @@ export default function ClientDashboard() {
               <button key={key} id={`cd-tab-${key}`} type="button" role="tab"
                 aria-selected={active} aria-controls={`cd-panel-${key}`} tabIndex={active ? 0 : -1}
                 onClick={() => selectTab(key)}
-                className={`-mb-px min-h-11 border-b-2 px-4 text-[14px] font-semibold transition-colors ${
+                className={`-mb-px min-h-11 border-b-2 px-4 text-[16px] font-medium transition-colors ${
                   active ? 'border-ds-accent text-ds-ink' : 'border-transparent text-ds-mute hover:text-ds-ink'}`}>
                 {t(`cdash.tab_${key}`)}
               </button>
@@ -168,7 +168,7 @@ export default function ClientDashboard() {
             <section className="ds-card overflow-hidden">
               <div className="flex items-center gap-4 p-5 md:p-6">
                 <div className="relative flex-none">
-                  <Avatar className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-ds-high text-[26px] font-bold text-ds-accent"
+                  <Avatar className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-ds-high text-[26px] font-normal text-ds-accent"
                     src={avatarSrc ? (avatarSrc.startsWith('data:') || avatarSrc.startsWith('blob:') ? avatarSrc : cldImg(avatarSrc)) : ''} initial={getInitials(name || user.email)} />
                   <button type="button" onClick={() => photoRef.current?.click()} aria-label={t('cd.item.photo')} disabled={photoBusy} aria-busy={photoBusy}
                     className="absolute -bottom-1.5 -end-1.5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-ds-card bg-ds-accent text-ds-on-accent disabled:opacity-60">
@@ -177,19 +177,19 @@ export default function ClientDashboard() {
                   <input type="file" accept="image/*" ref={photoRef} className="hidden" onChange={handlePhotoFile} />
                 </div>
                 <div className="min-w-0">
-                  <p className="m-0 truncate text-[18px] font-bold text-ds-ink">{firstWord(name || user.name) || '—'}</p>
-                  <p className="m-0 mt-0.5 truncate text-[13px] text-ds-mute" dir="ltr">{user.email}</p>
+                  <p className="m-0 truncate text-[20px] font-medium text-ds-ink">{firstWord(name || user.name) || '—'}</p>
+                  <p className="m-0 mt-0.5 truncate text-[15px] text-ds-mute" dir="ltr">{user.email}</p>
                   {region
                     ? <span className="ds-chip mt-2"><Icon name="location_on" size={14} />{region}</span>
-                    : <p className="m-0 mt-2 text-[12px] text-ds-faint">{t('cd.no_region')}</p>}
+                    : <p className="m-0 mt-2 text-[14px] text-ds-faint">{t('cd.no_region')}</p>}
                 </div>
               </div>
               <div className="border-t border-ds-line px-5 py-4 md:px-6">
                 <div className="mb-2 flex items-center justify-between gap-3">
-                  <p className={`m-0 text-[13px] font-semibold ${isComplete ? 'text-ds-ok' : 'text-ds-ink-2'}`}>
+                  <p className={`m-0 text-[15px] font-medium ${isComplete ? 'text-ds-ok' : 'text-ds-ink-2'}`}>
                     {isComplete ? t('cd.profile_complete') : t('cd.complete_profile')}
                   </p>
-                  <span className="text-[13px] font-bold tabular-nums text-ds-ink">{completion}%</span>
+                  <span className="text-[15px] font-medium tabular-nums text-ds-ink">{completion}%</span>
                 </div>
                 <div className="h-1.5 overflow-hidden rounded-full bg-ds-high" role="progressbar" aria-valuenow={completion} aria-valuemin={0} aria-valuemax={100} aria-label={t('cd.complete_profile')}>
                   <div className={`h-full rounded-full transition-[width] duration-500 ${isComplete ? 'bg-ds-ok' : 'bg-ds-accent'}`} style={{ width: `${completion}%` }} />
@@ -204,19 +204,19 @@ export default function ClientDashboard() {
 
             <form onSubmit={handleSave} className="ds-card mt-6 overflow-hidden" noValidate>
               <div className="border-b border-ds-line px-5 py-4 md:px-6">
-                <h2 className="m-0 text-[15px] font-bold text-ds-ink">{t('cd.profile_info')}</h2>
-                <p className="m-0 mt-0.5 text-[12px] text-ds-mute">{t('cd.visible_clients')}</p>
+                <h2 className="m-0 text-[20px] font-medium text-ds-ink">{t('cd.profile_info')}</h2>
+                <p className="m-0 mt-0.5 text-[14px] text-ds-mute">{t('cd.visible_clients')}</p>
               </div>
 
               <div className="space-y-5 px-5 py-5 md:px-6">
                 <div>
-                  <label htmlFor="cd-name" className="mb-1.5 block text-[13px] font-semibold text-ds-ink-2">{t('cd.full_name')}</label>
+                  <label htmlFor="cd-name" className="mb-1.5 block text-[15px] font-medium text-ds-ink-2">{t('cd.full_name')}</label>
                   <input id="cd-name" className="ds-input opacity-70" value={name} readOnly aria-readonly="true"
                     placeholder={t('cd.full_name_placeholder')} onChange={e => setName(e.target.value)} />
                 </div>
 
                 <div>
-                  <label htmlFor="cd-region" className="mb-1.5 block text-[13px] font-semibold text-ds-ink-2">{t('cd.region')}</label>
+                  <label htmlFor="cd-region" className="mb-1.5 block text-[15px] font-medium text-ds-ink-2">{t('cd.region')}</label>
                   <div className="relative">
                     <select id="cd-region" className="ds-input pe-10" value={region} onChange={e => { touched.current.add('region'); setRegion(e.target.value); setSaveError(''); setNothingNew(false); }}>
                       <option value="">{t('cd.select_region')}</option>
@@ -228,8 +228,8 @@ export default function ClientDashboard() {
 
                 <div>
                   <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                    <label htmlFor="cd-bio" className="text-[13px] font-semibold text-ds-ink-2">{t('cd.bio')}</label>
-                    <span className={`text-[12px] tabular-nums ${bio.length > 260 ? 'text-ds-warn' : 'text-ds-faint'}`}>{bio.length}/300</span>
+                    <label htmlFor="cd-bio" className="text-[15px] font-medium text-ds-ink-2">{t('cd.bio')}</label>
+                    <span className={`text-[14px] tabular-nums ${bio.length > 260 ? 'text-ds-warn' : 'text-ds-faint'}`}>{bio.length}/300</span>
                   </div>
                   <textarea id="cd-bio" className="ds-input resize-none leading-relaxed" rows={4} maxLength={300}
                     value={bio} onChange={e => { touched.current.add('bio'); setBio(e.target.value); setSaveError(''); setNothingNew(false); }} placeholder={t('cd.bio_placeholder')} />
@@ -238,16 +238,16 @@ export default function ClientDashboard() {
 
               <div className="border-t border-ds-line bg-ds-low px-5 py-4 md:px-6">
                 {saveError && (
-                  <p role="alert" className="m-0 mb-3 rounded-lg border border-ds-bad/40 bg-ds-bad/10 px-3.5 py-2.5 text-[13px] font-semibold text-ds-bad">{saveError}</p>
+                  <p role="alert" className="m-0 mb-3 rounded-lg border border-ds-bad/40 bg-ds-bad/10 px-3.5 py-2.5 text-[15px] font-medium text-ds-bad">{saveError}</p>
                 )}
                 {saved && (
-                  <p role="status" className="m-0 mb-3 flex items-center gap-2 rounded-lg border border-ds-ok/40 bg-ds-ok/10 px-3.5 py-2.5 text-[13px] font-semibold text-ds-ok">
+                  <p role="status" className="m-0 mb-3 flex items-center gap-2 rounded-lg border border-ds-ok/40 bg-ds-ok/10 px-3.5 py-2.5 text-[15px] font-medium text-ds-ok">
                     <Icon name="check_circle" size={18} />{t('cd.profile_saved')} {t('cd.changes_visible')}
                   </p>
                 )}
-                {nothingNew && <p role="status" className="m-0 mb-3 text-[13px] font-semibold text-ds-mute">{t('profile.nothing_to_save')}</p>}
+                {nothingNew && <p role="status" className="m-0 mb-3 text-[15px] font-medium text-ds-mute">{t('profile.nothing_to_save')}</p>}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="m-0 text-[12px] text-ds-mute">{t('cd.changes_immediate')}</p>
+                  <p className="m-0 text-[14px] text-ds-mute">{t('cd.changes_immediate')}</p>
                   <button type="submit" disabled={saving} className="ds-btn ds-btn-primary">
                     {saving ? t('cd.saving') : saved ? t('cd.saved') : t('cd.save_profile')}
                   </button>

@@ -15,7 +15,7 @@ const JobsPage = () => {
   return (
     <div className="pt-24 pb-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 md:mb-8">{t("Find Jobs")}</h1>
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-normal mb-6 md:mb-8">{t("Find Jobs")}</h1>
         <div className="mb-6">
           <Searchbar
             value={searchQuery}

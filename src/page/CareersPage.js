@@ -8,10 +8,10 @@ export default function CareersPage() {
       <SEOHead title={t('careers.seo_title')} description={t('careers.seo_desc')} />
       <div style={{ minHeight: '100vh', background: 'var(--fm-bg)', paddingTop: 100, paddingBottom: 80 }}>
         <div style={{ maxWidth: 800, margin: '0 auto', padding: '0 24px', textAlign: 'center' }}>
-          <h1 style={{ fontSize: 42, fontWeight: 900, color: 'var(--fm-text-1)', margin: '0 0 16px', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: 'clamp(34px, 5vw, 56px)', fontWeight: 400, color: 'var(--fm-text-1)', margin: '0 0 16px', letterSpacing: '-0.02em' }}>
             {t('careers.title')}
           </h1>
-          <p style={{ fontSize: 17, color: 'var(--fm-text-5)', lineHeight: 1.8, maxWidth: 520, margin: '0 auto 56px' }}>
+          <p style={{ fontSize: 18, color: 'var(--fm-text-5)', lineHeight: 1.8, maxWidth: 520, margin: '0 auto 56px' }}>
             {t('careers.subtitle')}
           </p>
 
@@ -21,10 +21,10 @@ export default function CareersPage() {
                 <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
               </svg>
             </div>
-            <h2 style={{ fontSize: 22, fontWeight: 800, color: 'var(--fm-text-1)', margin: '0 0 10px' }}>{t('careers.no_openings')}</h2>
-            <p style={{ fontSize: 15, color: 'var(--fm-text-5)', margin: '0 0 24px' }}>{t('careers.no_openings_desc')}</p>
+            <h2 style={{ fontSize: 22, fontWeight: 400, color: 'var(--fm-text-1)', margin: '0 0 10px' }}>{t('careers.no_openings')}</h2>
+            <p style={{ fontSize: 16, color: 'var(--fm-text-5)', margin: '0 0 24px' }}>{t('careers.no_openings_desc')}</p>
             <a href="mailto:famamennou.platform@gmail.com"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 28px', borderRadius: 12, background: '#7c6cf6', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 28px', borderRadius: 12, background: '#7c6cf6', color: '#fff', fontWeight: 500, fontSize: 16, textDecoration: 'none' }}>
               {t('careers.spontaneous_application')}
             </a>
           </div>

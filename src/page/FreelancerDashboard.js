@@ -97,7 +97,7 @@ export default function FreelancerDashboard() {
             return (
               <button key={key} id={`fl-tab-${key}`} type="button" role="tab" aria-selected={active} aria-controls={`fl-panel-${key}`} tabIndex={active ? 0 : -1}
                 onClick={() => selectTab(key)}
-                className={`-mb-px min-h-11 flex-none whitespace-nowrap border-b-2 px-4 text-[14px] font-semibold transition-colors ${active ? 'border-ds-accent text-ds-ink' : 'border-transparent text-ds-mute hover:text-ds-ink'}`}>
+                className={`-mb-px min-h-11 flex-none whitespace-nowrap border-b-2 px-4 text-[16px] font-medium transition-colors ${active ? 'border-ds-accent text-ds-ink' : 'border-transparent text-ds-mute hover:text-ds-ink'}`}>
                 {t(LABEL[key])}
               </button>
             );

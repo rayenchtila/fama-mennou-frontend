@@ -324,13 +324,13 @@ export default function HomeAdVideo({ variant = 'inline' }) {
           width: 40, height: 40, borderRadius: '50%', flex: 'none',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           background: '#7c6cf6', color: '#fff',
-          fontWeight: 700, fontSize: 14,
+          fontWeight: 500, fontSize: 16,
         }}>{getInitials(current.profile_name)}</span>
       )}
 
       <span style={{ minWidth: 0, flex: 1 }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-          <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--fm-text-1)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <span style={{ fontSize: 16, fontWeight: 500, color: 'var(--fm-text-1)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {name}
           </span>
           {current.profile_verified && (
@@ -340,13 +340,13 @@ export default function HomeAdVideo({ variant = 'inline' }) {
           )}
         </span>
         {current.profile_title && (
-          <span style={{ display: 'block', fontSize: 11.5, color: 'var(--fm-text-5)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <span style={{ display: 'block', fontSize: 13, color: 'var(--fm-text-5)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {current.profile_title}
           </span>
         )}
       </span>
 
-      <span style={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--fm-text-6)', flex: 'none' }}>
+      <span style={{ fontSize: 12, fontWeight: 500, textTransform: '', letterSpacing: '0.06em', color: 'var(--fm-text-6)', flex: 'none' }}>
         {t('home.ad.sponsored')}
       </span>
     </button>
@@ -399,7 +399,7 @@ export default function HomeAdVideo({ variant = 'inline' }) {
             overflow menu and Safari offers none at all, so the one thing
             that is genuinely hard to reach gets a visible control. */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 10, flexWrap: 'wrap' }}>
-          <span style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,.65)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+          <span style={{ fontSize: 13, fontWeight: 500, color: 'rgba(255,255,255,.65)', textTransform: '', letterSpacing: '.06em' }}>
             {t('home.ad.speed')}
           </span>
           {[0.5, 1, 1.25, 1.5, 2].map(r => (
@@ -410,7 +410,7 @@ export default function HomeAdVideo({ variant = 'inline' }) {
               onClick={() => setSpeed(r)}
               aria-pressed={speed === r}
               style={{
-                padding: '5px 10px', borderRadius: 8, cursor: 'pointer', fontSize: 12, fontWeight: 700,
+                padding: '5px 10px', borderRadius: 8, cursor: 'pointer', fontSize: 14, fontWeight: 500,
                 border: `1px solid ${speed === r ? 'rgba(255,255,255,.8)' : 'rgba(255,255,255,.25)'}`,
                 background: speed === r ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.06)',
                 color: '#fff',
@@ -443,7 +443,7 @@ export default function HomeAdVideo({ variant = 'inline' }) {
           style={{
             marginTop: 12, width: '100%', padding: '10px 14px', borderRadius: 12,
             border: '1px solid rgba(255,255,255,.25)', background: 'rgba(255,255,255,.08)',
-            color: '#fff', cursor: 'pointer', fontSize: 13, fontWeight: 700,
+            color: '#fff', cursor: 'pointer', fontSize: 15, fontWeight: 500,
           }}
         >
           {firstWord(watching.profile_name) || watching.profile_email}

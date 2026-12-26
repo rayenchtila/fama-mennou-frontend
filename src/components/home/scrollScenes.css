@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Scroll scenes of the Home page. --p (0 → 1) and data-beat come from useScrollScene.js.
+   One movement per section: open · gather (talentScene.css) · stack · sideways · stamp · meet.
+   Flat colours, square-ish corners, no glow. Only transform, opacity and one clip-path move.
+   [data-still] = reduced motion or a very low screen: normal flow, finished picture.
+   ========================================================================== */
+
+/* ── OPEN: the demo video is seen through a small window that opens ─────── */
+.fm-open { --q: calc(1 - var(--p, 1)); clip-path: inset(calc(var(--q) * 24%) calc(var(--q) * 30%) round 12px); }
+.fm-open img { transform: scale(calc(1 + var(--q) * .25)); }
+
+/* ── STACK: coloured sheets laid on top of each other ───────────────────── */
+.fm-stack { --top: 136px; --high: min(calc(100svh - 200px), 540px); padding-top: 5rem; }
+.fm-stack::after { content: ''; display: block; height: 32svh; } /* the finished pile rests before the page moves on */
+.fm-sheet { position: sticky; top: calc(var(--top) + var(--i) * 14px); height: var(--high); }
+.fm-sheet + .fm-sheet { margin-top: 26svh; }
+.fm-sheet-in {
+  display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 1.5rem; border-radius: 10px; color: #fff;
+  transform-origin: 50% 0; transform: scale(calc(1 - clamp(0, var(--p, 0) * 2.1 - var(--i), 1) * var(--shrink)));
+}
+.fm-sheet:nth-child(1) { --shrink: .07; } .fm-sheet:nth-child(1) .fm-sheet-in { background: #4F43DB; }
+.fm-sheet:nth-child(2) { --shrink: .035; } .fm-sheet:nth-child(2) .fm-sheet-in { background: #0F766E; }
+.fm-sheet:nth-child(3) { --shrink: 0; } .fm-sheet:nth-child(3) .fm-sheet-in { background: #C2410C; }
+.home-air .fm-sheet h2.home-h1 { max-width: 12ch; font-size: clamp(2.75rem, 7.6vw, 6.25rem); }
+.fm-sheet-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; font-size: 1.125rem; line-height: 1.45; }
+.fm-sheet-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding-inline: 1.25rem; border-radius: 8px; background: #fff; color: #14161c; font-size: 1.0625rem; font-weight: 500; }
+.fm-sheet-link:hover { background: #ececf1; }
+.fm-sheet-link:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (min-width: 768px) {
+  .fm-stack { padding-top: 8.5rem; }
+  .fm-sheet-in { padding: 2.75rem 3rem; }
+  .fm-sheet-foot { flex-direction: row; align-items: center; justify-content: space-between; font-size: 1.375rem; }
+}
+.fm-stack[data-still]::after { display: none; }
+.fm-stack[data-still] .fm-sheet { position: relative; top: 0; height: auto; min-height: 300px; margin-top: 1rem; }
+.fm-stack[data-still] .fm-sheet-in { min-height: 300px; transform: none; }
+
+/* ── SIDEWAYS: three steps on one road, with a stop at each ──────────────────────────────────── */
+.fm-side { height: 300vh; height: 300svh; margin-top: 5rem; --step: 80vw; --edge: 1.25rem; --go: -1; }
+html[dir="rtl"] .fm-side { --go: 1; }
+.fm-side-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 150px 0 6svh; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+.fm-side-track {
+  display: flex; list-style: none; margin: 0; padding: 0 var(--edge); width: max-content;
+  transform: translate3d(calc(var(--go) * var(--b, 0) * (var(--step) * 3 + var(--edge) * 2 - 100vw) / 2), 0, 0);
+  transition: transform 1000ms var(--fm-ease);
+}
+.fm-side-track li { width: var(--step); padding-inline-end: 2rem; opacity: .28; transition: opacity 500ms linear; }
+.fm-side-track li[data-on], .fm-side[data-still] .fm-side-track li { opacity: 1; }
+.fm-side-num { display: block; font-size: min(56vw, 38svh); line-height: .86; font-weight: 300; letter-spacing: -.05em; color: rgb(var(--ds-accent)); margin-bottom: 1.75rem; font-variant-numeric: lining-nums; }
+.fm-side-line { display: block; height: 2px; background: rgb(var(--ds-line) / .22); }
+.fm-side-line i { display: block; height: 100%; background: rgb(var(--ds-ink)); transform-origin: 0 50%; transform: scaleX(calc((var(--b, 0) + 1) / 3)); transition: transform 1000ms var(--fm-ease); }
+html[dir="rtl"] .fm-side-line i { transform-origin: 100% 50%; }
+@media (min-width: 768px) {
+  .fm-side { --step: 62vw; --edge: max(2rem, calc((100vw - 1280px) / 2 + 2rem)); margin-top: 8.5rem; }
+  .fm-side-track li { display: flex; align-items: flex-end; gap: 2.5rem; padding-inline-end: 4rem; }
+  .fm-side-num { flex: none; margin: 0; font-size: min(26vw, 52svh); }
+}
+.fm-side[data-still], .fm-side[data-still] .fm-side-stage { height: auto; position: relative; padding-block: 0; }
+.fm-side[data-still] .fm-side-track { flex-direction: column; gap: 2rem; width: auto; margin-block: 2rem; transform: none; }
+.fm-side[data-still] .fm-side-track li { width: auto; }
+.fm-side[data-still] .fm-side-num { font-size: 6rem; }
+
+/* ── STAMP: a receipt is sent, checked, stamped ─────────────────────────── */
+.fm-pay { height: 300vh; height: 300svh; margin-top: 5rem; }
+.fm-pay-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: 136px; padding-bottom: 3svh; overflow: hidden; display: flex; flex-direction: column-reverse; justify-content: space-evenly; gap: 1rem; }
+.fm-pay-text ol { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.fm-pay-sub { display: none; }
+.fm-pay-text li { padding: .7rem 0; border-top: 1px solid rgb(var(--ds-line) / var(--ds-line-strong-a)); color: rgb(var(--ds-ink)); }
+.fm-pay-text li h3 { opacity: .6; transition: opacity 300ms linear; }
+.home-air .fm-pay-text li h3 { font-size: 1.1875rem; }
+.fm-pay-text li > div { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 420ms var(--fm-ease), opacity 260ms linear; }
+.fm-pay-text li > div > p { overflow: hidden; min-height: 0; font-size: 1rem; line-height: 1.5; color: rgb(var(--ds-ink-2)); }
+.fm-pay-text li[data-on] h3 { opacity: 1; }
+.fm-pay-text li[data-on] > div { grid-template-rows: 1fr; opacity: 1; }
+
+.fm-slip-place { display: flex; justify-content: center; }
+.fm-slip {
+  position: relative; width: min(66vw, 38svh, 380px); padding: 1.25rem 1.25rem 1.5rem; background: #fbfaf5; color: #1d1f26; border-radius: 2px; box-shadow: 0 18px 30px -18px rgb(0 0 0 / .5);
+  transform: translate3d(0, calc((.12 - min(var(--p, 1), .12)) * 500svh), 0) rotate(-2.5deg);
+}
+.fm-slip p { margin: 0; }
+.fm-slip-kind, .fm-slip-note { font-size: .8125rem; line-height: 1.3; color: #666a75; }
+.fm-slip-title { font-size: 1.125rem; font-weight: 500; line-height: 1.3; }
+.fm-slip ul { list-style: none; margin: .75rem 0; padding: 0; border-bottom: 1px dashed #b9b6aa; }
+.fm-slip li { display: flex; align-items: center; justify-content: space-between; min-height: 2.1rem; border-top: 1px dashed #b9b6aa; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .875rem; }
+.fm-slip path { fill: none; stroke: #4F43DB; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 380ms var(--fm-ease) calc(var(--i) * 170ms), opacity 1ms linear calc(var(--i) * 170ms); }
+.fm-pay:not([data-beat="0"]) .fm-slip path { stroke-dashoffset: 0; opacity: 1; }
+.fm-stamp {
+  position: absolute; inset-inline-end: -8%; bottom: -7%; padding: .4rem .8rem; border: 3px solid #C2410C; border-radius: 4px; color: #C2410C; background: #fbfaf5;
+  font-size: 1.25rem; line-height: 1.2; font-weight: 600; white-space: nowrap; opacity: 0; transform: rotate(-3deg) scale(2.1);
+  transition: transform 200ms ease-in, opacity 120ms linear;
+}
+.fm-pay[data-beat="2"] .fm-stamp { opacity: 1; transform: rotate(-11deg) scale(1); }
+@media (min-width: 900px) {
+  .fm-pay { margin-top: 8.5rem; }
+  .fm-pay-stage { flex-direction: row; align-items: center; justify-content: space-between; gap: 5rem; }
+  .fm-pay-text { flex: 1 1 0; max-width: 34rem; }
+  .fm-pay-sub { display: block; }
+  .fm-pay-text ol { margin-top: 2.25rem; }
+  .fm-pay-text li { padding: 1rem 0; }
+  .home-air .fm-pay-text li h3 { font-size: 1.5rem; }
+  .fm-pay-text li > div > p { font-size: 1.125rem; }
+  .fm-slip-place { flex: 1 1 0; }
+  .fm-slip { width: min(32vw, 56svh, 440px); padding: 2.25rem 2.25rem 2.75rem; }
+  .fm-slip-title { font-size: 1.625rem; } .fm-slip ul { margin: 1.5rem 0; } .fm-slip li { min-height: 3.4rem; font-size: 1.0625rem; }
+  .fm-stamp { font-size: 1.875rem; padding: .5rem 1.1rem; border-width: 4px; }
+}
+@media (max-width: 899px) and (max-height: 720px) { /* small phones: everything must fit under the announcement */
+  .fm-pay-stage { padding-top: 124px; gap: .5rem; }
+  .fm-slip { padding: .75rem 1rem 1rem; }
+  .fm-slip-kind, .fm-slip-note { font-size: .75rem; }
+  .fm-slip ul { margin: .4rem 0; } .fm-slip li { min-height: 1.7rem; font-size: .8125rem; }
+  .home-air .fm-pay-text h2.home-h2 { font-size: 1.625rem; }
+  .fm-pay-text ol { margin-top: .75rem; } .fm-pay-text li { padding: .5rem 0; }
+}
+.fm-pay[data-still], .fm-pay[data-still] .fm-pay-stage { height: auto; position: relative; }
+.fm-pay[data-still] .fm-pay-stage { padding-block: 0; gap: 2.5rem; }
+.fm-pay[data-still] .fm-pay-text li h3 { opacity: 1; }
+.fm-pay[data-still] .fm-pay-text li > div { grid-template-rows: 1fr; opacity: 1; }
+
+/* ── MEET: clients and freelancers come from their own side to the same line ── */
+.fm-meet { --q: calc(1 - var(--p, 1)); --out: -1; }
+html[dir="rtl"] .fm-meet { --out: 1; }
+.fm-meet > * { opacity: calc(.15 + var(--p, 1) * .85); }
+.fm-meet > :nth-child(1) { transform: translate3d(calc(var(--out) * var(--q) * 34vw), 0, 0); }
+.fm-meet > :nth-child(2) { transform: translate3d(calc(var(--out) * var(--q) * -34vw), 0, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-side-track, .fm-side-track li, .fm-side-line i, .fm-slip path, .fm-stamp, .fm-pay-text li h3, .fm-pay-text li > div { transition: none; }
+}

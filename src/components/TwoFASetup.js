@@ -80,7 +80,7 @@ export default function TwoFASetup({ onDone }) {
     textAlign: step === "scan" ? "center" : "left",
   };
   const btnStyle = {
-    width: "100%", padding: "13px", borderRadius: 12, fontSize: 15, fontWeight: 700,
+    width: "100%", padding: "13px", borderRadius: 12, fontSize: 16, fontWeight: 500,
     background: "#4f46e5", color: "#fff",
     border: "none", cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.7 : 1,
   };
@@ -92,15 +92,15 @@ export default function TwoFASetup({ onDone }) {
           <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#fff" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
         </div>
         <div>
-          <div style={{ fontWeight: 700, color: text, fontSize: 16 }}>{t("twofa.title")}</div>
-          <div style={{ fontSize: 13, color: sub }}>
+          <div style={{ fontWeight: 500, color: text, fontSize: 17 }}>{t("twofa.title")}</div>
+          <div style={{ fontSize: 15, color: sub }}>
             {step === "done" ? t("twofa.enabled_success") : t("twofa.protect_account")}
           </div>
         </div>
       </div>
 
       {error && (
-        <div style={{ background: "#fee2e2", color: "#991b1b", padding: "10px 14px", borderRadius: 8, marginBottom: 12, fontSize: 14 }}>
+        <div style={{ background: "#fee2e2", color: "#991b1b", padding: "10px 14px", borderRadius: 8, marginBottom: 12, fontSize: 16 }}>
           {error}
         </div>
       )}
@@ -121,14 +121,14 @@ export default function TwoFASetup({ onDone }) {
 
       {step === "scan" && qrDataUrl && (
         <div style={{ textAlign: "center" }}>
-          <p style={{ color: sub, fontSize: 14, marginBottom: 12 }}>
+          <p style={{ color: sub, fontSize: 16, marginBottom: 12 }}>
             <Trans i18nKey="twofa.scan_steps" components={{ b: <strong />, br: <br /> }} />
           </p>
           <img src={qrDataUrl} alt="QR 2FA" style={{ width: 180, height: 180, borderRadius: 12, marginBottom: 12 }} />
-          <p style={{ color: sub, fontSize: 12, marginBottom: 16 }}>
-            {t("twofa.manual_key")} <code style={{ fontFamily: "monospace", fontSize: 12 }}>{secret}</code>
+          <p style={{ color: sub, fontSize: 14, marginBottom: 16 }}>
+            {t("twofa.manual_key")} <code style={{ fontFamily: "monospace", fontSize: 14 }}>{secret}</code>
           </p>
-          <p style={{ color: sub, fontSize: 14, marginBottom: 8 }}>{t("twofa.enter_code_step")}</p>
+          <p style={{ color: sub, fontSize: 16, marginBottom: 8 }}>{t("twofa.enter_code_step")}</p>
           <input
             style={inputStyle}
             type="text"
@@ -145,14 +145,14 @@ export default function TwoFASetup({ onDone }) {
       )}
 
       {step === "done" && (
-        <div style={{ textAlign: "center", color: "#10b981", fontWeight: 700, fontSize: 16, padding: "12px 0" }}>
+        <div style={{ textAlign: "center", color: "#10b981", fontWeight: 500, fontSize: 17, padding: "12px 0" }}>
           {t("twofa.done_msg")}
         </div>
       )}
 
       {step === "disable" && (
         <div>
-          <p style={{ color: sub, fontSize: 14, marginBottom: 8 }}>{t("twofa.confirm_disable_code")}</p>
+          <p style={{ color: sub, fontSize: 16, marginBottom: 8 }}>{t("twofa.confirm_disable_code")}</p>
           <input
             style={inputStyle}
             type="password"

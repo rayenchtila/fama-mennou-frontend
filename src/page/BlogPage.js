@@ -8,10 +8,10 @@ export default function BlogPage() {
       <SEOHead title={t('blog.seo_title')} description={t('blog.seo_desc')} />
       <div style={{ minHeight: '100vh', background: 'var(--fm-bg)', paddingTop: 100, paddingBottom: 80 }}>
         <div style={{ maxWidth: 800, margin: '0 auto', padding: '0 24px', textAlign: 'center' }}>
-          <h1 style={{ fontSize: 42, fontWeight: 900, color: 'var(--fm-text-1)', margin: '0 0 16px', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: 'clamp(34px, 5vw, 56px)', fontWeight: 400, color: 'var(--fm-text-1)', margin: '0 0 16px', letterSpacing: '-0.02em' }}>
             {t('blog.title')}
           </h1>
-          <p style={{ fontSize: 17, color: 'var(--fm-text-5)', lineHeight: 1.8, maxWidth: 500, margin: '0 auto 56px' }}>
+          <p style={{ fontSize: 18, color: 'var(--fm-text-5)', lineHeight: 1.8, maxWidth: 500, margin: '0 auto 56px' }}>
             {t('blog.subtitle')}
           </p>
 
@@ -21,8 +21,8 @@ export default function BlogPage() {
                 <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
               </svg>
             </div>
-            <h2 style={{ fontSize: 22, fontWeight: 800, color: 'var(--fm-text-1)', margin: '0 0 10px' }}>{t('blog.coming_soon')}</h2>
-            <p style={{ fontSize: 15, color: 'var(--fm-text-5)', margin: 0 }}>{t('blog.coming_soon_desc')}</p>
+            <h2 style={{ fontSize: 22, fontWeight: 400, color: 'var(--fm-text-1)', margin: '0 0 10px' }}>{t('blog.coming_soon')}</h2>
+            <p style={{ fontSize: 16, color: 'var(--fm-text-5)', margin: 0 }}>{t('blog.coming_soon_desc')}</p>
           </div>
         </div>
       </div>

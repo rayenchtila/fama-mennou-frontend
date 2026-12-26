@@ -23,7 +23,7 @@ function Avatar({ name }) {
   ];
   const color = colors[(name?.charCodeAt(0) ?? 0) % colors.length];
   return (
-    <div className={`w-10 h-10 rounded-xl ${color} flex items-center justify-center text-white text-sm font-bold shrink-0 shadow`}>
+    <div className={`w-10 h-10 rounded-xl ${color} flex items-center justify-center text-white text-sm font-medium shrink-0 shadow`}>
       {initials}
     </div>
   );
@@ -38,7 +38,7 @@ function StatusBadge({ status }) {
   };
   const { label, cls } = map[status] ?? map.pending;
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${cls}`}>
+    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-medium border ${cls}`}>
       {label}
     </span>
   );
@@ -94,9 +94,9 @@ function CINImageModal({ user, onClose }) {
           <div className="flex items-center gap-3">
             <Avatar name={user.name} />
             <div>
-              <p className="font-bold text-slate-900 dark:text-white text-sm">{user.name}</p>
+              <p className="font-medium text-slate-900 dark:text-white text-sm">{user.name}</p>
               <p className="text-xs text-slate-400">{user.email}</p>
-              {!cinLoading && <p className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 mt-0.5" data-testid="admin-doc-kind">{docLabel}</p>}
+              {!cinLoading && <p className="text-[12px] font-medium text-indigo-600 dark:text-indigo-400 mt-0.5" data-testid="admin-doc-kind">{docLabel}</p>}
             </div>
           </div>
           <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
@@ -105,7 +105,7 @@ function CINImageModal({ user, onClose }) {
         </div>
         {twoSided && <div className="flex gap-1 p-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800">
           {[{ id: "front", label: t("Face avant") }, { id: "back", label: t("Face arrière") }].map(s => (
-            <button key={s.id} onClick={() => setSide(s.id)} className={["flex-1 py-2 text-xs font-bold rounded-xl transition-all duration-200", side === s.id ? "bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm" : "text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"].join(" ")}>
+            <button key={s.id} onClick={() => setSide(s.id)} className={["flex-1 py-2 text-xs font-medium rounded-xl transition-all duration-200", side === s.id ? "bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm" : "text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"].join(" ")}>
               {s.label}
             </button>
           ))}
@@ -128,8 +128,8 @@ function CINImageModal({ user, onClose }) {
         <div className="px-4 sm:px-6 py-4 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 border-t border-slate-100 dark:border-slate-800">
           {[{ label: t("admin.cin.full_name"), value: user.name }, { label: t("admin.cin.dob"), value: user.dob }, { label: t("admin.cin.region"), value: user.region }].map(({ label, value }) => (
             <div key={label}>
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{label}</p>
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">{value || "—"}</p>
+              <p className="text-[11px] font-medium text-slate-400 mb-0.5">{label}</p>
+              <p className="text-sm font-medium text-slate-900 dark:text-white">{value || "—"}</p>
             </div>
           ))}
         </div>
@@ -159,24 +159,24 @@ function RejectDialog({ user, onConfirm, onClose }) {
               <svg className="w-5 h-5 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
             </div>
             <div>
-              <p className="font-bold text-slate-900 dark:text-white">{t("admin.reject.title")}</p>
+              <p className="font-medium text-slate-900 dark:text-white">{t("admin.reject.title")}</p>
               <p className="text-xs text-slate-400">{user.name}</p>
             </div>
           </div>
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">{t("admin.reject.quick_reason")}</p>
+          <p className="text-xs font-medium text-slate-400 mb-2">{t("admin.reject.quick_reason")}</p>
           <div className="space-y-1.5 mb-4">
             {REJECT_PRESETS.map(p => (
-              <button key={p} onClick={() => setReason(p)} className={["w-full text-left text-xs px-3 py-2.5 rounded-xl border transition-all duration-150", reason === p ? "bg-rose-50 dark:bg-rose-900/20 border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-400 font-semibold" : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-rose-300 dark:hover:border-rose-700"].join(" ")}>
+              <button key={p} onClick={() => setReason(p)} className={["w-full text-left text-xs px-3 py-2.5 rounded-xl border transition-all duration-150", reason === p ? "bg-rose-50 dark:bg-rose-900/20 border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-400 font-medium" : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-rose-300 dark:hover:border-rose-700"].join(" ")}>
                 {p}
               </button>
             ))}
           </div>
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">{t("admin.reject.custom")}</p>
+          <p className="text-xs font-medium text-slate-400 mb-2">{t("admin.reject.custom")}</p>
           <textarea value={reason} onChange={e => setReason(e.target.value)} rows={3} placeholder={t("admin.reject.placeholder")} className="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white resize-none focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400 transition-colors" />
         </div>
         <div className="flex gap-2 px-6 pb-6">
-          <button onClick={onClose} className="flex-1 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">{t("admin.reject.cancel")}</button>
-          <button disabled={!reason.trim()} onClick={() => reason.trim() && onConfirm(reason)} className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors">{t("admin.reject.confirm")}</button>
+          <button onClick={onClose} className="flex-1 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">{t("admin.reject.cancel")}</button>
+          <button disabled={!reason.trim()} onClick={() => reason.trim() && onConfirm(reason)} className="flex-1 py-2.5 rounded-xl text-sm font-medium bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors">{t("admin.reject.confirm")}</button>
         </div>
       </div>
     </div>
@@ -204,24 +204,24 @@ function ApproveDialog({ user, onConfirm, onClose }) {
               <svg className="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
             <div>
-              <p className="font-bold text-slate-900 dark:text-white">{t("admin.approve.title")}</p>
+              <p className="font-medium text-slate-900 dark:text-white">{t("admin.approve.title")}</p>
               <p className="text-xs text-slate-400">{user.name}</p>
             </div>
           </div>
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">{t("admin.approve.quick_msg")}</p>
+          <p className="text-xs font-medium text-slate-400 mb-2">{t("admin.approve.quick_msg")}</p>
           <div className="space-y-1.5 mb-4">
             {APPROVE_PRESETS.map(p => (
-              <button key={p} onClick={() => setReason(p)} className={["w-full text-left text-xs px-3 py-2.5 rounded-xl border transition-all duration-150", reason === p ? "bg-emerald-50 dark:bg-emerald-900/20 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400 font-semibold" : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-300 dark:hover:border-emerald-700"].join(" ")}>
+              <button key={p} onClick={() => setReason(p)} className={["w-full text-left text-xs px-3 py-2.5 rounded-xl border transition-all duration-150", reason === p ? "bg-emerald-50 dark:bg-emerald-900/20 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400 font-medium" : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-300 dark:hover:border-emerald-700"].join(" ")}>
                 {p}
               </button>
             ))}
           </div>
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">{t("admin.approve.custom")}</p>
+          <p className="text-xs font-medium text-slate-400 mb-2">{t("admin.approve.custom")}</p>
           <textarea value={reason} onChange={e => setReason(e.target.value)} rows={3} placeholder={t("admin.approve.placeholder")} className="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white resize-none focus:outline-none focus:ring-2 focus:ring-emerald-400/30 focus:border-emerald-400 transition-colors" />
         </div>
         <div className="flex gap-2 px-6 pb-6">
-          <button onClick={onClose} className="flex-1 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">{t("admin.approve.cancel")}</button>
-          <button disabled={!reason.trim()} onClick={() => reason.trim() && onConfirm(reason)} className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors">{t("admin.approve.confirm")}</button>
+          <button onClick={onClose} className="flex-1 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">{t("admin.approve.cancel")}</button>
+          <button disabled={!reason.trim()} onClick={() => reason.trim() && onConfirm(reason)} className="flex-1 py-2.5 rounded-xl text-sm font-medium bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors">{t("admin.approve.confirm")}</button>
         </div>
       </div>
     </div>
@@ -256,7 +256,7 @@ function UserNotificationCard({ user, onApprove, onReject, onView, justActed }) 
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
           </span>
-          <p className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">{t("admin.card.new_request")}</p>
+          <p className="text-xs font-medium text-amber-600 dark:text-amber-400 ">{t("admin.card.new_request")}</p>
         </div>
       )}
 
@@ -265,7 +265,7 @@ function UserNotificationCard({ user, onApprove, onReject, onView, justActed }) 
           <Avatar name={user.name} />
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap mb-0.5">
-              <p className="font-bold text-slate-900 dark:text-white text-sm">{user.name}</p>
+              <p className="font-medium text-slate-900 dark:text-white text-sm">{user.name}</p>
               <StatusBadge status={status} />
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">{user.email}</p>
@@ -284,8 +284,8 @@ function UserNotificationCard({ user, onApprove, onReject, onView, justActed }) 
                 { label: t("admin.card.registered_at"), value: user.registeredAt ? new Date(user.registeredAt).toLocaleDateString("fr-TN") : null, icon: <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> },
               ].filter(f => f.value).map(({ label, value, icon }) => (
                 <div key={label} className="min-w-0">
-                  <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-0.5">{icon} {label}</p>
-                  <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate capitalize">{value}</p>
+                  <p className="text-[11px] font-medium text-slate-400 dark:text-slate-500 mb-0.5">{icon} {label}</p>
+                  <p className="text-xs font-medium text-slate-700 dark:text-slate-200 truncate capitalize">{value}</p>
                 </div>
               ))}
             </div>
@@ -294,11 +294,11 @@ function UserNotificationCard({ user, onApprove, onReject, onView, justActed }) 
               <div className="flex gap-3 mb-4">
                 {thumbs.map(({ key, label, src }) => src ? (
                   <div key={key} className="flex-1">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">{label}</p>
+                    <p className="text-[11px] font-medium text-slate-400 mb-1">{label}</p>
                     <div className="relative group cursor-pointer rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 h-24" onClick={() => onView(user)}>
                       <img src={src} alt={label} className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <span className="text-white text-xs font-bold">{t("admin.card.enlarge")}</span>
+                        <span className="text-white text-xs font-medium">{t("admin.card.enlarge")}</span>
                       </div>
                     </div>
                   </div>
@@ -310,7 +310,7 @@ function UserNotificationCard({ user, onApprove, onReject, onView, justActed }) 
               <div className="flex items-start gap-2 p-2.5 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-xl mb-3">
                 <svg className="w-3.5 h-3.5 text-emerald-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/></svg>
                 <div>
-                  <p className="text-[10px] font-bold text-emerald-600 dark:text-emerald-500 uppercase tracking-wider mb-0.5">{t("admin.card.msg_sent")}</p>
+                  <p className="text-[11px] font-medium text-emerald-600 dark:text-emerald-500 mb-0.5">{t("admin.card.msg_sent")}</p>
                   <p className="text-xs text-emerald-700 dark:text-emerald-400">{user.cinApprovalReason}</p>
                 </div>
               </div>
@@ -319,7 +319,7 @@ function UserNotificationCard({ user, onApprove, onReject, onView, justActed }) 
               <div className="flex items-start gap-2 p-2.5 bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 rounded-xl mb-3">
                 <svg className="w-3.5 h-3.5 text-rose-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd"/></svg>
                 <div>
-                  <p className="text-[10px] font-bold text-rose-600 dark:text-rose-500 uppercase tracking-wider mb-0.5">{t("admin.card.reason_sent")}</p>
+                  <p className="text-[11px] font-medium text-rose-600 dark:text-rose-500 mb-0.5">{t("admin.card.reason_sent")}</p>
                   <p className="text-xs text-rose-700 dark:text-rose-400">{user.cinRejectionReason}</p>
                 </div>
               </div>
@@ -328,7 +328,7 @@ function UserNotificationCard({ user, onApprove, onReject, onView, justActed }) 
             <div className="flex items-center gap-2 flex-wrap">
               {/* Clients don't submit a CIN document, so there's nothing to view. */}
               {user.role === 'freelancer' && (
-                <button onClick={() => onView(user)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                <button onClick={() => onView(user)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                   {t("admin.card.view_cin")}
                 </button>
@@ -337,11 +337,11 @@ function UserNotificationCard({ user, onApprove, onReject, onView, justActed }) 
               {/* ── ONE TIME ONLY: buttons only shown when status is pending, hidden forever after decision ── */}
               {status === "pending" && (
                 <>
-                  <button onClick={() => onApprove(user)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors active:scale-95">
+                  <button onClick={() => onApprove(user)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition-colors active:scale-95">
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
                     {t("admin.card.approve")}
                   </button>
-                  <button onClick={() => onReject(user)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors active:scale-95">
+                  <button onClick={() => onReject(user)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-600 hover:bg-rose-700 text-white transition-colors active:scale-95">
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                     {t("admin.card.reject")}
                   </button>
@@ -388,7 +388,7 @@ function AllUsersTable({ allUsers, search, loading }) {
           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
         </svg>
-        <p className="text-sm font-semibold">{t("admin.loading") || "Chargement…"}</p>
+        <p className="text-sm font-medium">{t("admin.loading") || "Chargement…"}</p>
       </div>
     );
   }
@@ -399,7 +399,7 @@ function AllUsersTable({ allUsers, search, loading }) {
         <svg className="w-12 h-12 mb-3 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
         </svg>
-        <p className="text-sm font-semibold">{t("admin.no_users")}</p>
+        <p className="text-sm font-medium">{t("admin.no_users")}</p>
       </div>
     );
   }
@@ -414,9 +414,9 @@ function AllUsersTable({ allUsers, search, loading }) {
               <Avatar name={u.name} />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap mb-0.5">
-                  <Link to={`/profile/${encodeURIComponent(u.email)}`} className="font-bold text-sm no-underline hover:underline" style={{ color: u.role === 'client' ? 'var(--fm-info)' : 'var(--fm-primary-light)' }}>{u.name}</Link>
+                  <Link to={`/profile/${encodeURIComponent(u.email)}`} className="font-medium text-sm no-underline hover:underline" style={{ color: u.role === 'client' ? 'var(--fm-info)' : 'var(--fm-primary-light)' }}>{u.name}</Link>
                   {(u.role === "freelancer" || u.role === "client") && <StatusBadge status={status} />}
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${u.role === "client" ? "bg-sky-100 dark:bg-sky-900/30 text-sky-700 dark:text-sky-400 border-sky-200 dark:border-sky-800" : "bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800"}`}>
+                  <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${u.role === "client" ? "bg-sky-100 dark:bg-sky-900/30 text-sky-700 dark:text-sky-400 border-sky-200 dark:border-sky-800" : "bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800"}`}>
                     {u.role === "client"
                       ? <span className="flex items-center gap-1"><svg width="9" height="9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>Client</span>
                       : <span className="flex items-center gap-1"><svg width="9" height="9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Freelancer</span>}
@@ -440,8 +440,8 @@ function AllUsersTable({ allUsers, search, loading }) {
                     { label: t("admin.table.approve_msg"),   value: u.cinApprovalReason ?? null, icon: <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg> },
                   ].filter(f => f.value).map(({ label, value, icon }) => (
                     <div key={label} className="min-w-0">
-                      <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-0.5">{icon} {label}</p>
-                      <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate capitalize">{value}</p>
+                      <p className="text-[11px] font-medium text-slate-400 dark:text-slate-500 mb-0.5">{icon} {label}</p>
+                      <p className="text-xs font-medium text-slate-700 dark:text-slate-200 truncate capitalize">{value}</p>
                     </div>
                   ))}
                 </div>
@@ -515,51 +515,51 @@ function StatisticsPanel({ allUsers }) {
   return (
     <div className="space-y-4 mb-6">
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
-        <p className="text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">
+        <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-4">
           {t("admin.overview")} — {totalUsers} {t("admin.users_registered")}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
           <div className="bg-indigo-50 dark:bg-indigo-900/20 rounded-2xl border border-indigo-100 dark:border-indigo-900 p-4">
             <div className="flex items-center gap-2 mb-2">
               <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/40 rounded-xl flex items-center justify-center shrink-0"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#4f46e5" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-              <p className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">{t("Freelancers")}</p>
+              <p className="text-[12px] font-medium text-indigo-600 dark:text-indigo-400 ">{t("Freelancers")}</p>
             </div>
-            <p className="text-3xl font-extrabold text-indigo-700 dark:text-indigo-300 mb-0.5">{freelancers.length}</p>
-            <p className="text-xs text-indigo-500 font-semibold mb-3">{freelancerPct}% {t("admin.pct_of_users")}</p>
+            <p className="text-3xl font-normal text-indigo-700 dark:text-indigo-300 mb-0.5">{freelancers.length}</p>
+            <p className="text-xs text-indigo-500 font-medium mb-3">{freelancerPct}% {t("admin.pct_of_users")}</p>
             <div className="flex gap-1.5">
               <div className="flex-1 bg-white dark:bg-slate-800 rounded-xl border border-emerald-100 dark:border-emerald-900 px-1.5 py-2 text-center">
-                <p className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">{flApproved}</p>
-                <p className="text-[10px] text-slate-400 font-medium leading-tight">{t("admin.approved")}</p>
+                <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400">{flApproved}</p>
+                <p className="text-[11px] text-slate-400 font-medium leading-tight">{t("admin.approved")}</p>
               </div>
               <div className="flex-1 bg-white dark:bg-slate-800 rounded-xl border border-amber-100 dark:border-amber-900 px-1.5 py-2 text-center">
-                <p className="text-sm font-extrabold text-amber-600 dark:text-amber-400">{flPending}</p>
-                <p className="text-[10px] text-slate-400 font-medium leading-tight">{t("admin.pending")}</p>
+                <p className="text-sm font-medium text-amber-600 dark:text-amber-400">{flPending}</p>
+                <p className="text-[11px] text-slate-400 font-medium leading-tight">{t("admin.pending")}</p>
               </div>
               <div className="flex-1 bg-white dark:bg-slate-800 rounded-xl border border-rose-100 dark:border-rose-900 px-1.5 py-2 text-center">
-                <p className="text-sm font-extrabold text-rose-600 dark:text-rose-400">{flRejected}</p>
-                <p className="text-[10px] text-slate-400 font-medium leading-tight">{t("admin.rejected")}</p>
+                <p className="text-sm font-medium text-rose-600 dark:text-rose-400">{flRejected}</p>
+                <p className="text-[11px] text-slate-400 font-medium leading-tight">{t("admin.rejected")}</p>
               </div>
             </div>
           </div>
           <div className="bg-sky-50 dark:bg-sky-900/20 rounded-2xl border border-sky-100 dark:border-sky-900 p-4">
             <div className="flex items-center gap-2 mb-2">
               <div className="w-8 h-8 bg-sky-100 dark:bg-sky-900/40 rounded-xl flex items-center justify-center shrink-0"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#0284c7" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
-              <p className="text-[11px] font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wider">{t("Clients")}</p>
+              <p className="text-[12px] font-medium text-sky-600 dark:text-sky-400 ">{t("Clients")}</p>
             </div>
-            <p className="text-3xl font-extrabold text-sky-700 dark:text-sky-300 mb-0.5">{clients.length}</p>
-            <p className="text-xs text-sky-500 font-semibold mb-3">{clientPct}% {t("admin.pct_of_users")}</p>
+            <p className="text-3xl font-normal text-sky-700 dark:text-sky-300 mb-0.5">{clients.length}</p>
+            <p className="text-xs text-sky-500 font-medium mb-3">{clientPct}% {t("admin.pct_of_users")}</p>
             <div className="flex gap-1.5">
               <div className="flex-1 bg-white dark:bg-slate-800 rounded-xl border border-emerald-100 dark:border-emerald-900 px-1.5 py-2 text-center">
-                <p className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">{clApproved}</p>
-                <p className="text-[10px] text-slate-400 font-medium leading-tight">{t("admin.approved")}</p>
+                <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400">{clApproved}</p>
+                <p className="text-[11px] text-slate-400 font-medium leading-tight">{t("admin.approved")}</p>
               </div>
               <div className="flex-1 bg-white dark:bg-slate-800 rounded-xl border border-amber-100 dark:border-amber-900 px-1.5 py-2 text-center">
-                <p className="text-sm font-extrabold text-amber-600 dark:text-amber-400">{clPending}</p>
-                <p className="text-[10px] text-slate-400 font-medium leading-tight">{t("admin.pending")}</p>
+                <p className="text-sm font-medium text-amber-600 dark:text-amber-400">{clPending}</p>
+                <p className="text-[11px] text-slate-400 font-medium leading-tight">{t("admin.pending")}</p>
               </div>
               <div className="flex-1 bg-white dark:bg-slate-800 rounded-xl border border-rose-100 dark:border-rose-900 px-1.5 py-2 text-center">
-                <p className="text-sm font-extrabold text-rose-600 dark:text-rose-400">{clRejected}</p>
-                <p className="text-[10px] text-slate-400 font-medium leading-tight">{t("admin.rejected")}</p>
+                <p className="text-sm font-medium text-rose-600 dark:text-rose-400">{clRejected}</p>
+                <p className="text-[11px] text-slate-400 font-medium leading-tight">{t("admin.rejected")}</p>
               </div>
             </div>
           </div>
@@ -571,33 +571,33 @@ function StatisticsPanel({ allUsers }) {
               {freelancerPct > 0 && <div className="bg-indigo-500 transition-all duration-700" style={{ width: `${freelancerPct}%` }} />}
             </div>
             <div className="flex items-center gap-4 mt-1.5">
-              <span className="flex items-center gap-1.5 text-[10px] text-slate-400 font-medium"><span className="w-2 h-2 rounded-full bg-sky-500 inline-block" />{t("Clients")} {clientPct}%</span>
-              <span className="flex items-center gap-1.5 text-[10px] text-slate-400 font-medium"><span className="w-2 h-2 rounded-full bg-indigo-500 inline-block" />{t("Freelancers")} {freelancerPct}%</span>
+              <span className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium"><span className="w-2 h-2 rounded-full bg-sky-500 inline-block" />{t("Clients")} {clientPct}%</span>
+              <span className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium"><span className="w-2 h-2 rounded-full bg-indigo-500 inline-block" />{t("Freelancers")} {freelancerPct}%</span>
             </div>
           </>
         )}
       </div>
 
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
-        <p className="text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">
+        <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-4">
           {t("admin.freelancer_demography")}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">{t("admin.gender")}</p>
+            <p className="text-[12px] font-medium text-slate-400 mb-3">{t("admin.gender")}</p>
             <div className="flex gap-3 mb-3">
               <div className="flex-1 bg-sky-50 dark:bg-sky-900/20 rounded-2xl border border-sky-100 dark:border-sky-900 px-3 py-2.5 flex items-center gap-2">
                 <div style={{ width: 32, height: 32, borderRadius: 10, background: '#0ea5e9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#fff" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
                 <div>
-                  <p className="text-lg font-extrabold text-sky-700 dark:text-sky-400">{males}</p>
-                  <p className="text-[10px] text-sky-500 font-semibold">{t("admin.men")} · {malePct}%</p>
+                  <p className="text-lg font-medium text-sky-700 dark:text-sky-400">{males}</p>
+                  <p className="text-[11px] text-sky-500 font-medium">{t("admin.men")} · {malePct}%</p>
                 </div>
               </div>
               <div className="flex-1 bg-pink-50 dark:bg-pink-900/20 rounded-2xl border border-pink-100 dark:border-pink-900 px-3 py-2.5 flex items-center gap-2">
                 <div style={{ width: 32, height: 32, borderRadius: 10, background: '#ec4899', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#fff" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
                 <div>
-                  <p className="text-lg font-extrabold text-pink-600 dark:text-pink-400">{females}</p>
-                  <p className="text-[10px] text-pink-500 font-semibold">{t("admin.women")} · {femalePct}%</p>
+                  <p className="text-lg font-medium text-pink-600 dark:text-pink-400">{females}</p>
+                  <p className="text-[11px] text-pink-500 font-medium">{t("admin.women")} · {femalePct}%</p>
                 </div>
               </div>
             </div>
@@ -608,18 +608,18 @@ function StatisticsPanel({ allUsers }) {
                 {unknown   > 0 && <div className="bg-slate-300 dark:bg-slate-600 flex-1" />}
               </div>
             )}
-            {unknown > 0 && <p className="text-[10px] text-slate-400 mt-1">{unknown} {t("admin.unspecified")}</p>}
+            {unknown > 0 && <p className="text-[11px] text-slate-400 mt-1">{unknown} {t("admin.unspecified")}</p>}
           </div>
           <div>
-            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">{t("admin.age_distribution")}</p>
+            <p className="text-[12px] font-medium text-slate-400 mb-3">{t("admin.age_distribution")}</p>
             <div className="space-y-2">
               {ageCounts.map(b => (
                 <div key={b.range} className="flex items-center gap-3">
-                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 w-24 shrink-0">{b.range} {t("admin.years")}</span>
+                  <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 w-24 shrink-0">{b.range} {t("admin.years")}</span>
                   <div className="flex-1 h-5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                     <div className="h-full bg-indigo-500 rounded-full transition-all duration-700" style={{ width: `${Math.round((b.count / maxAge) * 100)}%` }} />
                   </div>
-                  <span className="text-[11px] font-extrabold text-slate-700 dark:text-slate-300 w-5 text-right shrink-0">{b.count}</span>
+                  <span className="text-[12px] font-medium text-slate-700 dark:text-slate-300 w-5 text-right shrink-0">{b.count}</span>
                 </div>
               ))}
             </div>
@@ -707,7 +707,7 @@ function ChatAvatar({ name, email, photo, size = 'md', online }) {
     <div className="relative shrink-0">
       {photo
         ? <img src={cldImg(photo)} alt={name} className={`${sz} rounded-xl object-cover`} />
-        : <div className={`${sz} ${chatAvatarColor(email)} rounded-xl flex items-center justify-center text-white font-bold`}>
+        : <div className={`${sz} ${chatAvatarColor(email)} rounded-xl flex items-center justify-center text-white font-medium`}>
             {(name || email)?.slice(0,2).toUpperCase()}
           </div>
       }
@@ -1029,19 +1029,19 @@ function AdminChatPanel({ allUsers }) {
         <div className="px-4 py-3.5 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center justify-between mb-3">
             <div>
-              <p className="font-extrabold text-slate-900 dark:text-white text-sm">{t('msg.page_title')}</p>
-              <p className="text-[10px] text-indigo-500 dark:text-indigo-400 font-semibold">{ADMIN_TEAM_NAME}</p>
+              <p className="font-medium text-slate-900 dark:text-white text-sm">{t('msg.page_title')}</p>
+              <p className="text-[11px] text-indigo-500 dark:text-indigo-400 font-medium">{ADMIN_TEAM_NAME}</p>
             </div>
             <div className="flex items-center gap-2">
               {totalUnread > 0 && (
-                <span className="px-2 py-0.5 bg-indigo-600 text-white text-[10px] font-extrabold rounded-full">
+                <span className="px-2 py-0.5 bg-indigo-600 text-white text-[11px] font-medium rounded-full">
                   {totalUnread}
                 </span>
               )}
               <div data-picker className="relative">
                 <button
                   onClick={e => { e.stopPropagation(); setShowPicker(p => !p); setPickerSearch(''); }}
-                  className="w-7 h-7 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg flex items-center justify-center text-base font-bold transition-colors"
+                  className="w-7 h-7 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg flex items-center justify-center text-base font-medium transition-colors"
                   title={t('adm.new_conversation')}
                 >+</button>
                 {showPicker && (
@@ -1061,8 +1061,8 @@ function AdminChatPanel({ allUsers }) {
                           className="w-full flex items-center gap-2.5 px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 text-left transition-colors">
                           <ChatAvatar name={u.name} email={u.email} photo={u.photo} size="sm" />
                           <div className="min-w-0">
-                            <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{u.name}</p>
-                            <p className="text-[10px] text-slate-400 capitalize">{u.role}</p>
+                            <p className="text-xs font-medium text-slate-900 dark:text-white truncate">{u.name}</p>
+                            <p className="text-[11px] text-slate-400 capitalize">{u.role}</p>
                           </div>
                         </button>
                       ))}
@@ -1101,7 +1101,7 @@ function AdminChatPanel({ allUsers }) {
           ) : filteredConvs.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-slate-400 p-6 text-center">
               <svg className="w-10 h-10 mb-3 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-              <p className="text-sm font-semibold">{search ? t('msg.no_results') : t('msg.no_convs')}</p>
+              <p className="text-sm font-medium">{search ? t('msg.no_results') : t('msg.no_convs')}</p>
               <p className="text-xs mt-1 opacity-60">{search ? t('adm.try_another_term') : t('adm.users_contact_here')}</p>
             </div>
           ) : filteredConvs.map(c => {
@@ -1122,23 +1122,23 @@ function AdminChatPanel({ allUsers }) {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1 mb-0.5">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <p className={`text-xs truncate ${unread > 0 ? 'font-bold text-slate-900 dark:text-white' : 'font-semibold text-slate-600 dark:text-slate-300'}`}>
+                      <p className={`text-xs truncate ${unread > 0 ? 'font-medium text-slate-900 dark:text-white' : 'font-medium text-slate-600 dark:text-slate-300'}`}>
                         {c.user_name || c.other_email}
                       </p>
                       {c.user_role && (
-                        <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${c.user_role === 'client' ? 'bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400' : 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400'}`}>
+                        <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full shrink-0 ${c.user_role === 'client' ? 'bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400' : 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400'}`}>
                           {c.user_role === 'client' ? t('Client') : t('Freelancer')}
                         </span>
                       )}
                     </div>
-                    <span className="text-[10px] text-slate-400 shrink-0">{formatDate(c.created_at)}</span>
+                    <span className="text-[11px] text-slate-400 shrink-0">{formatDate(c.created_at)}</span>
                   </div>
                   <div className="flex items-center justify-between gap-1">
-                    <p className={`text-[11px] truncate ${unread > 0 ? 'text-slate-700 dark:text-slate-200 font-medium' : 'text-slate-400'}`}>
+                    <p className={`text-[12px] truncate ${unread > 0 ? 'text-slate-700 dark:text-slate-200 font-medium' : 'text-slate-400'}`}>
                       {c.sender_email === ADMIN_EMAIL ? t('adm.you_prefix', { msg: c.last_message }) : c.last_message}
                     </p>
                     {unread > 0 && (
-                      <span className="flex items-center justify-center min-w-[18px] h-[18px] px-1 bg-indigo-600 text-white text-[10px] font-extrabold rounded-full shrink-0 ml-1">
+                      <span className="flex items-center justify-center min-w-[18px] h-[18px] px-1 bg-indigo-600 text-white text-[10px] font-medium rounded-full shrink-0 ml-1">
                         {unread > 9 ? '9+' : unread}
                       </span>
                     )}
@@ -1162,24 +1162,24 @@ function AdminChatPanel({ allUsers }) {
             <ChatAvatar name={selectedConv?.user_name} email={selectedEmail} photo={selectedConv?.user_photo} online={selectedStatus?.online} />
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{selectedConv?.user_name || selectedEmail}</p>
+                <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{selectedConv?.user_name || selectedEmail}</p>
                 {selectedConv?.user_role && (
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${selectedConv.user_role === 'client' ? 'bg-sky-100 dark:bg-sky-900/30 text-sky-600' : 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600'}`}>
+                  <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full ${selectedConv.user_role === 'client' ? 'bg-sky-100 dark:bg-sky-900/30 text-sky-600' : 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600'}`}>
                     {selectedConv.user_role === 'client'
                       ? <span className="flex items-center gap-1"><svg width="9" height="9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>Client</span>
                       : <span className="flex items-center gap-1"><svg width="9" height="9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Freelancer</span>}
                   </span>
                 )}
               </div>
-              <p className={`text-[11px] font-semibold ${selectedStatus?.online ? 'text-emerald-500' : 'text-slate-400'}`}>{selectedStatus?.text || 'Hors ligne'}</p>
+              <p className={`text-[12px] font-medium ${selectedStatus?.online ? 'text-emerald-500' : 'text-slate-400'}`}>{selectedStatus?.text || 'Hors ligne'}</p>
             </div>
             <div className="hidden sm:flex items-center gap-2 shrink-0">
               <div className="w-7 h-7 bg-indigo-600 rounded-lg flex items-center justify-center">
                 <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
               </div>
               <div className="text-right">
-                <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400">{ADMIN_TEAM_NAME}</p>
-                <p className="text-[10px] text-slate-400">{t('adm.admin_account')}</p>
+                <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400">{ADMIN_TEAM_NAME}</p>
+                <p className="text-[11px] text-slate-400">{t('adm.admin_account')}</p>
               </div>
             </div>
           </div>
@@ -1187,7 +1187,7 @@ function AdminChatPanel({ allUsers }) {
           {/* Course payment status (3 buttons) */}
           {userCourseReq && (
             <div className="flex flex-wrap items-center gap-2 px-4 py-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate max-w-[160px]">
+              <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 truncate max-w-[160px]">
                 <svg width="11" height="11" className="inline mr-1" fill="none" viewBox="0 0 24 24" stroke="#6366f1" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>{userCourseReq.course_title}
               </span>
               <input
@@ -1205,7 +1205,7 @@ function AdminChatPanel({ allUsers }) {
                 const active = userCourseReq.payment_status === s.id;
                 return (
                   <button key={s.id} disabled={statusSaving} onClick={() => setPaymentStatus(s.id)}
-                    className={`text-[11px] font-bold px-2.5 py-1 rounded-full border transition-colors disabled:opacity-50 ${
+                    className={`text-[12px] font-medium px-2.5 py-1 rounded-full border transition-colors disabled:opacity-50 ${
                       active
                         ? s.active
                         : `bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 ${s.idle}`
@@ -1220,7 +1220,7 @@ function AdminChatPanel({ allUsers }) {
           {/* Freelancer gains status (3 buttons) */}
           {userProject && (
             <div className="flex flex-wrap items-center gap-2 px-4 py-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate max-w-[160px]">
+              <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 truncate max-w-[160px]">
                 <svg width="11" height="11" className="inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>{userProject.title}
               </span>
               <input
@@ -1238,7 +1238,7 @@ function AdminChatPanel({ allUsers }) {
                 const active = s.isActive();
                 return (
                   <button key={s.id} disabled={projSaving} onClick={() => notifyFreelancerProject(s.action)}
-                    className={`text-[11px] font-bold px-2.5 py-1 rounded-full border transition-colors disabled:opacity-50 ${
+                    className={`text-[12px] font-medium px-2.5 py-1 rounded-full border transition-colors disabled:opacity-50 ${
                       active
                         ? s.active
                         : `bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 ${s.idle}`
@@ -1253,7 +1253,7 @@ function AdminChatPanel({ allUsers }) {
           {/* Client project status (4 buttons) */}
           {clientProject && (
             <div className="flex flex-wrap items-center gap-2 px-4 py-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate max-w-[160px]">
+              <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 truncate max-w-[160px]">
                 <svg width="11" height="11" className="inline mr-1" fill="none" viewBox="0 0 24 24" stroke="#6366f1" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>{clientProject.title}
               </span>
               <input
@@ -1272,7 +1272,7 @@ function AdminChatPanel({ allUsers }) {
                 const active = s.isActive();
                 return (
                   <button key={s.id} disabled={clientSaving} onClick={() => notifyClientProject(s.action)}
-                    className={`text-[11px] font-bold px-2.5 py-1 rounded-full border transition-colors disabled:opacity-50 ${
+                    className={`text-[12px] font-medium px-2.5 py-1 rounded-full border transition-colors disabled:opacity-50 ${
                       active
                         ? s.active
                         : `bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 ${s.idle}`
@@ -1291,7 +1291,7 @@ function AdminChatPanel({ allUsers }) {
                 <div style={{ width: 64, height: 64, borderRadius: 20, background: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 12, boxShadow: '0 8px 24px rgba(124,58,237,0.25)' }}>
                   <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
                 </div>
-                <p className="text-sm font-semibold">{t('msg.start_chat')}</p>
+                <p className="text-sm font-medium">{t('msg.start_chat')}</p>
                 <p className="text-xs mt-1 opacity-60">{t('adm.reply_as', { team: ADMIN_TEAM_NAME })}</p>
               </div>
             ) : (
@@ -1316,7 +1316,7 @@ function AdminChatPanel({ allUsers }) {
                       )}
                       <div className={`flex flex-col ${isMine ? 'items-end' : 'items-start'} max-w-[72%]`}>
                         {isFirst && (
-                          <p className="text-[10px] font-bold mb-0.5 px-1 text-slate-400">
+                          <p className="text-[11px] font-medium mb-0.5 px-1 text-slate-400">
                             {isMine ? ADMIN_TEAM_NAME : (selectedConv?.user_name || selectedEmail)}
                           </p>
                         )}
@@ -1327,7 +1327,7 @@ function AdminChatPanel({ allUsers }) {
                               <div className="flex items-center gap-2 p-2 bg-slate-100 dark:bg-slate-700 rounded-xl">
                                 <img src={editStagedImage?.previewUrl || m.attachment_url} alt="photo" className={`h-14 w-14 rounded-lg object-cover shrink-0 ${editStagedImage ? 'ring-2 ring-indigo-400' : 'opacity-60'}`} />
                                 <div className="min-w-0">
-                                  <button onClick={() => editFileInputRef.current?.click()} className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline block">{t('adm.replace')}</button>
+                                  <button onClick={() => editFileInputRef.current?.click()} className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline block">{t('adm.replace')}</button>
                                   {editStagedImage && <button onClick={() => setEditStagedImage(null)} className="text-xs text-slate-400 hover:text-rose-500 mt-0.5 block">{t('adm.cancel_x')}</button>}
                                 </div>
                               </div>
@@ -1378,8 +1378,8 @@ function AdminChatPanel({ allUsers }) {
                         )}
 
                         <div className={`flex items-center gap-1 mt-0.5 px-1 ${isMine ? 'flex-row-reverse' : ''}`}>
-                          {m.edited_at && <span className="text-[10px] text-slate-400 italic">{t('adm.edited')}</span>}
-                          <span className="text-[10px] text-slate-400 tabular-nums">{formatTime(m.edited_at || m.created_at)}</span>
+                          {m.edited_at && <span className="text-[11px] text-slate-400 italic">{t('adm.edited')}</span>}
+                          <span className="text-[11px] text-slate-400 tabular-nums">{formatTime(m.edited_at || m.created_at)}</span>
                           {isMine && isLast && (
                             m.is_read
                               ? <svg className="w-4 h-4 text-emerald-400" viewBox="0 0 20 10" fill="none"><path d="M1 5l3.5 3.5L12 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M7 5l3.5 3.5L18 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -1408,14 +1408,14 @@ function AdminChatPanel({ allUsers }) {
               >
                 <button
                   onClick={() => { setEditingId(openMenuId); setEditText(activeMsg.content || ''); setOpenMenuId(null); }}
-                  className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 transition-colors text-left"
+                  className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 transition-colors text-left"
                 >
                   {t('adm.edit_msg')}
                 </button>
                 {canDelete && (
                   <button
                     onClick={() => { deleteMsg(openMenuId); }}
-                    className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-colors text-left"
+                    className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-colors text-left"
                   >
                     {t('adm.delete_msg')}
                   </button>
@@ -1480,7 +1480,7 @@ function AdminChatPanel({ allUsers }) {
             <div className="w-16 h-16 rounded-2xl bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center mx-auto mb-4">
               <svg className="w-8 h-8 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
             </div>
-            <p className="font-bold text-slate-600 dark:text-slate-300 mb-1">{ADMIN_TEAM_NAME}</p>
+            <p className="font-medium text-slate-600 dark:text-slate-300 mb-1">{ADMIN_TEAM_NAME}</p>
             <p className="text-sm">{t('msg.select_conv')}</p>
             <p className="text-xs mt-1 opacity-60">{t('msg.select_conv_sub')}</p>
           </div>
@@ -1524,8 +1524,8 @@ function AdminGainsTab({ API }) {
   return (
     <div className="space-y-6 max-w-4xl mx-auto px-2 sm:px-4 py-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-extrabold text-slate-800 dark:text-slate-100">{t('adm.platform_gains')}</h2>
-        <button onClick={load} className="text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-300 transition-colors">{t('adm.refresh')}</button>
+        <h2 className="text-lg font-medium text-slate-800 dark:text-slate-100">{t('adm.platform_gains')}</h2>
+        <button onClick={load} className="text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-300 transition-colors">{t('adm.refresh')}</button>
       </div>
 
       {/* Summary cards */}
@@ -1533,22 +1533,22 @@ function AdminGainsTab({ API }) {
         <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-2xl p-5 flex items-center gap-3">
           <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#059669" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/><line x1="12" y1="8" x2="12" y2="12"/><path d="M15 9.5A3.5 3.5 0 008.5 12c0 3 3.5 5 3.5 5s3.5-2 3.5-5A3.5 3.5 0 0015 9.5z"/></svg>
           <div>
-            <p className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">{Number(platform?.total_collected || 0).toFixed(2)} TND</p>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">{t('adm.total_collected')}</p>
+            <p className="text-2xl font-normal text-emerald-600 dark:text-emerald-400">{Number(platform?.total_collected || 0).toFixed(2)} TND</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">{t('adm.total_collected')}</p>
           </div>
         </div>
         <div className="bg-amber-50 dark:bg-amber-900/20 rounded-2xl p-5 flex items-center gap-3">
           <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#d97706" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
           <div>
-            <p className="text-2xl font-extrabold text-amber-600 dark:text-amber-400">{commissions.length}</p>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">{t('fd.transactions')}</p>
+            <p className="text-2xl font-normal text-amber-600 dark:text-amber-400">{commissions.length}</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">{t('fd.transactions')}</p>
           </div>
         </div>
       </div>
 
       {/* Transactions list */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-        <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">{t('adm.commissions_history')}</p>
+        <p className="text-xs font-medium text-slate-400 mb-4">{t('adm.commissions_history')}</p>
         {loading ? (
           <div className="text-center py-8 text-sm text-slate-400">{t('fd.loading')}</div>
         ) : commissions.length === 0 ? (
@@ -1567,11 +1567,11 @@ function AdminGainsTab({ API }) {
                     <div className="min-w-0 flex items-start gap-3">
                       <div className={`w-10 h-10 rounded-xl ${info.bg} flex items-center justify-center text-lg shrink-0`}>{info.icon}</div>
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{c.description || info.label}</p>
+                        <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{c.description || info.label}</p>
                         <p className="text-xs text-slate-400 mt-0.5">
                           {(c.payment_type === 'freelancer' || c.payment_type === 'combined')
-                            ? <>{t('adm.client_label')} <span className="font-semibold text-slate-600 dark:text-slate-300">{c.payer_name || '—'}</span>{c.payer_email && <span className="text-slate-400"> ({c.payer_email})</span>} → {t('adm.freelance_label')} <span className="font-semibold text-slate-600 dark:text-slate-300">{c.freelancer_name || '—'}</span>{c.freelancer_email && <span className="text-slate-400"> ({c.freelancer_email})</span>}</>
-                            : <>{t('adm.buyer_label')} <span className="font-semibold text-slate-600 dark:text-slate-300">{c.payer_name || '—'}</span>{c.payer_email && <span className="text-slate-400"> ({c.payer_email})</span>}</>
+                            ? <>{t('adm.client_label')} <span className="font-medium text-slate-600 dark:text-slate-300">{c.payer_name || '—'}</span>{c.payer_email && <span className="text-slate-400"> ({c.payer_email})</span>} → {t('adm.freelance_label')} <span className="font-medium text-slate-600 dark:text-slate-300">{c.freelancer_name || '—'}</span>{c.freelancer_email && <span className="text-slate-400"> ({c.freelancer_email})</span>}</>
+                            : <>{t('adm.buyer_label')} <span className="font-medium text-slate-600 dark:text-slate-300">{c.payer_name || '—'}</span>{c.payer_email && <span className="text-slate-400"> ({c.payer_email})</span>}</>
                           }
                         </p>
                         <p className="text-xs text-slate-400">{dateStr}</p>
@@ -1579,17 +1579,17 @@ function AdminGainsTab({ API }) {
                     </div>
                     <div className="text-right shrink-0">
                       <p className="text-xs text-slate-400">{t('adm.total_amount')}</p>
-                      <p className="text-sm font-bold text-slate-700 dark:text-slate-200">{Number(c.gross_amount).toFixed(2)} TND</p>
+                      <p className="text-sm font-medium text-slate-700 dark:text-slate-200">{Number(c.gross_amount).toFixed(2)} TND</p>
                       <p className="text-xs text-slate-400 mt-1">{t('adm.our_commission')}</p>
-                      <p className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">+{Number(c.commission_amount).toFixed(2)} TND</p>
+                      <p className="text-base font-medium text-emerald-600 dark:text-emerald-400">+{Number(c.commission_amount).toFixed(2)} TND</p>
                     </div>
                   </div>
                 </div>
               );
             })}
             <div className="mt-4 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 flex justify-between items-center">
-              <p className="text-sm font-bold text-slate-700 dark:text-slate-200">{t('adm.total_earned_tx', { count: commissions.length })}</p>
-              <p className="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">+{totalCommission.toFixed(2)} TND</p>
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-200">{t('adm.total_earned_tx', { count: commissions.length })}</p>
+              <p className="text-lg font-medium text-emerald-600 dark:text-emerald-400">+{totalCommission.toFixed(2)} TND</p>
             </div>
           </div>
         )}
@@ -1689,9 +1689,9 @@ function AdminPaymentsPanel({ API, highlightId }) {
       const st = STATUS_STYLE[row.status];
       return (
         <div>
-          <span style={{ fontSize: 11, fontWeight: 800, padding: '4px 11px', borderRadius: 999, color: st.color, background: st.bg, whiteSpace: 'nowrap' }}>{st.label}</span>
+          <span style={{ fontSize: 12, fontWeight: 500, padding: '4px 11px', borderRadius: 999, color: st.color, background: st.bg, whiteSpace: 'nowrap' }}>{st.label}</span>
           {row.status === 'rejected' && row.rejection_reason && (
-            <p style={{ fontSize: 11, color: 'var(--fm-danger)', margin: '5px 0 0', maxWidth: 220 }}>Raison : {row.rejection_reason}</p>
+            <p style={{ fontSize: 12, color: 'var(--fm-danger)', margin: '5px 0 0', maxWidth: 220 }}>Raison : {row.rejection_reason}</p>
           )}
         </div>
       );
@@ -1701,12 +1701,12 @@ function AdminPaymentsPanel({ API, highlightId }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 180 }}>
           <input ref={reasonInputRef} value={reasonDraft} onChange={e => setReasonDraft(e.target.value)}
             placeholder="Raison du refus…"
-            style={{ padding: '8px 11px', borderRadius: 10, border: '1px solid var(--fm-danger)', background: 'var(--fm-surface)', color: 'var(--fm-text-1)', fontSize: 12, outline: 'none' }} />
+            style={{ padding: '8px 11px', borderRadius: 10, border: '1px solid var(--fm-danger)', background: 'var(--fm-surface)', color: 'var(--fm-text-1)', fontSize: 13, outline: 'none' }} />
           <div style={{ display: 'flex', gap: 6 }}>
             <button onClick={() => confirmReject(row)} disabled={busyId === row.id || !reasonDraft.trim()}
-              style={{ flex: 1, padding: '7px 0', borderRadius: 10, border: 'none', background: 'var(--fm-danger)', color: '#fff', fontSize: 11, fontWeight: 800, cursor: 'pointer', opacity: (busyId === row.id || !reasonDraft.trim()) ? 0.5 : 1 }}>Confirmer</button>
+              style={{ flex: 1, padding: '7px 0', borderRadius: 10, border: 'none', background: 'var(--fm-danger)', color: '#fff', fontSize: 12, fontWeight: 500, cursor: 'pointer', opacity: (busyId === row.id || !reasonDraft.trim()) ? 0.5 : 1 }}>Confirmer</button>
             <button onClick={() => setRejectingRow(null)}
-              style={{ padding: '7px 11px', borderRadius: 10, border: '1px solid var(--fm-border)', background: 'transparent', color: 'var(--fm-text-5)', fontSize: 11, fontWeight: 800, cursor: 'pointer' }}>Annuler</button>
+              style={{ padding: '7px 11px', borderRadius: 10, border: '1px solid var(--fm-border)', background: 'transparent', color: 'var(--fm-text-5)', fontSize: 12, fontWeight: 500, cursor: 'pointer' }}>Annuler</button>
           </div>
         </div>
       );
@@ -1714,11 +1714,11 @@ function AdminPaymentsPanel({ API, highlightId }) {
     return (
       <div style={{ display: 'flex', gap: 6 }}>
         <button onClick={() => approve(row)} disabled={busyId === row.id}
-          style={{ padding: '7px 13px', borderRadius: 10, cursor: 'pointer', border: '1px solid rgba(16,185,129,0.3)', background: 'var(--fm-success-bg)', color: 'var(--fm-success)', fontSize: 11, fontWeight: 800, opacity: busyId === row.id ? 0.6 : 1, whiteSpace: 'nowrap' }}>
+          style={{ padding: '7px 13px', borderRadius: 10, cursor: 'pointer', border: '1px solid rgba(16,185,129,0.3)', background: 'var(--fm-success-bg)', color: 'var(--fm-success)', fontSize: 12, fontWeight: 500, opacity: busyId === row.id ? 0.6 : 1, whiteSpace: 'nowrap' }}>
           {busyId === row.id ? '…' : 'Accepter'}
         </button>
         <button onClick={() => startReject(row)} disabled={busyId === row.id}
-          style={{ padding: '7px 13px', borderRadius: 10, cursor: 'pointer', border: '1px solid rgba(248,113,113,0.3)', background: 'var(--fm-danger-bg)', color: 'var(--fm-danger)', fontSize: 11, fontWeight: 800, opacity: busyId === row.id ? 0.6 : 1, whiteSpace: 'nowrap' }}>
+          style={{ padding: '7px 13px', borderRadius: 10, cursor: 'pointer', border: '1px solid rgba(248,113,113,0.3)', background: 'var(--fm-danger-bg)', color: 'var(--fm-danger)', fontSize: 12, fontWeight: 500, opacity: busyId === row.id ? 0.6 : 1, whiteSpace: 'nowrap' }}>
           Refuser
         </button>
       </div>
@@ -1750,11 +1750,11 @@ function AdminPaymentsPanel({ API, highlightId }) {
     // confidential user data — none of it belongs in a session recording.
     <div data-clarity-mask="true" className="max-w-6xl mx-auto px-2 sm:px-4 py-4" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '32px 0', fontSize: 13, color: 'var(--fm-text-6)' }}>Chargement…</div>
+        <div style={{ textAlign: 'center', padding: '32px 0', fontSize: 14, color: 'var(--fm-text-6)' }}>Chargement…</div>
       ) : rows.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '64px 24px', borderRadius: 20, background: 'var(--fm-surface)', border: '1px solid var(--fm-border)' }}>
           <svg width="36" height="36" className="mx-auto" style={{ marginBottom: 10, opacity: 0.3 }} fill="none" viewBox="0 0 24 24" stroke="var(--fm-text-6)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-          <p style={{ fontSize: 13, color: 'var(--fm-text-6)', margin: 0 }}>Aucune demande de paiement pour le moment.</p>
+          <p style={{ fontSize: 14, color: 'var(--fm-text-6)', margin: 0 }}>Aucune demande de paiement pour le moment.</p>
         </div>
       ) : (
         <>
@@ -1764,7 +1764,7 @@ function AdminPaymentsPanel({ API, highlightId }) {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--fm-border)' }}>
                   {DESKTOP_COLS.map(h => (
-                    <th key={h} style={{ padding: '13px 16px', fontSize: 10, fontWeight: 800, color: 'var(--fm-text-6)', textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>{h}</th>
+                    <th key={h} style={{ padding: '13px 16px', fontSize: 11, fontWeight: 500, color: 'var(--fm-text-6)', textTransform: '', letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -1773,22 +1773,22 @@ function AdminPaymentsPanel({ API, highlightId }) {
                   <tr key={row.id} ref={el => { rowRefs.current[row.id] = el; }}
                     style={{ borderBottom: '1px solid var(--fm-border-soft)', verticalAlign: 'top', background: String(highlightId) === String(row.id) ? 'var(--fm-primary-soft)' : 'transparent' }}>
                     <td style={{ padding: '14px 16px', maxWidth: 170 }}>
-                      <p style={{ fontSize: 12, fontWeight: 800, color: 'var(--fm-text-1)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{row.project_title}</p>
-                      <p style={{ fontSize: 11, color: 'var(--fm-text-6)', margin: '3px 0 0' }}>Réf #{row.id} · Projet #{row.project_id}</p>
+                      <p style={{ fontSize: 13, fontWeight: 500, color: 'var(--fm-text-1)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{row.project_title}</p>
+                      <p style={{ fontSize: 12, color: 'var(--fm-text-6)', margin: '3px 0 0' }}>Réf #{row.id} · Projet #{row.project_id}</p>
                     </td>
                     <td style={{ padding: '14px 16px' }}>
-                      <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--fm-text-3)', margin: 0 }}>{row.client_name || '—'}</p>
-                      <p style={{ fontSize: 11, color: 'var(--fm-text-6)', margin: '3px 0 0' }}>{row.client_email}</p>
+                      <p style={{ fontSize: 13, fontWeight: 500, color: 'var(--fm-text-3)', margin: 0 }}>{row.client_name || '—'}</p>
+                      <p style={{ fontSize: 12, color: 'var(--fm-text-6)', margin: '3px 0 0' }}>{row.client_email}</p>
                     </td>
                     <td style={{ padding: '14px 16px' }}>
-                      <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--fm-text-3)', margin: 0 }}>{row.freelancer_name || '—'}</p>
-                      <p style={{ fontSize: 11, color: 'var(--fm-text-6)', margin: '3px 0 0' }}>{row.freelancer_email}</p>
+                      <p style={{ fontSize: 13, fontWeight: 500, color: 'var(--fm-text-3)', margin: 0 }}>{row.freelancer_name || '—'}</p>
+                      <p style={{ fontSize: 12, color: 'var(--fm-text-6)', margin: '3px 0 0' }}>{row.freelancer_email}</p>
                     </td>
-                    <td style={{ padding: '14px 16px', fontSize: 13, fontWeight: 800, color: 'var(--fm-text-1)', whiteSpace: 'nowrap' }}>{Number(row.amount).toFixed(2)} TND</td>
-                    <td style={{ padding: '14px 16px', fontSize: 11, color: 'var(--fm-text-6)', whiteSpace: 'nowrap' }}>{new Date(row.created_at).toLocaleDateString('fr-TN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</td>
+                    <td style={{ padding: '14px 16px', fontSize: 14, fontWeight: 500, color: 'var(--fm-text-1)', whiteSpace: 'nowrap' }}>{Number(row.amount).toFixed(2)} TND</td>
+                    <td style={{ padding: '14px 16px', fontSize: 12, color: 'var(--fm-text-6)', whiteSpace: 'nowrap' }}>{new Date(row.created_at).toLocaleDateString('fr-TN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</td>
                     <td style={{ padding: '14px 16px' }}>
-                      <p style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', color: 'var(--fm-text-2)', margin: 0, whiteSpace: 'nowrap' }}>{METHOD_LABEL[row.method] || row.method}</p>
-                      <p style={{ fontSize: 11, color: 'var(--fm-text-6)', margin: '3px 0 0', fontFamily: 'monospace', whiteSpace: 'nowrap' }}>{row.payment_number || '—'}</p>
+                      <p style={{ fontSize: 12, fontWeight: 500, textTransform: '', color: 'var(--fm-text-2)', margin: 0, whiteSpace: 'nowrap' }}>{METHOD_LABEL[row.method] || row.method}</p>
+                      <p style={{ fontSize: 12, color: 'var(--fm-text-6)', margin: '3px 0 0', fontFamily: 'monospace', whiteSpace: 'nowrap' }}>{row.payment_number || '—'}</p>
                     </td>
                     <td style={{ padding: '14px 16px' }}><CaptureCell row={row} /></td>
                     <td style={{ padding: '14px 16px' }}><EtatCell row={row} /></td>
@@ -1816,19 +1816,19 @@ function AdminPaymentsPanel({ API, highlightId }) {
                     borderColor: String(highlightId) === String(row.id) ? 'var(--fm-primary-border)' : 'var(--fm-border)',
                     background: String(highlightId) === String(row.id) ? 'var(--fm-primary-soft)' : 'var(--fm-surface)',
                   }}>
-                  <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--fm-text-6)', textTransform: 'uppercase', letterSpacing: '0.04em', margin: '0 0 10px' }}>Réf #{row.id}</p>
+                  <p style={{ fontSize: 11, fontWeight: 500, color: 'var(--fm-text-6)', textTransform: '', letterSpacing: '0.04em', margin: '0 0 10px' }}>Réf #{row.id}</p>
                   {FIELDS.map(([label, value]) => (
                     <div key={label} style={{ padding: '9px 0', borderBottom: '1px solid var(--fm-border-soft)' }}>
-                      <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--fm-text-6)', textTransform: 'uppercase', letterSpacing: '0.04em', margin: '0 0 3px' }}>{label}</p>
-                      <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--fm-text-2)', margin: 0, overflowWrap: 'break-word' }}>{value}</p>
+                      <p style={{ fontSize: 11, fontWeight: 500, color: 'var(--fm-text-6)', textTransform: '', letterSpacing: '0.04em', margin: '0 0 3px' }}>{label}</p>
+                      <p style={{ fontSize: 14, fontWeight: 500, color: 'var(--fm-text-2)', margin: 0, overflowWrap: 'break-word' }}>{value}</p>
                     </div>
                   ))}
                   <div style={{ padding: '10px 0', borderBottom: '1px solid var(--fm-border-soft)' }}>
-                    <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--fm-text-6)', textTransform: 'uppercase', letterSpacing: '0.04em', margin: '0 0 7px' }}>Photo</p>
+                    <p style={{ fontSize: 11, fontWeight: 500, color: 'var(--fm-text-6)', textTransform: '', letterSpacing: '0.04em', margin: '0 0 7px' }}>Photo</p>
                     <CaptureCell row={row} />
                   </div>
                   <div style={{ paddingTop: 10 }}>
-                    <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--fm-text-6)', textTransform: 'uppercase', letterSpacing: '0.04em', margin: '0 0 7px' }}>Statut</p>
+                    <p style={{ fontSize: 11, fontWeight: 500, color: 'var(--fm-text-6)', textTransform: '', letterSpacing: '0.04em', margin: '0 0 7px' }}>Statut</p>
                     <EtatCell row={row} />
                   </div>
                 </div>
@@ -1843,13 +1843,13 @@ function AdminPaymentsPanel({ API, highlightId }) {
         <div style={{ position: 'fixed', inset: 0, zIndex: 2000, background: 'rgba(0,0,0,0.72)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }} onClick={() => setOpenProof(null)}>
           <div style={{ background: 'var(--fm-surface)', borderRadius: 20, padding: 16, maxWidth: 480, width: '100%', border: '1px solid var(--fm-border)' }} onClick={e => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 12 }}>
-              <p style={{ fontSize: 13, fontWeight: 800, color: 'var(--fm-text-1)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Capture — {activeProof?.project_title} (#{openProof})</p>
+              <p style={{ fontSize: 14, fontWeight: 500, color: 'var(--fm-text-1)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Capture — {activeProof?.project_title} (#{openProof})</p>
               <button onClick={() => setOpenProof(null)} style={{ width: 28, height: 28, borderRadius: '50%', border: 'none', background: 'var(--fm-surface-hover)', color: 'var(--fm-text-5)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>✕</button>
             </div>
             {proofUrls[openProof] ? (
               <img src={proofUrls[openProof]} alt="Preuve de paiement" style={{ width: '100%', maxHeight: '70vh', objectFit: 'contain', borderRadius: 14, display: 'block' }} />
             ) : (
-              <div style={{ textAlign: 'center', padding: '48px 0', fontSize: 13, color: 'var(--fm-text-6)' }}>Chargement…</div>
+              <div style={{ textAlign: 'center', padding: '48px 0', fontSize: 14, color: 'var(--fm-text-6)' }}>Chargement…</div>
             )}
           </div>
         </div>
@@ -2440,15 +2440,15 @@ export default function AdminPage() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <p className="font-extrabold text-slate-900 dark:text-white text-sm leading-tight">{t('adm.dashboard_title')}</p>
+                <p className="font-medium text-slate-900 dark:text-white text-sm leading-tight">{t('adm.dashboard_title')}</p>
                 {counts.pending > 0 && (
-                  <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-extrabold">
+                  <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-medium">
                     <span className="relative flex h-1.5 w-1.5"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span><span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span></span>
                     {counts.pending} {t("admin.pending_badge")}
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-400">{user?.email}</p>
+              <p className="text-[12px] text-slate-400">{user?.email}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -2462,13 +2462,13 @@ export default function AdminPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
               </svg>
               {unreadCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-rose-500 text-white text-[9px] font-extrabold rounded-full flex items-center justify-center leading-none">
+                <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-rose-500 text-white text-[9px] font-medium rounded-full flex items-center justify-center leading-none">
                   {unreadCount > 9 ? "9+" : unreadCount}
                 </span>
               )}
             </button>
 
-            <button onClick={() => setLogoutConfirm(true)} className="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-colors">
+            <button onClick={() => setLogoutConfirm(true)} className="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-colors">
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
               <span className="hidden sm:inline">{t('Log out')}</span>
             </button>
@@ -2517,12 +2517,12 @@ export default function AdminPage() {
                           : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700",
                       ].join(" ")}
                     >
-                      <span className={`flex items-center gap-1.5 text-xs font-bold truncate ${active ? "text-white" : "text-slate-700 dark:text-slate-200"}`}>
+                      <span className={`flex items-center gap-1.5 text-xs font-medium truncate ${active ? "text-white" : "text-slate-700 dark:text-slate-200"}`}>
                         <span style={{ color: active ? '#fff' : tab.color, display:'flex', flexShrink:0 }}>{tab.icon}</span>
                         {tab.label}
                       </span>
                       {showBadge && (
-                        <span className={`shrink-0 min-w-[20px] h-5 flex items-center justify-center px-1.5 rounded-full text-[10px] font-extrabold leading-none ${
+                        <span className={`shrink-0 min-w-[20px] h-5 flex items-center justify-center px-1.5 rounded-full text-[11px] font-medium leading-none ${
                           active ? "bg-white/30 text-white" : "bg-rose-500 text-white"
                         }`}>
                           {delta > 99 ? "99+" : delta}
@@ -2550,7 +2550,7 @@ export default function AdminPage() {
                 { label: t("admin.rejected"),   value: counts.rejected, color: "text-rose-600 dark:text-rose-400",       bg: "bg-rose-50 dark:bg-rose-900/20 border-rose-100 dark:border-rose-900" },
               ].map(s => (
                 <div key={s.label} className={`${s.bg} rounded-2xl px-4 py-3 border`}>
-                  <p className={`text-2xl font-extrabold ${s.color}`}>{!accountsLoaded && s.value === 0 ? '…' : s.value}</p>
+                  <p className={`text-2xl font-normal ${s.color}`}>{!accountsLoaded && s.value === 0 ? '…' : s.value}</p>
                   <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">{s.label}</p>
                 </div>
               ))}
@@ -2560,10 +2560,10 @@ export default function AdminPage() {
 
             <div className="flex flex-wrap gap-1 p-1 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 mb-5">
               {FILTERS.map(f => (
-                <button key={f.id} onClick={() => setFilter(f.id)} className={["px-4 py-1.5 text-xs font-bold rounded-xl transition-all duration-200 flex items-center gap-1.5", filter === f.id ? "bg-indigo-600 text-white shadow" : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"].join(" ")}>
+                <button key={f.id} onClick={() => setFilter(f.id)} className={["px-4 py-1.5 text-xs font-medium rounded-xl transition-all duration-200 flex items-center gap-1.5", filter === f.id ? "bg-indigo-600 text-white shadow" : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"].join(" ")}>
                   {f.label}
                   {counts[f.id] > 0 && (
-                    <span style={{ fontSize:10, fontWeight:800, borderRadius:99, padding:'2px 7px', lineHeight:1, background:'#ef4444', color:'#fff', boxShadow:'0 0 6px rgba(239,68,68,0.5)' }}>{counts[f.id]}</span>
+                    <span style={{ fontSize:11, fontWeight:500, borderRadius:99, padding:'2px 7px', lineHeight:1, background:'#ef4444', color:'#fff', boxShadow:'0 0 6px rgba(239,68,68,0.5)' }}>{counts[f.id]}</span>
                   )}
                 </button>
               ))}
@@ -2572,7 +2572,7 @@ export default function AdminPage() {
             {filtered.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-20 text-slate-400 dark:text-slate-600">
                 <svg className="w-12 h-12 mb-3 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                <p className="text-sm font-semibold">{t("admin.no_notifs")}</p>
+                <p className="text-sm font-medium">{t("admin.no_notifs")}</p>
                 <p className="text-xs mt-1">{t("admin.notifs_appear_here")}</p>
               </div>
             ) : (
@@ -2600,7 +2600,7 @@ export default function AdminPage() {
               <div className="flex items-center justify-center py-16">
                 <button
                   onClick={() => setAllUsersStep("choice")}
-                  className="px-6 py-3 rounded-2xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors shadow"
+                  className="px-6 py-3 rounded-2xl text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition-colors shadow"
                 >
                   {t("admin.view_list")}
                 </button>
@@ -2617,11 +2617,11 @@ export default function AdminPage() {
                     <span className="w-11 h-11 rounded-xl flex items-center justify-center bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-400">
                       <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
                     </span>
-                    <span className="text-2xl font-extrabold text-sky-600 dark:text-sky-400">
+                    <span className="text-2xl font-normal text-sky-600 dark:text-sky-400">
                       {!accountsLoaded ? '…' : (users ?? []).filter(u => u.role === "client").length}
                     </span>
                   </div>
-                  <p className="font-bold text-slate-800 dark:text-slate-100">{t("admin.clients")}</p>
+                  <p className="font-medium text-slate-800 dark:text-slate-100">{t("admin.clients")}</p>
                 </button>
 
                 <button
@@ -2632,11 +2632,11 @@ export default function AdminPage() {
                     <span className="w-11 h-11 rounded-xl flex items-center justify-center bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400">
                       <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                     </span>
-                    <span className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                    <span className="text-2xl font-normal text-indigo-600 dark:text-indigo-400">
                       {!accountsLoaded ? '…' : (users ?? []).filter(u => u.role === "freelancer").length}
                     </span>
                   </div>
-                  <p className="font-bold text-slate-800 dark:text-slate-100">{t("admin.freelancers")}</p>
+                  <p className="font-medium text-slate-800 dark:text-slate-100">{t("admin.freelancers")}</p>
                 </button>
               </div>
             )}
@@ -2651,7 +2651,7 @@ export default function AdminPage() {
                   >
                     <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
                   </button>
-                  <p className="text-sm font-extrabold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
+                  <p className="text-sm font-medium text-slate-700 dark:text-slate-200 ">
                     {allUsersRole === "client" ? t("admin.clients") : t("admin.freelancers")}
                   </p>
                   <button
@@ -2689,7 +2689,7 @@ export default function AdminPage() {
                 {coursesLoading ? 'Chargement…' : `${courseCounts.all} cours au total`}
               </p>
               <button onClick={fetchCourses} disabled={coursesLoading}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 transition-colors disabled:opacity-40">
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 transition-colors disabled:opacity-40">
                 <svg className={`w-3.5 h-3.5 ${coursesLoading ? 'animate-spin' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                 </svg>
@@ -2704,7 +2704,7 @@ export default function AdminPage() {
                 { label: t('admin.rejected'),  value: courseCounts.rejected, color: 'text-rose-600 dark:text-rose-400',       bg: 'bg-rose-50 dark:bg-rose-900/20 border-rose-100 dark:border-rose-900' },
               ].map(s => (
                 <div key={s.label} className={`${s.bg} rounded-2xl px-4 py-3 border`}>
-                  <p className={`text-2xl font-extrabold ${s.color}`}>{s.value}</p>
+                  <p className={`text-2xl font-normal ${s.color}`}>{s.value}</p>
                   <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">{s.label}</p>
                 </div>
               ))}
@@ -2714,11 +2714,11 @@ export default function AdminPage() {
             <div className="flex flex-wrap gap-1 p-1 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 mb-5">
               {[['pending',t('admin.pending')],['approved',t('admin.approved')],['rejected',t('admin.rejected')],['all',t('admin.filter.all')]].map(([id, label]) => (
                 <button key={id} onClick={() => setCourseFilter(id)}
-                  className={['px-4 py-1.5 text-xs font-bold rounded-xl transition-all duration-200 flex items-center gap-1.5',
+                  className={['px-4 py-1.5 text-xs font-medium rounded-xl transition-all duration-200 flex items-center gap-1.5',
                     courseFilter === id ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'].join(' ')}>
                   {label}
                   {courseCounts[id] > 0 && (
-                    <span className={`text-[10px] font-extrabold rounded-full px-1.5 py-0.5 leading-none ${courseFilter === id ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>{courseCounts[id]}</span>
+                    <span className={`text-[11px] font-medium rounded-full px-1.5 py-0.5 leading-none ${courseFilter === id ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>{courseCounts[id]}</span>
                   )}
                 </button>
               ))}
@@ -2731,7 +2731,7 @@ export default function AdminPage() {
                 <div style={{ width: 72, height: 72, borderRadius: 22, background: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 12, opacity: 0.5 }}>
                   <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
                 </div>
-                <p className="text-sm font-semibold">{t('adm.no_courses_category')}</p>
+                <p className="text-sm font-medium">{t('adm.no_courses_category')}</p>
               </div>
             ) : (
               <div className="space-y-4">
@@ -2750,7 +2750,7 @@ export default function AdminPage() {
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
                             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500" />
                           </span>
-                          <p className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">{t('adm.new_course_validate')}</p>
+                          <p className="text-xs font-medium text-amber-600 dark:text-amber-400 ">{t('adm.new_course_validate')}</p>
                         </div>
                       )}
 
@@ -2765,8 +2765,8 @@ export default function AdminPage() {
 
                           <div className="flex-1 min-w-0">
                             <div className="flex flex-wrap items-center gap-2 mb-1">
-                              <p className="font-bold text-slate-900 dark:text-white text-sm leading-tight">{course.title}</p>
-                              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                              <p className="font-medium text-slate-900 dark:text-white text-sm leading-tight">{course.title}</p>
+                              <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${
                                 course.status === 'approved' ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800' :
                                 course.status === 'rejected' ? 'bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-800' :
                                 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800'
@@ -2779,12 +2779,12 @@ export default function AdminPage() {
                               </span>
                             </div>
 
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">{t('cc.by_label')} <span className="font-semibold text-slate-700 dark:text-slate-300">{course.instructor_name || '—'}</span>{course.creator_email && <span className="text-slate-400"> · {course.creator_email}</span>}</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">{t('cc.by_label')} <span className="font-medium text-slate-700 dark:text-slate-300">{course.instructor_name || '—'}</span>{course.creator_email && <span className="text-slate-400"> · {course.creator_email}</span>}</p>
 
                             <div className="flex flex-wrap gap-x-3 gap-y-1 mb-3">
-                              <span className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400"><svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>{course.category}</span>
-                              <span className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400"><svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>{Number(course.full_price) === 0 ? t('cdp.free') : `${Number(course.full_price).toFixed(2)} TND`}</span>
-                              <span className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400"><svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>{new Date(course.created_at).toLocaleDateString('fr-TN')}</span>
+                              <span className="flex items-center gap-1 text-[12px] text-slate-500 dark:text-slate-400"><svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>{course.category}</span>
+                              <span className="flex items-center gap-1 text-[12px] text-slate-500 dark:text-slate-400"><svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>{Number(course.full_price) === 0 ? t('cdp.free') : `${Number(course.full_price).toFixed(2)} TND`}</span>
+                              <span className="flex items-center gap-1 text-[12px] text-slate-500 dark:text-slate-400"><svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>{new Date(course.created_at).toLocaleDateString('fr-TN')}</span>
                             </div>
 
                             {course.description && (
@@ -2793,7 +2793,7 @@ export default function AdminPage() {
 
                             {course.admin_note && !isPending && (
                               <div className={`flex items-start gap-2 p-2.5 rounded-xl mb-3 ${course.status === 'approved' ? 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800'}`}>
-                                <p className={`text-xs font-semibold ${course.status === 'approved' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
+                                <p className={`text-xs font-medium ${course.status === 'approved' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
                                   {course.admin_note}
                                 </p>
                               </div>
@@ -2802,18 +2802,18 @@ export default function AdminPage() {
                             <div className="flex gap-2 flex-wrap items-center">
                               {isPending && (<>
                                 <button onClick={() => { setCourseApproveId(course.id); setCourseNote(''); }}
-                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors active:scale-95">
+                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition-colors active:scale-95">
                                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
                                   {t('admin.card.approve')}
                                 </button>
                                 <button onClick={() => { setCourseRejectId(course.id); setCourseNote(''); }}
-                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors active:scale-95">
+                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-600 hover:bg-rose-700 text-white transition-colors active:scale-95">
                                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                                   {t('admin.card.reject')}
                                 </button>
                               </>)}
                               <button onClick={() => toggleLessons(course.id)}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors active:scale-95 ${
+                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-colors active:scale-95 ${
                                   expandedCourse === course.id
                                     ? 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400'
                                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600'
@@ -2841,35 +2841,35 @@ export default function AdminPage() {
                               <svg className="w-8 h-8 mb-2 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.263a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
                               </svg>
-                              <p className="text-xs font-semibold">{t('adm.no_lessons_course')}</p>
+                              <p className="text-xs font-medium">{t('adm.no_lessons_course')}</p>
                             </div>
                           ) : (
                             <div className="space-y-4">
                               {/* Course-level video */}
                               {(course.video_url || course.thumbnail_url) && (
                                 <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden p-3 space-y-2">
-                                  <p className="text-xs font-bold text-slate-700 dark:text-slate-300 px-1">{t('adm.course_video')}</p>
+                                  <p className="text-xs font-medium text-slate-700 dark:text-slate-300 px-1">{t('adm.course_video')}</p>
                                   <CourseVideoPlayer url={course.video_url} />
                                   {course.thumbnail_url && (
                                     <img src={cldImg(course.thumbnail_url)} alt="cover" className="w-full h-32 object-cover rounded-xl border border-slate-200 dark:border-slate-700 mt-1" />
                                   )}
                                 </div>
                               )}
-                              <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 ">
                                 {t('adm.lessons_count', { count: lessonsByCourse[course.id].length })}
                               </p>
                               {lessonsByCourse[course.id].map((lesson, idx) => (
                                 <div key={lesson.id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
                                   <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-100 dark:border-slate-800">
-                                    <span className="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 text-[10px] font-extrabold flex items-center justify-center shrink-0">
+                                    <span className="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 text-[11px] font-medium flex items-center justify-center shrink-0">
                                       {idx + 1}
                                     </span>
                                     <div className="flex-1 min-w-0">
-                                      <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{lesson.title}</p>
+                                      <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{lesson.title}</p>
                                       <div className="flex items-center gap-3 mt-0.5">
-                                        {lesson.duration_min > 0 && <span className="flex items-center gap-1 text-[10px] text-slate-400"><svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="var(--fm-warning)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>{lesson.duration_min} min</span>}
-                                        {lesson.is_free_preview && <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">{t('fd.free_preview')}</span>}
-                                        {Number(lesson.price) > 0 && <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400">{Number(lesson.price).toFixed(2)} TND</span>}
+                                        {lesson.duration_min > 0 && <span className="flex items-center gap-1 text-[11px] text-slate-400"><svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="var(--fm-warning)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>{lesson.duration_min} min</span>}
+                                        {lesson.is_free_preview && <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">{t('fd.free_preview')}</span>}
+                                        {Number(lesson.price) > 0 && <span className="text-[11px] font-medium text-indigo-600 dark:text-indigo-400">{Number(lesson.price).toFixed(2)} TND</span>}
                                       </div>
                                     </div>
                                   </div>
@@ -2905,7 +2905,7 @@ export default function AdminPage() {
               {lessonsTabLoad ? t('fd.loading') : t('adm.lessons_pending', { count: allLessons.filter(l=>l.status==='pending').length })}
             </p>
             <button onClick={fetchLessonsTab} disabled={lessonsTabLoad}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 transition-colors disabled:opacity-40">
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 transition-colors disabled:opacity-40">
               <svg className={`w-3.5 h-3.5 ${lessonsTabLoad?'animate-spin':''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
               {t('adm.refresh_short')}
             </button>
@@ -2916,7 +2916,7 @@ export default function AdminPage() {
               <div style={{ width: 72, height: 72, borderRadius: 22, background: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 12, opacity: 0.45 }}>
                 <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
               </div>
-              <p className="text-sm font-semibold">{t('adm.no_lessons_submitted')}</p>
+              <p className="text-sm font-medium">{t('adm.no_lessons_submitted')}</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -2927,8 +2927,8 @@ export default function AdminPage() {
                     <div className="flex items-start gap-4 p-4">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap mb-1">
-                          <p className="text-sm font-bold text-slate-900 dark:text-white">{lesson.title}</p>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                          <p className="text-sm font-medium text-slate-900 dark:text-white">{lesson.title}</p>
+                          <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${
                             lesson.status === 'approved' ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700'
                             : lesson.status === 'rejected' ? 'bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-700'
                             : 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-700'
@@ -2941,10 +2941,10 @@ export default function AdminPage() {
                           </span>
                         </div>
                         <p className="text-xs text-slate-500 dark:text-slate-400">
-                          <span className="flex items-center gap-1"><svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span className="font-semibold">{lesson.course_title}</span></span> · {t('adm.by_lower')} <span className="font-semibold">{lesson.instructor_name}</span>
+                          <span className="flex items-center gap-1"><svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span className="font-medium">{lesson.course_title}</span></span> · {t('adm.by_lower')} <span className="font-medium">{lesson.instructor_name}</span>
                         </p>
                         {lesson.admin_note && (
-                          <p className={`text-[11px] mt-1 ${lesson.status === 'approved' ? 'text-emerald-500' : 'text-rose-500'}`}>
+                          <p className={`text-[12px] mt-1 ${lesson.status === 'approved' ? 'text-emerald-500' : 'text-rose-500'}`}>
                             <span className="flex items-center gap-1"><svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>{lesson.admin_note}</span>
                           </p>
                         )}
@@ -2957,17 +2957,17 @@ export default function AdminPage() {
                       {lesson.status === 'pending' && !acted && (
                         <div className="flex gap-2 shrink-0">
                           <button onClick={() => { setLessonApproveId(lesson.id); setLessonApproveNote(''); }}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white active:scale-95 transition-all">
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white active:scale-95 transition-all">
                             ✓ {t('admin.card.approve')}
                           </button>
                           <button onClick={() => { setLessonRejectId(lesson.id); setLessonNote(''); }}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white active:scale-95 transition-all">
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-600 hover:bg-rose-700 text-white active:scale-95 transition-all">
                             ✕ {t('admin.card.reject')}
                           </button>
                         </div>
                       )}
                       {acted && (
-                        <span className={`text-xs font-bold px-3 py-1.5 rounded-xl ${acted==='approved'?'bg-emerald-100 text-emerald-700':'bg-rose-100 text-rose-600'}`}>
+                        <span className={`text-xs font-medium px-3 py-1.5 rounded-xl ${acted==='approved'?'bg-emerald-100 text-emerald-700':'bg-rose-100 text-rose-600'}`}>
                           {acted==='approved'
                             ? <span className="flex items-center gap-1"><svg width="9" height="9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>{t('admin.status.approved')}</span>
                             : <span className="flex items-center gap-1"><svg width="9" height="9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>{t('admin.status.rejected')}</span>}
@@ -2988,17 +2988,17 @@ export default function AdminPage() {
                   <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center shrink-0">
                     <svg className="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   </div>
-                  <p className="font-bold text-slate-900 dark:text-white">{t('adm.approve_lesson')}</p>
+                  <p className="font-medium text-slate-900 dark:text-white">{t('adm.approve_lesson')}</p>
                 </div>
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">{t('adm.quick_msg_optional')}</p>
+                <p className="text-xs font-medium text-slate-400 mb-2">{t('adm.quick_msg_optional')}</p>
                 {[t('adm.lesson_approve_preset1'), t('adm.lesson_approve_preset2'), t('adm.lesson_approve_preset3')].map(p => (
-                  <button key={p} onClick={() => setLessonApproveNote(p)} className={`w-full text-left text-xs px-3 py-2 rounded-xl border mb-1.5 transition-all ${lessonApproveNote===p?'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-300 text-emerald-700 font-semibold':'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-300'}`}>{p}</button>
+                  <button key={p} onClick={() => setLessonApproveNote(p)} className={`w-full text-left text-xs px-3 py-2 rounded-xl border mb-1.5 transition-all ${lessonApproveNote===p?'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-300 text-emerald-700 font-medium':'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-300'}`}>{p}</button>
                 ))}
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-3">{t('adm.custom_message')}</p>
+                <p className="text-xs font-medium text-slate-400 mb-2 mt-3">{t('adm.custom_message')}</p>
                 <textarea value={lessonApproveNote} onChange={e => setLessonApproveNote(e.target.value)} rows={2} placeholder={t('adm.message_for_instructor')} className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white resize-none focus:outline-none focus:ring-2 focus:ring-emerald-400/30 mt-1" />
                 <div className="flex gap-2 mt-4">
-                  <button onClick={() => setLessonApproveId(null)} className="flex-1 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">{t('adm.cancel')}</button>
-                  <button onClick={() => approveLesson(lessonApproveId, lessonApproveNote)} className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">{t('adm.confirm_approval')}</button>
+                  <button onClick={() => setLessonApproveId(null)} className="flex-1 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">{t('adm.cancel')}</button>
+                  <button onClick={() => approveLesson(lessonApproveId, lessonApproveNote)} className="flex-1 py-2.5 rounded-xl text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">{t('adm.confirm_approval')}</button>
                 </div>
               </div>
             </div>
@@ -3012,17 +3012,17 @@ export default function AdminPage() {
                   <div className="w-10 h-10 bg-rose-100 dark:bg-rose-900/30 rounded-xl flex items-center justify-center shrink-0">
                     <svg className="w-5 h-5 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
                   </div>
-                  <p className="font-bold text-slate-900 dark:text-white">{t('admin.reject.title')}</p>
+                  <p className="font-medium text-slate-900 dark:text-white">{t('admin.reject.title')}</p>
                 </div>
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">{t('admin.reject.quick_reason')}</p>
+                <p className="text-xs font-medium text-slate-400 mb-2">{t('admin.reject.quick_reason')}</p>
                 {[t('adm.lesson_reject_preset1'),t('adm.lesson_reject_preset2'),t('adm.lesson_reject_preset3')].map(p => (
-                  <button key={p} onClick={() => setLessonNote(p)} className={`w-full text-left text-xs px-3 py-2 rounded-xl border mb-1.5 transition-all ${lessonNote===p?'bg-rose-50 dark:bg-rose-900/20 border-rose-300 text-rose-700 font-semibold':'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-rose-300'}`}>{p}</button>
+                  <button key={p} onClick={() => setLessonNote(p)} className={`w-full text-left text-xs px-3 py-2 rounded-xl border mb-1.5 transition-all ${lessonNote===p?'bg-rose-50 dark:bg-rose-900/20 border-rose-300 text-rose-700 font-medium':'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-rose-300'}`}>{p}</button>
                 ))}
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-3">{t('adm.custom_message')}</p>
+                <p className="text-xs font-medium text-slate-400 mb-2 mt-3">{t('adm.custom_message')}</p>
                 <textarea value={lessonNote} onChange={e=>setLessonNote(e.target.value)} rows={2} placeholder={t('adm.custom_message_ph')} className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white resize-none focus:outline-none focus:ring-2 focus:ring-rose-400/30 mt-1" />
                 <div className="flex gap-2 mt-4">
-                  <button onClick={() => setLessonRejectId(null)} className="flex-1 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">{t('adm.cancel')}</button>
-                  <button onClick={() => rejectLesson(lessonRejectId, lessonNote)} disabled={!lessonNote.trim()} className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors">{t('adm.confirm_rejection')}</button>
+                  <button onClick={() => setLessonRejectId(null)} className="flex-1 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">{t('adm.cancel')}</button>
+                  <button onClick={() => rejectLesson(lessonRejectId, lessonNote)} disabled={!lessonNote.trim()} className="flex-1 py-2.5 rounded-xl text-sm font-medium bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors">{t('adm.confirm_rejection')}</button>
                 </div>
               </div>
             </div>
@@ -3038,7 +3038,7 @@ export default function AdminPage() {
               {paidCoursesLoading ? t('fd.loading') : t('adm.n_courses', { count: paidCourses.length })}
             </p>
             <button onClick={fetchPaidCourses} disabled={paidCoursesLoading}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 transition-colors disabled:opacity-40">
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 transition-colors disabled:opacity-40">
               <svg className={`w-3.5 h-3.5 ${paidCoursesLoading ? 'animate-spin' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
               </svg>
@@ -3051,7 +3051,7 @@ export default function AdminPage() {
           ) : paidCourses.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-slate-400 dark:text-slate-600">
               <svg className="w-12 h-12 mb-3 opacity-25" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-              <p className="text-sm font-semibold">{t('adm.no_paid_courses')}</p>
+              <p className="text-sm font-medium">{t('adm.no_paid_courses')}</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -3064,8 +3064,8 @@ export default function AdminPage() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <p className="font-bold text-slate-900 dark:text-white text-sm leading-tight">{course.title}</p>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                          <p className="font-medium text-slate-900 dark:text-white text-sm leading-tight">{course.title}</p>
+                          <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${
                             course.status === 'approved' ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800' :
                             course.status === 'rejected' ? 'bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-800' :
                             'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800'
@@ -3073,17 +3073,17 @@ export default function AdminPage() {
                             {course.status === 'approved' ? t('admin.status.approved') : course.status === 'rejected' ? t('admin.status.rejected') : t('admin.status.pending')}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">{t('cc.by_label')} <span className="font-semibold text-slate-700 dark:text-slate-300">{course.instructor_name || '—'}</span>{course.creator_email && <span className="text-slate-400"> · {course.creator_email}</span>}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">{t('cc.by_label')} <span className="font-medium text-slate-700 dark:text-slate-300">{course.instructor_name || '—'}</span>{course.creator_email && <span className="text-slate-400"> · {course.creator_email}</span>}</p>
                         <div className="flex flex-wrap gap-x-4 gap-y-1 mb-3">
-                          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                          <span className="text-[12px] text-slate-500 dark:text-slate-400">
                             <span className="flex items-center gap-1"><svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>{t('adm.buyers_count', { count: course.total_buyers ?? 0 })}</span>
-                            {course.buyer_names ? <span className="font-semibold text-slate-600 dark:text-slate-300"> : {course.buyer_names}</span> : ''}
+                            {course.buyer_names ? <span className="font-medium text-slate-600 dark:text-slate-300"> : {course.buyer_names}</span> : ''}
                           </span>
-                          <span className="text-[11px] text-slate-500 dark:text-slate-400">{t('adm.lessons_count', { count: course.approved_lessons ?? 0 })}</span>
+                          <span className="text-[12px] text-slate-500 dark:text-slate-400">{t('adm.lessons_count', { count: course.approved_lessons ?? 0 })}</span>
                         </div>
                         <button
                           onClick={() => openAccessModal(course)}
-                          className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors active:scale-95 shadow-sm shadow-indigo-500/30">
+                          className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white transition-colors active:scale-95 shadow-sm shadow-indigo-500/30">
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.263a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
                           </svg>
@@ -3111,7 +3111,7 @@ export default function AdminPage() {
                   {accessModal.course?.thumbnail_url ? <img src={cldImg(accessModal.course.thumbnail_url)} alt="" className="w-full h-full object-cover rounded-xl" /> : <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#6366f1" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>}
                 </div>
                 <div>
-                  <p className="font-bold text-slate-900 dark:text-white text-sm leading-tight">{accessModal.course?.title}</p>
+                  <p className="font-medium text-slate-900 dark:text-white text-sm leading-tight">{accessModal.course?.title}</p>
                   <p className="text-xs text-slate-400">{t('cc.by_label')} {accessModal.course?.instructor_name || accessModal.course?.creator_email}</p>
                 </div>
               </div>
@@ -3141,8 +3141,8 @@ export default function AdminPage() {
                   {watchLesson && (
                     <div className="bg-slate-950 rounded-2xl overflow-hidden">
                       <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800">
-                        <p className="text-xs font-bold text-white truncate flex items-center gap-1.5"><svg width="12" height="12" fill="#a78bfa" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>{watchLesson.lesson_title || watchLesson.title}</p>
-                        <button onClick={() => setWatchLesson(null)} className="text-slate-400 hover:text-white text-xs font-semibold ml-3 shrink-0">{t('adm.close')}</button>
+                        <p className="text-xs font-medium text-white truncate flex items-center gap-1.5"><svg width="12" height="12" fill="#a78bfa" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>{watchLesson.lesson_title || watchLesson.title}</p>
+                        <button onClick={() => setWatchLesson(null)} className="text-slate-400 hover:text-white text-xs font-medium ml-3 shrink-0">{t('adm.close')}</button>
                       </div>
                       <div className="p-3">
                         <CourseVideoPlayer url={watchLesson.video_url} />
@@ -3153,18 +3153,18 @@ export default function AdminPage() {
                   {/* Lessons list */}
                   {accessModal.lessons?.length > 0 && (
                     <div>
-                      <p className="text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">
+                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
                         <span className="flex items-center gap-1.5"><svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="#6366f1" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>{t('adm.lessons_count', { count: accessModal.lessons.length })}</span>
                       </p>
                       <div className="space-y-2">
                         {accessModal.lessons.map((lesson, idx) => (
                           <div key={lesson.id} className="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl px-4 py-3 border border-slate-100 dark:border-slate-800">
-                            <span className="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 text-[10px] font-extrabold flex items-center justify-center shrink-0">{idx + 1}</span>
+                            <span className="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 text-[11px] font-medium flex items-center justify-center shrink-0">{idx + 1}</span>
                             <div className="flex-1 min-w-0">
-                              <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">{lesson.title}</p>
+                              <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{lesson.title}</p>
                               <div className="flex items-center gap-2 mt-0.5">
-                                {lesson.is_free_preview && <span className="text-[10px] font-bold text-emerald-500">{t('fd.free_preview')}</span>}
-                                <span className={`text-[10px] font-bold ${lesson.status === 'approved' ? 'text-emerald-500' : lesson.status === 'rejected' ? 'text-rose-500' : 'text-amber-500'}`}>{lesson.status}</span>
+                                {lesson.is_free_preview && <span className="text-[11px] font-medium text-emerald-500">{t('fd.free_preview')}</span>}
+                                <span className={`text-[11px] font-medium ${lesson.status === 'approved' ? 'text-emerald-500' : lesson.status === 'rejected' ? 'text-rose-500' : 'text-amber-500'}`}>{lesson.status}</span>
                               </div>
                             </div>
                             {lesson.video_url && (
@@ -3176,7 +3176,7 @@ export default function AdminPage() {
                                     if (d.ok) setWatchLesson(d);
                                   } catch {}
                                 }}
-                                className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors active:scale-95 shrink-0">
+                                className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-[12px] font-medium bg-indigo-600 hover:bg-indigo-700 text-white transition-colors active:scale-95 shrink-0">
                                 <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd"/></svg>
                                 {t('adm.watch')}
                               </button>
@@ -3234,10 +3234,10 @@ export default function AdminPage() {
                             className="flex items-center gap-3 px-4 py-2.5 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 cursor-pointer border-b border-slate-100 dark:border-slate-700 last:border-0 transition-colors">
                             <Avatar name={u.name} />
                             <div className="flex-1 min-w-0">
-                              <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">{u.name || u.email}</p>
+                              <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{u.name || u.email}</p>
                               <p className="text-xs text-slate-400 truncate">{u.email}</p>
                             </div>
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${
+                            <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full border shrink-0 ${
                               u.role === 'freelancer' ? 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800' :
                                                        'bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400 border-sky-200 dark:border-sky-800'
                             }`}>{u.role}</span>
@@ -3256,11 +3256,11 @@ export default function AdminPage() {
                               : <Avatar name={searchSelectedUser.name} />}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{searchSelectedUser.name || '—'}</p>
+                            <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{searchSelectedUser.name || '—'}</p>
                             <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{searchSelectedUser.email}</p>
                             {searchSelectedUser.region && <p className="text-xs text-slate-400 truncate">{searchSelectedUser.region}</p>}
                           </div>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${
+                          <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full border shrink-0 ${
                             searchSelectedUser.role === 'freelancer' ? 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800' :
                                                                        'bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400 border-sky-200 dark:border-sky-800'
                           }`}>{searchSelectedUser.role}</span>
@@ -3269,7 +3269,7 @@ export default function AdminPage() {
                           <button
                             onClick={grantAccess}
                             disabled={grantLoading}
-                            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors active:scale-95 shadow-sm shadow-emerald-500/30">
+                            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors active:scale-95 shadow-sm shadow-emerald-500/30">
                             {grantLoading
                               ? <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/></svg>
                               : <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>}
@@ -3280,7 +3280,7 @@ export default function AdminPage() {
                     )}
 
                     {grantMsg && (
-                      <div className={`flex items-center gap-2 mt-2 px-3 py-2.5 rounded-xl text-xs font-semibold ${grantIsError ? 'bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400' : 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400'}`}>
+                      <div className={`flex items-center gap-2 mt-2 px-3 py-2.5 rounded-xl text-xs font-medium ${grantIsError ? 'bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400' : 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400'}`}>
                         {grantIsError
                           ? <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                           : <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>}
@@ -3291,13 +3291,13 @@ export default function AdminPage() {
 
                   {/* Students with access */}
                   <div>
-                    <p className="text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">
+                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
                       <span className="flex items-center gap-1.5"><svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>{t('adm.users_with_access', { count: accessModal.students?.length ?? 0 })}</span>
                     </p>
                     {(!accessModal.students || accessModal.students.length === 0) ? (
                       <div className="flex flex-col items-center justify-center py-8 text-slate-400 dark:text-slate-600">
                         <svg className="w-8 h-8 mb-2 opacity-25" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        <p className="text-xs font-semibold">{t('adm.no_buyers_yet')}</p>
+                        <p className="text-xs font-medium">{t('adm.no_buyers_yet')}</p>
                       </div>
                     ) : (
                       <div className="space-y-2">
@@ -3306,21 +3306,21 @@ export default function AdminPage() {
                             <div className="flex items-center gap-3">
                               <Avatar name={s.buyer_name || s.buyer_email} />
                               <div className="flex-1 min-w-0">
-                                <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">{s.buyer_name || s.buyer_email}</p>
-                                <p className="text-[10px] text-slate-400 truncate">{s.buyer_email}</p>
+                                <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{s.buyer_name || s.buyer_email}</p>
+                                <p className="text-[11px] text-slate-400 truncate">{s.buyer_email}</p>
                               </div>
                               <button
                                 onClick={() => setRevokeConfirm(s)}
                                 disabled={!!revokeLoading[s.id]}
-                                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 disabled:opacity-40 transition-colors active:scale-95 shrink-0">
+                                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[12px] font-medium border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 disabled:opacity-40 transition-colors active:scale-95 shrink-0">
                                 {revokeLoading[s.id] ? '…' : t('adm.revoke')}
                               </button>
                             </div>
                             <div className="flex items-center gap-2 mt-1.5 ml-[52px] flex-wrap">
-                              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${s.access_type === 'full_course' ? 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400' : 'bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400'}`}>
+                              <span className={`text-[11px] font-medium px-1.5 py-0.5 rounded-full ${s.access_type === 'full_course' ? 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400' : 'bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400'}`}>
                                 {s.access_type === 'full_course' ? t('adm.full_course') : t('adm.lesson_label', { name: s.lesson_title || s.lesson_id })}
                               </span>
-                              {Number(s.amount_paid) > 0 && <span className="text-[10px] text-slate-400">{Number(s.amount_paid).toFixed(2)} TND</span>}
+                              {Number(s.amount_paid) > 0 && <span className="text-[11px] text-slate-400">{Number(s.amount_paid).toFixed(2)} TND</span>}
                             </div>
                           </div>
                         ))}
@@ -3355,31 +3355,31 @@ export default function AdminPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
                 </svg>
               </div>
-              <h2 className="text-base font-extrabold text-slate-900 dark:text-white mb-1">{t('adm.revoke_access_title')}</h2>
+              <h2 className="text-base font-medium text-slate-900 dark:text-white mb-1">{t('adm.revoke_access_title')}</h2>
               <p className="text-sm text-slate-500 dark:text-slate-400">{t('adm.revoke_access_confirm')}</p>
 
               {/* User info */}
               <div className="mt-3 w-full bg-slate-50 dark:bg-slate-800 rounded-2xl px-4 py-3 text-left">
-                <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{revokeConfirm.buyer_name || revokeConfirm.buyer_email}</p>
+                <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{revokeConfirm.buyer_name || revokeConfirm.buyer_email}</p>
                 <p className="text-xs text-slate-400 truncate">{revokeConfirm.buyer_email}</p>
-                <span className={`inline-block mt-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full ${revokeConfirm.access_type === 'full_course' ? 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400' : 'bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400'}`}>
+                <span className={`inline-block mt-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full ${revokeConfirm.access_type === 'full_course' ? 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400' : 'bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400'}`}>
                   {revokeConfirm.access_type === 'full_course' ? t('adm.full_course_access') : t('adm.single_lesson_access')}
                 </span>
               </div>
 
-              <p className="text-xs text-rose-500 dark:text-rose-400 font-semibold mt-3">{t('adm.action_irreversible')}</p>
+              <p className="text-xs text-rose-500 dark:text-rose-400 font-medium mt-3">{t('adm.action_irreversible')}</p>
             </div>
 
             {/* Buttons */}
             <div className="flex gap-3 px-6 pb-6">
               <button
                 onClick={() => setRevokeConfirm(null)}
-                className="flex-1 py-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                className="flex-1 py-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                 {t('adm.cancel')}
               </button>
               <button
                 onClick={() => { revokeAccess(revokeConfirm); setRevokeConfirm(null); }}
-                className="flex-1 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-sm font-bold text-white transition-colors shadow-sm shadow-rose-500/30 active:scale-95">
+                className="flex-1 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-sm font-medium text-white transition-colors shadow-sm shadow-rose-500/30 active:scale-95">
                 {t('adm.yes_revoke')}
               </button>
             </div>
@@ -3396,22 +3396,22 @@ export default function AdminPage() {
                 <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center shrink-0">
                   <svg className="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </div>
-                <p className="font-bold text-slate-900 dark:text-white">{t('adm.approve_course')}</p>
+                <p className="font-medium text-slate-900 dark:text-white">{t('adm.approve_course')}</p>
               </div>
               <button onClick={() => setCourseApproveId(null)} className="w-8 h-8 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
               </button>
             </div>
             <div className="px-6 pb-3">
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">{t('adm.msg_instructor_optional')}</p>
+              <p className="text-xs font-medium text-slate-400 mb-2">{t('adm.msg_instructor_optional')}</p>
               {[[t('adm.course_approve_preset1'),t('adm.course_approve_preset2'),t('adm.course_approve_preset3')]].flat().map(p => (
-                <button key={p} onClick={() => setCourseNote(p)} className={['w-full text-left text-xs px-3 py-2 rounded-xl border mb-1.5 transition-all', courseNote === p ? 'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400 font-semibold' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-300'].join(' ')}>{p}</button>
+                <button key={p} onClick={() => setCourseNote(p)} className={['w-full text-left text-xs px-3 py-2 rounded-xl border mb-1.5 transition-all', courseNote === p ? 'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400 font-medium' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-300'].join(' ')}>{p}</button>
               ))}
               <textarea value={courseNote} onChange={e => setCourseNote(e.target.value)} rows={2} placeholder={t('adm.custom_message_ph')} className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white resize-none focus:outline-none focus:ring-2 focus:ring-emerald-400/30 focus:border-emerald-400 transition-colors" />
             </div>
             <div className="flex gap-2 px-6 pb-6">
-              <button onClick={() => setCourseApproveId(null)} className="flex-1 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">{t('adm.cancel')}</button>
-              <button onClick={() => approveCourse(courseApproveId, courseNote)} className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">{t('adm.confirm')}</button>
+              <button onClick={() => setCourseApproveId(null)} className="flex-1 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">{t('adm.cancel')}</button>
+              <button onClick={() => approveCourse(courseApproveId, courseNote)} className="flex-1 py-2.5 rounded-xl text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">{t('adm.confirm')}</button>
             </div>
           </div>
         </div>
@@ -3426,22 +3426,22 @@ export default function AdminPage() {
                 <div className="w-10 h-10 bg-rose-100 dark:bg-rose-900/30 rounded-xl flex items-center justify-center shrink-0">
                   <svg className="w-5 h-5 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </div>
-                <p className="font-bold text-slate-900 dark:text-white">{t('adm.reject_course')}</p>
+                <p className="font-medium text-slate-900 dark:text-white">{t('adm.reject_course')}</p>
               </div>
               <button onClick={() => setCourseRejectId(null)} className="w-8 h-8 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
               </button>
             </div>
             <div className="px-6 pb-3">
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">{t('admin.reject.title')}</p>
+              <p className="text-xs font-medium text-slate-400 mb-2">{t('admin.reject.title')}</p>
               {[t('adm.course_reject_preset1'),t('adm.course_reject_preset2'),t('adm.course_reject_preset3'),t('adm.course_reject_preset4')].map(p => (
-                <button key={p} onClick={() => setCourseNote(p)} className={['w-full text-left text-xs px-3 py-2 rounded-xl border mb-1.5 transition-all', courseNote === p ? 'bg-rose-50 dark:bg-rose-900/20 border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-400 font-semibold' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-rose-300'].join(' ')}>{p}</button>
+                <button key={p} onClick={() => setCourseNote(p)} className={['w-full text-left text-xs px-3 py-2 rounded-xl border mb-1.5 transition-all', courseNote === p ? 'bg-rose-50 dark:bg-rose-900/20 border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-400 font-medium' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-rose-300'].join(' ')}>{p}</button>
               ))}
               <textarea value={courseNote} onChange={e => setCourseNote(e.target.value)} rows={2} placeholder={t('adm.custom_reason_ph')} className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white resize-none focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400 transition-colors" />
             </div>
             <div className="flex gap-2 px-6 pb-6">
-              <button onClick={() => setCourseRejectId(null)} className="flex-1 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">{t('adm.cancel')}</button>
-              <button disabled={!courseNote.trim()} onClick={() => rejectCourse(courseRejectId, courseNote)} className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white transition-colors">{t('adm.confirm_x')}</button>
+              <button onClick={() => setCourseRejectId(null)} className="flex-1 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">{t('adm.cancel')}</button>
+              <button disabled={!courseNote.trim()} onClick={() => rejectCourse(courseRejectId, courseNote)} className="flex-1 py-2.5 rounded-xl text-sm font-medium bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white transition-colors">{t('adm.confirm_x')}</button>
             </div>
           </div>
         </div>
@@ -3458,17 +3458,17 @@ export default function AdminPage() {
           <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-sm overflow-hidden" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <p className="font-bold text-slate-900 dark:text-white text-sm">{t("admin.notif_panel")}</p>
+                <p className="font-medium text-slate-900 dark:text-white text-sm">{t("admin.notif_panel")}</p>
                 {unreadCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold">{unreadCount}</span>
+                  <span className="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-medium">{unreadCount}</span>
                 )}
               </div>
               <div className="flex items-center gap-2">
                 {unreadCount > 0 && (
-                  <button onClick={() => markAllNotificationsRead("admin")} className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">{t("admin.mark_all_read")}</button>
+                  <button onClick={() => markAllNotificationsRead("admin")} className="text-[12px] font-medium text-indigo-600 dark:text-indigo-400 hover:underline">{t("admin.mark_all_read")}</button>
                 )}
                 {adminNotifications.length > 0 && (
-                  <button onClick={() => clearNotifications("admin")} className="text-[11px] font-semibold text-slate-400 hover:text-rose-500 transition-colors">{t("admin.clear_notifs")}</button>
+                  <button onClick={() => clearNotifications("admin")} className="text-[12px] font-medium text-slate-400 hover:text-rose-500 transition-colors">{t("admin.clear_notifs")}</button>
                 )}
               </div>
             </div>
@@ -3476,7 +3476,7 @@ export default function AdminPage() {
               {adminNotifications.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-10 text-slate-400">
                   <svg className="w-8 h-8 mb-2 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                  <p className="text-xs font-semibold">{t("admin.no_notifs")}</p>
+                  <p className="text-xs font-medium">{t("admin.no_notifs")}</p>
                 </div>
               ) : (
                 adminNotifications.map(n => (
@@ -3496,9 +3496,9 @@ export default function AdminPage() {
                        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className={`text-xs font-bold mb-0.5 ${n.read ? "text-slate-700 dark:text-slate-300" : "text-slate-900 dark:text-white"}`}>{n.title}</p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">{n.message}</p>
-                      <p className="text-[10px] text-slate-400 mt-1">{new Date(n.createdAt).toLocaleDateString("fr-TN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</p>
+                      <p className={`text-xs font-medium mb-0.5 ${n.read ? "text-slate-700 dark:text-slate-300" : "text-slate-900 dark:text-white"}`}>{n.title}</p>
+                      <p className="text-[12px] text-slate-500 dark:text-slate-400 leading-relaxed">{n.message}</p>
+                      <p className="text-[11px] text-slate-400 mt-1">{new Date(n.createdAt).toLocaleDateString("fr-TN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</p>
                     </div>
                     <div className="flex flex-col items-end gap-1 shrink-0">
                       {!n.read && <div className="w-2 h-2 rounded-full bg-indigo-500" />}
@@ -3564,8 +3564,8 @@ export default function AdminPage() {
       {mainTab === 'projects' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-extrabold text-slate-800 dark:text-slate-100">{t('adm.projects_title')}</h2>
-            <button onClick={fetchAdminProjects} className="text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-300 transition-colors">
+            <h2 className="text-lg font-medium text-slate-800 dark:text-slate-100">{t('adm.projects_title')}</h2>
+            <button onClick={fetchAdminProjects} className="text-xs font-medium px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-300 transition-colors">
               {t('adm.refresh')}
             </button>
           </div>
@@ -3579,14 +3579,14 @@ export default function AdminPage() {
               <div className="overflow-x-auto">
               <table style={{ minWidth: 620 }} className="w-full">
                 <thead>
-                  <tr className="text-left text-xs uppercase tracking-wide text-slate-400 border-b border-slate-100 dark:border-slate-800">
-                    <th className="px-3 py-3 font-bold whitespace-nowrap">{t('adm.th_project')}</th>
-                    <th className="px-3 py-3 font-bold whitespace-nowrap">{t('Client')}</th>
-                    <th className="px-3 py-3 font-bold whitespace-nowrap">{t('adm.th_freelance')}</th>
-                    <th className="px-3 py-3 font-bold whitespace-nowrap">{t('adm.th_amount')}</th>
-                    <th className="px-3 py-3 font-bold whitespace-nowrap">{t('adm.th_date')}</th>
-                    <th className="px-3 py-3 font-bold whitespace-nowrap">{t('adm.th_status')}</th>
-                    <th className="px-3 py-3 font-bold whitespace-nowrap">{t('adm.th_payment')}</th>
+                  <tr className="text-left text-xs text-slate-400 border-b border-slate-100 dark:border-slate-800">
+                    <th className="px-3 py-3 font-medium whitespace-nowrap">{t('adm.th_project')}</th>
+                    <th className="px-3 py-3 font-medium whitespace-nowrap">{t('Client')}</th>
+                    <th className="px-3 py-3 font-medium whitespace-nowrap">{t('adm.th_freelance')}</th>
+                    <th className="px-3 py-3 font-medium whitespace-nowrap">{t('adm.th_amount')}</th>
+                    <th className="px-3 py-3 font-medium whitespace-nowrap">{t('adm.th_date')}</th>
+                    <th className="px-3 py-3 font-medium whitespace-nowrap">{t('adm.th_status')}</th>
+                    <th className="px-3 py-3 font-medium whitespace-nowrap">{t('adm.th_payment')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -3598,28 +3598,28 @@ export default function AdminPage() {
                     const acceptedDate   = p.accepted_at ? new Date(p.accepted_at).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
                     return (
                       <tr key={p.id} className="border-b border-slate-50 dark:border-slate-800/60 last:border-0">
-                        <td className="px-3 py-3 font-semibold text-sm text-slate-700 dark:text-slate-200 whitespace-nowrap">{p.title}</td>
+                        <td className="px-3 py-3 font-medium text-sm text-slate-700 dark:text-slate-200 whitespace-nowrap">{p.title}</td>
                         <td className="px-3 py-3 whitespace-nowrap">
                           <button onClick={() => navigate(`/admin/dashboard?tab=chat&with=${encodeURIComponent(p.client_email)}`)} className="text-left">
-                            <p className="text-indigo-500 font-semibold text-sm">{p.client_name || '—'}</p>
+                            <p className="text-indigo-500 font-medium text-sm">{p.client_name || '—'}</p>
                             <p className="text-slate-400 text-xs">{p.client_email}</p>
                           </button>
                         </td>
                         <td className="px-3 py-3 whitespace-nowrap">
                           {p.freelancer_email ? (
                             <button onClick={() => navigate(`/admin/dashboard?tab=chat&with=${encodeURIComponent(p.freelancer_email)}`)} className="text-left">
-                              <p className="text-indigo-500 font-semibold text-sm">{p.freelancer_name || '—'}</p>
+                              <p className="text-indigo-500 font-medium text-sm">{p.freelancer_name || '—'}</p>
                               <p className="text-slate-400 text-xs">{p.freelancer_email}</p>
                             </button>
                           ) : <span className="text-slate-400 text-sm">-</span>}
                         </td>
-                        <td className="px-3 py-3 font-bold text-sm text-slate-700 dark:text-slate-200 whitespace-nowrap">{Number(p.amount || 0).toFixed(0)} TND</td>
+                        <td className="px-3 py-3 font-medium text-sm text-slate-700 dark:text-slate-200 whitespace-nowrap">{Number(p.amount || 0).toFixed(0)} TND</td>
                         <td className="px-3 py-3 text-sm text-slate-500 dark:text-slate-400 whitespace-nowrap">{acceptedDate}</td>
                         <td className="px-3 py-3 whitespace-nowrap">
-                          <span className={`text-xs font-bold px-2 py-1 rounded-full ${STATUS_BADGE[p.status] || 'bg-slate-100 text-slate-500'}`}>{STATUS_LABEL[p.status] || p.status}</span>
+                          <span className={`text-xs font-medium px-2 py-1 rounded-full ${STATUS_BADGE[p.status] || 'bg-slate-100 text-slate-500'}`}>{STATUS_LABEL[p.status] || p.status}</span>
                         </td>
                         <td className="px-3 py-3 whitespace-nowrap">
-                          <span className={`text-xs font-bold px-2 py-1 rounded-full ${PAY_BADGE[p.payment_status] || 'bg-slate-100 text-slate-500'}`}>
+                          <span className={`text-xs font-medium px-2 py-1 rounded-full ${PAY_BADGE[p.payment_status] || 'bg-slate-100 text-slate-500'}`}>
                             {PAY_LABEL_FULL[p.payment_status] || p.payment_status || '—'}
                           </span>
                         </td>
@@ -3676,12 +3676,12 @@ export default function AdminPage() {
           <div>
             {/* Create / edit form */}
             <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 mb-6">
-              <h3 className="text-sm font-extrabold text-slate-800 dark:text-slate-100 mb-4">
+              <h3 className="text-sm font-medium text-slate-800 dark:text-slate-100 mb-4">
                 {annEditingId ? 'Modifier l\'annonce' : 'Nouvelle annonce'}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
                 <div className="sm:col-span-1">
-                  <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5" htmlFor="ann-target-page">Page cible</label>
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5" htmlFor="ann-target-page">Page cible</label>
                   <select
                     id="ann-target-page"
                     aria-label="Page cible"
@@ -3693,7 +3693,7 @@ export default function AdminPage() {
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5" htmlFor="ann-message">Message</label>
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5" htmlFor="ann-message">Message</label>
                   <textarea
                     id="ann-message"
                     aria-label="Message"
@@ -3711,7 +3711,7 @@ export default function AdminPage() {
                   <button
                     onClick={resetAnnForm}
                     disabled={annSaving}
-                    className="px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors disabled:opacity-50"
+                    className="px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors disabled:opacity-50"
                   >
                     Annuler
                   </button>
@@ -3719,7 +3719,7 @@ export default function AdminPage() {
                 <button
                   onClick={publishAnnouncement}
                   disabled={annSaving || !annMessage.trim()}
-                  className="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white transition-colors disabled:opacity-50"
                 >
                   {annSaving ? '...' : (annEditingId ? 'Enregistrer' : 'Publier')}
                 </button>
@@ -3733,7 +3733,7 @@ export default function AdminPage() {
               </div>
             ) : announcements.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 text-slate-400 dark:text-slate-600">
-                <p className="text-sm font-semibold">Aucune annonce pour le moment</p>
+                <p className="text-sm font-medium">Aucune annonce pour le moment</p>
               </div>
             ) : (
               <div className="space-y-2">
@@ -3741,10 +3741,10 @@ export default function AdminPage() {
                   <div key={a.id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex items-start justify-between gap-3">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 uppercase tracking-wide">
+                        <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 ">
                           {pageLabel(a.target_page)}
                         </span>
-                        <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium">
+                        <span className="text-[12px] text-slate-400 dark:text-slate-500 font-medium">
                           {formatDate(a.updated_at || a.created_at)} · {formatTime(a.updated_at || a.created_at)}
                         </span>
                       </div>
@@ -3760,8 +3760,8 @@ export default function AdminPage() {
                       </button>
                       {annDeleteConfirm === a.id ? (
                         <div className="flex items-center gap-1">
-                          <button onClick={() => deleteAnnouncement(a.id)} className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-600 hover:bg-rose-700 text-white transition-colors">Confirmer</button>
-                          <button onClick={() => setAnnDeleteConfirm(null)} className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 transition-colors">Annuler</button>
+                          <button onClick={() => deleteAnnouncement(a.id)} className="px-2.5 py-1.5 rounded-lg text-[12px] font-medium bg-rose-600 hover:bg-rose-700 text-white transition-colors">Confirmer</button>
+                          <button onClick={() => setAnnDeleteConfirm(null)} className="px-2.5 py-1.5 rounded-lg text-[12px] font-medium border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 transition-colors">Annuler</button>
                         </div>
                       ) : (
                         <button
@@ -3802,14 +3802,14 @@ export default function AdminPage() {
               </button>
             </div>
             <div className="px-6 py-5">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white mb-1">{t('Log out')}</h2>
+              <h2 className="text-base font-medium text-slate-900 dark:text-white mb-1">{t('Log out')}</h2>
               <p className="text-sm text-slate-500 dark:text-slate-400">{t('adm.logout_confirm')}</p>
             </div>
             <div className="flex gap-3 px-6 pb-6">
-              <button onClick={() => setLogoutConfirm(false)} className="flex-1 py-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+              <button onClick={() => setLogoutConfirm(false)} className="flex-1 py-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                 {t('adm.cancel')}
               </button>
-              <button onClick={() => { logout(); setLogoutConfirm(false); }} className="flex-1 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition-colors shadow-sm shadow-rose-500/30">
+              <button onClick={() => { logout(); setLogoutConfirm(false); }} className="flex-1 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium transition-colors shadow-sm shadow-rose-500/30">
                 {t('Log out')}
               </button>
             </div>

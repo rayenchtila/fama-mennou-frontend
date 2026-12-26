@@ -123,7 +123,7 @@ function CourseCard({ course, onDeleted }) {
       <div className="flex items-start justify-between gap-3">
         <Link to={`/profile/${encodeURIComponent(course.creator_email)}`} className="flex min-w-0 items-center gap-3">
           <span className="relative flex-none">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl text-sm font-extrabold"
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl text-sm font-medium"
               style={{ background: iColor + '28', color: iColor, boxShadow: `inset 0 0 0 1px ${iColor}45` }}>
               {getInits(instructor) || '?'}
             </span>
@@ -132,7 +132,7 @@ function CourseCard({ course, onDeleted }) {
             </span>
           </span>
           <span className="min-w-0">
-            <span dir="auto" className="block truncate text-[14px] font-bold leading-tight text-ds-ink">{instructor}</span>
+            <span dir="auto" className="block truncate text-[16px] font-medium leading-tight text-ds-ink">{instructor}</span>
             {subline && <span dir="auto" className="mt-0.5 block truncate text-xs text-ds-mute">{subline}</span>}
           </span>
         </Link>
@@ -147,15 +147,15 @@ function CourseCard({ course, onDeleted }) {
               <div role="menu" className="ds-pop absolute end-0 top-9 z-50 min-w-[11rem] overflow-hidden">
                 <button type="button" role="menuitem" disabled={alreadyEdited}
                   onClick={() => { if (!alreadyEdited) { setMenuOpen(false); setEditOpen(true); } }}
-                  className={`ds-menuitem !py-2.5 !text-[13px] font-semibold ${alreadyEdited ? 'cursor-not-allowed opacity-60' : '!text-ds-accent'}`}>
+                  className={`ds-menuitem !py-2.5 !text-[15px] font-medium ${alreadyEdited ? 'cursor-not-allowed opacity-60' : '!text-ds-accent'}`}>
                   <Icon name="edit" size={16} />
                   <span className="flex-1">{alreadyEdited ? t('Already edited') : t('Edit course')}</span>
-                  {alreadyEdited && <span className="rounded bg-ds-high px-1.5 py-px text-[10px] font-bold text-ds-mute">1×</span>}
+                  {alreadyEdited && <span className="rounded bg-ds-high px-1.5 py-px text-[12px] font-medium text-ds-mute">1×</span>}
                 </button>
-                {!alreadyEdited && <p className="m-0 px-3.5 pb-2 text-[10.5px] leading-[1.4] text-ds-faint">{t('One-time edit only')}</p>}
+                {!alreadyEdited && <p className="m-0 px-3.5 pb-2 text-[12px] leading-[1.4] text-ds-faint">{t('One-time edit only')}</p>}
                 <div className="mx-2.5 h-px bg-ds-line" />
                 <button type="button" role="menuitem" onClick={() => { setMenuOpen(false); setConfirmDel(true); }}
-                  className="ds-menuitem !py-2.5 !text-[13px] font-semibold !text-ds-bad">
+                  className="ds-menuitem !py-2.5 !text-[15px] font-medium !text-ds-bad">
                   <Icon name="delete" size={16} />{t('Delete course')}
                 </button>
               </div>
@@ -165,20 +165,20 @@ function CourseCard({ course, onDeleted }) {
       </div>
 
       {/* Title */}
-      <h3 dir="auto" className="m-0 mt-4 text-[18px] font-extrabold leading-[1.3] tracking-[-0.015em] text-ds-ink lg:text-[19px]">
+      <h3 dir="auto" className="m-0 mt-4 text-[20px] font-medium leading-[1.3] tracking-[-0.015em] text-ds-ink lg:text-[19px]">
         <Link to={detailHref} className="transition-colors hover:text-ds-accent">{course.title}</Link>
       </h3>
 
       {/* Rating · video length · chapters · learners */}
-      <p className="m-0 mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] text-ds-mute">
+      <p className="m-0 mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-ds-mute">
         {rating > 0 ? (
           <span className="inline-flex items-center gap-1">
             <Icon name="star" size={15} fill className="text-ds-warn" />
-            <strong className="font-bold tabular-nums text-ds-ink">{rating.toFixed(1)}</strong>
+            <strong className="font-medium tabular-nums text-ds-ink">{rating.toFixed(1)}</strong>
             {reviews != null && <span className="tabular-nums text-ds-faint">({t('fp.reviews', { count: reviews })})</span>}
           </span>
         ) : (
-          <span className="font-semibold text-ds-accent">{t('home.ff.new')}</span>
+          <span className="font-medium text-ds-accent">{t('home.ff.new')}</span>
         )}
         {minutes > 0 && <><Dot /><span>{t('csp.video_length', { duration: fmtDuration(minutes) })}</span></>}
         {lessons > 0 && <><Dot /><span>{t('csp.chapters', { count: lessons })}</span></>}
@@ -195,17 +195,17 @@ function CourseCard({ course, onDeleted }) {
       <div className="mt-auto pt-5">
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-t border-ds-line pt-4">
         <div className="min-w-0 pt-1">
-          <span className="block text-[11px] font-semibold text-ds-faint">{t('csp.price_label')}</span>
+          <span className="block text-[13px] font-medium text-ds-faint">{t('csp.price_label')}</span>
           {isFree ? (
-            <span className="text-[20px] font-extrabold leading-tight text-ds-accent">{t('cc.free')}</span>
+            <span className="text-[20px] font-medium leading-tight text-ds-accent">{t('cc.free')}</span>
           ) : hasDisc ? (
             <span className="inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <bdi className="text-[20px] font-extrabold leading-tight tabular-nums text-ds-bad">{final.toFixed(0)} <span className="text-[12px] font-bold">TND</span></bdi>
+              <bdi className="text-[20px] font-medium leading-tight tabular-nums text-ds-bad">{final.toFixed(0)} <span className="text-[14px] font-medium">TND</span></bdi>
               <span className="text-xs tabular-nums text-ds-faint line-through">{full.toFixed(0)}</span>
-              <span className="rounded-md bg-red-500 px-1.5 py-0.5 text-[10px] font-extrabold text-white">-{pct}%</span>
+              <span className="rounded-md bg-red-500 px-1.5 py-0.5 text-[12px] font-medium text-white">-{pct}%</span>
             </span>
           ) : (
-            <bdi className="text-[20px] font-extrabold leading-tight tabular-nums text-ds-ink">{full.toFixed(0)} <span className="text-[12px] font-bold">TND</span></bdi>
+            <bdi className="text-[20px] font-medium leading-tight tabular-nums text-ds-ink">{full.toFixed(0)} <span className="text-[14px] font-medium">TND</span></bdi>
           )}
         </div>
         <div className="flex w-full items-center gap-2 sm:w-auto sm:flex-none">
@@ -218,8 +218,8 @@ function CourseCard({ course, onDeleted }) {
       {/* ── Delete confirmation ── */}
       {confirmDel && createPortal(
         <ModalShell onClose={() => setConfirmDel(false)} maxWidth={380} labelledBy={`del-${course.id}`}>
-          <h3 id={`del-${course.id}`} className="m-0 mb-2 pe-8 text-[17px] font-extrabold text-ds-ink">{t('Delete this course?')}</h3>
-          <p className="mb-6 mt-0 text-[13px] text-ds-mute">{t('This action cannot be undone.')}</p>
+          <h3 id={`del-${course.id}`} className="m-0 mb-2 pe-8 text-[18px] font-medium text-ds-ink">{t('Delete this course?')}</h3>
+          <p className="mb-6 mt-0 text-[15px] text-ds-mute">{t('This action cannot be undone.')}</p>
           <div className="flex gap-2.5">
             <button type="button" onClick={() => setConfirmDel(false)} className="ds-btn ds-btn-glass flex-1">{t('Cancel')}</button>
             <button type="button" onClick={handleDelete} disabled={deleting} className="ds-btn flex-1 bg-red-500 text-white hover:bg-red-600"
@@ -235,11 +235,11 @@ function CourseCard({ course, onDeleted }) {
       {editOpen && createPortal(
         <ModalShell onClose={() => setEditOpen(false)} labelledBy={`edit-${course.id}`}>
           <div className="mb-4 flex items-start justify-between gap-3">
-            <h3 id={`edit-${course.id}`} className="m-0 text-[19px] font-extrabold text-ds-ink">{t('Edit course')}</h3>
+            <h3 id={`edit-${course.id}`} className="m-0 text-[19px] font-medium text-ds-ink">{t('Edit course')}</h3>
             <button type="button" onClick={() => setEditOpen(false)} aria-label={t('Cancel')} className="ds-iconbtn ds-iconbtn-boxed"><Icon name="close" size={20} /></button>
           </div>
 
-          <p className="mb-5 flex items-start gap-2 rounded-xl border border-ds-warn/30 bg-ds-warn/10 px-3 py-2.5 text-xs font-semibold leading-[1.4] text-ds-warn">
+          <p className="mb-5 flex items-start gap-2 rounded-xl border border-ds-warn/30 bg-ds-warn/10 px-3 py-2.5 text-xs font-medium leading-[1.4] text-ds-warn">
             <Icon name="warning" size={17} className="flex-none" />
             <span>{t('You can only edit this course once. This action cannot be repeated.')}</span>
           </p>
@@ -247,17 +247,17 @@ function CourseCard({ course, onDeleted }) {
           <div className="flex flex-col gap-3.5">
             <div>
               <FieldLabel required>{t('Title')}</FieldLabel>
-              <input value={editForm.title} onChange={e => setEditForm(p => ({ ...p, title: e.target.value }))} maxLength={120} className="ds-input text-[14px]" />
+              <input value={editForm.title} onChange={e => setEditForm(p => ({ ...p, title: e.target.value }))} maxLength={120} className="ds-input text-[16px]" />
             </div>
             <div>
               <FieldLabel>{t('Description')}</FieldLabel>
               <textarea value={editForm.description} onChange={e => setEditForm(p => ({ ...p, description: e.target.value }))} rows={3} maxLength={800}
-                className="ds-input min-h-[80px] resize-y text-[14px]" />
+                className="ds-input min-h-[80px] resize-y text-[16px]" />
             </div>
             <div>
               <FieldLabel>{t('Category')}</FieldLabel>
               <div className="relative">
-                <select value={editForm.category} onChange={e => setEditForm(p => ({ ...p, category: e.target.value }))} className="ds-input pe-10 text-[14px]">
+                <select value={editForm.category} onChange={e => setEditForm(p => ({ ...p, category: e.target.value }))} className="ds-input pe-10 text-[16px]">
                   {CATEGORIES.filter(c => c !== 'All').map(c => <option key={c} value={c}>{t(c)}</option>)}
                 </select>
                 <Icon name="expand_more" size={20} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-ds-faint" />
@@ -266,16 +266,16 @@ function CourseCard({ course, onDeleted }) {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <FieldLabel>{t('Price')} (TND)</FieldLabel>
-                <input type="number" min="0" step="0.01" value={editForm.full_price} onChange={e => setEditForm(p => ({ ...p, full_price: e.target.value }))} className="ds-input text-[14px]" />
+                <input type="number" min="0" step="0.01" value={editForm.full_price} onChange={e => setEditForm(p => ({ ...p, full_price: e.target.value }))} className="ds-input text-[16px]" />
               </div>
               <div>
                 <FieldLabel>{t('Discount')} (%)</FieldLabel>
-                <input type="number" min="0" max="100" step="1" value={editForm.discount_pct} onChange={e => setEditForm(p => ({ ...p, discount_pct: e.target.value }))} className="ds-input text-[14px]" />
+                <input type="number" min="0" max="100" step="1" value={editForm.discount_pct} onChange={e => setEditForm(p => ({ ...p, discount_pct: e.target.value }))} className="ds-input text-[16px]" />
               </div>
             </div>
           </div>
 
-          {editError && <p role="alert" className="mb-0 mt-3 text-[12.5px] font-semibold text-ds-bad">{editError}</p>}
+          {editError && <p role="alert" className="mb-0 mt-3 text-[14px] font-medium text-ds-bad">{editError}</p>}
 
           <div className="mt-5 flex gap-2.5">
             <button type="button" onClick={() => setEditOpen(false)} className="ds-btn ds-btn-glass flex-1">{t('Cancel')}</button>
@@ -407,7 +407,7 @@ export default function CoursesPage() {
     <div role="group" aria-label={t('Price')} className={`flex flex-none rounded-full border border-ds-line bg-ds-high p-0.5 ${className}`}>
       {priceTabs.map(([v, l]) => (
         <button key={v} type="button" onClick={() => setPriceFilter(v)} aria-pressed={priceFilter === v}
-          className={`flex-1 rounded-full px-3.5 py-2 text-[12.5px] font-bold transition-colors md:py-1.5 ${priceFilter === v ? 'bg-ds-fill text-white shadow-ds-btn' : 'text-ds-mute hover:text-ds-ink'}`}>
+          className={`flex-1 rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors md:py-1.5 ${priceFilter === v ? 'bg-ds-fill text-white shadow-ds-btn' : 'text-ds-mute hover:text-ds-ink'}`}>
           {l}
         </button>
       ))}
@@ -418,8 +418,8 @@ export default function CoursesPage() {
   const from = total ? (page - 1) * PAGE_SIZE + 1 : 0;
   const to   = total ? Math.min(page * PAGE_SIZE, total) : 0;
   const caption = total > 0 && (
-    <p className="m-0 text-[13px] text-ds-mute">
-      <Trans i18nKey="ds.showing" values={{ from, to, total }} components={{ b: <strong className="font-bold text-ds-ink" /> }} /> {t('csp.courses_lower')}
+    <p className="m-0 text-[15px] text-ds-mute">
+      <Trans i18nKey="ds.showing" values={{ from, to, total }} components={{ b: <strong className="font-medium text-ds-ink" /> }} /> {t('csp.courses_lower')}
     </p>
   );
 
@@ -481,7 +481,7 @@ export default function CoursesPage() {
         <div className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-1 md:mb-5 md:items-center">
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="h-[18px] w-[3px] flex-none rounded-full bg-ds-accent" aria-hidden="true" />
-            <h2 className="m-0 text-[15px] font-bold text-ds-ink-2">
+            <h2 className="m-0 text-[20px] font-medium text-ds-ink-2">
               {category === 'All' ? t('csp.all_courses') : t(category)}
             </h2>
           </div>
@@ -505,8 +505,8 @@ export default function CoursesPage() {
                 <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-[20px] border border-ds-accent-line bg-ds-accent-soft text-ds-accent">
                   <Icon name="menu_book" size={30} />
                 </span>
-                <p className="m-0 text-lg font-extrabold text-ds-ink">{t('csp.no_courses_found')}</p>
-                <p className="mb-5 mt-2 text-[13px] leading-[1.6] text-ds-mute">
+                <p className="m-0 text-lg font-medium text-ds-ink">{t('csp.no_courses_found')}</p>
+                <p className="mb-5 mt-2 text-[15px] leading-[1.6] text-ds-mute">
                   {search ? t('csp.no_results_for', { query: search }) : (category === 'All' && priceFilter === 'all') ? t('csp.catalog_empty') : t('csp.adjust_filters')}
                 </p>
                 {(search || category !== 'All' || priceFilter !== 'all') && (

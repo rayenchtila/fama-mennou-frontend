@@ -50,8 +50,8 @@ function NotifPanel({ notifications, onClose }) {
       <div className="ds-pop w-full overflow-hidden" style={{ maxWidth: 'min(380px, calc(100vw - 8px))' }} onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-ds-line px-5 py-4">
           <div className="flex items-center gap-2">
-            <p className="text-sm font-bold text-ds-ink">{t("Notifications")}</p>
-            {unread > 0 && <span className="rounded-full bg-ds-fill px-2 py-0.5 text-[10px] font-extrabold text-white">{unread}</span>}
+            <p className="text-sm font-medium text-ds-ink">{t("Notifications")}</p>
+            {unread > 0 && <span className="rounded-full bg-ds-fill px-2 py-0.5 text-[12px] font-medium text-white">{unread}</span>}
           </div>
           <button type="button" onClick={onClose} aria-label={t("Cancel")} className="ds-iconbtn !h-7 !w-7"><Icon name="close" size={18} /></button>
         </div>
@@ -59,7 +59,7 @@ function NotifPanel({ notifications, onClose }) {
           {notifications.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-2 py-10 text-ds-faint">
               <Icon name="notifications" size={32} className="opacity-50" />
-              <p className="text-xs font-semibold">{t("No notifications")}</p>
+              <p className="text-xs font-medium">{t("No notifications")}</p>
             </div>
           ) : notifications.map(n => {
             const kind = n.kind || "";
@@ -74,12 +74,12 @@ function NotifPanel({ notifications, onClose }) {
                   <Icon name={glyph} size={17} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className={`mb-0.5 truncate text-xs font-bold ${n.read ? 'text-ds-mute' : 'text-ds-ink'}`}>{n.title}</p>
+                  <p className={`mb-0.5 truncate text-xs font-medium ${n.read ? 'text-ds-mute' : 'text-ds-ink'}`}>{n.title}</p>
                   {/* No line-clamp: a rejection reason (payment, course, CIN…) is
                       exactly the part of this message that matters most, and it
                       has no length limit — clamping it here silently hid it. */}
-                  <p className="text-[11px] leading-relaxed text-ds-faint">{n.message}</p>
-                  <p className="mt-1 text-[10px] text-ds-faint">
+                  <p className="text-[13px] leading-relaxed text-ds-faint">{n.message}</p>
+                  <p className="mt-1 text-[12px] text-ds-faint">
                     {new Date(n.createdAt).toLocaleDateString(dateLocale, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
                   </p>
                 </div>
@@ -131,8 +131,8 @@ function MessagesPanel({ conversations, senderEmail, onClose, onChatOpen }) {
         onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-ds-line px-5 py-4">
           <div className="flex items-center gap-2">
-            <p className="text-sm font-bold text-ds-ink">{t('msg.page_title')}</p>
-            {totalUnread > 0 && <span className="rounded-full px-2 py-0.5 text-[10px] font-extrabold text-white" style={{ background: BAD }}>{totalUnread > 99 ? "99+" : totalUnread}</span>}
+            <p className="text-sm font-medium text-ds-ink">{t('msg.page_title')}</p>
+            {totalUnread > 0 && <span className="rounded-full px-2 py-0.5 text-[12px] font-medium text-white" style={{ background: BAD }}>{totalUnread > 99 ? "99+" : totalUnread}</span>}
           </div>
           <button type="button" onClick={onClose} aria-label={t('Cancel')} className="ds-iconbtn !h-7 !w-7"><Icon name="close" size={18} /></button>
         </div>
@@ -140,7 +140,7 @@ function MessagesPanel({ conversations, senderEmail, onClose, onChatOpen }) {
           {display.length === 0 ? (
             <div className="flex flex-col items-center gap-2 py-10 text-ds-faint">
               <Icon name="chat_bubble" size={36} className="opacity-40" />
-              <p className="text-xs font-semibold">{t('nav.msgs_none')}</p>
+              <p className="text-xs font-medium">{t('nav.msgs_none')}</p>
             </div>
           ) : display.map(conv => {
             const unread = Number(conv.unread_count || 0);
@@ -157,14 +157,14 @@ function MessagesPanel({ conversations, senderEmail, onClose, onChatOpen }) {
                 style={{ background: unread > 0 ? tok('bad', 0.06) : "transparent" }}>
                 <div className="relative flex-none">
                   {photo ? <img src={cldImg(photo)} alt={name} className="h-10 w-10 rounded-full object-cover" />
-                    : <div className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: msgColor(email) }}>{name.slice(0,2).toUpperCase()}</div>
+                    : <div className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-medium text-white" style={{ background: msgColor(email) }}>{name.slice(0,2).toUpperCase()}</div>
                   }
-                  {unread > 0 && <span className="absolute -top-1 -end-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-extrabold text-white">{unread > 9 ? "9+" : unread}</span>}
+                  {unread > 0 && <span className="absolute -top-1 -end-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-medium text-white">{unread > 9 ? "9+" : unread}</span>}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-1">
-                    <p className={`truncate text-sm font-semibold ${unread > 0 ? 'text-ds-ink' : 'text-ds-mute'}`}>{name}</p>
-                    <span className="flex-none text-[10px] tabular-nums text-ds-faint">{fmtTime(conv.created_at)}</span>
+                    <p className={`truncate text-sm font-medium ${unread > 0 ? 'text-ds-ink' : 'text-ds-mute'}`}>{name}</p>
+                    <span className="flex-none text-[12px] tabular-nums text-ds-faint">{fmtTime(conv.created_at)}</span>
                   </div>
                   <p className={`mt-0.5 truncate text-xs ${unread > 0 ? 'text-ds-mute' : 'text-ds-faint'}`}>
                     {String(conv.sender_email || '').toLowerCase() === String(senderEmail || '').toLowerCase() ? t('nav.msgs_you') : ""}{conv.last_message || t('nav.msgs_photo')}
@@ -175,7 +175,7 @@ function MessagesPanel({ conversations, senderEmail, onClose, onChatOpen }) {
           })}
         </div>
         <div className="border-t border-ds-line">
-          <button type="button" onClick={() => onChatOpen(null)} className="flex w-full items-center justify-center gap-1.5 py-3.5 text-sm font-semibold text-ds-accent transition-colors hover:bg-ds-accent-soft">
+          <button type="button" onClick={() => onChatOpen(null)} className="flex w-full items-center justify-center gap-1.5 py-3.5 text-sm font-medium text-ds-accent transition-colors hover:bg-ds-accent-soft">
             {t('nav.msgs_all')} <Icon name="arrow_forward" size={16} flip />
           </button>
         </div>
@@ -190,7 +190,7 @@ function LogoMark({ style, className }) {
 
 function Avatar({ user, size = 32 }) {
   return (
-    <span className="flex flex-none items-center justify-center overflow-hidden rounded-full text-xs font-bold text-white"
+    <span className="flex flex-none items-center justify-center overflow-hidden rounded-full text-xs font-medium text-white"
       style={{ width: size, height: size, background: user.photo ? 'transparent' : avatarGradient(user.email) }}>
       {user.photo ? <img src={cldImg(user.photo)} alt={shownName(user)} className="h-full w-full object-cover" /> : getInitials(user.name)}
     </span>
@@ -449,7 +449,7 @@ export default function Navbar({ onLogin }) {
       <button type="button"
         onClick={() => { setLangOpen(v => !v); setProfOpen(false); setNotifOpen(false); setMsgOpen(false); }}
         aria-expanded={langOpen} aria-haspopup="menu" aria-label={t('nav.languages')}
-        className="ds-iconbtn ds-iconbtn-boxed !w-auto gap-1 !px-2.5 text-[12px] font-bold tracking-wide">
+        className="ds-iconbtn ds-iconbtn-boxed !w-auto gap-1 !px-2.5 text-[14px] font-medium tracking-wide">
         <Icon name="language" size={16} />
         {activeLang.short}
         <Icon name="expand_more" size={16} className={`transition-transform ${langOpen ? 'rotate-180' : ''}`} />
@@ -464,8 +464,8 @@ export default function Navbar({ onLogin }) {
                 onClick={() => { i18n.changeLanguage(l.code); setLangOpen(false); }}
                 aria-current={i18n.language === l.code ? 'true' : undefined}
                 className="ds-menuitem !px-3.5 !py-2.5">
-                <span className="w-6 flex-none text-center text-[11px] font-extrabold tracking-wide text-ds-faint">{l.short}</span>
-                <span className="flex-1 font-semibold">{l.label}</span>
+                <span className="w-6 flex-none text-center text-[13px] font-medium tracking-wide text-ds-faint">{l.short}</span>
+                <span className="flex-1 font-medium">{l.label}</span>
                 {i18n.language === l.code && <Icon name="check" size={16} className="text-ds-accent" />}
               </button>
             ))}
@@ -496,10 +496,10 @@ export default function Navbar({ onLogin }) {
             className="flex flex-none items-center gap-2.5" aria-label="Fama Mennou">
             <LogoMark className="fm-logo-glow block h-[34px] w-auto flex-none sm:h-[38px]" style={{ animation: "glowFloat 4s ease-in-out infinite" }} />
             <span className="flex flex-col leading-[1.15]">
-              <span className="whitespace-nowrap text-[15px] font-bold tracking-[-0.01em] text-ds-ink max-[339px]:hidden min-[400px]:text-[17px]">
+              <span className="whitespace-nowrap text-[16px] font-bold tracking-[-0.01em] text-ds-ink max-[339px]:hidden min-[400px]:text-[18px]">
                 Fama<span className="ds-brand-accent">&nbsp;Mennou</span>
               </span>
-              <span className="hidden whitespace-nowrap text-[11px] font-medium text-ds-faint sm:block">{t('nav.tagline')}</span>
+              <span className="hidden whitespace-nowrap text-[13px] font-medium text-ds-faint sm:block">{t('nav.tagline')}</span>
             </span>
           </Link>
 
@@ -562,8 +562,8 @@ export default function Navbar({ onLogin }) {
                     style={{ background: profOpen ? 'rgb(var(--ds-line) / .08)' : undefined, borderColor: profOpen ? 'rgb(var(--ds-line) / var(--ds-line-a))' : undefined }}>
                     <Avatar user={user} size={32} />
                     <span className="hidden text-start sm:block">
-                      <span className="block text-xs font-bold leading-tight text-ds-ink">{shownName(user)}</span>
-                      <span className="block text-[10px] capitalize leading-tight text-ds-faint">{roleLabel(user)}</span>
+                      <span className="block text-xs font-medium leading-tight text-ds-ink">{shownName(user)}</span>
+                      <span className="block text-[12px] capitalize leading-tight text-ds-faint">{roleLabel(user)}</span>
                     </span>
                     <Icon name="expand_more" size={16} className={`hidden text-ds-faint transition-transform sm:block ${profOpen ? "rotate-180" : ""}`} />
                   </button>
@@ -577,11 +577,11 @@ export default function Navbar({ onLogin }) {
                           <div className="mb-2 flex items-center gap-2.5">
                             <Avatar user={user} size={36} />
                             <div className="min-w-0">
-                              <p className="truncate text-sm font-bold text-ds-ink">{shownName(user)}</p>
-                              <p className="truncate text-[11px] text-ds-faint">{user.email}</p>
+                              <p className="truncate text-sm font-medium text-ds-ink">{shownName(user)}</p>
+                              <p className="truncate text-[13px] text-ds-faint">{user.email}</p>
                             </div>
                           </div>
-                          <span className={`text-[10px] font-bold capitalize ${user.isAdmin ? 'rounded-full border px-2 py-0.5' : 'text-ds-accent'}`}
+                          <span className={`text-[12px] font-medium capitalize ${user.isAdmin ? 'rounded-full border px-2 py-0.5' : 'text-ds-accent'}`}
                             style={user.isAdmin ? { background: tok('bad', 0.14), borderColor: tok('bad', 0.3), color: BAD } : undefined}>
                             {roleLabel(user)}
                           </span>
@@ -658,7 +658,7 @@ export default function Navbar({ onLogin }) {
               <div className="flex flex-none items-center justify-between border-b border-ds-line px-4 py-3.5">
                 <Link to="/" onClick={() => { setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex items-center gap-2">
                   <LogoMark className="block h-[30px] w-auto flex-none" />
-                  <span className="text-[15px] font-bold text-ds-ink">Fama<span className="ds-brand-accent">&nbsp;Mennou</span></span>
+                  <span className="text-[16px] font-medium text-ds-ink">Fama<span className="ds-brand-accent">&nbsp;Mennou</span></span>
                 </Link>
                 <div className="flex flex-none items-center gap-1.5">
                   {themeButton("ds-iconbtn-boxed")}
@@ -673,10 +673,10 @@ export default function Navbar({ onLogin }) {
                 <div className="flex flex-none items-center gap-3 border-b border-ds-line px-4 py-3">
                   <Avatar user={user} size={36} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold leading-tight text-ds-ink">{shownName(user)}</p>
-                    <p className="truncate text-[10px] text-ds-faint">{user.email}</p>
+                    <p className="truncate text-sm font-medium leading-tight text-ds-ink">{shownName(user)}</p>
+                    <p className="truncate text-[12px] text-ds-faint">{user.email}</p>
                   </div>
-                  <span className={`flex-none text-[10px] font-bold capitalize ${user.isAdmin ? 'rounded-full border px-2 py-0.5' : 'text-ds-accent'}`}
+                  <span className={`flex-none text-[12px] font-medium capitalize ${user.isAdmin ? 'rounded-full border px-2 py-0.5' : 'text-ds-accent'}`}
                     style={user.isAdmin ? { background: tok('bad', 0.14), borderColor: tok('bad', 0.3), color: BAD } : undefined}>
                     {user.isAdmin ? "Admin" : user.role}
                   </span>
@@ -697,7 +697,7 @@ export default function Navbar({ onLogin }) {
 
               {/* Nav links */}
               <nav className="flex flex-1 flex-col gap-0.5 px-3 py-3">
-                <p className="px-3 pb-1.5 pt-1 text-[10px] font-extrabold uppercase tracking-widest text-ds-faint">{t('nav.discover')}</p>
+                <p className="px-3 pb-1.5 pt-1 text-[12px] font-medium text-ds-faint">{t('nav.discover')}</p>
                 {[
                   { label: t('home.ac.hire.title'),   to: "/freelancers", icon: "group",  color: ACCENT },
                   { label: t('home.ac.client.title'), to: "/clients",     icon: "work",   color: INFO },
@@ -707,7 +707,7 @@ export default function Navbar({ onLogin }) {
                   return (
                     <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)}
                       aria-current={active ? 'page' : undefined}
-                      className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${active ? 'bg-ds-accent-soft text-ds-accent' : 'text-ds-ink-2 hover:bg-ds-line/10'}`}>
+                      className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${active ? 'bg-ds-accent-soft text-ds-accent' : 'text-ds-ink-2 hover:bg-ds-line/10'}`}>
                       <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg"
                         style={{ background: `color-mix(in srgb, ${item.color} ${active ? 22 : 12}%, transparent)`, color: item.color }}>
                         <Icon name={item.icon} size={18} />
@@ -720,7 +720,7 @@ export default function Navbar({ onLogin }) {
                 {/* ── Account (logged-in non-admin, non-freelancer, non-client) ── */}
                 {user && !user.isAdmin && user.role !== 'freelancer' && user.role !== 'client' && (
                   <>
-                    <p className="px-3 pb-1.5 pt-3 text-[10px] font-extrabold uppercase tracking-widest text-ds-faint">{t('nav.account')}</p>
+                    <p className="px-3 pb-1.5 pt-3 text-[12px] font-medium text-ds-faint">{t('nav.account')}</p>
                     {[
                       { label: t("Dashboard"),        to: "/dashboard",  icon: "dashboard",    color: ACCENT },
                       { label: t("My Projects"),      to: "/projects",   icon: "work",         color: WARN },
@@ -732,14 +732,14 @@ export default function Navbar({ onLogin }) {
                       return (
                         <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)}
                           aria-current={active ? 'page' : undefined}
-                          className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${active ? 'bg-ds-accent-soft text-ds-accent' : 'text-ds-ink-2 hover:bg-ds-line/10'}`}>
+                          className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${active ? 'bg-ds-accent-soft text-ds-accent' : 'text-ds-ink-2 hover:bg-ds-line/10'}`}>
                           <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg"
                             style={{ background: `color-mix(in srgb, ${item.color} ${active ? 22 : 12}%, transparent)`, color: item.color }}>
                             <Icon name={item.icon} size={18} />
                           </span>
                           <span className="flex-1">{item.label}</span>
                           {item.badge > 0 && (
-                            <span className="rounded-full px-1.5 py-0.5 text-[9px] font-extrabold text-white" style={{ background: BAD }}>
+                            <span className="rounded-full px-1.5 py-0.5 text-[10px] font-medium text-white" style={{ background: BAD }}>
                               {item.badge > 9 ? "9+" : item.badge}
                             </span>
                           )}
@@ -826,7 +826,7 @@ export default function Navbar({ onLogin }) {
                 </button>
               </div>
               <div className="px-6 py-4">
-                <h3 id="logout-title" className="mb-1 text-base font-extrabold text-ds-ink">{t('fd.logout_confirm')}</h3>
+                <h3 id="logout-title" className="mb-1 text-base font-medium text-ds-ink">{t('fd.logout_confirm')}</h3>
                 <p className="text-sm text-ds-mute">{t('fd.logout_redirect')}</p>
               </div>
               <div className="flex gap-3 px-6 pb-6">

@@ -22,7 +22,7 @@ export default function MarketHero({ title, subtitle, search, onSearch, onSubmit
       <div className="ds-ambient" aria-hidden="true" />
       <div className="ds-wrap relative pb-8 pt-9 text-center md:pb-12 md:pt-14">
         <h1 className="mx-auto max-w-4xl text-h-xl-m text-ds-ink md:text-h-lg xl:text-h-xl">{title}</h1>
-        <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-[1.6] text-ds-mute md:mt-4 md:text-b-lg">{subtitle}</p>
+        <p className="mx-auto mt-3 max-w-2xl text-[16px] leading-[1.6] text-ds-mute md:mt-4 md:text-b-lg">{subtitle}</p>
 
         <form role="search" onSubmit={e => { e.preventDefault(); onSubmit?.(); }} className="mx-auto mt-7 max-w-4xl md:mt-9">
           <div className="ds-search !flex-col !items-stretch !gap-1 !p-2 md:!flex-row md:!items-center md:!gap-2 md:!p-1.5">
@@ -41,7 +41,7 @@ export default function MarketHero({ title, subtitle, search, onSearch, onSubmit
             {select && (
               <label className="relative flex items-center border-t border-ds-line md:w-60 md:flex-none md:border-s md:border-t-0">
                 <select value={select.value} onChange={e => select.onChange(e.target.value)} aria-label={select.label}
-                  className="min-h-11 w-full cursor-pointer appearance-none bg-transparent py-2 pe-9 ps-3 text-start text-[14px] font-semibold text-ds-ink focus:outline-none">
+                  className="min-h-11 w-full cursor-pointer appearance-none bg-transparent py-2 pe-9 ps-3 text-start text-[16px] font-medium text-ds-ink focus:outline-none">
                   {select.options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                 </select>
                 <Icon name="expand_more" size={18} className="pointer-events-none absolute end-3 text-ds-faint" />

@@ -12,6 +12,11 @@ function insertTransform(url, transform) {
   return url.replace('/upload/', `/upload/${transform}/`);
 }
 
+// `portrait` = width in px: a 4:5 crop centred on the face, for the large photos of the Home scene.
+export function cldPortrait(url, width) {
+  return insertTransform(url, `f_auto,q_auto,c_fill,g_face,w_${width},h_${Math.round(width * 1.25)}`);
+}
+
 export function cldImg(url) {
   return insertTransform(url, 'f_auto,q_auto');
 }

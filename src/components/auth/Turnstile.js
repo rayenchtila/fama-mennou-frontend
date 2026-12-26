@@ -153,7 +153,7 @@ const Turnstile = forwardRef(function Turnstile({ action, onFailure, className =
           <p className="m-0">{TURNSTILE_SITE_KEY ? t('auth.captcha_failed') : t('auth.captcha_unavailable')}</p>
           {TURNSTILE_SITE_KEY && (
             <button type="button" onClick={() => setAttempt(a => a + 1)}
-              className="-mb-1 mt-1.5 py-1 text-[13px] font-semibold underline underline-offset-2">
+              className="-mb-1 mt-1.5 py-1 text-[15px] font-medium underline underline-offset-2">
               {t('auth.captcha_retry')}
             </button>
           )}

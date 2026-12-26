@@ -56,7 +56,7 @@ function StarRow({ value, count }) {
   return (
     <span className="inline-flex items-center gap-1.5">
       <Stars value={value} />
-      <strong className="text-xs font-bold tabular-nums text-ds-ink">{value.toFixed(1)}</strong>
+      <strong className="text-xs font-medium tabular-nums text-ds-ink">{value.toFixed(1)}</strong>
       <span className="text-xs tabular-nums text-ds-faint">({count})</span>
     </span>
   );
@@ -67,7 +67,7 @@ function AvailabilityPill({ availability, className = '' }) {
   const tone = availability === 'unavailable' ? 'text-ds-bad' : availability === 'busy' ? 'text-ds-warn' : 'text-ds-ok';
   const label = availability === 'unavailable' ? t('Unavailable') : availability === 'busy' ? t('Busy') : t('Available');
   return (
-    <span className={`items-center gap-1.5 rounded-full bg-ds-high px-3 py-1 text-[11px] font-semibold ${tone} ${className}`}>
+    <span className={`items-center gap-1.5 rounded-full bg-ds-high px-3 py-1 text-[13px] font-medium ${tone} ${className}`}>
       <span className="ds-dot ds-dot-live" />{label}
     </span>
   );
@@ -125,7 +125,7 @@ function FreelancerCard({ freelancer, reviews, onAddReview, currentUser, complet
         {/* ── Identity + details ── */}
         <div className="flex min-w-0 flex-1 items-start gap-4 lg:gap-5">
           <Link to={profileHref} className="relative h-16 w-16 flex-none lg:h-20 lg:w-20" aria-label={t('common.view_profile')} title={t('common.view_profile')}>
-            <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-2xl text-xl font-extrabold shadow-sm"
+            <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-2xl text-xl font-medium shadow-sm"
               style={{ background: tintBg, color: tintFg }}>
               {freelancer.photo
                 ? <img src={freelancer.photo.startsWith('data:') ? freelancer.photo : cldImg(freelancer.photo)} alt=""
@@ -141,32 +141,32 @@ function FreelancerCard({ freelancer, reviews, onAddReview, currentUser, complet
 
           <div className="flex min-w-0 flex-1 flex-col">
             <div className="mb-1 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-              <Link to={profileHref} dir="auto" className="py-0.5 text-[17px] font-bold leading-tight tracking-[-0.01em] text-ds-ink transition-colors hover:text-ds-accent">
+              <Link to={profileHref} dir="auto" className="py-0.5 text-[18px] font-medium leading-tight tracking-[-0.01em] text-ds-ink transition-colors hover:text-ds-accent">
                 {firstWord(freelancer.name)}
               </Link>
               {verified ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-ds-high px-2 py-0.5 text-[11px] font-semibold text-ds-accent">
+                <span className="inline-flex items-center gap-1 rounded-full bg-ds-high px-2 py-0.5 text-[13px] font-medium text-ds-accent">
                   <Icon name="verified" size={13} /> {t('Verified')}
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-full bg-ds-high px-2 py-0.5 text-[11px] font-semibold text-ds-warn">
+                <span className="inline-flex items-center gap-1 rounded-full bg-ds-high px-2 py-0.5 text-[13px] font-medium text-ds-warn">
                   <Icon name="schedule" size={13} /> {t('fp.pending_badge')}
                 </span>
               )}
               {freelancer.region && (
-                <span className="inline-flex items-center gap-1 text-[13px] text-ds-mute"><Icon name="location_on" size={14} />{freelancer.region}</span>
+                <span className="inline-flex items-center gap-1 text-[15px] text-ds-mute"><Icon name="location_on" size={14} />{freelancer.region}</span>
               )}
-              {memberYear && <span className="text-[13px] text-ds-mute">• {t('fp.member_since', { year: memberYear })}</span>}
+              {memberYear && <span className="text-[15px] text-ds-mute">• {t('fp.member_since', { year: memberYear })}</span>}
               {avgRating > 0 && <StarRow value={avgRating} count={myReviews.length} />}
               <AvailabilityPill availability={freelancer.availability} className="inline-flex lg:hidden" />
             </div>
 
             {freelancer.title && (
-              <h4 dir="auto" className="m-0 mb-2 text-[13px] font-bold uppercase leading-snug tracking-wide text-ds-accent">{freelancer.title}</h4>
+              <h4 dir="auto" className="m-0 mb-2 text-[15px] font-medium leading-snug text-ds-accent">{freelancer.title}</h4>
             )}
 
             {freelancer.bio && (
-              <p dir="auto" className="m-0 mb-3 line-clamp-3 text-[14px] leading-[1.6] text-ds-mute md:line-clamp-2">{freelancer.bio}</p>
+              <p dir="auto" className="m-0 mb-3 line-clamp-3 text-[16px] leading-[1.6] text-ds-mute md:line-clamp-2">{freelancer.bio}</p>
             )}
 
             {skillTags.length > 0 && (
@@ -179,7 +179,7 @@ function FreelancerCard({ freelancer, reviews, onAddReview, currentUser, complet
             {myReviews.length > 0 && (
               <div className="mt-4">
                 <button type="button" onClick={() => setReviewsOpen(!reviewsVisible)} aria-expanded={reviewsVisible}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ds-mute transition-colors hover:text-ds-ink">
+                  className="inline-flex items-center gap-1.5 text-[15px] font-medium text-ds-mute transition-colors hover:text-ds-ink">
                   <Icon name="forum" size={16} />
                   {t('fp.reviews', { count: myReviews.length })}
                   <Icon name="expand_more" size={18} className={`transition-transform ${reviewsVisible ? 'rotate-180' : ''}`} />
@@ -189,10 +189,10 @@ function FreelancerCard({ freelancer, reviews, onAddReview, currentUser, complet
                     {myReviews.map((r, i) => (
                       <div key={i} className="ds-cell px-3.5 py-3">
                         <div className="mb-1 flex items-center gap-2">
-                          <span className="text-[13px] font-bold text-ds-ink-2">{firstWord(r.clientName) || r.clientName}</span>
+                          <span className="text-[15px] font-medium text-ds-ink-2">{firstWord(r.clientName) || r.clientName}</span>
                           <Stars value={r.rating} size={13} />
                         </div>
-                        <p dir="auto" className="m-0 text-[12.5px] leading-[1.5] text-ds-mute">{r.comment}</p>
+                        <p dir="auto" className="m-0 text-[14px] leading-[1.5] text-ds-mute">{r.comment}</p>
                       </div>
                     ))}
                   </div>
@@ -202,7 +202,7 @@ function FreelancerCard({ freelancer, reviews, onAddReview, currentUser, complet
 
             {showReview && (
               <form onSubmit={submitReview} className="ds-cell mt-4 flex flex-col gap-3 p-4">
-                <p className="m-0 text-[11px] font-bold uppercase tracking-[0.08em] text-ds-faint">{t('Leave a review')}</p>
+                <p className="m-0 text-[13px] font-medium text-ds-faint">{t('Leave a review')}</p>
                 <div>
                   <div role="radiogroup" aria-label={t('Rating')} className="inline-flex gap-1">
                     {[1,2,3,4,5].map(i => (
@@ -216,10 +216,10 @@ function FreelancerCard({ freelancer, reviews, onAddReview, currentUser, complet
                       </button>
                     ))}
                   </div>
-                  {ratingErr && <p className="mt-1 text-[11px] text-ds-bad">{t('Please choose a rating.')}</p>}
+                  {ratingErr && <p className="mt-1 text-[13px] text-ds-bad">{t('Please choose a rating.')}</p>}
                 </div>
                 <textarea value={comment} onChange={e => setComment(e.target.value)} placeholder={t('Your comment…')} rows={3} required
-                  className="ds-input resize-none text-[13px]" />
+                  className="ds-input resize-none text-[15px]" />
                 <div className="flex gap-2.5">
                   <button type="submit" disabled={submitting || !comment.trim()} className="ds-btn ds-btn-accent ds-btn-sm">
                     {submitting ? t('prp.sending') : t('Submit')}
@@ -467,8 +467,8 @@ export default function FreelancersPage() {
                   <Icon name={ownVerified ? 'check' : 'schedule'} size={22} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="m-0 text-[15px] font-extrabold text-ds-ink">{t(ownVerified ? 'fp.own_live_title' : 'fp.own_pending_title')}</p>
-                  <p className="mb-0 mt-1 text-[13px] leading-relaxed text-ds-mute">{t(ownVerified ? 'fp.own_live_text' : 'fp.own_pending_text')}</p>
+                  <p className="m-0 text-[16px] font-medium text-ds-ink">{t(ownVerified ? 'fp.own_live_title' : 'fp.own_pending_title')}</p>
+                  <p className="mb-0 mt-1 text-[15px] leading-relaxed text-ds-mute">{t(ownVerified ? 'fp.own_live_text' : 'fp.own_pending_text')}</p>
                 </div>
                 <button type="button" onClick={() => setJustCompleted(false)} aria-label={t('fp.own_dismiss')}
                   className="ds-btn ds-btn-ghost ds-btn-sm !px-2">
@@ -508,8 +508,8 @@ export default function FreelancersPage() {
                   <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-ds-high text-ds-accent">
                     <Icon name="search_off" size={26} />
                   </span>
-                  <p className="m-0 text-[15px] font-extrabold text-ds-ink-2">{t('No freelancers found')}</p>
-                  <p className="mb-5 mt-1.5 text-[13px] text-ds-mute">{t('Try a different search or category.')}</p>
+                  <p className="m-0 text-[16px] font-medium text-ds-ink-2">{t('No freelancers found')}</p>
+                  <p className="mb-5 mt-1.5 text-[15px] text-ds-mute">{t('Try a different search or category.')}</p>
                   {(search || region) && (
                     <button type="button" onClick={() => { setSearch(''); setRegion(''); }} className="ds-btn ds-btn-tonal ds-btn-sm">{t('Clear search')}</button>
                   )}

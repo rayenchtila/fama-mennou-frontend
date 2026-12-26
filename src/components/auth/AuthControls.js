@@ -31,7 +31,7 @@ export function GoogleMark({ size = 18 }) {
 export function FieldError({ id, children }) {
   if (!children) return null;
   return (
-    <p id={id} role="alert" className="mt-1.5 flex items-start gap-1.5 text-[12.5px] font-medium leading-snug text-ds-bad">
+    <p id={id} role="alert" className="mt-1.5 flex items-start gap-1.5 text-[14px] font-medium leading-snug text-ds-bad">
       <Icon name="error" size={15} fill className="mt-px flex-none" />
       <span>{children}</span>
     </p>
@@ -40,7 +40,7 @@ export function FieldError({ id, children }) {
 
 function FieldLabel({ htmlFor, required, children }) {
   return (
-    <label htmlFor={htmlFor} className="text-[13px] font-semibold text-ds-ink-2">
+    <label htmlFor={htmlFor} className="text-[15px] font-medium text-ds-ink-2">
       {children}{required && <span aria-hidden="true" className="ms-0.5 text-ds-bad">*</span>}
     </label>
   );
@@ -158,7 +158,7 @@ export function AuthCheck({ checked, onChange, error, children, id }) {
           className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-md border-2 border-ds-line-strong text-white transition-colors peer-checked:border-ds-fill peer-checked:bg-ds-fill peer-checked:[&_.mark]:opacity-100 peer-focus-visible:ring-2 peer-focus-visible:ring-ds-accent/60 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ds-canvas">
           <Icon name="check" size={14} className="mark opacity-0 transition-opacity" />
         </span>
-        <span className="text-[13px] leading-relaxed text-ds-mute">{children}</span>
+        <span className="text-[15px] leading-relaxed text-ds-mute">{children}</span>
       </label>
       <FieldError id={`${fieldId}-err`}>{error}</FieldError>
     </div>
@@ -171,7 +171,7 @@ export function Segmented({ value, onChange, options, label, className = '', siz
   const { i18n } = useTranslation();
   const rtl = i18n.dir() === 'rtl';
   const idx = options.findIndex(o => o.value === value);
-  const pad = size === 'sm' ? 'py-2 text-[13px]' : 'py-2.5 text-[13.5px]';
+  const pad = size === 'sm' ? 'py-2 text-[15px]' : 'py-2.5 text-[15px]';
   // The very first choice fades the pill in where it belongs instead of sliding it across from the first slot.
   const before = useRef(idx);
   useEffect(() => { before.current = idx; }, [idx]);
@@ -192,7 +192,7 @@ export function Segmented({ value, onChange, options, label, className = '', siz
         const active = o.value === value;
         return (
           <button key={o.value} type="button" aria-pressed={active} onClick={() => onChange(o.value)}
-            className={`relative z-10 flex items-center justify-center gap-2 rounded-lg px-3 font-semibold transition-colors ${pad} ${active ? 'text-white' : 'text-ds-mute hover:text-ds-ink'}`}>
+            className={`relative z-10 flex items-center justify-center gap-2 rounded-lg px-3 font-medium transition-colors ${pad} ${active ? 'text-white' : 'text-ds-mute hover:text-ds-ink'}`}>
             {o.icon && <Icon name={o.icon} size={18} />}
             <span className="truncate">{o.label}</span>
           </button>
@@ -211,7 +211,7 @@ const TONES = {
 
 export function AuthNotice({ tone = 'info', icon, children, className = '', role }) {
   return (
-    <div role={role} className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-[13px] leading-snug ${TONES[tone]} ${className}`}>
+    <div role={role} className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-[15px] leading-snug ${TONES[tone]} ${className}`}>
       {icon && <Icon name={icon} size={18} fill className={`mt-px flex-none ${tone === 'warn' ? 'text-ds-warn' : ''}`} />}
       <div className="min-w-0 flex-1">{children}</div>
     </div>
@@ -234,7 +234,7 @@ export function AuthButton({ loading = false, icon = 'arrow_forward', variant = 
 export function LegalLink({ href, children }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer"
-      className="font-semibold text-ds-ink underline underline-offset-2 transition-colors hover:text-ds-accent">
+      className="font-medium text-ds-ink underline underline-offset-2 transition-colors hover:text-ds-accent">
       {children}
     </a>
   );
@@ -243,7 +243,7 @@ export function LegalLink({ href, children }) {
 // "──── label ────" between the Google button and the e-mail form.
 export function Divider({ children }) {
   return (
-    <div className="flex items-center gap-3 text-[12px] font-medium text-ds-faint" role="separator">
+    <div className="flex items-center gap-3 text-[14px] font-medium text-ds-faint" role="separator">
       <span className="h-px flex-1" style={{ background: 'rgb(var(--ds-line) / var(--ds-line-a))' }} />
       <span>{children}</span>
       <span className="h-px flex-1" style={{ background: 'rgb(var(--ds-line) / var(--ds-line-a))' }} />
@@ -269,7 +269,7 @@ export function CodeInput({ value, onChange, length = 6, label, error, success =
 
   return (
     <div>
-      <label htmlFor={fieldId} className="mb-2 block text-[13px] font-semibold text-ds-ink-2">{label}</label>
+      <label htmlFor={fieldId} className="mb-2 block text-[15px] font-medium text-ds-ink-2">{label}</label>
       <div className="relative" dir="ltr">
         <input ref={ref} id={fieldId} type="text" value={value} disabled={disabled} autoFocus={autoFocus}
           inputMode="numeric" pattern="[0-9]*" autoComplete="one-time-code" maxLength={length} spellCheck={false}
@@ -287,7 +287,7 @@ export function CodeInput({ value, onChange, length = 6, label, error, success =
               : ch ? 'border-ds-line-strong bg-ds-high text-ds-ink'
               : 'border-ds-line bg-ds-lowest text-ds-ink';
             return (
-              <span key={i} className={`flex h-14 items-center justify-center rounded-xl border-2 font-mono text-[26px] font-semibold tabular-nums transition-[border-color,background-color,box-shadow] duration-150 sm:h-16 sm:text-[30px] ${tone}`}>
+              <span key={i} className={`flex h-14 items-center justify-center rounded-xl border-2 font-mono text-[26px] font-normal tabular-nums transition-[border-color,background-color,box-shadow] duration-150 sm:h-16 sm:text-[30px] ${tone}`}>
                 {ch || (i === active ? <span className="h-6 w-0.5 animate-pulse rounded bg-ds-accent" /> : null)}
               </span>
             );

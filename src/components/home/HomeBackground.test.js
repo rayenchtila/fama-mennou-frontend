@@ -99,6 +99,15 @@ describe('storyTarget — how far along the story is', () => {
     expect(storyTarget('band', el(-400))).toBe(1);
     expect(storyTarget('band', el(200))).toBeCloseTo(0.5, 5);
   });
+
+  test('held full screen: the story starts as the scene arrives and is told before it lets go', () => {
+    page(0, 6000, 800);
+    const el = top => ({ closest: () => ({ getBoundingClientRect: () => ({ top, height: 2400 }) }) });
+    expect(storyTarget('band', el(800))).toBe(0);
+    expect(storyTarget('band', el(0))).toBeLessThan(0.2);
+    expect(storyTarget('band', el(-800))).toBeGreaterThan(0.5);
+    expect(storyTarget('band', el(-1500))).toBe(1);
+  });
 });
 
 // ── legibility: the sky is behind headings and small grey text that sit straight on it ─────────────────────────────

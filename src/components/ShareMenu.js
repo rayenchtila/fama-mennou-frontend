@@ -92,7 +92,7 @@ function ShareMenu({ url, title, onClose, anchorRef }) {
           <span style={{ width: iconSize, height: iconSize, borderRadius: '50%', background: a.bg, color: a.color, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 6px 16px -6px rgba(0,0,0,.45)', flexShrink: 0 }}>
             {a.icon}
           </span>
-          <span style={{ fontSize: isDesktop ? 10.5 : 11.5, fontWeight: 650, color: 'var(--fm-text-3)', textAlign: 'center', lineHeight: 1.25 }}>
+          <span style={{ fontSize: isDesktop ? 10.5 : 11.5, fontWeight: 500, color: 'var(--fm-text-3)', textAlign: 'center', lineHeight: 1.25 }}>
             {a.label}
           </span>
         </button>
@@ -108,7 +108,7 @@ function ShareMenu({ url, title, onClose, anchorRef }) {
         onClick={e => e.stopPropagation()}
         style={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, zIndex: 50, width: 268, borderRadius: 18, background: 'var(--fm-surface-2)', border: '1px solid var(--fm-border-strong)', boxShadow: '0 20px 56px -14px rgba(0,0,0,0.45)', overflow: 'hidden' }}>
         <div style={{ padding: '12px 14px 8px' }}>
-          <p style={{ fontSize: 10.5, fontWeight: 800, color: 'var(--fm-text-7)', textTransform: 'uppercase', letterSpacing: '0.07em', margin: 0 }}>{t('prp.share.title')}</p>
+          <p style={{ fontSize: 12, fontWeight: 500, color: 'var(--fm-text-7)', textTransform: '', letterSpacing: '0.07em', margin: 0 }}>{t('prp.share.title')}</p>
         </div>
         {grid}
       </motion.div>
@@ -135,7 +135,7 @@ function ShareMenu({ url, title, onClose, anchorRef }) {
           <span style={{ width: 36, height: 4, borderRadius: 2, background: 'var(--fm-border-strong)' }} />
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 10px 4px 18px' }}>
-          <p style={{ fontSize: 15, fontWeight: 800, color: 'var(--fm-text-1)', margin: 0, letterSpacing: '-0.01em' }}>{t('prp.share.title')}</p>
+          <p style={{ fontSize: 16, fontWeight: 500, color: 'var(--fm-text-1)', margin: 0, letterSpacing: '-0.01em' }}>{t('prp.share.title')}</p>
           <button onClick={onClose} aria-label={t('Close')}
             style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--fm-surface-hover)', border: 'none', color: 'var(--fm-text-5)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
             <IcClose s={15} />

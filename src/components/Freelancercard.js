@@ -37,7 +37,7 @@ export default function FreelancerCard({ name, skill, rate, rating, reviews, ava
         <div className="flex items-center gap-3">
           {/* Avatar */}
           <div className="relative">
-            <div className={["w-12 h-12 rounded-2xl flex items-center justify-center text-white font-bold text-sm shrink-0 shadow-md", avatarBg].join(" ")}>
+            <div className={["w-12 h-12 rounded-2xl flex items-center justify-center text-white font-medium text-sm shrink-0 shadow-md", avatarBg].join(" ")}>
               {avatar || name?.slice(0,2).toUpperCase()}
             </div>
             {/* Online indicator */}
@@ -45,13 +45,13 @@ export default function FreelancerCard({ name, skill, rate, rating, reviews, ava
           </div>
  
           <div>
-            <h3 className="font-bold text-slate-900 dark:text-white text-sm leading-tight">{name}</h3>
+            <h3 className="font-medium text-slate-900 dark:text-white text-sm leading-tight">{name}</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{skill}</p>
           </div>
         </div>
  
         <div className="text-right">
-          <p className="font-bold text-indigo-600 dark:text-indigo-400 text-sm">{rate}</p>
+          <p className="font-medium text-indigo-600 dark:text-indigo-400 text-sm">{rate}</p>
           <Badge color={available ? "emerald" : "slate"} size="xs" dot>
             {available ? t("Available") : t("Busy")}
           </Badge>
@@ -61,7 +61,7 @@ export default function FreelancerCard({ name, skill, rate, rating, reviews, ava
       {/* Rating */}
       <div className="flex items-center gap-2 mb-3">
         <Stars value={rating} />
-        <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">{rating.toFixed(1)}</span>
+        <span className="text-xs font-medium text-slate-700 dark:text-slate-300">{rating.toFixed(1)}</span>
         <span className="text-xs text-slate-400">({t("fc.reviews_count", { count: reviews })})</span>
         {completedJobs && (
           <span className="ml-auto text-xs text-slate-400">{t("fc.jobs_count", { count: completedJobs })}</span>

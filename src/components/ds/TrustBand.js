@@ -10,7 +10,7 @@ export default function TrustBand({ items, eyebrow, heading }) {
       <div className="ds-wrap">
         {(eyebrow || heading) && (
           <div className="mx-auto mb-7 max-w-2xl text-center md:mb-9">
-            {eyebrow && <p className="m-0 mb-2 text-[13px] font-semibold text-ds-accent">{eyebrow}</p>}
+            {eyebrow && <p className="m-0 mb-2 text-[15px] font-medium text-ds-accent">{eyebrow}</p>}
             {heading && <h2 className="m-0 text-h-md-m text-ds-ink md:text-h-md">{heading}</h2>}
           </div>
         )}
@@ -22,8 +22,8 @@ export default function TrustBand({ items, eyebrow, heading }) {
                 <Icon name={item.icon} size={22} />
               </span>
               <div className="min-w-0">
-                <h3 className="m-0 mb-1 text-[16px] font-bold text-ds-ink">{item.title}</h3>
-                <p className="m-0 text-[13px] leading-[1.5] text-ds-mute">{item.text}</p>
+                <h3 className="m-0 mb-1 text-[17px] font-medium text-ds-ink">{item.title}</h3>
+                <p className="m-0 text-[15px] leading-[1.5] text-ds-mute">{item.text}</p>
               </div>
             </div>
           ))}

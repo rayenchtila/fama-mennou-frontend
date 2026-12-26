@@ -51,7 +51,7 @@ describe('a visitor who is not signed in', () => {
     expect(within(form()).getByLabelText(/expérience/i)).toBe(field('experience'));
     expect(within(form()).getByLabelText(/période/i)).toBe(field('period'));
     expect(screen.getByTestId('home-add-submit')).toHaveTextContent('Continuer avec Google pour publier');
-    expect(screen.getByText(/Aucun compte n'est créé avant/)).toBeInTheDocument();
+    expect(screen.getByText(/Publié seulement après votre connexion/)).toBeInTheDocument();
   });
 
   test('is told what is missing, and nothing opens, when the form is incomplete', async () => {

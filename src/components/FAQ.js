@@ -50,7 +50,7 @@ const FAQ = () => {
           className="text-center mb-10"
         >
          
-          <h2 className="font-poppins font-bold text-slate-900 dark:text-white text-2xl sm:text-[1.85rem] mt-1">
+          <h2 className="font-poppins font-normal text-slate-900 dark:text-white text-2xl sm:text-[1.85rem] mt-1">
             {t("Questions fréquentes")}
           </h2>
           <p className="font-inter text-slate-500 dark:text-slate-400 text-sm mt-3 max-w-sm mx-auto leading-relaxed">
@@ -74,7 +74,7 @@ const FAQ = () => {
                 className="group flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors duration-200 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/10"
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
               >
-                <span className="font-inter font-medium text-[13.5px] text-slate-700 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200 leading-snug">
+                <span className="font-inter font-medium text-[15px] text-slate-700 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200 leading-snug">
                   {t(faq.question)}
                 </span>
                 <motion.span
@@ -104,7 +104,7 @@ const FAQ = () => {
                     className="overflow-hidden"
                   >
                     <div className="px-6 pb-5 pt-0">
-                      <p className="font-inter text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed border-l-2 border-indigo-400/50 pl-3">
+                      <p className="font-inter text-[15px] text-slate-500 dark:text-slate-400 leading-relaxed border-l-2 border-indigo-400/50 pl-3">
                         {t(faq.answer)}
                       </p>
                     </div>

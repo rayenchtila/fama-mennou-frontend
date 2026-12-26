@@ -53,8 +53,8 @@ export default function Pagination({ page, totalPages, total, limit, onPageChang
   return (
     <nav aria-label={t('Pagination')} className="ds mt-8 flex flex-col items-center gap-4 sm:mt-10 sm:flex-row sm:justify-between">
       {showCaption && total > 0 && (
-        <p className="order-2 m-0 text-[13px] text-ds-mute sm:order-1">
-          <Trans i18nKey="ds.showing" values={{ from, to, total }} components={{ b: <strong className="font-bold text-ds-ink" /> }} />{itemLabel ? ` ${itemLabel}` : ''}
+        <p className="order-2 m-0 text-[15px] text-ds-mute sm:order-1">
+          <Trans i18nKey="ds.showing" values={{ from, to, total }} components={{ b: <strong className="font-medium text-ds-ink" /> }} />{itemLabel ? ` ${itemLabel}` : ''}
         </p>
       )}
 
@@ -64,7 +64,7 @@ export default function Pagination({ page, totalPages, total, limit, onPageChang
         </button>
 
         {getPageWindow(page, totalPages).map((p, idx) => p === '…' ? (
-          <span key={`dots-${idx}`} className="min-w-6 text-center text-sm font-bold text-ds-faint" aria-hidden="true">…</span>
+          <span key={`dots-${idx}`} className="min-w-6 text-center text-sm font-medium text-ds-faint" aria-hidden="true">…</span>
         ) : (
           <button key={p} type="button" className="ds-pagebtn" aria-current={p === page ? 'page' : undefined} onClick={() => go(p)}>
             {p}

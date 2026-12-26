@@ -163,7 +163,7 @@
 
 /* ── Scope ────────────────────────────────────────────────────────────── */
 .ds {
-  font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Hanken Grotesk', 'Noto Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: rgb(var(--ds-ink));
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -218,13 +218,13 @@
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: 40px; padding: 0 1rem;
   border: 1px solid transparent; border-radius: 10px;
-  font-size: .875rem; line-height: 1.25rem; font-weight: 600; letter-spacing: .01em;
+  font-size: 1rem; line-height: 1.25rem; font-weight: 500; letter-spacing: 0;
   white-space: nowrap; user-select: none;
   transition: transform .18s, filter .18s, background-color .18s, border-color .18s, color .18s, box-shadow .18s;
 }
 .ds-btn:disabled { opacity: .5; cursor: not-allowed; }
-.ds-btn-sm { min-height: 34px; padding: 0 .75rem; font-size: .8125rem; border-radius: 8px; }
-.ds-btn-lg { min-height: 48px; padding: 0 1.5rem; font-size: .9375rem; border-radius: 12px; }
+.ds-btn-sm { min-height: 34px; padding: 0 .75rem; font-size: .9375rem; border-radius: 8px; }
+.ds-btn-lg { min-height: 48px; padding: 0 1.5rem; font-size: 1.0625rem; border-radius: 12px; }
 
 .ds-btn-primary {
   color: #fff;
@@ -256,7 +256,7 @@
 .ds-chip {
   display: inline-flex; align-items: center; gap: .375rem;
   padding: .25rem .625rem; border-radius: 9999px;
-  font-size: .75rem; line-height: 1rem; font-weight: 600; letter-spacing: .02em;
+  font-size: .875rem; line-height: 1.25rem; font-weight: 500; letter-spacing: 0;
   color: rgb(var(--ds-mute));
   background: rgb(var(--ds-high));
   border: 1px solid rgb(var(--ds-line) / var(--ds-line-soft-a));
@@ -272,7 +272,7 @@
 .ds-pill {
   display: inline-flex; align-items: center; gap: .375rem; flex: none;
   min-height: 34px; padding: 0 .875rem; border-radius: 9999px;
-  font-size: .8125rem; line-height: 1.125rem; font-weight: 600; white-space: nowrap;
+  font-size: .9375rem; line-height: 1.125rem; font-weight: 500; white-space: nowrap;
   color: rgb(var(--ds-mute)); background: transparent;
   border: 1px solid rgb(var(--ds-line) / var(--ds-line-a));
   transition: color .18s, background-color .18s, border-color .18s, box-shadow .18s;
@@ -289,7 +289,7 @@
 .ds-pagebtn {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 40px; height: 40px; padding: 0 .25rem; border-radius: 12px;
-  font-size: .8125rem; line-height: 1; font-weight: 700; user-select: none;
+  font-size: .9375rem; line-height: 1; font-weight: 500; user-select: none;
   color: rgb(var(--ds-mute)); background: rgb(var(--ds-high));
   border: 1px solid transparent;
   transition: color .15s, background-color .15s, border-color .15s, box-shadow .15s, opacity .15s;
@@ -322,7 +322,7 @@
 /* Segmented option (category chips in the toolbar): a squarer chip than .ds-pill. */
 .ds-seg {
   flex: none; white-space: nowrap; border-radius: 8px; padding: .5rem .875rem;
-  font-size: .75rem; line-height: 1rem; font-weight: 600;
+  font-size: .875rem; line-height: 1.25rem; font-weight: 500;
   color: rgb(var(--ds-mute)); background: rgb(var(--ds-card));
   transition: background-color .15s, color .15s;
 }
@@ -335,7 +335,7 @@
 /* Skill / keyword tag: squarer than a chip, borderless. */
 .ds-tag {
   display: inline-flex; align-items: center; padding: .25rem .625rem; border-radius: 6px;
-  font-size: .75rem; line-height: 1rem; font-weight: 600; letter-spacing: .02em;
+  font-size: .875rem; line-height: 1.25rem; font-weight: 500; letter-spacing: 0;
   color: rgb(var(--ds-mute)); background: rgb(var(--ds-high));
 }
 /* Flat accent button (the card CTA in the supplied screen) and tonal button. */
@@ -352,7 +352,7 @@
   width: 100%; min-height: 44px; padding: .625rem .875rem;
   border-radius: 12px; border: 1px solid rgb(var(--ds-line) / var(--ds-line-a));
   background: rgb(var(--ds-input)); color: rgb(var(--ds-ink));
-  font: inherit; font-size: .9375rem; outline: none;
+  font: inherit; font-size: 1.0625rem; outline: none;
   transition: border-color .18s, box-shadow .18s, background-color .18s;
 }
 .ds-input::placeholder { color: rgb(var(--ds-faint)); }
@@ -372,7 +372,7 @@ select.ds-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
 .ds-search:focus-within { border-color: rgb(var(--ds-accent)); box-shadow: 0 0 0 3px rgb(var(--ds-accent) / .2); }
 .ds-search input {
   flex: 1; min-width: 0; min-height: 40px; background: transparent; border: 0; outline: 0;
-  color: rgb(var(--ds-ink)); font: inherit; font-size: .9375rem;
+  color: rgb(var(--ds-ink)); font: inherit; font-size: 1.0625rem;
 }
 .ds-search input::placeholder { color: rgb(var(--ds-faint)); }
 
@@ -438,7 +438,7 @@ select.ds-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
 .ds-navlink {
   display: inline-flex; align-items: center; gap: .45rem;
   padding: .5rem .8rem; border-radius: 10px; border: 1px solid transparent;
-  font-size: .875rem; line-height: 1.25rem; font-weight: 600; white-space: nowrap;
+  font-size: 1rem; line-height: 1.25rem; font-weight: 500; white-space: nowrap;
   color: rgb(var(--ds-mute));
   transition: color .15s, background-color .15s, border-color .15s;
 }
@@ -462,7 +462,7 @@ select.ds-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
 .ds-count-badge {
   position: absolute; top: 2px; inset-inline-end: 2px;
   min-width: 16px; height: 16px; padding: 0 4px; border-radius: 9999px;
-  font-size: 9px; font-weight: 800; line-height: 16px; text-align: center; color: #fff;
+  font-size: 9px; font-weight: 500; line-height: 16px; text-align: center; color: #fff;
 }
 
 /* Floating panels (menus, notifications, language list). */
@@ -474,7 +474,7 @@ select.ds-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
 }
 .ds-menuitem {
   display: flex; align-items: center; gap: .65rem; width: 100%;
-  padding: .55rem .9rem; font-size: .8125rem; line-height: 1.25rem; font-weight: 500;
+  padding: .55rem .9rem; font-size: .9375rem; line-height: 1.25rem; font-weight: 500;
   color: rgb(var(--ds-ink-2)); background: transparent; border: 0; text-align: start;
   transition: background-color .15s, color .15s;
 }
@@ -488,10 +488,10 @@ select.ds-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
 }
 .ds-footer a:hover { color: rgb(var(--ds-foot-ink)); }
 .ds-foot-title {
-  margin: 0 0 .9rem; font-size: .6875rem; line-height: 1rem; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--ds-foot-ink));
+  margin: 0 0 .9rem; font-size: .9375rem; line-height: 1.25rem; font-weight: 500;
+  letter-spacing: 0; color: rgb(var(--ds-foot-ink));
 }
-.ds-foot-link { display: inline-block; padding: .5rem 0; font-size: .875rem; line-height: 1.25rem; color: rgb(var(--ds-foot-mute)); transition: color .15s; }
+.ds-foot-link { display: inline-block; padding: .5rem 0; font-size: 1rem; line-height: 1.25rem; color: rgb(var(--ds-foot-mute)); transition: color .15s; }
 .ds-foot-social {
   display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
   border-radius: 12px; color: rgb(var(--ds-foot-mute));
@@ -501,7 +501,7 @@ select.ds-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
 .ds-foot-social:hover { color: #fff; background: rgb(255 255 255 / .1); transform: translateY(-1px); }
 .ds-foot-chip {
   display: inline-flex; align-items: center; padding: .25rem .625rem; border-radius: 9999px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .75rem; line-height: 1rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .875rem; line-height: 1.25rem;
   color: rgb(var(--ds-foot-mute)); background: rgb(255 255 255 / .05); border: 1px solid var(--ds-foot-line);
 }
 
@@ -585,7 +585,7 @@ select.ds-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
 .ds-input[aria-invalid="true"] { border-color: rgb(var(--ds-bad) / .65); }
 .ds-input[aria-invalid="true"]:focus { border-color: rgb(var(--ds-bad)); box-shadow: 0 0 0 3px rgb(var(--ds-bad) / .18); }
 /* One-time code: large, centred, monospaced digits. */
-.ds-code { text-align: center; letter-spacing: .5em; text-indent: .5em; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1.5rem; font-weight: 600; }
+.ds-code { text-align: center; letter-spacing: .5em; text-indent: .5em; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1.5rem; font-weight: 500; }
 /* A wrong code: the six cells shake once. Visitors who ask for reduced motion get no
    animation (the `.ds *` rule at the bottom of this file silences it). */
 @keyframes dsShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
@@ -603,3 +603,7 @@ html[dir="rtl"] .ds-auth-shell :where(*):not(.ds-code) { letter-spacing: 0; }
     transition-duration: .001ms !important; scroll-behavior: auto !important;
   }
 }
+
+/* Arabic: joined letters must not be tightened, and tall marks need the room. */
+html[dir="rtl"] :is(h1, h2, h3) { letter-spacing: 0; }
+html[dir="rtl"] :is(h1, h2) { line-height: 1.35; }

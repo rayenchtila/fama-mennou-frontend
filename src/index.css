@@ -178,7 +178,7 @@ input::-webkit-contacts-auto-fill-button { visibility: hidden; pointer-events: n
    (the filter bars) silently stopped sticking. `hidden` stays as the fallback
    for browsers that predate `clip`. */
 html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; background: var(--body-bg); }
-body { overflow-x: hidden; overflow-x: clip; background: var(--body-bg); color: var(--body-color); font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease, color 0.25s ease; }
+body { overflow-x: hidden; overflow-x: clip; background: var(--body-bg); color: var(--body-color); font-family: 'Hanken Grotesk', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease, color 0.25s ease; }
 
 /* ── Dark mode: remap Tailwind slate → Fama Mennou purple dark theme ────── */
 .dark .dark\:bg-slate-950  { background-color: #0a0817 !important; }
@@ -405,7 +405,7 @@ table { width: 100%; }
   [data-hero-section] { padding-top: 80px !important; padding-bottom: 48px !important; }
 
   /* Smaller h1 on mobile (design-system pages carry their own type scale) */
-  h1:not(.ds *) { font-size: clamp(26px, 7vw, 56px) !important; }
+  h1:not(.ds *) { font-size: clamp(2.125rem, 9.5vw, 2.75rem) !important; }
   h2:not(.ds *) { font-size: clamp(20px, 5.5vw, 32px) !important; }
 
   /* Make all max-width containers properly padded */

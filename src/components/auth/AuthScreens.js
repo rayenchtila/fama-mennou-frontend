@@ -22,15 +22,15 @@ export function ScreenFrame({ onBack, backLabel, icon, tone = 'info', pulse = fa
     <div className="ds-auth-in ds-auth-form">
       {onBack && (
         <button type="button" onClick={onBack}
-          className="mb-6 inline-flex items-center gap-1.5 rounded-lg py-1 text-[13px] font-semibold text-ds-mute transition-colors hover:text-ds-ink">
+          className="mb-6 inline-flex items-center gap-1.5 rounded-lg py-1 text-[15px] font-medium text-ds-mute transition-colors hover:text-ds-ink">
           <Icon name="arrow_back" size={17} flip />{backLabel}
         </button>
       )}
       <span className={`mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border ${TILE[tone]}`}>
         <Icon name={icon} size={28} className={pulse ? 'animate-pulse' : ''} />
       </span>
-      <h1 id="auth-title" tabIndex={-1} className="m-0 text-balance [word-spacing:.06em] text-[26px] font-extrabold leading-tight tracking-tight text-ds-ink outline-none sm:text-[30px]">{title}</h1>
-      {subtitle && <p className="mb-0 mt-2 text-pretty text-[14.5px] leading-relaxed text-ds-mute">{subtitle}</p>}
+      <h1 id="auth-title" tabIndex={-1} className="m-0 text-balance [word-spacing:.06em] text-[26px] font-normal leading-tight tracking-tight text-ds-ink outline-none sm:text-[30px]">{title}</h1>
+      {subtitle && <p className="mb-0 mt-2 text-pretty text-[16px] leading-relaxed text-ds-mute">{subtitle}</p>}
       <div className="mt-6">{children}</div>
     </div>
   );
@@ -204,7 +204,7 @@ export function VerifyEmailScreen({ email, initial = {}, onVerify, onResend, onB
   return (
     <ScreenFrame onBack={onBack} backLabel={t('Back')} icon="mark_email_unread"
       title={t('Check your email')}
-      subtitle={<>{t('We sent a 6-digit code to')} <strong className="font-semibold text-ds-ink" dir="ltr">{email}</strong></>}>
+      subtitle={<>{t('We sent a 6-digit code to')} <strong className="font-medium text-ds-ink" dir="ltr">{email}</strong></>}>
 
       {isGmail && (
         <a href={`https://mail.google.com/mail/?authuser=${encodeURIComponent(email)}`} target="_blank" rel="noopener noreferrer"
@@ -218,18 +218,18 @@ export function VerifyEmailScreen({ email, initial = {}, onVerify, onResend, onB
           error={error} success={verified} disabled={inputOff} inputRef={inputRef} describedBy={error ? 'verify-code-error' : 'verify-code-hint'} />
 
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-          <p className={`m-0 flex items-center gap-1.5 text-[12.5px] font-medium ${expired ? 'text-ds-bad' : warn ? 'text-ds-warn' : 'text-ds-faint'}`}>
+          <p className={`m-0 flex items-center gap-1.5 text-[14px] font-medium ${expired ? 'text-ds-bad' : warn ? 'text-ds-warn' : 'text-ds-faint'}`}>
             <Icon name="timer" size={15} />
             {expired ? t('auth.code_expired') : t('auth.code_expires_in', { time: fmtClock(secondsLeft) })}
           </p>
           <button type="button" onClick={paste} disabled={inputOff}
-            className="-my-1 inline-flex items-center gap-1.5 rounded-lg px-1 py-2 text-[13px] font-semibold text-ds-accent transition-colors hover:underline disabled:opacity-40 disabled:no-underline">
+            className="-my-1 inline-flex items-center gap-1.5 rounded-lg px-1 py-2 text-[15px] font-medium text-ds-accent transition-colors hover:underline disabled:opacity-40 disabled:no-underline">
             <Icon name="content_paste" size={16} />{t('auth.code_paste')}
           </button>
         </div>
 
         {error && <FieldError id="verify-code-error">{error}</FieldError>}
-        {!error && <p id="verify-code-hint" className="m-0 text-[12.5px] leading-relaxed text-ds-faint">{t('auth.code_auto')}</p>}
+        {!error && <p id="verify-code-hint" className="m-0 text-[14px] leading-relaxed text-ds-faint">{t('auth.code_auto')}</p>}
         {status && <AuthNotice tone="ok" icon="check_circle" role="status">{status}</AuthNotice>}
         {failure && <AuthNotice tone="bad" icon="error" role="alert">{failure}</AuthNotice>}
 
@@ -245,10 +245,10 @@ export function VerifyEmailScreen({ email, initial = {}, onVerify, onResend, onB
         )}
 
         {!verified && (
-          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[13px] text-ds-mute">
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[15px] text-ds-mute">
             <span>{t('auth.code_not_received')}</span>
             <button type="button" onClick={resend} disabled={resendWait > 0 || resending || busy}
-              className="-my-1.5 py-2 font-semibold text-ds-accent transition-colors hover:underline disabled:cursor-default disabled:text-ds-mute disabled:no-underline">
+              className="-my-1.5 py-2 font-medium text-ds-accent transition-colors hover:underline disabled:cursor-default disabled:text-ds-mute disabled:no-underline">
               {resending ? t('Processing…') : resendWait > 0 ? t('auth.code_resend_in', { time: fmtClock(resendWait) }) : t('auth.code_resend')}
             </button>
           </div>
@@ -256,18 +256,18 @@ export function VerifyEmailScreen({ email, initial = {}, onVerify, onResend, onB
 
         {devCode && (
           <div className="rounded-xl border border-dashed border-ds-warn/50 bg-ds-warn/5 p-3.5" data-testid="dev-code">
-            <p className="m-0 flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-ds-ink-2"><Icon name="terminal" size={14} className="text-ds-warn" />{t('auth.dev_code_title')}</p>
+            <p className="m-0 flex items-center gap-1.5 text-[13px] font-medium text-ds-ink-2"><Icon name="terminal" size={14} className="text-ds-warn" />{t('auth.dev_code_title')}</p>
             <div className="mt-2 flex items-center justify-between gap-3">
-              <output dir="ltr" className="font-mono text-[28px] font-bold tracking-[0.28em] text-ds-ink">{devCode}</output>
+              <output dir="ltr" className="font-mono text-[28px] font-normal tracking-[0.28em] text-ds-ink">{devCode}</output>
               <button type="button" onClick={copyDevCode} className="ds-btn ds-btn-glass ds-btn-sm" aria-live="polite">
                 <Icon name={copied ? 'check' : 'content_copy'} size={16} />{copied ? t('auth.copied') : t('auth.copy')}
               </button>
             </div>
-            <p className="mb-0 mt-2 text-[12px] leading-relaxed text-ds-mute">{t('auth.dev_code_text')}</p>
+            <p className="mb-0 mt-2 text-[14px] leading-relaxed text-ds-mute">{t('auth.dev_code_text')}</p>
           </div>
         )}
 
-        <p className="m-0 text-center text-[12.5px] leading-relaxed text-ds-faint">{t('auth.verify_hint')}</p>
+        <p className="m-0 text-center text-[14px] leading-relaxed text-ds-faint">{t('auth.verify_hint')}</p>
       </form>
 
       {/* The invisible security check behind "Resend code" */}
@@ -399,15 +399,15 @@ export function ForgotPasswordScreen({ onBack, onSent }) {
   const handleSend = step === 1 ? handleSendCode : handleReset;
 
   if (resendDone) return (
-    <ScreenFrame icon="mark_email_read" title={t('auth.code_resent_title')} subtitle={<>{t('auth.code_resent_msg')} <strong className="font-semibold text-ds-ink" dir="ltr">{email}</strong></>}>
-      <p className="mb-6 mt-0 text-[13.5px] leading-relaxed text-ds-faint">{t('auth.code_resent_hint')}</p>
+    <ScreenFrame icon="mark_email_read" title={t('auth.code_resent_title')} subtitle={<>{t('auth.code_resent_msg')} <strong className="font-medium text-ds-ink" dir="ltr">{email}</strong></>}>
+      <p className="mb-6 mt-0 text-[15px] leading-relaxed text-ds-faint">{t('auth.code_resent_hint')}</p>
       <AuthButton type="button" onClick={() => setResendDone(false)}>{t('auth.enter_code')}</AuthButton>
     </ScreenFrame>
   );
 
   if (resetDone) return (
     <ScreenFrame icon="check_circle" tone="ok" title={t('auth.pw_reset_title')} subtitle={resetDualRole ? t('auth.pw_reset_msg_dual') : t('auth.pw_reset_msg')}>
-      <p className="mb-6 mt-0 text-[13.5px] leading-relaxed text-ds-faint">{resetDualRole ? t('auth.pw_reset_hint_dual') : t('auth.pw_reset_hint')}</p>
+      <p className="mb-6 mt-0 text-[15px] leading-relaxed text-ds-faint">{resetDualRole ? t('auth.pw_reset_hint_dual') : t('auth.pw_reset_hint')}</p>
       <AuthButton type="button" onClick={() => onSent(email, resetDualRole)}>{t('auth.login_cta')}</AuthButton>
     </ScreenFrame>
   );
@@ -416,14 +416,14 @@ export function ForgotPasswordScreen({ onBack, onSent }) {
     <ScreenFrame onBack={step === 2 ? goBackToStep1 : onBack} backLabel={step === 2 ? t('Back') : t('Back to login')}
       icon={step === 1 ? 'lock_reset' : 'password'}
       title={step === 1 ? t('Forgot your password?') : t('auth.verify_identity')}
-      subtitle={step === 1 ? t('reset.subtitle') : <>{t('We sent a 6-digit code to')} <strong className="font-semibold text-ds-ink" dir="ltr">{email}</strong></>}>
+      subtitle={step === 1 ? t('reset.subtitle') : <>{t('We sent a 6-digit code to')} <strong className="font-medium text-ds-ink" dir="ltr">{email}</strong></>}>
 
       {/* Two-step progress */}
       <div className="mb-5 flex items-center gap-3" role="group" aria-label={t('auth.step_of', { current: step, total: 2 })}>
         <div className="flex flex-1 gap-1.5" aria-hidden="true">
           {[1, 2].map(s => <span key={s} className={`h-1 flex-1 rounded-full transition-colors duration-300 ${step >= s ? 'bg-ds-fill' : 'bg-ds-highest'}`} />)}
         </div>
-        <span className="text-[12px] font-semibold text-ds-faint">{t('auth.step_of', { current: step, total: 2 })}</span>
+        <span className="text-[14px] font-medium text-ds-faint">{t('auth.step_of', { current: step, total: 2 })}</span>
       </div>
 
       <form onSubmit={e => { e.preventDefault(); handleSend(); }} noValidate className="space-y-4">
@@ -457,7 +457,7 @@ export function ForgotPasswordScreen({ onBack, onSent }) {
         {step === 2 && (
           <div className="text-center">
             <button type="button" onClick={handleResend} disabled={loading}
-              className="text-[13px] font-semibold text-ds-accent transition-colors hover:underline disabled:opacity-40">
+              className="text-[15px] font-medium text-ds-accent transition-colors hover:underline disabled:opacity-40">
               {t('Renvoyer le code')}
             </button>
           </div>
@@ -471,8 +471,8 @@ export function ForgotPasswordScreen({ onBack, onSent }) {
 export function PasswordFoundScreen({ email, dualRole, onBack }) {
   const { t } = useTranslation();
   return (
-    <ScreenFrame icon="check_circle" tone="ok" title={t('reset.success_title')} subtitle={<strong className="font-semibold text-ds-ink" dir="ltr">{email}</strong>}>
-      <p className="mb-6 mt-0 text-[14px] leading-relaxed text-ds-mute">{dualRole ? t('reset.success_msg_dual') : t('reset.success_msg')}</p>
+    <ScreenFrame icon="check_circle" tone="ok" title={t('reset.success_title')} subtitle={<strong className="font-medium text-ds-ink" dir="ltr">{email}</strong>}>
+      <p className="mb-6 mt-0 text-[16px] leading-relaxed text-ds-mute">{dualRole ? t('reset.success_msg_dual') : t('reset.success_msg')}</p>
       <AuthButton type="button" onClick={onBack} icon="arrow_forward">{t('Back to login')}</AuthButton>
     </ScreenFrame>
   );
@@ -488,13 +488,13 @@ export function PendingVerificationScreen({ userName, onClose }) {
   ];
   return (
     <ScreenFrame icon="hourglass_top" tone="warn" pulse title={t('Account created successfully!')}
-      subtitle={<span className="font-semibold text-ds-warn">{t('Under review…')}</span>}>
-      <p className="mb-6 mt-0 text-[14px] leading-relaxed text-ds-mute">
-        {t('Hello')} <strong className="font-bold text-ds-ink">{userName}</strong>{t(', your file has been submitted. Our team will review your information and CIN shortly.')}
+      subtitle={<span className="font-medium text-ds-warn">{t('Under review…')}</span>}>
+      <p className="mb-6 mt-0 text-[16px] leading-relaxed text-ds-mute">
+        {t('Hello')} <strong className="font-medium text-ds-ink">{userName}</strong>{t(', your file has been submitted. Our team will review your information and CIN shortly.')}
       </p>
       <ol className="m-0 mb-6 flex list-none flex-col gap-2 p-0">
         {steps.map(s => (
-          <li key={s.label} className={`flex items-center gap-3 rounded-xl border px-3.5 py-3 text-[13.5px] font-semibold ${
+          <li key={s.label} className={`flex items-center gap-3 rounded-xl border px-3.5 py-3 text-[15px] font-medium ${
             s.state === 'done' ? 'border-ds-ok/30 bg-ds-ok/10 text-ds-ok' : s.state === 'active' ? 'border-ds-warn/30 bg-ds-warn/10 text-ds-warn' : 'border-ds-line bg-ds-low text-ds-faint'}`}>
             <Icon name={s.icon} size={18} />
             <span className="flex-1">{s.label}</span>
@@ -502,7 +502,7 @@ export function PendingVerificationScreen({ userName, onClose }) {
           </li>
         ))}
       </ol>
-      <p className="mb-5 mt-0 text-[12.5px] leading-relaxed text-ds-faint">{t('You will be notified once your account is approved or rejected.')}</p>
+      <p className="mb-5 mt-0 text-[14px] leading-relaxed text-ds-faint">{t('You will be notified once your account is approved or rejected.')}</p>
       <AuthButton type="button" onClick={onClose} icon={null}>{t('Close')}</AuthButton>
     </ScreenFrame>
   );
@@ -515,15 +515,15 @@ export function CINStatusScreen({ user, onClose, onLogout }) {
 
   if (isApproved) {
     return (
-      <ScreenFrame icon="verified" tone="ok" title={t('auth.approved_title')} subtitle={<span className="font-semibold text-ds-ok">{t('Your verification has been accepted')}</span>}>
+      <ScreenFrame icon="verified" tone="ok" title={t('auth.approved_title')} subtitle={<span className="font-medium text-ds-ok">{t('Your verification has been accepted')}</span>}>
         {user.cinApprovalReason && (
           <AuthNotice tone="ok" className="mb-5">
-            <p className="m-0 mb-1 text-[11px] font-bold uppercase tracking-wider">{t('Admin message')}</p>
-            <p className="m-0 text-[14px] font-medium">{user.cinApprovalReason}</p>
+            <p className="m-0 mb-1 text-[13px] font-medium ">{t('Admin message')}</p>
+            <p className="m-0 text-[16px] font-medium">{user.cinApprovalReason}</p>
           </AuthNotice>
         )}
-        <p className="mb-6 mt-0 text-[14px] leading-relaxed text-ds-mute">
-          {t('Welcome to the platform,')} <strong className="font-bold text-ds-ink">{displayName(user.name)}</strong>{t('! Your account is now fully active.')}
+        <p className="mb-6 mt-0 text-[16px] leading-relaxed text-ds-mute">
+          {t('Welcome to the platform,')} <strong className="font-medium text-ds-ink">{displayName(user.name)}</strong>{t('! Your account is now fully active.')}
         </p>
         <AuthButton type="button" onClick={onClose}>{t('auth.go_account')}</AuthButton>
       </ScreenFrame>
@@ -531,14 +531,14 @@ export function CINStatusScreen({ user, onClose, onLogout }) {
   }
 
   return (
-    <ScreenFrame icon="cancel" tone="bad" title={t('Account rejected')} subtitle={<span className="font-semibold text-ds-bad">{t('Your verification was not accepted')}</span>}>
+    <ScreenFrame icon="cancel" tone="bad" title={t('Account rejected')} subtitle={<span className="font-medium text-ds-bad">{t('Your verification was not accepted')}</span>}>
       {user.cinRejectionReason && (
         <AuthNotice tone="bad" className="mb-5">
-          <p className="m-0 mb-1 text-[11px] font-bold uppercase tracking-wider">{t('Rejection reason')}</p>
-          <p className="m-0 text-[14px] font-medium">{user.cinRejectionReason}</p>
+          <p className="m-0 mb-1 text-[13px] font-medium ">{t('Rejection reason')}</p>
+          <p className="m-0 text-[16px] font-medium">{user.cinRejectionReason}</p>
         </AuthNotice>
       )}
-      <p className="mb-6 mt-0 text-[14px] leading-relaxed text-ds-mute">
+      <p className="mb-6 mt-0 text-[16px] leading-relaxed text-ds-mute">
         {t('If you believe this is an error, please contact us or create a new account with correct information.')}
       </p>
       <AuthButton type="button" onClick={onLogout} icon={null} variant="glass">{t('Close')}</AuthButton>
@@ -577,7 +577,7 @@ export function DeviceApprovalScreen({ attemptId, device, onApproved, onBack }) 
 
   if (status === 'rejected') return (
     <ScreenFrame icon="gpp_bad" tone="bad" title={t('device.login_refused')} subtitle={<span className="text-ds-bad">{t('device.attempt_rejected')}</span>}>
-      <p className="mb-6 mt-0 text-[13.5px] leading-relaxed text-ds-faint">{t('device.retry_approve')}</p>
+      <p className="mb-6 mt-0 text-[15px] leading-relaxed text-ds-faint">{t('device.retry_approve')}</p>
       <AuthButton type="button" onClick={onBack}>{t('Back to login')}</AuthButton>
     </ScreenFrame>
   );
@@ -590,7 +590,7 @@ export function DeviceApprovalScreen({ attemptId, device, onApproved, onBack }) 
 
   return (
     <ScreenFrame onBack={onBack} backLabel={t('Back')} icon="mark_email_unread" pulse title={t('device.check_email')}
-      subtitle={<Trans i18nKey="device.security_sent" components={{ b: <strong className="font-semibold text-ds-ink" /> }} />}>
+      subtitle={<Trans i18nKey="device.security_sent" components={{ b: <strong className="font-medium text-ds-ink" /> }} />}>
       {device && (
         <dl className="m-0 mb-5 space-y-2.5 rounded-xl border border-ds-line bg-ds-low p-4">
           {[
@@ -599,16 +599,16 @@ export function DeviceApprovalScreen({ attemptId, device, onApproved, onBack }) 
             [t('device.ip'), device.ip || t('device.unknown')],
           ].map(([label, val]) => (
             <div key={label} className="flex items-center justify-between gap-4">
-              <dt className="text-[12.5px] text-ds-faint">{label}</dt>
-              <dd className="m-0 text-[12.5px] font-semibold text-ds-ink-2">{val}</dd>
+              <dt className="text-[14px] text-ds-faint">{label}</dt>
+              <dd className="m-0 text-[14px] font-medium text-ds-ink-2">{val}</dd>
             </div>
           ))}
         </dl>
       )}
-      <p className="mb-4 mt-0 flex items-center justify-center gap-2 text-[13px] font-semibold text-ds-mute" role="status">
+      <p className="mb-4 mt-0 flex items-center justify-center gap-2 text-[15px] font-medium text-ds-mute" role="status">
         <Spinner className="h-4 w-4 text-ds-accent" />{t('device.waiting_approval')}{dots}
       </p>
-      <p className="m-0 text-center text-[12.5px] leading-relaxed text-ds-faint">
+      <p className="m-0 text-center text-[14px] leading-relaxed text-ds-faint">
         <Trans i18nKey="device.link_expires" components={{ b: <strong /> }} />
       </p>
     </ScreenFrame>
@@ -661,8 +661,8 @@ export function RoleSelectScreen({ roles, loading, onSelect, onBack }) {
             className="group flex items-center gap-4 rounded-2xl border border-ds-line bg-ds-low p-4 text-start transition-colors hover:border-ds-accent hover:bg-ds-high disabled:opacity-60">
             <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-ds-accent-soft text-ds-accent"><Icon name={META[r]?.icon || 'person'} size={22} /></span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[15px] font-bold text-ds-ink">{META[r]?.label || r}</span>
-              {META[r] && <span className="mt-0.5 block text-[12.5px] text-ds-faint">{META[r].hint}</span>}
+              <span className="block text-[16px] font-medium text-ds-ink">{META[r]?.label || r}</span>
+              {META[r] && <span className="mt-0.5 block text-[14px] text-ds-faint">{META[r].hint}</span>}
             </span>
             <Icon name="arrow_forward" size={20} flip className="flex-none text-ds-faint transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
           </button>

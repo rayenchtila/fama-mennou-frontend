@@ -21,7 +21,7 @@ const inputStyle = {
 };
 
 const labelStyle = {
-  display: 'block', fontSize: 13, fontWeight: 700, color: 'var(--fm-text-3)', marginBottom: 6,
+  display: 'block', fontSize: 15, fontWeight: 500, color: 'var(--fm-text-3)', marginBottom: 6,
 };
 
 export default function CreateCourseModal({ user, initialType = 'free', onClose, onCreated, onBack }) {
@@ -143,8 +143,8 @@ export default function CreateCourseModal({ user, initialType = 'free', onClose,
               </svg>
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <h2 style={{ fontWeight: 800, fontSize: 18, color: 'var(--fm-text-1)', margin: '0 0 3px', lineHeight: 1.2 }}>{t('fd.create_a_course')}</h2>
-              <p style={{ fontSize: 13, color: 'var(--fm-text-6)', margin: 0 }}>{t('ccm.subtitle')}</p>
+              <h2 style={{ fontWeight: 500, fontSize: 20, color: 'var(--fm-text-1)', margin: '0 0 3px', lineHeight: 1.2 }}>{t('fd.create_a_course')}</h2>
+              <p style={{ fontSize: 15, color: 'var(--fm-text-6)', margin: 0 }}>{t('ccm.subtitle')}</p>
             </div>
             <button
               onClick={onClose}
@@ -169,13 +169,13 @@ export default function CreateCourseModal({ user, initialType = 'free', onClose,
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/>
                 </svg>
               </div>
-              <p style={{ fontWeight: 800, fontSize: 18, color: 'var(--fm-text-1)', margin: '0 0 8px' }}>{t('ccm.created_title')}</p>
-              <p style={{ fontSize: 13, color: 'var(--fm-text-5)', margin: '0 0 24px', lineHeight: 1.6, maxWidth: 320 }}>
+              <p style={{ fontWeight: 500, fontSize: 20, color: 'var(--fm-text-1)', margin: '0 0 8px' }}>{t('ccm.created_title')}</p>
+              <p style={{ fontSize: 15, color: 'var(--fm-text-5)', margin: '0 0 24px', lineHeight: 1.6, maxWidth: 320 }}>
                 {t('ccm.created_desc')}
               </p>
               <button
                 onClick={handleSuccessClose}
-                style={{ padding: '11px 28px', borderRadius: 12, background: 'var(--fm-primary)', color: '#fff', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700, fontSize: 14, boxShadow: '0 6px 16px -5px rgba(124,108,246,.7)' }}
+                style={{ padding: '11px 28px', borderRadius: 12, background: 'var(--fm-primary)', color: '#fff', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 500, fontSize: 16, boxShadow: '0 6px 16px -5px rgba(124,108,246,.7)' }}
               >
                 {t('ccm.view_courses')}
               </button>
@@ -225,7 +225,7 @@ export default function CreateCourseModal({ user, initialType = 'free', onClose,
                 <button
                   type="button"
                   onClick={() => photoRef.current?.click()}
-                  style={{ width: '100%', padding: '18px 14px', borderRadius: 12, background: 'var(--fm-surface-hover-soft)', border: '1.5px dashed var(--fm-border-strong)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, color: 'var(--fm-text-6)', fontSize: 13, fontFamily: 'inherit', transition: 'border-color .15s, color .15s' }}
+                  style={{ width: '100%', padding: '18px 14px', borderRadius: 12, background: 'var(--fm-surface-hover-soft)', border: '1.5px dashed var(--fm-border-strong)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, color: 'var(--fm-text-6)', fontSize: 15, fontFamily: 'inherit', transition: 'border-color .15s, color .15s' }}
                   onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(124,108,246,.5)'; e.currentTarget.style.color = 'var(--fm-primary-light)'; }}
                   onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--fm-border-strong)'; e.currentTarget.style.color = 'var(--fm-text-6)'; }}
                 >
@@ -267,7 +267,7 @@ export default function CreateCourseModal({ user, initialType = 'free', onClose,
                     {t('fd.price_tnd')} <span style={{ color: 'var(--fm-danger)' }}>*</span>
                   </label>
                   <div style={{ position: 'relative' }}>
-                    <span style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', fontSize: 12, fontWeight: 700, color: 'var(--fm-text-7)' }}>TND</span>
+                    <span style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', fontSize: 14, fontWeight: 500, color: 'var(--fm-text-7)' }}>TND</span>
                     <input
                       type="number" min="50" step="0.01" required
                       value={form.full_price}
@@ -285,7 +285,7 @@ export default function CreateCourseModal({ user, initialType = 'free', onClose,
                       onFocus={e => e.target.style.borderColor = 'rgba(124,108,246,.5)'}
                     />
                   </div>
-                  {priceError && <p style={{ marginTop: 4, fontSize: 11, color: 'var(--fm-danger)' }}>{priceError}</p>}
+                  {priceError && <p style={{ marginTop: 4, fontSize: 13, color: 'var(--fm-danger)' }}>{priceError}</p>}
                 </div>
               </div>
 
@@ -294,7 +294,7 @@ export default function CreateCourseModal({ user, initialType = 'free', onClose,
                 <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="var(--fm-primary-light)" strokeWidth={2} style={{ flexShrink: 0, marginTop: 1 }}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
-                <p style={{ fontSize: 12, color: 'var(--fm-primary-light)', lineHeight: 1.6, margin: 0 }}>
+                <p style={{ fontSize: 14, color: 'var(--fm-primary-light)', lineHeight: 1.6, margin: 0 }}>
                   {t('ccm.commission_pre')} <strong>6%</strong>. {t('ccm.commission_mid')} <strong>94%</strong> {t('ccm.commission_post')}
                 </p>
               </div>
@@ -305,21 +305,21 @@ export default function CreateCourseModal({ user, initialType = 'free', onClose,
                   <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="var(--fm-danger)" strokeWidth={2} style={{ flexShrink: 0 }}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                   </svg>
-                  <p style={{ fontSize: 12, color: 'var(--fm-danger)', margin: 0 }}>{error}</p>
+                  <p style={{ fontSize: 14, color: 'var(--fm-danger)', margin: 0 }}>{error}</p>
                 </div>
               )}
 
               {/* Actions */}
               <div style={{ display: 'flex', gap: 12, paddingBottom: 4 }}>
                 <button type="button" onClick={onClose}
-                  style={{ flex: 1, padding: '11px 0', borderRadius: 12, border: '1px solid var(--fm-border-strong)', background: 'transparent', color: 'var(--fm-text-5)', fontFamily: 'inherit', fontWeight: 600, fontSize: 14, cursor: 'pointer', transition: 'background .15s' }}
+                  style={{ flex: 1, padding: '11px 0', borderRadius: 12, border: '1px solid var(--fm-border-strong)', background: 'transparent', color: 'var(--fm-text-5)', fontFamily: 'inherit', fontWeight: 500, fontSize: 16, cursor: 'pointer', transition: 'background .15s' }}
                   onMouseEnter={e => e.currentTarget.style.background = 'var(--fm-border-soft)'}
                   onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
                 >
                   {t('ccm.cancel')}
                 </button>
                 <button type="submit" disabled={submitting}
-                  style={{ flex: 1, padding: '11px 0', borderRadius: 12, background: 'var(--fm-primary)', border: 'none', color: '#fff', fontFamily: 'inherit', fontWeight: 700, fontSize: 14, cursor: submitting ? 'not-allowed' : 'pointer', opacity: submitting ? 0.7 : 1, boxShadow: '0 6px 16px -5px rgba(124,108,246,.7)', transition: 'background .15s' }}
+                  style={{ flex: 1, padding: '11px 0', borderRadius: 12, background: 'var(--fm-primary)', border: 'none', color: '#fff', fontFamily: 'inherit', fontWeight: 500, fontSize: 16, cursor: submitting ? 'not-allowed' : 'pointer', opacity: submitting ? 0.7 : 1, boxShadow: '0 6px 16px -5px rgba(124,108,246,.7)', transition: 'background .15s' }}
                   onMouseEnter={e => { if (!submitting) e.currentTarget.style.background = 'var(--fm-primary-dark)'; }}
                   onMouseLeave={e => { e.currentTarget.style.background = 'var(--fm-primary)'; }}
                 >

@@ -15,7 +15,7 @@ function Badge({ status }) {
   };
   const { label, cls } = map[status] ?? map.pending;
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${cls}`}>
+    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-medium border ${cls}`}>
       {label}
     </span>
   );
@@ -32,7 +32,7 @@ function Avatar({ name }) {
   ];
   const color = colors[name?.charCodeAt(0) % colors.length] ?? colors[0];
   return (
-    <div className={`w-10 h-10 rounded-xl ${color} flex items-center justify-center text-white text-sm font-bold shrink-0 shadow`}>
+    <div className={`w-10 h-10 rounded-xl ${color} flex items-center justify-center text-white text-sm font-medium shrink-0 shadow`}>
       {initials}
     </div>
   );
@@ -77,7 +77,7 @@ function CINImageModal({ user, onClose }) {
           <div className="flex items-center gap-3">
             <Avatar name={user.name} />
             <div>
-              <p className="font-bold text-slate-900 dark:text-white text-sm">{user.name}</p>
+              <p className="font-medium text-slate-900 dark:text-white text-sm">{user.name}</p>
               <p className="text-xs text-slate-400">{user.email}</p>
             </div>
           </div>
@@ -98,7 +98,7 @@ function CINImageModal({ user, onClose }) {
               key={s.id}
               onClick={() => setSide(s.id)}
               className={[
-                "flex-1 py-2 text-xs font-bold rounded-xl transition-all duration-200",
+                "flex-1 py-2 text-xs font-medium rounded-xl transition-all duration-200",
                 side === s.id
                   ? "bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm"
                   : "text-slate-400 hover:text-slate-600 dark:hover:text-slate-300",
@@ -135,8 +135,8 @@ function CINImageModal({ user, onClose }) {
             { label: t("admin.cin.region"),             value: user.region },
           ].map(({ label, value }) => (
             <div key={label}>
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{label}</p>
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">{value || "—"}</p>
+              <p className="text-[11px] font-medium text-slate-400 mb-0.5">{label}</p>
+              <p className="text-sm font-medium text-slate-900 dark:text-white">{value || "—"}</p>
             </div>
           ))}
         </div>
@@ -165,13 +165,13 @@ function RejectDialog({ user, onConfirm, onClose }) {
               </svg>
             </div>
             <div>
-              <p className="font-bold text-slate-900 dark:text-white">{t("admin.reject.title")}</p>
+              <p className="font-medium text-slate-900 dark:text-white">{t("admin.reject.title")}</p>
               <p className="text-xs text-slate-400">{user.name}</p>
             </div>
           </div>
 
           {/* Presets */}
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">{t("admin.reject.quick_reason")}</p>
+          <p className="text-xs font-medium text-slate-400 mb-2">{t("admin.reject.quick_reason")}</p>
           <div className="space-y-1.5 mb-4">
             {REJECT_PRESET_KEYS.map(k => t(k)).map(p => (
               <button
@@ -180,7 +180,7 @@ function RejectDialog({ user, onConfirm, onClose }) {
                 className={[
                   "w-full text-left text-xs px-3 py-2.5 rounded-xl border transition-all duration-150",
                   reason === p
-                    ? "bg-rose-50 dark:bg-rose-900/20 border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-400 font-semibold"
+                    ? "bg-rose-50 dark:bg-rose-900/20 border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-400 font-medium"
                     : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-rose-300 dark:hover:border-rose-700",
                 ].join(" ")}
               >
@@ -190,7 +190,7 @@ function RejectDialog({ user, onConfirm, onClose }) {
           </div>
  
           {/* Custom reason */}
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">{t("admin.reject.custom")}</p>
+          <p className="text-xs font-medium text-slate-400 mb-2">{t("admin.reject.custom")}</p>
           <textarea
             value={reason}
             onChange={e => setReason(e.target.value)}
@@ -203,14 +203,14 @@ function RejectDialog({ user, onConfirm, onClose }) {
         <div className="flex gap-2 px-6 pb-6">
           <button
             onClick={onClose}
-            className="flex-1 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+            className="flex-1 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
           >
             {t("admin.reject.cancel")}
           </button>
           <button
             disabled={!reason.trim()}
             onClick={() => reason.trim() && onConfirm(reason)}
-            className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors"
+            className="flex-1 py-2.5 rounded-xl text-sm font-medium bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors"
           >
             {t("admin.reject.confirm")}
           </button>
@@ -240,13 +240,13 @@ function ApproveDialog({ user, onConfirm, onClose }) {
               </svg>
             </div>
             <div>
-              <p className="font-bold text-slate-900 dark:text-white">{t("admin.approve.title")}</p>
+              <p className="font-medium text-slate-900 dark:text-white">{t("admin.approve.title")}</p>
               <p className="text-xs text-slate-400">{user.name}</p>
             </div>
           </div>
 
           {/* Presets */}
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">{t("admin.approve.quick_msg")}</p>
+          <p className="text-xs font-medium text-slate-400 mb-2">{t("admin.approve.quick_msg")}</p>
           <div className="space-y-1.5 mb-4">
             {APPROVE_PRESET_KEYS.map(k => t(k)).map(p => (
               <button
@@ -255,7 +255,7 @@ function ApproveDialog({ user, onConfirm, onClose }) {
                 className={[
                   "w-full text-left text-xs px-3 py-2.5 rounded-xl border transition-all duration-150",
                   reason === p
-                    ? "bg-emerald-50 dark:bg-emerald-900/20 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400 font-semibold"
+                    ? "bg-emerald-50 dark:bg-emerald-900/20 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400 font-medium"
                     : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-300 dark:hover:border-emerald-700",
                 ].join(" ")}
               >
@@ -265,7 +265,7 @@ function ApproveDialog({ user, onConfirm, onClose }) {
           </div>
  
           {/* Custom reason */}
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">{t("admin.approve.custom")}</p>
+          <p className="text-xs font-medium text-slate-400 mb-2">{t("admin.approve.custom")}</p>
           <textarea
             value={reason}
             onChange={e => setReason(e.target.value)}
@@ -278,14 +278,14 @@ function ApproveDialog({ user, onConfirm, onClose }) {
         <div className="flex gap-2 px-6 pb-6">
           <button
             onClick={onClose}
-            className="flex-1 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+            className="flex-1 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
           >
             {t("admin.approve.cancel")}
           </button>
           <button
             disabled={!reason.trim()}
             onClick={() => reason.trim() && onConfirm(reason)}
-            className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors"
+            className="flex-1 py-2.5 rounded-xl text-sm font-medium bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors"
           >
             {t("admin.approve.confirm")}
           </button>
@@ -378,8 +378,8 @@ export default function AdminCINReview() {
               </svg>
             </div>
             <div>
-              <p className="font-extrabold text-slate-900 dark:text-white text-sm leading-tight">{t("acvr.cin_verification")}</p>
-              <p className="text-[11px] text-slate-400">{t("acvr.admin_panel")}</p>
+              <p className="font-medium text-slate-900 dark:text-white text-sm leading-tight">{t("acvr.cin_verification")}</p>
+              <p className="text-[12px] text-slate-400">{t("acvr.admin_panel")}</p>
             </div>
           </div>
  
@@ -410,7 +410,7 @@ export default function AdminCINReview() {
             { label: t("admin.rejected"),      value: counts.rejected, color: "text-rose-600 dark:text-rose-400",      bg: "bg-rose-50 dark:bg-rose-900/20" },
           ].map(s => (
             <div key={s.label} className={`${s.bg} rounded-2xl px-4 py-3 border border-slate-100 dark:border-slate-800`}>
-              <p className={`text-2xl font-extrabold ${s.color}`}>{s.value}</p>
+              <p className={`text-2xl font-normal ${s.color}`}>{s.value}</p>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">{s.label}</p>
             </div>
           ))}
@@ -423,7 +423,7 @@ export default function AdminCINReview() {
               key={f.id}
               onClick={() => setFilter(f.id)}
               className={[
-                "px-4 py-1.5 text-xs font-bold rounded-xl transition-all duration-200 flex items-center gap-1.5",
+                "px-4 py-1.5 text-xs font-medium rounded-xl transition-all duration-200 flex items-center gap-1.5",
                 filter === f.id
                   ? "bg-indigo-600 text-white shadow"
                   : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200",
@@ -431,7 +431,7 @@ export default function AdminCINReview() {
             >
               {f.label}
               {counts[f.id] > 0 && (
-                <span className={`text-[10px] font-extrabold rounded-full px-1.5 py-0.5 leading-none ${filter === f.id ? "bg-white/20 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500"}`}>
+                <span className={`text-[11px] font-medium rounded-full px-1.5 py-0.5 leading-none ${filter === f.id ? "bg-white/20 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500"}`}>
                   {counts[f.id]}
                 </span>
               )}
@@ -445,7 +445,7 @@ export default function AdminCINReview() {
             <svg className="w-12 h-12 mb-3 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
             </svg>
-            <p className="text-sm font-semibold">{t("acvr.no_files")}</p>
+            <p className="text-sm font-medium">{t("acvr.no_files")}</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -471,7 +471,7 @@ export default function AdminCINReview() {
                       {/* Info */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap mb-1">
-                          <p className="font-bold text-slate-900 dark:text-white text-sm truncate">{user.name}</p>
+                          <p className="font-medium text-slate-900 dark:text-white text-sm truncate">{user.name}</p>
                           <Badge status={status} />
                         </div>
                         <p className="text-xs text-slate-500 mb-2">{user.email}</p>
@@ -487,7 +487,7 @@ export default function AdminCINReview() {
                           ].map(({ label, value }) => value ? (
                             <div key={label}>
                               <span className="text-slate-400 font-medium">{label}: </span>
-                              <span className="text-slate-700 dark:text-slate-300 font-semibold">{value}</span>
+                              <span className="text-slate-700 dark:text-slate-300 font-medium">{value}</span>
                             </div>
                           ) : null)}
                         </div>
@@ -517,7 +517,7 @@ export default function AdminCINReview() {
                           {/* View CIN photos */}
                           <button
                             onClick={() => setViewing(user)}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                           >
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                               <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -529,7 +529,7 @@ export default function AdminCINReview() {
                           {status !== "approved" && (
                             <button
                               onClick={() => handleApprove(user)}
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors active:scale-95"
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition-colors active:scale-95"
                             >
                               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/>
@@ -541,7 +541,7 @@ export default function AdminCINReview() {
                           {status !== "rejected" && (
                             <button
                               onClick={() => setRejecting(user)}
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors active:scale-95"
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-600 hover:bg-rose-700 text-white transition-colors active:scale-95"
                             >
                               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -554,7 +554,7 @@ export default function AdminCINReview() {
                           {(status === "approved" || status === "rejected") && (
                             <button
                               onClick={() => updateUser(user.email, { cinStatus: "pending", cinRejectionReason: null, cinApprovalReason: null })}
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                             >
                               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>

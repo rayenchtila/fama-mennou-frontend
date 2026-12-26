@@ -15,13 +15,13 @@ export default function AvailabilityControl({ value = 'available', onChange, dis
   const name = useId();
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0" disabled={disabled}>
-      <legend className="mb-2 p-0 text-[13px] font-bold text-ds-ink">{t('fl.avail_title')}</legend>
+      <legend className="mb-2 p-0 text-[15px] font-medium text-ds-ink">{t('fl.avail_title')}</legend>
       <div className="flex flex-wrap gap-2">
         {OPTIONS.map(o => (
           <label key={o.value} className="relative cursor-pointer">
             <input type="radio" name={name} value={o.value} checked={value === o.value}
               onChange={() => onChange(o.value)} className="peer sr-only" />
-            <span className="inline-flex min-h-10 items-center gap-2 rounded-full border border-ds-line px-3.5 text-[13px] font-semibold text-ds-mute transition-colors hover:text-ds-ink peer-checked:border-ds-accent peer-checked:bg-ds-accent-soft peer-checked:text-ds-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ds-accent peer-disabled:opacity-60">
+            <span className="inline-flex min-h-10 items-center gap-2 rounded-full border border-ds-line px-3.5 text-[15px] font-medium text-ds-mute transition-colors hover:text-ds-ink peer-checked:border-ds-accent peer-checked:bg-ds-accent-soft peer-checked:text-ds-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ds-accent peer-disabled:opacity-60">
               <span aria-hidden="true" className={`h-2 w-2 rounded-full ${o.dot}`} />
               {t(o.labelKey)}
             </span>

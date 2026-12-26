@@ -24,7 +24,7 @@ export default function FilterBar({
             key={cat}
             onClick={() => onCategoryChange?.(cat)}
             className={[
-              "px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 active:scale-95",
+              "px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 active:scale-95",
               activeCategory === cat
                 ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/30"
                 : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700",
@@ -67,7 +67,7 @@ export default function FilterBar({
                     className={[
                       "w-full text-left px-4 py-2.5 text-xs transition-colors",
                       activeSort === opt
-                        ? "bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 font-semibold"
+                        ? "bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 font-medium"
                         : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800",
                     ].join(" ")}
                   >

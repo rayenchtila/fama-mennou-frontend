@@ -62,7 +62,7 @@ export default function CourseCard({ title, author, price, category, students, r
           <Badge color={LEVEL_COLOR[level] ?? "slate"} size="xs">{level}</Badge>
         </div>
  
-        <h3 className="font-bold text-slate-900 dark:text-white text-sm leading-snug mb-1 line-clamp-2">
+        <h3 className="font-medium text-slate-900 dark:text-white text-sm leading-snug mb-1 line-clamp-2">
           {title}
         </h3>
  
@@ -71,7 +71,7 @@ export default function CourseCard({ title, author, price, category, students, r
         {/* Stats row */}
         <div className="flex items-center gap-2 mb-3">
           <Stars value={rating} />
-          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">{rating.toFixed(1)}</span>
+          <span className="text-xs font-medium text-slate-700 dark:text-slate-300">{rating.toFixed(1)}</span>
           <span className="text-xs text-slate-400">({t("cc.students_count", { count: students || 0 })})</span>
         </div>
  
@@ -101,9 +101,9 @@ export default function CourseCard({ title, author, price, category, students, r
         <div className="flex items-center justify-between mt-auto pt-3 border-t border-slate-100 dark:border-slate-800">
           <div>
             {isFree ? (
-              <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">{t("cc.free")}</span>
+              <span className="text-base font-medium text-emerald-600 dark:text-emerald-400">{t("cc.free")}</span>
             ) : (
-              <span className="text-base font-extrabold text-slate-900 dark:text-white">${price}</span>
+              <span className="text-base font-medium text-slate-900 dark:text-white">${price}</span>
             )}
           </div>
           <Button variant="primary" size="sm" onClick={() => onEnroll?.(course)}>

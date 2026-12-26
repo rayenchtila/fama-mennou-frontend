@@ -35,7 +35,7 @@ const Input = forwardRef(
     return (
       <div className={["flex flex-col gap-1.5", containerClass].join(" ")}>
         {label && (
-          <label className="text-sm flex items-center gap-1" style={{ color: "var(--fm-text-3)", fontWeight: 700 }}>
+          <label className="text-sm flex items-center gap-1" style={{ color: "var(--fm-text-3)", fontWeight: 500 }}>
             {label}
             {required && <span style={{ color: "var(--fm-danger)" }}>*</span>}
           </label>

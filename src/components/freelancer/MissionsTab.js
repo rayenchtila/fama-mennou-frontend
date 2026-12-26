@@ -30,7 +30,7 @@ export default function MissionsTab({ overview }) {
   if (status === 'error') {
     return (
       <div role="alert" className="ds-tonal flex flex-col items-start gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="m-0 text-[14px] text-ds-ink-2">{t('fl.load_error')}</p>
+        <p className="m-0 text-[16px] text-ds-ink-2">{t('fl.load_error')}</p>
         <button type="button" onClick={reload} className="ds-btn ds-btn-tonal ds-btn-sm">{t('cdash.retry')}</button>
       </div>
     );
@@ -55,7 +55,7 @@ export default function MissionsTab({ overview }) {
         {shown.length === 0 ? (
           <div className="ds-tonal px-5 py-10 text-center">
             <span aria-hidden="true" className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-ds-high text-ds-accent"><Icon name="work" size={24} /></span>
-            <p className="m-0 text-[15px] font-bold text-ds-ink">{filter === 'all' ? t('fd.no_missions') : t('fd.no_missions_category')}</p>
+            <p className="m-0 text-[16px] font-medium text-ds-ink">{filter === 'all' ? t('fd.no_missions') : t('fd.no_missions_category')}</p>
             {filter === 'all' && <Link to="/clients" className="ds-btn ds-btn-primary mt-5">{t('fl.browse_projects')}</Link>}
           </div>
         ) : (
@@ -66,13 +66,13 @@ export default function MissionsTab({ overview }) {
             ))}
           </ul>
         )}
-        {capped && <p className="m-0 mt-3 text-[12px] text-ds-faint">{t('fl.capped')}</p>}
+        {capped && <p className="m-0 mt-3 text-[14px] text-ds-faint">{t('fl.capped')}</p>}
       </section>
 
       <section>
         <SectionHead title={t('fd.my_proposals')} />
         {proposals.length === 0 ? (
-          <p className="m-0 text-[14px] text-ds-mute">{t('fd.no_proposals_sent')}</p>
+          <p className="m-0 text-[16px] text-ds-mute">{t('fd.no_proposals_sent')}</p>
         ) : (
           <ul className="m-0 grid list-none gap-2.5 p-0">
             {proposals.map(p => {
@@ -81,9 +81,9 @@ export default function MissionsTab({ overview }) {
               return (
                 <li key={p.id} className="ds-tonal flex items-center justify-between gap-3 p-3.5">
                   <div className="min-w-0">
-                    <p className="m-0 truncate text-[14px] font-semibold text-ds-ink">{p.project_title}</p>
-                    <p className="m-0 mt-1 flex flex-wrap items-center gap-x-2 text-[12px] text-ds-faint">
-                      <span className="font-semibold text-ds-mute" dir={budget ? 'ltr' : undefined}>{budget || t('fd.no_budget')}</span>
+                    <p className="m-0 truncate text-[16px] font-medium text-ds-ink">{p.project_title}</p>
+                    <p className="m-0 mt-1 flex flex-wrap items-center gap-x-2 text-[14px] text-ds-faint">
+                      <span className="font-medium text-ds-mute" dir={budget ? 'ltr' : undefined}>{budget || t('fd.no_budget')}</span>
                       <span>{t('fd.days_delivery', { count: Number(p.delivery_days) || 0 })}</span>
                       <span>{formatDate(p.created_at, i18n.language, { day: 'numeric', month: 'short' })}</span>
                     </p>

@@ -49,10 +49,10 @@ export default function AboutPage() {
       <div style={{ minHeight: '100vh', background: 'var(--fm-bg)', paddingTop: 100, paddingBottom: 80 }}>
         <div style={{ maxWidth: 800, margin: '0 auto', padding: '0 24px' }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
-            <h1 style={{ fontSize: 42, fontWeight: 900, color: 'var(--fm-text-1)', margin: '0 0 16px', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
+            <h1 style={{ fontSize: 'clamp(34px, 5vw, 56px)', fontWeight: 400, color: 'var(--fm-text-1)', margin: '0 0 16px', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
               {t('about.title')}
             </h1>
-            <p style={{ fontSize: 17, color: 'var(--fm-text-5)', lineHeight: 1.8, maxWidth: 600, margin: '0 auto' }}>
+            <p style={{ fontSize: 18, color: 'var(--fm-text-5)', lineHeight: 1.8, maxWidth: 600, margin: '0 auto' }}>
               {t('about.subtitle')}
             </p>
           </div>
@@ -62,9 +62,9 @@ export default function AboutPage() {
               <div key={key} style={{ padding: '24px 28px', borderRadius: 20, background: 'var(--fm-surface-hover-soft)', border: '1px solid var(--fm-border)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
                   <span style={{ color, display: 'flex', alignItems: 'center' }}>{icon}</span>
-                  <h2 style={{ fontSize: 18, fontWeight: 800, color: 'var(--fm-text-1)', margin: 0, letterSpacing: '-0.01em' }}>{t(`about.${key}.title`)}</h2>
+                  <h2 style={{ fontSize: 24, fontWeight: 500, color: 'var(--fm-text-1)', margin: 0, letterSpacing: '-0.01em' }}>{t(`about.${key}.title`)}</h2>
                 </div>
-                <p style={{ fontSize: 14.5, color: 'var(--fm-text-5)', lineHeight: 1.8, margin: 0 }}>{t(`about.${key}.text`)}</p>
+                <p style={{ fontSize: 16, color: 'var(--fm-text-5)', lineHeight: 1.8, margin: 0 }}>{t(`about.${key}.text`)}</p>
               </div>
             ))}
           </div>
