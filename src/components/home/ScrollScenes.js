@@ -13,14 +13,14 @@ export function RoleStack() {
   const { t } = useTranslation();
   const [ref] = useScrollScene();
   const roles = [
-    { to: '/freelancers', key: 'hire' },
-    { to: '/clients', key: 'client' },
-    { to: '/courses', key: 'learn' },
+    { to: '/freelancers', key: 'hire', sec: 'hire' },
+    { to: '/clients', key: 'client', sec: 'client' },
+    { to: '/courses', key: 'learn', sec: 'learn' },
   ];
   return (
     <section ref={ref} className="fm-stack ds-wrap">
       {roles.map((r, i) => (
-        <article key={r.key} className="fm-sheet" style={{ '--i': i }}>
+        <article key={r.key} className="fm-sheet" data-sec={r.sec} style={{ '--i': i }}>
           <div className="fm-sheet-in">
             <h2 className="home-h1 m-0">{t(`home.ac.${r.key}.title`)}</h2>
             <div className="fm-sheet-foot">

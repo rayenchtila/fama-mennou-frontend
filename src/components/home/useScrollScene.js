@@ -7,9 +7,9 @@ import { useEffect, useRef, useState } from 'react';
      enter   an ordinary section: 0 when its top appears at the bottom of the screen, 1 once it is well in view
 
    The browser keeps doing the scrolling. Visitors who ask for reduced motion, and screens too low for
-   a held stage (a phone on its side), get `data-still`: the finished picture, in normal flow. */
+   a held stage (a phone on its side; never a small phone held upright), get `data-still`: the finished picture, in normal flow. */
 const NONE = [];
-const LOW = 540;
+const tooLow = (w, h) => h < (w > h ? 540 : 380);
 
 export default function useScrollScene({ mode = 'held', at = NONE, watch } = {}) {
   const ref = useRef(null);
@@ -26,7 +26,7 @@ export default function useScrollScene({ mode = 'held', at = NONE, watch } = {})
     const read = () => {
       raf = 0;
       const vh = window.innerHeight;
-      const still = calm || (mode === 'held' && vh < LOW);
+      const still = calm || (mode === 'held' && tooLow(window.innerWidth, vh));
       el.toggleAttribute('data-still', still);
       if (still) { put(1); return; }
       const box = el.getBoundingClientRect();

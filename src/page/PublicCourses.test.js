@@ -41,6 +41,20 @@ describe('a visitor who is not signed in', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  test('"show more" adds the next courses under the first ones', async () => {
+    const many = [...Array(14)].map((_, i) => ({ ...COURSE, id: 100 + i, title: `Formation ${i + 1}` }));
+    api([
+      { match: /^\/api\/courses\?.*page=1&/, reply: { rows: many.slice(0, 12), total: 14, totalPages: 2 } },
+      { match: /^\/api\/courses\?.*page=2&/, reply: { rows: many.slice(11), total: 14, totalPages: 2 } },
+    ]); visit('/courses'); render(<App />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Afficher 2 de plus' }, longWait));
+    expect(await screen.findByText('Formation 14')).toBeInTheDocument();
+    expect(screen.getAllByText('Formation 12')).toHaveLength(1);               // sent twice, shown once
+    expect(screen.getByText('Formation 1')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /de plus/ })).not.toBeInTheDocument();
+  });
+
   test('can read a course page: price, curriculum with the paid lesson locked, and a hint about the account', async () => {
     const net = api(); visit('/courses/7'); render(<App />);
 

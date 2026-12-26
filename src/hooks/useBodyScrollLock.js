@@ -1,48 +1,51 @@
 import { useEffect } from "react";
 
-// Pins the background page in place behind any open modal/overlay/drawer —
-// the page becomes visually "frozen" (no scroll-through), while the modal's
-// own content (rendered elsewhere, with its own overflow-y:auto) still
-// scrolls normally. Plain `overflow:hidden` on body is NOT enough on iOS
-// Safari: a touch drag that starts on a short modal can still scroll the
-// page behind it through to the body. Locking body to `position:fixed` at
-// its current scroll offset (and restoring both the styles and the exact
-// scroll position on close) is the reliable cross-device fix — same
-// technique used by every major modal library (react-modal, body-scroll-
-// lock, Radix, etc.).
+// Freezes the page behind any open modal, sheet or menu WITHOUT moving it. Every overlay of the site uses this hook.
 //
-// Usage: `useBodyScrollLock(isOpen)` — pass the modal's own open/visible
-// boolean. Safe to call unconditionally on every render.
+// It used to pin <body> with position:fixed and scroll back on close. That sent the scroll to 0 for as long as the
+// overlay was open, and the way back was animated by `scroll-behavior: smooth`: the page visibly started again from the
+// top. Here the scroll position is never touched: <html> just stops scrolling. Safari before 16 lets a finger drag the
+// page anyway, so a drag that no scrollable part of the overlay can use is cancelled.
+//
+// Usage: `useBodyScrollLock(isOpen)`. Several overlays may be open at once: the last one to close frees the page.
+let locks = 0;
+let before = "";
+
+function canScroll(node, axis) {
+  for (let el = node; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+    const style = window.getComputedStyle(el);
+    if (axis === "y" ? /auto|scroll/.test(style.overflowY) && el.scrollHeight > el.clientHeight
+      : /auto|scroll/.test(style.overflowX) && el.scrollWidth > el.clientWidth) return true;
+    if (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && el.type === "range")) return true;
+  }
+  return false;
+}
+
+let from = null;
+const onStart = e => { from = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; };
+const onMove = e => {
+  if (!from || e.touches.length !== 1 || !e.cancelable) return; // two fingers: zoom stays possible
+  const dx = Math.abs(e.touches[0].clientX - from.x), dy = Math.abs(e.touches[0].clientY - from.y);
+  if (!canScroll(e.target, dx > dy ? "x" : "y")) e.preventDefault();
+};
+
 export default function useBodyScrollLock(locked) {
   useEffect(() => {
     if (!locked) return undefined;
-
-    const scrollY = window.scrollY;
-    const { body } = document;
-    const prev = {
-      position: body.style.position,
-      top: body.style.top,
-      left: body.style.left,
-      right: body.style.right,
-      width: body.style.width,
-      overflow: body.style.overflow,
-    };
-
-    body.style.position = "fixed";
-    body.style.top = `-${scrollY}px`;
-    body.style.left = "0";
-    body.style.right = "0";
-    body.style.width = "100%";
-    body.style.overflow = "hidden";
-
+    const root = document.documentElement;
+    if (locks === 0) {
+      before = root.style.overflow;
+      root.style.overflow = "hidden";
+      document.addEventListener("touchstart", onStart, { passive: true });
+      document.addEventListener("touchmove", onMove, { passive: false });
+    }
+    locks += 1;
     return () => {
-      body.style.position = prev.position;
-      body.style.top = prev.top;
-      body.style.left = prev.left;
-      body.style.right = prev.right;
-      body.style.width = prev.width;
-      body.style.overflow = prev.overflow;
-      window.scrollTo(0, scrollY);
+      locks -= 1;
+      if (locks > 0) return;
+      root.style.overflow = before;
+      document.removeEventListener("touchstart", onStart);
+      document.removeEventListener("touchmove", onMove);
     };
   }, [locked]);
 }

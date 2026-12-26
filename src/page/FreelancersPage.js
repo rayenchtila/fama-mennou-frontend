@@ -5,13 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import Pagination from '../components/Pagination';
 import NoticeBar from '../components/ds/NoticeBar';
-import DirectoryHero from '../components/ds/DirectoryHero';
+import DirectoryStage from '../components/directory/DirectoryStage';
 import DirectoryToolbar from '../components/ds/DirectoryToolbar';
 import TrustBand from '../components/ds/TrustBand';
-import StatCard from '../components/ds/StatCard';
 import Icon from '../components/ds/Icon';
 import useLivePoll from '../hooks/useLivePoll';
-import useMediaQuery from '../hooks/useMediaQuery';
 import { loadFreelancerStats } from '../utils/liveStats';
 import { firstWord, getInitials } from '../utils/names';
 import { TUNISIAN_REGIONS } from '../utils/regions';
@@ -21,32 +19,15 @@ import SEOHead from '../components/Seohead';
 
 const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
-// Direction (frontend-design skill, steps 1–3): the user's supplied Stitch system
-// is the anchor — "Dark Precision Minimalist", an Aurora-family dark canvas with
-// indigo/lilac accents. This page follows the supplied Freelancers screen
-// closely: depth comes from stacking surface tiers (no hairlines), a ghosted
-// illustration sits behind a large title, search is one "matrix" panel, and each
-// freelancer is a row with a square avatar and a corner availability pill. The one
-// memorable move is the verification glow: the tick on every avatar carries the
-// same soft halo as every other "checked" signal on the site. Every figure is
+// Violet is this page's colour and the only one: the panel, the verified tick and the main action.
+// Members are shown in neutral tones so that their own photo and words stand out. Every figure is
 // live from production; no invented guarantees, personas or numbers.
-
-const TINTS = [
-  ['rgb(var(--ds-accent))', 'rgb(var(--ds-accent) / .16)'],
-  ['#a855f7', 'rgba(168,85,247,.18)'],
-  ['#3b82f6', 'rgba(59,130,246,.18)'],
-  ['#0ea5e9', 'rgba(14,165,233,.18)'],
-  ['rgb(var(--ds-ok))', 'rgb(var(--ds-ok) / .16)'],
-  ['rgb(var(--ds-warn))', 'rgb(var(--ds-warn) / .16)'],
-  ['#f43f5e', 'rgba(244,63,94,.18)'],
-];
-const getTint = email => TINTS[(email?.charCodeAt(0) || 0) % TINTS.length];
 
 function Stars({ value, size = 14 }) {
   return (
     <span className="inline-flex" aria-hidden="true">
       {[1, 2, 3, 4, 5].map(i => (
-        <Icon key={i} name="star" size={size} fill className={i <= Math.round(value) ? 'text-ds-warn' : 'text-ds-line-strong'} />
+        <Icon key={i} name="star" size={size} fill className={i <= Math.round(value) ? 'text-ds-ink' : 'text-ds-line-strong'} />
       ))}
     </span>
   );
@@ -62,13 +43,13 @@ function StarRow({ value, count }) {
   );
 }
 
-function AvailabilityPill({ availability, className = '' }) {
+function Availability({ availability }) {
   const { t } = useTranslation();
   const tone = availability === 'unavailable' ? 'text-ds-bad' : availability === 'busy' ? 'text-ds-warn' : 'text-ds-ok';
   const label = availability === 'unavailable' ? t('Unavailable') : availability === 'busy' ? t('Busy') : t('Available');
   return (
-    <span className={`items-center gap-1.5 rounded-full bg-ds-high px-3 py-1 text-[13px] font-medium ${tone} ${className}`}>
-      <span className="ds-dot ds-dot-live" />{label}
+    <span className="inline-flex items-center gap-2 whitespace-nowrap text-[14px] text-ds-mute">
+      <span className={`ds-dot ${tone}`} />{label}
     </span>
   );
 }
@@ -78,9 +59,8 @@ function AvailabilityPill({ availability, className = '' }) {
    ══════════════════════════════════════════════════════════════════ */
 function FreelancerCard({ freelancer, reviews, onAddReview, currentUser, completedWith, navigate, verified = true }) {
   const { t } = useTranslation();
-  const isWide = useMediaQuery('(min-width: 768px)');
   const [showReview, setShowReview] = useState(false);
-  const [reviewsOpen, setReviewsOpen] = useState(null);   // null = follow the screen size
+  const [reviewsOpen, setReviewsOpen] = useState(false);
   const [rating,     setRating]     = useState(0);
   const [hovStar,    setHovStar]    = useState(0);
   const [comment,    setComment]    = useState('');
@@ -97,10 +77,8 @@ function FreelancerCard({ freelancer, reviews, onAddReview, currentUser, complet
   const canReview       = isClient && !isOwn && !alreadyReviewed && (hasCompleted || myReviews.length === 0);
   const skillTags       = freelancer.skills ? freelancer.skills.split(',').map(s=>s.trim()).filter(Boolean) : [];
   const memberYear      = freelancer.registeredAt ? new Date(freelancer.registeredAt).getFullYear() : null;
-  const [tintFg, tintBg] = getTint(freelancer.email);
   const profileHref     = `/profile/${encodeURIComponent(freelancer.email)}`;
-  const reviewsVisible  = reviewsOpen ?? isWide;
-  const maxTags         = isWide ? skillTags.length : 4;
+  const MAX_TAGS        = 4;
   const portfolioHref   = freelancer.portfolio_url
     ? (/^https?:\/\//.test(freelancer.portfolio_url) ? freelancer.portfolio_url : `https://${freelancer.portfolio_url}`)
     : null;
@@ -119,72 +97,58 @@ function FreelancerCard({ freelancer, reviews, onAddReview, currentUser, complet
   }
 
   return (
-    <article className="ds-tonal ds-tonal-hover relative p-5 lg:p-7">
-      <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center lg:gap-6">
-
-        {/* ── Identity + details ── */}
-        <div className="flex min-w-0 flex-1 items-start gap-4 lg:gap-5">
-          <Link to={profileHref} className="relative h-16 w-16 flex-none lg:h-20 lg:w-20" aria-label={t('common.view_profile')} title={t('common.view_profile')}>
-            <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-2xl text-xl font-medium shadow-sm"
-              style={{ background: tintBg, color: tintFg }}>
-              {freelancer.photo
-                ? <img src={freelancer.photo.startsWith('data:') ? freelancer.photo : cldImg(freelancer.photo)} alt=""
-                    className="h-full w-full object-cover" onError={e => { e.target.style.display = 'none'; }} />
-                : getInitials(freelancer.name)}
+    <article className="ds-tonal ds-tonal-hover flex h-full flex-col p-5 lg:p-6">
+      <div className="flex items-start gap-4">
+        <Link to={profileHref} className="relative h-16 w-16 flex-none" aria-label={t('common.view_profile')} title={t('common.view_profile')}>
+          <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-ds-high text-xl font-medium text-ds-ink-2">
+            {getInitials(freelancer.name)}
+            {freelancer.photo && (
+              <img src={freelancer.photo.startsWith('data:') ? freelancer.photo : cldImg(freelancer.photo)} alt="" loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover" onError={e => { e.target.style.display = 'none'; }} />
+            )}
+          </span>
+          {verified && (
+            <span className="absolute -bottom-1 -end-1 flex h-5 w-5 items-center justify-center rounded-full bg-ds-fill text-white ring-2 ring-ds-low" aria-hidden="true">
+              <Icon name="check" size={13} />
             </span>
-            {verified && (
-              <span className="ds-verified absolute -bottom-1 -end-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#4338ca] text-white ring-2 ring-ds-low" aria-hidden="true">
-                <Icon name="check" size={13} />
-              </span>
-            )}
+          )}
+        </Link>
+        <div className="min-w-0 flex-1 pt-0.5">
+          <Link to={profileHref} dir="auto" className="block truncate text-[17px] font-medium leading-6 text-ds-ink transition-colors hover:text-ds-accent">
+            {firstWord(freelancer.name)}
           </Link>
+          <p className="m-0 mt-0.5 text-[14px] leading-5 text-ds-mute">
+            {verified ? t('Verified') : <span className="text-ds-warn">{t('fp.pending_badge')}</span>}
+            {freelancer.region && <> · <bdi>{freelancer.region}</bdi></>}
+            {memberYear && <> · <span className="whitespace-nowrap">{t('fp.member_since', { year: memberYear })}</span></>}
+          </p>
+        </div>
+      </div>
 
-          <div className="flex min-w-0 flex-1 flex-col">
-            <div className="mb-1 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-              <Link to={profileHref} dir="auto" className="py-0.5 text-[18px] font-medium leading-tight tracking-[-0.01em] text-ds-ink transition-colors hover:text-ds-accent">
-                {firstWord(freelancer.name)}
-              </Link>
-              {verified ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-ds-high px-2 py-0.5 text-[13px] font-medium text-ds-accent">
-                  <Icon name="verified" size={13} /> {t('Verified')}
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1 rounded-full bg-ds-high px-2 py-0.5 text-[13px] font-medium text-ds-warn">
-                  <Icon name="schedule" size={13} /> {t('fp.pending_badge')}
-                </span>
-              )}
-              {freelancer.region && (
-                <span className="inline-flex items-center gap-1 text-[15px] text-ds-mute"><Icon name="location_on" size={14} />{freelancer.region}</span>
-              )}
-              {memberYear && <span className="text-[15px] text-ds-mute">• {t('fp.member_since', { year: memberYear })}</span>}
-              {avgRating > 0 && <StarRow value={avgRating} count={myReviews.length} />}
-              <AvailabilityPill availability={freelancer.availability} className="inline-flex lg:hidden" />
-            </div>
+      {freelancer.title && (
+        <h4 dir="auto" className="m-0 mt-5 line-clamp-2 text-[21px] font-normal leading-[1.2] tracking-[-0.02em] text-ds-ink [text-wrap:pretty]">{freelancer.title}</h4>
+      )}
 
-            {freelancer.title && (
-              <h4 dir="auto" className="m-0 mb-2 text-[15px] font-medium leading-snug text-ds-accent">{freelancer.title}</h4>
-            )}
-
-            {freelancer.bio && (
-              <p dir="auto" className="m-0 mb-3 line-clamp-3 text-[16px] leading-[1.6] text-ds-mute md:line-clamp-2">{freelancer.bio}</p>
-            )}
+      {freelancer.bio && (
+        <p dir="auto" className="m-0 mt-2.5 line-clamp-3 text-[15px] leading-[1.55] text-ds-mute">{freelancer.bio}</p>
+      )}
 
             {skillTags.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2">
-                {skillTags.slice(0, maxTags).map(s => <span key={s} className="ds-tag"><bdi>#{s}</bdi></span>)}
-                {skillTags.length > maxTags && <span className="ds-tag">+{skillTags.length - maxTags}</span>}
+              <div className="mt-4 flex flex-wrap items-center gap-1.5">
+                {skillTags.slice(0, MAX_TAGS).map(s => <span key={s} className="ds-tag max-w-full"><bdi className="truncate">{s}</bdi></span>)}
+                {skillTags.length > MAX_TAGS && <span className="ds-tag">+{skillTags.length - MAX_TAGS}</span>}
               </div>
             )}
 
             {myReviews.length > 0 && (
               <div className="mt-4">
-                <button type="button" onClick={() => setReviewsOpen(!reviewsVisible)} aria-expanded={reviewsVisible}
+                <button type="button" onClick={() => setReviewsOpen(o => !o)} aria-expanded={reviewsOpen}
                   className="inline-flex items-center gap-1.5 text-[15px] font-medium text-ds-mute transition-colors hover:text-ds-ink">
                   <Icon name="forum" size={16} />
                   {t('fp.reviews', { count: myReviews.length })}
-                  <Icon name="expand_more" size={18} className={`transition-transform ${reviewsVisible ? 'rotate-180' : ''}`} />
+                  <Icon name="expand_more" size={18} className={`transition-transform ${reviewsOpen ? 'rotate-180' : ''}`} />
                 </button>
-                {reviewsVisible && (
+                {reviewsOpen && (
                   <div className="mt-2.5 flex flex-col gap-2">
                     {myReviews.map((r, i) => (
                       <div key={i} className="ds-cell px-3.5 py-3">
@@ -212,7 +176,7 @@ function FreelancerCard({ freelancer, reviews, onAddReview, currentUser, complet
                         onMouseEnter={() => setHovStar(i)} onMouseLeave={() => setHovStar(0)}
                         onFocus={() => setHovStar(i)} onBlur={() => setHovStar(0)}
                         className="p-0.5 leading-none">
-                        <Icon name="star" size={26} fill className={`transition-colors ${i <= (hovStar || rating) ? 'text-ds-warn' : 'text-ds-line-strong'}`} />
+                        <Icon name="star" size={26} fill className={`transition-colors ${i <= (hovStar || rating) ? 'text-ds-ink' : 'text-ds-line-strong'}`} />
                       </button>
                     ))}
                   </div>
@@ -231,49 +195,48 @@ function FreelancerCard({ freelancer, reviews, onAddReview, currentUser, complet
                 </div>
               </form>
             )}
-          </div>
-        </div>
 
-        {/* ── Actions: side by side, as in the supplied screen ── */}
-        <div className="flex flex-wrap items-center gap-2 lg:flex-none lg:flex-nowrap lg:justify-end lg:self-center lg:pt-6">
+      <div className="mt-auto pt-5">
+        <div className="mb-4 flex min-h-[21px] flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-ds-line pt-4">
+          <Availability availability={freelancer.availability} />
+          {avgRating > 0 && <StarRow value={avgRating} count={myReviews.length} />}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
           {portfolioHref && (
-            <a href={portfolioHref} target="_blank" rel="noopener noreferrer" className="ds-btn ds-btn-tonal !rounded-xl flex-1 lg:flex-none">
+            <a href={portfolioHref} target="_blank" rel="noopener noreferrer" className="ds-btn ds-btn-tonal !rounded-[10px] flex-1">
               <Icon name="open_in_new" size={16} />{t('View portfolio')}
             </a>
           )}
 
           {isOwn ? (
-            <Link to="/dashboard?tab=profile" className="ds-btn ds-btn-accent !rounded-xl flex-1 lg:flex-none">
+            <Link to="/dashboard?tab=profile" className="ds-btn ds-btn-primary !rounded-[10px] flex-1">
               <Icon name="edit" size={16} />{t('Edit profile')}
             </Link>
           ) : currentUser ? (
             <button type="button" onClick={() => navigate(`/messages?with=${encodeURIComponent(freelancer.email)}`)}
-              className="ds-btn ds-btn-accent !rounded-xl flex-1 lg:flex-none">
+              className="ds-btn ds-btn-primary !rounded-[10px] flex-1">
               {t('fp.contact')}
             </button>
           ) : (
-            <Link to={profileHref} className="ds-btn ds-btn-accent !rounded-xl flex-1 lg:flex-none">
+            <Link to={profileHref} className="ds-btn ds-btn-primary !rounded-[10px] flex-1">
               {t('common.view_profile')}
             </Link>
           )}
 
           {canReview && !showReview && (
             <button type="button" onClick={() => setShowReview(true)}
-              className="ds-btn !rounded-xl flex-1 bg-ds-warn/10 text-ds-warn hover:bg-ds-warn/15 lg:flex-none">
+              className="ds-btn ds-btn-tonal !rounded-[10px] flex-1">
               <Icon name="star" size={16} fill />{t('Leave a review')}
             </button>
           )}
         </div>
       </div>
-
-      {/* Availability: the corner pill of the supplied screen (inline on a phone) */}
-      <AvailabilityPill availability={freelancer.availability} className="absolute end-4 top-4 hidden lg:inline-flex" />
     </article>
   );
 }
 
 function SkeletonRow() {
-  return <div className="ds-tonal ds-skeleton h-[170px]" aria-hidden="true" />;
+  return <div className="ds-tonal ds-skeleton h-[330px]" aria-hidden="true" />;
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -298,7 +261,7 @@ export default function FreelancersPage() {
   // AuthContext `users` map — that map has to stay the FULL unpaginated
   // directory for other features (chat, admin, profile lookups), so this
   // page can't paginate it client-side without breaking those.
-  const PAGE_SIZE = 10;
+  const PAGE_SIZE = 12;   // fills 3 columns and 2 columns alike
   const [freelancers, setFreelancers] = useState([]);
   const [total,       setTotal]       = useState(null);
   const [totalPages,  setTotalPages]  = useState(1);
@@ -420,6 +383,12 @@ export default function FreelancersPage() {
     } catch {}
   }
 
+  const resultsRef = useRef(null);
+  const toResults = () => {
+    const calm = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    resultsRef.current?.scrollIntoView?.({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  };
+
   const rows = showOwn ? freelancers.filter(f => f.email?.toLowerCase() !== ownEmail) : freelancers;
   const filtersActive = !!(debSearch.trim() || region || category !== 'All');
 
@@ -442,23 +411,23 @@ export default function FreelancersPage() {
 
       <NoticeBar title={t('ds.pay_notice_title')} to="/help" cta={t('ds.learn_more')}>{t('ds.pay_notice_text')}</NoticeBar>
 
-      <DirectoryHero
+      <DirectoryStage
+        scene="wall"
         title={t('Hire a freelancer')}
         subtitle={t('fp.page_sub')}
-        search={search} onSearch={setSearch} onSubmit={() => setDebSearch(search)}
+        search={search} onSearch={setSearch} onSubmit={() => { setDebSearch(search); toResults(); }} onSkip={toResults}
         placeholder={t('fp.search_ph')}
         region={{ value: region, onChange: setRegion, options: TUNISIAN_REGIONS, allLabel: t('fp.all_regions'), label: t('fp.region') }}
         filterLabel={t('fp.filter_btn')}
-        stats={[
-          <StatCard key="v" variant="tonal" value={stats?.verified} label={t('Verified freelancers')} loading={statsLoading} accent />,
-          <StatCard key="r" variant="tonal" value={stats?.regions}  label={t('Regions covered')}      loading={statsLoading} />,
-          <StatCard key="rv" variant="tonal" value={stats?.reviews} label={t('Reviews received')}     loading={statsLoading} />,
-          <StatCard key="m" variant="tonal" value={total}           label={t('Matching now')}         loading={listLoading} />,
+        facts={[
+          { value: stats?.verified, label: t('Verified freelancers'), loading: statsLoading },
+          { value: stats?.regions,  label: t('Regions covered'),      loading: statsLoading },
+          { value: stats?.reviews,  label: t('Reviews received'),     loading: statsLoading },
         ]}
       />
 
       {/* ── Directory ── */}
-      <section className="w-full pb-14">
+      <section ref={resultsRef} className="w-full scroll-mt-[calc(130px+var(--fm-announcement-h,0px))] pb-14 pt-8 lg:pt-12">
         <div className="ds-wrap">
           {showOwn && own && (
             <section ref={ownBannerRef} aria-label={t('fp.own_title')} className="mb-8 scroll-mt-24" data-testid="own-profile">
@@ -500,11 +469,11 @@ export default function FreelancersPage() {
             <motion.div key={page}
               initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0, y:-10 }}
               transition={{ duration:0.25, ease:'easeOut' }}
-              className="flex flex-col gap-4 lg:gap-5">
+              className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5 xl:grid-cols-3">
               {listLoading && freelancers.length === 0 ? (
-                [0, 1, 2].map(i => <SkeletonRow key={i} />)
+                [0, 1, 2, 3, 4, 5].map(i => <SkeletonRow key={i} />)
               ) : rows.length === 0 && !(showOwn && !filtersActive) ? (
-                <div className="ds-tonal px-5 py-16 text-center">
+                <div className="ds-tonal px-5 py-16 text-center md:col-span-full">
                   <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-ds-high text-ds-accent">
                     <Icon name="search_off" size={26} />
                   </span>
@@ -529,7 +498,7 @@ export default function FreelancersPage() {
           </AnimatePresence>
 
           <Pagination page={page} totalPages={totalPages} total={total || 0} limit={PAGE_SIZE}
-            onPageChange={p => { setPage(p); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            onPageChange={p => { setPage(p); toResults(); }}
             loading={listLoading} itemLabel={t('Freelancers').toLowerCase()} />
         </div>
       </section>

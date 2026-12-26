@@ -4,23 +4,23 @@
    --x/--y is a photo's place around the sentence (from the centre of the screen), --s its scale;
    --c/--r is its column and row in the line-up. Only transform and opacity move.
    ========================================================================== */
-.fm-scene { position: relative; height: 320vh; height: 320svh; margin-top: 5rem; --p: 0; }
-.fm-scene-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: rgb(var(--ds-canvas)); }
-.fm-scene-people { position: absolute; inset: 0; --w: min(27vw, 15svh); --pitch: 23vw; --ls: .8; }
+.fm-scene { position: relative; height: calc(var(--svh) * 320); margin-top: 5rem; --p: 0; }
+.fm-scene-stage { position: sticky; top: 0; height: calc(var(--svh) * 100); overflow: hidden; background: rgb(var(--ds-canvas)); }
+.fm-scene-people { position: absolute; inset: 0; --w: min(27vw, calc(var(--svh) * 15)); --pitch: 23vw; --ls: .8; }
 
 .fm-person {
   position: absolute; left: 50%; top: 52%; margin: 0;
   width: var(--w); margin-left: calc(var(--w) / -2); margin-top: calc(var(--w) * -.625);
-  opacity: 0; transform: translate3d(calc(var(--x) * 1vw), calc(var(--y) * 1svh + 70svh), 0) scale(var(--s));
+  opacity: 0; transform: translate3d(calc(var(--x) * 1vw), calc(var(--y) * var(--svh) + calc(var(--svh) * 70)), 0) scale(var(--s));
   transition: transform 1100ms var(--fm-ease), opacity 420ms linear;
   transition-delay: calc(var(--i) * 45ms);
 }
-.fm-scene[data-beat="1"] .fm-person { opacity: var(--here, 1); transform: translate3d(calc(var(--x) * 1vw), calc(var(--y) * 1svh), 0) scale(var(--s)); }
-.fm-scene[data-beat="2"] .fm-person { opacity: 1; transform: translate3d(calc(var(--c) * var(--pitch)), calc(var(--r) * 1svh), 0) scale(var(--ls)); }
+.fm-scene[data-beat="1"] .fm-person { opacity: var(--here, 1); transform: translate3d(calc(var(--x) * 1vw), calc(var(--y) * var(--svh)), 0) scale(var(--s)); }
+.fm-scene[data-beat="2"] .fm-person { opacity: 1; transform: translate3d(calc(var(--c) * var(--pitch)), calc(var(--r) * var(--svh)), 0) scale(var(--ls)); }
 
 /* While they surround the sentence, each photo keeps drifting a little with the scroll. */
 .fm-person-drift { transition: transform 500ms var(--fm-ease); }
-.fm-scene[data-beat="1"] .fm-person-drift { transform: translate3d(0, calc((.4 - var(--p)) * var(--d) * 1svh), 0); }
+.fm-scene[data-beat="1"] .fm-person-drift { transform: translate3d(0, calc((.4 - var(--p)) * var(--d) * var(--svh)), 0); }
 
 .fm-person img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; background: rgb(var(--ds-high)); }
 .fm-person figcaption { margin-top: .5rem; font-size: .875rem; line-height: 1.25; color: rgb(var(--ds-mute)); transition: opacity 300ms linear; }
@@ -42,7 +42,7 @@
 /* From a tablet up: scattered along the edges, then one straight row. */
 @media (min-width: 768px) {
   .fm-scene { margin-top: 8.5rem; }
-  .fm-scene-people { --w: min(13vw, 21svh, 200px); --pitch: calc(var(--w) * .8 + 10px); }
+  .fm-scene-people { --w: min(13vw, calc(var(--svh) * 21), 200px); --pitch: calc(var(--w) * .8 + 10px); }
   .fm-person:nth-child(1) { --x: -38; --y: -17; --s: 1;   --c: -3.5; --r: -13; }
   .fm-person:nth-child(2) { --x: -20; --y: -23; --s: .7;  --c: -2.5; --r: -13; }
   .fm-person:nth-child(3) { --x: 15;  --y: -22; --s: .74; --c: -1.5; --r: -13; }
@@ -64,7 +64,7 @@
 .fm-line-last { top: 71%; }
 
 .fm-scene[data-still] { height: auto; }
-.fm-scene[data-still] .fm-scene-stage { position: relative; height: max(100svh, 560px); }
+.fm-scene[data-still] .fm-scene-stage { position: relative; height: max(calc(var(--svh) * 100), 560px); }
 
 @media (prefers-reduced-motion: reduce) {
   .fm-person, .fm-person-drift, .fm-line, .fm-line[data-on], .fm-person figcaption { transition: none; }

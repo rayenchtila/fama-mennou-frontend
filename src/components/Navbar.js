@@ -213,9 +213,9 @@ export default function Navbar({ onLogin }) {
   // is plain sign-up (both open the sign-up modal for a visitor).
   const isHome = location.pathname === '/';
   const NAV_LINKS = [
-    { label: t('home.ac.hire.title'), to: "/freelancers" },
-    { label: t('home.ac.client.title'), to: "/clients" },
-    { label: t('Courses'), to: "/courses" },
+    { label: t('home.ac.hire.title'), to: "/freelancers", sec: "hire" },
+    { label: t('home.ac.client.title'), to: "/clients", sec: "client" },
+    { label: t('Courses'), to: "/courses", sec: "learn" },
   ];
   const { user, logout, getUserNotifications, getAdminNotifications,
           markAllNotificationsRead,
@@ -315,28 +315,7 @@ export default function Navbar({ onLogin }) {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  useEffect(() => {
-    if (menuOpen) {
-      const scrollY = window.scrollY;
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${scrollY}px`;
-      document.body.style.width = '100%';
-      document.body.style.overflow = 'hidden';
-    } else {
-      const top = document.body.style.top;
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.width = '';
-      document.body.style.overflow = '';
-      if (top) window.scrollTo(0, -parseInt(top));
-    }
-    return () => {
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.width = '';
-      document.body.style.overflow = '';
-    };
-  }, [menuOpen]);
+  useBodyScrollLock(menuOpen);
 
   useEffect(() => {
     const fn = e => { if (profRef.current && !profRef.current.contains(e.target)) setProfOpen(false); };
@@ -445,7 +424,7 @@ export default function Navbar({ onLogin }) {
   );
 
   const langMenu = (
-    <div className="relative hidden sm:block" ref={langRef}>
+    <div className="relative hidden md:block" ref={langRef}>
       <button type="button"
         onClick={() => { setLangOpen(v => !v); setProfOpen(false); setNotifOpen(false); setMsgOpen(false); }}
         aria-expanded={langOpen} aria-haspopup="menu" aria-label={t('nav.languages')}
@@ -499,7 +478,7 @@ export default function Navbar({ onLogin }) {
               <span className="whitespace-nowrap text-[16px] font-bold tracking-[-0.01em] text-ds-ink max-[339px]:hidden min-[400px]:text-[18px]">
                 Fama<span className="ds-brand-accent">&nbsp;Mennou</span>
               </span>
-              <span className="hidden whitespace-nowrap text-[13px] font-medium text-ds-faint sm:block">{t('nav.tagline')}</span>
+              <span className="hidden whitespace-nowrap text-[13px] font-medium text-ds-faint md:block">{t('nav.tagline')}</span>
             </span>
           </Link>
 
@@ -508,8 +487,8 @@ export default function Navbar({ onLogin }) {
             {NAV_LINKS.map(link => {
               const active = location.pathname === link.to;
               return (
-                <Link key={link.to} to={link.to} className="ds-navlink" aria-current={active ? 'page' : undefined}>
-                  {active && <span className="h-1.5 w-1.5 rounded-full bg-ds-accent" />}
+                <Link key={link.to} to={link.to} className="ds-navlink" data-sec={link.sec} aria-current={active ? 'page' : undefined}>
+                  <span className="h-1.5 w-1.5 rounded-full bg-ds-accent" aria-hidden="true" />
                   {link.label}
                 </Link>
               );
@@ -604,7 +583,7 @@ export default function Navbar({ onLogin }) {
               </>
             ) : (
               <>
-                <button type="button" onClick={() => onLogin?.("login")} className="ds-btn ds-btn-ghost hidden sm:inline-flex">
+                <button type="button" onClick={() => onLogin?.("login")} className="ds-btn ds-btn-ghost hidden md:inline-flex">
                   {t("Log in")}
                 </button>
                 <button type="button" onClick={() => onLogin?.("signup")} className={`${ctaSkin} !min-h-9 !px-3 !text-[13px] sm:!min-h-10 sm:!px-[18px] sm:!text-sm`}>
@@ -699,17 +678,16 @@ export default function Navbar({ onLogin }) {
               <nav className="flex flex-1 flex-col gap-0.5 px-3 py-3">
                 <p className="px-3 pb-1.5 pt-1 text-[12px] font-medium text-ds-faint">{t('nav.discover')}</p>
                 {[
-                  { label: t('home.ac.hire.title'),   to: "/freelancers", icon: "group",  color: ACCENT },
-                  { label: t('home.ac.client.title'), to: "/clients",     icon: "work",   color: INFO },
-                  { label: t('Courses'),              to: "/courses",     icon: "school", color: OK },
+                  { label: t('home.ac.hire.title'),   to: "/freelancers", icon: "group",  sec: "hire" },
+                  { label: t('home.ac.client.title'), to: "/clients",     icon: "work",   sec: "client" },
+                  { label: t('Courses'),              to: "/courses",     icon: "school", sec: "learn" },
                 ].map(item => {
                   const active = location.pathname === item.to;
                   return (
-                    <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)}
+                    <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)} data-sec={item.sec}
                       aria-current={active ? 'page' : undefined}
                       className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${active ? 'bg-ds-accent-soft text-ds-accent' : 'text-ds-ink-2 hover:bg-ds-line/10'}`}>
-                      <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg"
-                        style={{ background: `color-mix(in srgb, ${item.color} ${active ? 22 : 12}%, transparent)`, color: item.color }}>
+                      <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-ds-accent-soft text-ds-accent">
                         <Icon name={item.icon} size={18} />
                       </span>
                       {item.label}
