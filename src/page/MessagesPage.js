@@ -2,11 +2,13 @@ import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import MessengerChat from '../components/MessengerChat';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
+import useMemberId from '../hooks/useMemberId';
 
 export default function MessagesPage() {
   const { user, users } = useAuth();
   const [searchParams] = useSearchParams();
-  const initialChat = searchParams.get('with') || null;
+  const wanted = searchParams.get('with') || null;
+  const { id: initialChat } = useMemberId(wanted, user?.email, { eager: true });
 
   // Immersive, header-free full-screen chat for everyone — client,
   // freelancer, and admin alike.
@@ -23,7 +25,7 @@ export default function MessagesPage() {
   // is also locked for the same reason, belt-and-suspenders.
   useBodyScrollLock(!!user);
 
-  if (!user) return null;
+  if (!user || (wanted && !initialChat)) return null;
 
   return (
     <div className="fm-fullchat-wrap" style={{ position:'fixed', left:0, right:0, bottom:0, overflow:'hidden', background:'var(--fm-bg)', fontFamily:"'Plus Jakarta Sans','Inter',sans-serif", display:'flex', flexDirection:'column' }}>

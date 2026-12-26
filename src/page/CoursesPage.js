@@ -19,8 +19,9 @@ import { loadCourseStats } from '../utils/liveStats';
 import SEOHead from '../components/Seohead';
 import { firstWord } from '../utils/names';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
+import { emailName } from '../utils/memberId';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 // Direction: the supplied Courses screen — light, white and emerald (brand-50 wash
 // behind the hero, brand-700 actions, hairline green borders); in dark mode the same
@@ -102,7 +103,7 @@ function CourseCard({ course, onDeleted }) {
   const final      = pct > 0 ? full*(1-pct/100) : full;
   const isFree     = full === 0;
   const hasDisc    = !isFree && pct > 0;
-  const instructor = firstWord(course.instructor_name) || course.creator_email?.split('@')[0] || t('csp.instructor');
+  const instructor = firstWord(course.instructor_name) || emailName(course.creator_email, '') || t('csp.instructor');
   const iColor     = getTint(instructor);
   // "Role • city" — each half only when the instructor's profile has it.
   const subline    = [course.instructor_title, course.instructor_region].filter(Boolean).join(' • ');

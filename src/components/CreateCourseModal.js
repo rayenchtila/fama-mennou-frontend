@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { uploadImage } from '../utils/upload';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 // Same taxonomy as the filter pills on the Courses page (and the Freelancers /
 // Clients pages). The server filters on an exact match, so a course filed under

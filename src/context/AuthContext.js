@@ -4,13 +4,14 @@ import { tokenStore } from "../lib/tokenStore";
 import { normalizeUser, safeParseJson } from "../utils/normalizeUser";
 
 const AuthContext = createContext(null);
-const API = process.env.REACT_APP_API_URL || "https://famamennou-server.onrender.com/api";
+const API = process.env.REACT_APP_API_URL || "https://api.famamennou.tn/api";
 
 export function AuthProvider({ children }) {
   // ── Clean up old localStorage keys from pre-backend version ──
   localStorage.removeItem("fm_accounts");
   localStorage.removeItem("fm_notifications");
   localStorage.removeItem("fm_reviews");
+  localStorage.removeItem("admin_courses_cache");
 
   // Access token in memory ref + module-level tokenStore (for the fetch interceptor)
   const accessTokenRef = useRef(null);
@@ -30,23 +31,18 @@ export function AuthProvider({ children }) {
       return raw ? JSON.parse(raw) : null;
     } catch { return null; }
   });
-  const [accounts, setAccounts] = useState(() => {
-    try {
-      const cached = localStorage.getItem("fm_accounts");
-      return cached ? JSON.parse(cached) : {};
-    } catch { return {}; }
-  });
+  // Kept in memory only: for an admin this is every member's data, and it used to stay on the computer after logout.
+  const [accounts, setAccounts] = useState({});
   // True once fetchAccounts has resolved at least once this session, or if a
   // cached list already exists — lets admin UI distinguish "still loading"
   // from "genuinely zero users" instead of flashing 0/0/0 on first mount.
-  const [accountsLoaded, setAccountsLoaded] = useState(() => {
-    try { return !!localStorage.getItem("fm_accounts"); } catch { return false; }
-  });
+  const [accountsLoaded, setAccountsLoaded] = useState(false);
   const [notifications, setNotifications] = useState([]);
 
   // ── Persist logged-in user in localStorage (session only) ──
   useEffect(() => {
-    if (user) localStorage.setItem("fm_user", JSON.stringify(user));
+    // identity data has no business in the browser's storage, where any script or anyone at this computer reads it
+    if (user) { const { password, cin, cinFront, cinBack, dob, ...safe } = user; localStorage.setItem("fm_user", JSON.stringify(safe)); }
     else localStorage.removeItem("fm_user");
   }, [user]);
 
@@ -200,7 +196,6 @@ export function AuthProvider({ children }) {
       const map = {};
       rows.forEach(r => { if (r?.email) map[r.email.toLowerCase()] = normalizeUser(r, trustCin); });
       setAccounts(map);
-      localStorage.setItem("fm_accounts", JSON.stringify(map));
     } catch (e) { console.error("fetchAccounts error:", e); }
     finally { setAccountsLoaded(true); }
   }, [fetchAccountsAttempt]);
@@ -439,6 +434,10 @@ export function AuthProvider({ children }) {
     }).catch(() => {});
     clearToken();
     setUser(null);
+    setAccounts({});
+    setNotifications([]);
+    fetchAccounts(); // the token is gone: this loads what a visitor may see
+    try { sessionStorage.removeItem('admin_courses_cache'); } catch {}
   }
 
   const users = Object.values(accounts);

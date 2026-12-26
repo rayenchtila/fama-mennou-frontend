@@ -18,8 +18,9 @@ import { budgetLabel } from '../utils/budget';
 import { optionLabel } from '../utils/projectOptions';
 import useLivePoll from '../hooks/useLivePoll';
 import { loadFreelancerStats, loadProjectStats } from '../utils/liveStats';
+import { emailName } from '../utils/memberId';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 const nf = new Intl.NumberFormat('fr-TN');
 // One rectangle per word of the hero promise, one colour per audience: clients · freelancers · learners
 // (the same three colours the background scenes use). White on each is 5.1:1 or better.
@@ -535,7 +536,7 @@ function useOpenMissions() {
 
 function MissionCard({ p, index, client }) {
   const { t } = useTranslation();
-  const name = client?.company || firstWord(client?.name) || p.client_email?.split('@')[0] || '?';
+  const name = client?.company || firstWord(client?.name) || emailName(p.client_email) || '?';
   const place = [name, client?.region].filter(Boolean).join(' — ');
   // The client's own figure, whatever it is ("0 TND" included) — the same reading as every other project card.
   const budgetText = budgetLabel(p.budget);
@@ -637,7 +638,7 @@ function useTopCourses() {
 // ── Section: Courses Preview ──────────────────────────────────────────────────
 function CoursePreviewCard({ c, index }) {
   const { t } = useTranslation();
-  const instructor = firstWord(c.instructor_name) || c.creator_email?.split('@')[0] || '';
+  const instructor = firstWord(c.instructor_name) || emailName(c.creator_email) || '';
   const rating   = Number(c.avg_rating || 0);
   const students = Number(c.total_students || 0);
   const full     = Number(c.full_price || 0);

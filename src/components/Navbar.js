@@ -12,7 +12,7 @@ import Icon from "./ds/Icon";
 import { displayName, getInitials } from "../utils/names";
 import { internalPath } from "../utils/internalPath";   // a notification only ever leads somewhere inside this site
 
-const API_URL = process.env.REACT_APP_API_URL || "https://famamennou-server.onrender.com/api";
+const API_URL = process.env.REACT_APP_API_URL || "https://api.famamennou.tn/api";
 
 // What the account menu calls the signed-in person: the first word of their name, like every other page.
 // (The team's own account keeps its full name.)

@@ -19,7 +19,7 @@ import { normalizeUser } from '../utils/normalizeUser';
 import { cldImg } from '../utils/cloudinary';
 import SEOHead from '../components/Seohead';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 // Direction (frontend-design skill, steps 1–3): the user's supplied Stitch system
 // is the anchor — "Dark Precision Minimalist", an Aurora-family dark canvas with

@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { toast } from './Toast';
 import { publishDraft, publishRequested, cancelPublish } from '../utils/projectDraft';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 // Renders nothing. A visitor who filled in the home page's "Add your project" form and pressed Publish signed out is asked to
 // sign in or up with Google; the moment they are in as a client, this sends their saved draft — and only then. Anyone else who

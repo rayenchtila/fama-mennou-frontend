@@ -12,7 +12,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { cldVideo } from '../utils/cloudinary';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 const STATUS_STYLE = {
   active:    { label: 'Active',      cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' },

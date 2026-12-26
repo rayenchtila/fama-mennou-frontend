@@ -17,7 +17,7 @@ import { budgetLabel } from '../utils/budget';
 import { optionLabel } from '../utils/projectOptions';
 import { firstWord, getInitials } from '../utils/names';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 function timeAgo(t, date) {
   if (!date) return '';

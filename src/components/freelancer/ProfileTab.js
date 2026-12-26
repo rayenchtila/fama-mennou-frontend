@@ -12,7 +12,7 @@ import { normalizeProfileLink } from '../../utils/profileLink';
 import { saveProfilePhoto, photoErrorText } from '../../utils/profilePhoto';
 import { TUNISIAN_REGIONS } from '../../utils/regions';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 const skillsText = s => (!s ? '' : Array.isArray(s) ? s.join(', ') : s);
 
 // The freelancer's public profile, edited.

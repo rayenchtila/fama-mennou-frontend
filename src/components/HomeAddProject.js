@@ -9,7 +9,7 @@ import { FieldLabel } from './ds/ModalShell';
 import { EXPERIENCE_OPTIONS, PERIOD_OPTIONS, optionLabel } from '../utils/projectOptions';
 import { DRAFT_LIMITS, EMPTY_DRAFT, loadDraft, saveDraft, validateDraft, requestPublish, publishDraft } from '../utils/projectDraft';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 const QUICK_BUDGETS = [100, 300, 500, 1000];
 
 // "Add your project" on the home page — for visitors and clients (a freelancer does not post projects, so it is not drawn for one).

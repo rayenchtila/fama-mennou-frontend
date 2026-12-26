@@ -18,8 +18,9 @@ import ModalShell from '../components/ds/ModalShell';
 import Icon from '../components/ds/Icon';
 import { PERIOD_OPTIONS, PERIOD_DAYS, optionLabel } from '../utils/projectOptions';
 import { timeAgo as relativeAgo } from '../utils/relativeTime';
+import { emailName } from '../utils/memberId';
 
-const API =process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API =process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 const CATEGORIES    = ['All','Technology','Design','Marketing','E-commerce','Education','Finance'];
 const CAT_KEYS = {
@@ -219,7 +220,7 @@ function ProposalCard({ proposal, onAccept, accepting, onReject, rejecting, user
   const profileTo = `/profile/${encodeURIComponent(proposal.freelancer_email)}`;
   const u =(users||[]).find(u=>u.email?.toLowerCase()===proposal.freelancer_email?.toLowerCase());
   const [tintFg, tintBg] = getTint(proposal.freelancer_email);
-  const name    = firstWord(u?.name) || proposal.freelancer_email?.split('@')[0] || '?';
+  const name    = firstWord(u?.name) || emailName(proposal.freelancer_email) || '?';
   const initials= getInitials(name);
   const photo   = u?.photo;
   const isAccepted = proposal.status === 'accepted';
@@ -516,7 +517,7 @@ function MyProjectCard({ project, proposals, expanded, focused, onExpand, onDele
 function ProjectCard({ project, clientUser, proposalCount, user, onApply, saved, onSave, onDelete }) {
   const { t } = useTranslation();
   const [tintFg, tintBg] = getTint(project.client_email);
-  const displayName = firstWord(clientUser?.name) || project.client_email?.split('@')[0] || '?';
+  const displayName = firstWord(clientUser?.name) || emailName(project.client_email) || '?';
   const initials    = getInitials(displayName);
   const isVerified  = clientUser?.cinStatus==='approved' || !clientUser;
   const region      = clientUser?.region || '';

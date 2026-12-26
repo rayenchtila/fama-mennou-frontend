@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 // Per-project requests (proposals, payments) are made only for projects that are still running, newest
 // first, and capped — the same per-project pattern the My Projects page uses. A client with more active

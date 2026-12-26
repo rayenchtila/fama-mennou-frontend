@@ -22,8 +22,9 @@ import SEOHead from '../components/Seohead';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import ShareButton from '../components/ShareMenu';
 import { optionLabel } from '../utils/projectOptions';
+import { emailName, shownEmail } from '../utils/memberId';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 // Direction (frontend-design skill, steps 1–3): the same anchor as the Freelancers
 // page — the user's supplied Stitch system, "Dark Precision Minimalist", an
@@ -187,7 +188,7 @@ function ReviewModal({ client, user, onClose, onDone }) {
       <div className="mb-5 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ds-warn">{t('Leave a review')}</p>
-          <h3 id="review-title" className="m-0 text-base font-extrabold text-ds-ink">{firstWord(client.name) || client.email}</h3>
+          <h3 id="review-title" className="m-0 text-base font-extrabold text-ds-ink">{firstWord(client.name) || shownEmail(client.email)}</h3>
         </div>
         <button type="button" onClick={onClose} aria-label={t('Cancel')} className="ds-iconbtn ds-iconbtn-boxed"><Icon name="close" size={20} /></button>
       </div>
@@ -239,7 +240,7 @@ function ProjectRow({ project, clientUser, accountsLoaded, proposalCount, user, 
   // wrong-looking value.
   const displayName = clientUser?.company
     || firstWord(clientUser?.name)
-    || (accountsLoaded ? project.client_email?.split('@')[0] : '…')
+    || (accountsLoaded ? emailName(project.client_email) : '…')
     || '?';
   const initials    = getInitials(displayName);
   const photoUrl    = clientUser?.photo ? cldImg(clientUser.photo) : null;

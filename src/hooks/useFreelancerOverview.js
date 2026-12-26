@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 // Per-mission payment lookups are made only for missions still running, newest first, and capped — the same pattern
 // the client dashboard uses. A freelancer with more running missions sees the first ones' payment state here.

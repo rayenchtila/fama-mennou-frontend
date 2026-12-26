@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { io } from 'socket.io-client';
 import { tokenStore } from './tokenStore';
 
-const SOCKET_URL = process.env.REACT_APP_SOCKET_URL || 'https://famamennou-server.onrender.com';
+const SOCKET_URL = process.env.REACT_APP_SOCKET_URL || 'https://api.famamennou.tn';
 
 let socket = null;
 let currentEmail = null;

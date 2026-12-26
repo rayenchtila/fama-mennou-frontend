@@ -1,5 +1,5 @@
 // Values shared by the login / sign-up shell and its screens.
-export const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+export const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 export const IS_DEV = process.env.REACT_APP_DEV_MODE === 'true';
 
 // Cloudflare Turnstile site key (public by design — the SECRET key lives only on

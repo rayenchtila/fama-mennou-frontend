@@ -7,8 +7,9 @@ import { cldImg, cldVideo } from '../utils/cloudinary';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import { firstWord } from '../utils/names';
 import { toast } from './Toast';
+import { emailName, shownEmail } from '../utils/memberId';
 
-const API          = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API          = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 const ADMIN_EMAIL  = 'admin@famamennou.com';
 const ADMIN_NAME   = 'Fama Mennou TEAM';
 const REACTIONS    = ['👍','❤️','😂','😮','😢','😡'];
@@ -356,7 +357,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
     if (!email) return null;
     const e = email.toLowerCase();
     if (e === ADMIN_EMAIL) return { name: ADMIN_NAME, email: ADMIN_EMAIL, photo: null, role: 'admin' };
-    return usersMap[e] || { name: e.split('@')[0], email: e, photo: null, role: 'user' };
+    return usersMap[e] || { name: emailName(e), email: e, photo: null, role: 'user' };
   }
 
   // ── Conversations ────────────────────────────────────────────────────────────
@@ -979,7 +980,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
   const filteredPicker = pickerItems.filter(u => {
     if (!pickerSearch) return true;
     const q = pickerSearch.toLowerCase();
-    return (u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q);
+    return (u.name || '').toLowerCase().includes(q) || shownEmail(u.email, '').toLowerCase().includes(q);
   }).slice(0, 40);
 
   const otherUser   = selectedChat ? resolveUser(selectedChat) : null;
@@ -1062,7 +1063,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-baseline justify-between gap-1">
                     <p className="text-sm truncate font-semibold" style={{ color: unread > 0 ? 'var(--fm-text-1)' : 'var(--fm-text-4)', fontWeight: unread > 0 ? 700 : 600 }}>
-                      {shownName(u?.name, conv.other_email)}
+                      {shownName(u?.name, shownEmail(conv.other_email))}
                     </p>
                     <span className="text-[11px] shrink-0 tabular-nums" style={{ color: 'var(--fm-text-7)' }}>{fmtConvTime(conv.created_at)}</span>
                   </div>
@@ -1092,7 +1093,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
             const q = convSearch.trim().toLowerCase();
             const newUsers = pickerItems.filter(u => {
               if (existingEmails.has(u.email?.toLowerCase())) return false;
-              return (u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q);
+              return (u.name || '').toLowerCase().includes(q) || shownEmail(u.email, '').toLowerCase().includes(q);
             }).slice(0, 20);
             if (newUsers.length === 0) return null;
             return (
@@ -1107,7 +1108,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                   >
                     <UserAvatar user={u} size="md" />
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold truncate" style={{ color: 'var(--fm-text-1)' }}>{shownName(u.name, u.email)}</p>
+                      <p className="text-sm font-semibold truncate" style={{ color: 'var(--fm-text-1)' }}>{shownName(u.name, shownEmail(u.email))}</p>
                       <p className="text-xs truncate capitalize" style={{ color: 'var(--fm-text-6)' }}>{u.role || 'user'}</p>
                     </div>
                     <svg className="w-4 h-4 ml-auto shrink-0" style={{ color: 'var(--fm-primary-light)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1748,7 +1749,7 @@ export default function MessengerChat({ currentUser, allUsers = [], initialChat 
                         }
                         <div className="min-w-0">
                           <p className="text-sm font-medium truncate" style={{ color: 'var(--fm-text-1)' }}>{shownName(u.name)}</p>
-                          <p className="text-xs truncate" style={{ color: 'var(--fm-text-6)' }}>{u.email}</p>
+                          <p className="text-xs truncate" style={{ color: 'var(--fm-text-6)' }}>{shownEmail(u.email, '')}</p>
                         </div>
                         <svg className="w-4 h-4 ml-auto shrink-0" style={{ color: 'var(--fm-primary-light)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
