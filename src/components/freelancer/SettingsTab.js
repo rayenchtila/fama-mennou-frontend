@@ -5,7 +5,7 @@ import Icon from '../ds/Icon';
 import ModalShell from '../ds/ModalShell';
 import { firstWord } from '../../utils/names';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 // Account details, password change and sign-out. The password rules are the server's (8+ characters, at least one digit
 // or symbol); the change goes through the same single call as before and the name shown is the first word only.

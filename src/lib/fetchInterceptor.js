@@ -5,7 +5,7 @@ import { tokenStore } from './tokenStore';
 
 const BACKEND_ORIGIN = (() => {
   try {
-    const api = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+    const api = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
     return new URL(api).origin;
   } catch { return ''; }
 })();

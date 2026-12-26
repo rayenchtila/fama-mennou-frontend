@@ -5,7 +5,7 @@
 // the fastest way to get permanently denied — the browser remembers "block"
 // and there is no second chance. `enablePush()` is meant to be called from an
 // explicit user action (a toggle in settings).
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 export function pushSupported() {
   return (

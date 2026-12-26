@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import { firstWord } from '../utils/names';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 const C = {
   bg:     'var(--fm-bg)',

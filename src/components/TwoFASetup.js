@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation, Trans } from "react-i18next";
 import { useAuth } from "../context/AuthContext";
 
-const API = process.env.REACT_APP_API_URL || "https://famamennou-server.onrender.com/api";
+const API = process.env.REACT_APP_API_URL || "https://api.famamennou.tn/api";
 
 export default function TwoFASetup({ onDone }) {
   const { t } = useTranslation();

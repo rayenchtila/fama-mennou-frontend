@@ -3,7 +3,7 @@
 // paginated list's own `total`) — nothing is typed in by hand — and each loader
 // throws on a bad response so useLivePoll keeps the previous numbers instead of
 // replacing them with zeros.
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 async function getJson(path) {
   const res = await fetch(`${API}${path}`);

@@ -6,7 +6,7 @@ import { EXPERIENCE_OPTIONS, optionLabel } from '../../utils/projectOptions';
 import { budgetLabel } from '../../utils/budget';
 import { formatDate } from '../../utils/formatDate';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 const EMPTY = { title: '', description: '', keywords: ['', '', '', '', ''], experience: '' };
 
 // A freelancer's own service offers. The API lets a freelancer publish one (POST /projects, same table as client projects)

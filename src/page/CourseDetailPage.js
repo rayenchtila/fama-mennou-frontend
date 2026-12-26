@@ -7,8 +7,9 @@ import { cldImg } from '../utils/cloudinary';
 import SEOHead, { CourseJsonLd } from '../components/Seohead';
 import usePendingClientReadOnly from '../hooks/usePendingClientReadOnly';
 import { firstWord } from '../utils/names';
+import { shownEmail } from '../utils/memberId';
 
-const API    = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API    = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 const IS_DEV = process.env.REACT_APP_DEV_MODE === 'true';
 
 const C = {
@@ -405,10 +406,10 @@ export default function CourseDetailPage({ onLogin }) {
 
               {/* instructor */}
               <div onClick={() => navigate(`/profile/${encodeURIComponent(course.creator_email)}`)} style={{display:'inline-flex',alignItems:'center',gap:13,padding:'11px 18px',borderRadius:14,background:C.card,border:`1px solid ${C.border}`,cursor:'pointer'}}>
-                <Avatar name={course.instructor_name||course.creator_email} photo={course.instructor_photo} size={42}/>
+                <Avatar name={course.instructor_name||shownEmail(course.creator_email)} photo={course.instructor_photo} size={42}/>
                 <div>
                   <p style={{color:C.muted,fontSize:11,fontWeight:600,letterSpacing:.3,textTransform:'uppercase',marginBottom:2}}>{t('cdp.instructor')}</p>
-                  <p style={{color:'#fff',fontSize:14,fontWeight:700}}>{firstWord(course.instructor_name)||course.creator_email}</p>
+                  <p style={{color:'#fff',fontSize:14,fontWeight:700}}>{firstWord(course.instructor_name)||shownEmail(course.creator_email)}</p>
                 </div>
               </div>
             </div>
@@ -796,11 +797,11 @@ export default function CourseDetailPage({ onLogin }) {
               ):reviews.map(r=>(
                 <div key={r.id} id={`review-${r.id}`} style={{display:'flex',gap:15,padding:'18px 22px',borderRadius:18,background:C.card,border:`1px solid ${C.border}`,scrollMarginTop:80}}>
                   <div onClick={() => navigate(`/profile/${encodeURIComponent(r.reviewer_email)}`)} style={{cursor:'pointer',flexShrink:0}}>
-                    <Avatar name={r.reviewer_name||r.reviewer_email} photo={r.reviewer_photo} size={40}/>
+                    <Avatar name={r.reviewer_name||shownEmail(r.reviewer_email)} photo={r.reviewer_photo} size={40}/>
                   </div>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:6,flexWrap:'wrap'}}>
-                      <span onClick={() => navigate(`/profile/${encodeURIComponent(r.reviewer_email)}`)} style={{color:'#fff',fontWeight:700,fontSize:14,cursor:'pointer'}}>{firstWord(r.reviewer_name)||r.reviewer_email}</span>
+                      <span onClick={() => navigate(`/profile/${encodeURIComponent(r.reviewer_email)}`)} style={{color:'#fff',fontWeight:700,fontSize:14,cursor:'pointer'}}>{firstWord(r.reviewer_name)||shownEmail(r.reviewer_email)}</span>
                       <StarRating rating={r.rating} size={13}/>
                       <span style={{color:C.dim,fontSize:11,marginLeft:'auto'}}>{relTime(r.created_at)}</span>
                     </div>
@@ -809,10 +810,10 @@ export default function CourseDetailPage({ onLogin }) {
                     {r.instructor_reply&&(
                       <div style={{marginTop:13,paddingLeft:13,borderLeft:'2px solid rgba(124,108,246,.4)',display:'flex',gap:11}}>
                         <div onClick={() => navigate(`/profile/${encodeURIComponent(course?.creator_email)}`)} style={{cursor:'pointer',flexShrink:0}}>
-                          <Avatar name={course?.instructor_name||course?.creator_email} photo={course?.instructor_photo} size={30}/>
+                          <Avatar name={course?.instructor_name||shownEmail(course?.creator_email)} photo={course?.instructor_photo} size={30}/>
                         </div>
                         <div style={{flex:1,minWidth:0}}>
-                          <p onClick={() => navigate(`/profile/${encodeURIComponent(course?.creator_email)}`)} style={{color:C.accent,fontSize:12,fontWeight:700,marginBottom:4,cursor:'pointer'}}>{firstWord(course?.instructor_name)||course?.creator_email}</p>
+                          <p onClick={() => navigate(`/profile/${encodeURIComponent(course?.creator_email)}`)} style={{color:C.accent,fontSize:12,fontWeight:700,marginBottom:4,cursor:'pointer'}}>{firstWord(course?.instructor_name)||shownEmail(course?.creator_email)}</p>
                           <p style={{color:C.muted,fontSize:13,lineHeight:1.6,margin:0}}>{r.instructor_reply}</p>
                           <p style={{color:C.dim,fontSize:11,marginTop:4}}>{relTime(r.replied_at)}</p>
                         </div>

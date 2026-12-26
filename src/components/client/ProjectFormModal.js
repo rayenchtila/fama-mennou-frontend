@@ -5,7 +5,7 @@ import Icon from '../ds/Icon';
 import useBodyScrollLock from '../../hooks/useBodyScrollLock';
 import { EXPERIENCE_OPTIONS, PERIOD_OPTIONS, optionLabel } from '../../utils/projectOptions';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 const KEYWORDS = 5;
 
 const parseKeywords = raw => {

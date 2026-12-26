@@ -58,7 +58,7 @@ function useCinImages(email) {
   const { authFetch } = useAuth();
   const [data, setData] = useState({ cin_front: null, cin_back: null, id_doc_type: 'cin' });
   const [loading, setLoading] = useState(true);
-  const API_URL = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+  const API_URL = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
   React.useEffect(() => {
     if (!email) { setLoading(false); return; }
@@ -754,7 +754,7 @@ function AdminChatPanel({ allUsers }) {
   const fileInputRef    = React.useRef();
   const editFileInputRef = React.useRef();
 
-  const API_CHAT = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+  const API_CHAT = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
   const fetchConvs = React.useCallback(async () => {
     try {
@@ -1991,7 +1991,7 @@ export default function AdminPage() {
     lessonRejectId || lessonApproveId || courseRejectId || courseApproveId
   ));
 
-  const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+  const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
   // Badge count for the Payments tab — fetched independently of which tab is
   // active (same reason chatUnreadCount/adminProjects.length aren't: the
@@ -2028,7 +2028,7 @@ export default function AdminPage() {
 
     // 1. Show cached data INSTANTLY — zero wait for returning visitors
     try {
-      const raw = localStorage.getItem(CACHE_KEY);
+      const raw = sessionStorage.getItem(CACHE_KEY);
       if (raw) {
         const { data } = JSON.parse(raw);
         if (Array.isArray(data) && data.length > 0) {
@@ -2053,7 +2053,7 @@ export default function AdminPage() {
       if (Array.isArray(d)) {
         setAllCourses(d);
         setCoursesLoading(false);
-        localStorage.setItem(CACHE_KEY, JSON.stringify({ data: d, ts: Date.now() }));
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ data: d, ts: Date.now() }));
       }
     } catch {
       setCoursesLoading(false);

@@ -7,7 +7,7 @@ import usePendingClientReadOnly from '../hooks/usePendingClientReadOnly';
 import { firstWord } from '../utils/names';
 import { toast } from './Toast';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 const AVATAR_COLORS = [
   'bg-indigo-500','bg-emerald-500','bg-rose-500',

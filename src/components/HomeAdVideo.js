@@ -26,7 +26,7 @@ import { cldImg, cldVideo } from '../utils/cloudinary';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import { firstWord, getInitials } from '../utils/names';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 // How much of each campaign is shown when several are live. Measured in the
 // clip's own playback time, so it is five seconds of video rather than five

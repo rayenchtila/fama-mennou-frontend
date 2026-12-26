@@ -8,7 +8,7 @@ import { budgetLabel } from '../../utils/budget';
 import { formatDate } from '../../utils/formatDate';
 import { firstWord } from '../../utils/names';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 const asArray = v => (Array.isArray(v) ? v : []);
 const getJSON = url => fetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
 

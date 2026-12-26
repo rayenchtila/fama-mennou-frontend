@@ -3,7 +3,7 @@
 // NO localStorage for files. NO base64. NO unsigned preset issues.
 import { tokenStore } from '../lib/tokenStore';
 
-const SIGN_API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const SIGN_API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 const IS_DEV   = process.env.REACT_APP_DEV_MODE === 'true';
 
 const CLOUD = 'dcantqizj';

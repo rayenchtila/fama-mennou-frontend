@@ -7,8 +7,10 @@ import SEOHead, { PersonJsonLd } from '../components/Seohead';
 import Icon from '../components/ds/Icon';
 import { firstWord, getInitials } from '../utils/names';
 import { formatDate } from '../utils/formatDate';
+import { emailName } from '../utils/memberId';
+import useMemberId from '../hooks/useMemberId';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 const ensureHttp = url => (url && !/^https?:\/\//.test(url) ? `https://${url}` : url);
 const parseSkills = raw =>
@@ -46,7 +48,13 @@ export default function PublicProfilePage() {
   const [loadingReviews, setLoadingReviews] = useState(true);
   const [photoFailed, setPhotoFailed] = useState(false);          // a photo that will not load falls back to the initial
 
-  const email = decodeURIComponent(rawEmail || '');
+  const { id: memberId, publicId } = useMemberId(rawEmail || '', currentUser?.email);
+  const email = memberId || '';
+  // An address never stays in the address bar, where it would be copied and shared with the link.
+  useEffect(() => {
+    if (publicId && publicId !== rawEmail) navigate(`/profile/${encodeURIComponent(publicId)}`, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [publicId, rawEmail]);
   const list = users || [];
   const profile = list.find(u => u.email?.toLowerCase() === email.toLowerCase());
   useEffect(() => { setPhotoFailed(false); }, [profile?.photo]);
@@ -70,7 +78,7 @@ export default function PublicProfilePage() {
 
   const shell = children => <div className="ds relative min-h-screen bg-ds-canvas pt-[66px] text-ds-ink">{children}</div>;
 
-  if (!profile && list.length === 0) {
+  if (!profile && (list.length === 0 || !memberId)) {
     return shell(<div aria-busy="true" role="status" className="mx-auto max-w-3xl px-5 pt-10"><span className="sr-only">{t('Loading…')}</span><div className="ds-skeleton h-44 rounded-2xl" /><div className="ds-skeleton mt-6 h-28 rounded-2xl" /></div>);
   }
   if (!profile) {
@@ -83,7 +91,7 @@ export default function PublicProfilePage() {
     );
   }
 
-  const shownName = firstWord(profile.name) || email.split('@')[0];
+  const shownName = firstWord(profile.name) || emailName(email);
   const skills = parseSkills(profile.skills);
   const isFreelancer = profile.role === 'freelancer';
   const avgRating = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
@@ -102,13 +110,13 @@ export default function PublicProfilePage() {
     <main className="mx-auto w-full max-w-3xl px-5 pb-28 pt-6 md:pb-16">
       <SEOHead
         title={`${shownName} — ${roleLabel}`}
-        url={`/profile/${encodeURIComponent(email)}`}
+        url={`/profile/${encodeURIComponent(publicId || email)}`}
         description={seoDesc}
         image={profile.avatar_url || undefined}
         type="profile"
         keywords={`${shownName}, freelancer tunisie, ${skills.slice(0, 3).join(', ')}, profil freelance`}
       />
-      <PersonJsonLd user={{ name: shownName, email, role: profile.role, bio: profile.bio, avatar: profile.avatar_url }} />
+      <PersonJsonLd user={{ name: shownName, email: publicId || email, role: profile.role, bio: profile.bio, avatar: profile.avatar_url }} />
 
       <button type="button" onClick={() => navigate(-1)} className="ds-btn ds-btn-tonal ds-btn-sm"><Icon name="arrow_back" size={18} flip />{t('Back')}</button>
 
@@ -117,7 +125,7 @@ export default function PublicProfilePage() {
           <div className="flex h-20 w-20 flex-none items-center justify-center overflow-hidden rounded-2xl bg-ds-high text-[28px] font-bold text-ds-accent md:h-24 md:w-24">
             {profile.photo && !photoFailed
               ? <img src={profile.photo.startsWith('data:') ? profile.photo : cldImg(profile.photo)} alt="" className="h-full w-full object-cover" onError={() => setPhotoFailed(true)} />
-              : getInitials(profile.name || profile.email)}
+              : getInitials(profile.name || emailName(profile.email))}
           </div>
           <div className="min-w-0 flex-1">
             <h1 id="pp-name" className="m-0 text-[24px] font-extrabold leading-tight tracking-tight text-ds-ink md:text-[28px]">{shownName}</h1>

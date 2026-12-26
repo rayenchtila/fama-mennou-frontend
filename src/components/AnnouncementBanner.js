@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { useRealtimeChannel } from '../lib/useRealtimeChannel';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 // Path -> announcement target_page, kept in sync with the admin dropdown
 // (this list) and the backend's validation list (routes/announcements.js

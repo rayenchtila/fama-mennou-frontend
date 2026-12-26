@@ -5,7 +5,7 @@ import { uploadVideo, uploadImage, warmVideoUpload, uploadErrorKey } from '../..
 import { cldImg } from '../../utils/cloudinary';
 import useBodyScrollLock from '../../hooks/useBodyScrollLock';
 
-const API = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 
 // The freelancer's own courses: create one, manage lessons, discounts and live sessions. Moved out of the dashboard page
 // unchanged in behaviour; its text now comes from the translation files (it was hard-coded French).

@@ -5,7 +5,7 @@ import flouciLogo from '../CARTE/FLOUCI.png';
 import ribLogo from '../CARTE/RIB.png';
 import Icon from './ds/Icon';
 
-const API   = process.env.REACT_APP_API_URL || 'https://famamennou-server.onrender.com/api';
+const API   = process.env.REACT_APP_API_URL || 'https://api.famamennou.tn/api';
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 const IMAGE_MAX   = 10 * 1024 * 1024;
 
