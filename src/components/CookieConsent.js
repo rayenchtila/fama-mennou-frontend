@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-
-const STORAGE_KEY = 'fm_cookie_consent';
+import { CONSENT_KEY as STORAGE_KEY, startTracking } from '../utils/tracking';
 
 export default function CookieConsent() {
   const { t } = useTranslation();
@@ -19,6 +18,7 @@ export default function CookieConsent() {
 
   const choose = (value) => {
     try { localStorage.setItem(STORAGE_KEY, value); } catch {}
+    if (value === 'accepted') startTracking();
     setVisible(false);
     setTimeout(() => setStatus(value), 300);
   };

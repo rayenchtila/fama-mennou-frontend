@@ -126,4 +126,43 @@ describe('a signed-in client', () => {
     expect(screen.queryByTestId('cdp-login-hint')).not.toBeInTheDocument();
     expect(within(document.body).queryByRole('dialog')).not.toBeInTheDocument();
   });
+
+  // The server's single-course answer had no lesson_count, so every enrolment stopped at "no lessons yet".
+  test('can enrol in a free course even when the server sends no lesson count', async () => {
+    signIn(CLIENT);
+    const { lesson_count, ...noCount } = FREE_COURSE;
+    const net = api([
+      { match: /^\/api\/courses\/8$/, reply: noCount },
+      { match: /^\/api\/lessons\/course\/8$/, reply: LESSONS },
+      { method: 'POST', match: /^\/api\/course-purchases$/, reply: { success: true } },
+    ]); visit('/courses/8'); render(<App />);
+
+    expect(await screen.findByText('Introduction au design', {}, longWait)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: "S'inscrire gratuitement" }));
+    await waitFor(() => expect(net.callsTo(/^\/api\/course-purchases$/, 'POST')).toHaveLength(1));
+    expect(await screen.findByText('Inscription réussie !')).toBeInTheDocument();
+  });
+
+  test('a course discounted by 100 % is free: it enrols directly, with no payment request', async () => {
+    signIn(CLIENT);
+    const net = api([
+      { match: /^\/api\/courses\/7$/, reply: { ...COURSE, discount_pct: 100 } },
+      { method: 'POST', match: /^\/api\/course-purchases$/, reply: { success: true } },
+    ]); visit('/courses/7'); render(<App />);
+
+    fireEvent.click(await screen.findByRole('button', { name: "S'inscrire gratuitement" }, longWait));
+    await waitFor(() => expect(net.callsTo(/^\/api\/course-purchases$/, 'POST')).toHaveLength(1));
+    expect(net.callsTo(/course-requests/, 'POST')).toHaveLength(0);
+  });
+
+  test('a course that really has no lessons cannot be enrolled in', async () => {
+    signIn(CLIENT);
+    const net = api([
+      { match: /^\/api\/courses\/8$/, reply: { ...FREE_COURSE, lesson_count: 0 } },
+    ]); visit('/courses/8'); render(<App />);
+
+    fireEvent.click(await screen.findByRole('button', { name: "S'inscrire gratuitement" }, longWait));
+    expect(await screen.findByText(/pas encore de leçons/)).toBeInTheDocument();
+    expect(net.callsTo(/course-purchases$/, 'POST')).toHaveLength(0);
+  });
 });
