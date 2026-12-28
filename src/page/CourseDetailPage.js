@@ -21,8 +21,10 @@ const C = {
   rose:   'var(--fm-danger)',
   sky:    'var(--fm-info)',
   text:   'var(--fm-text-2)',
-  muted:  'var(--fm-text-6)',
-  dim:    'var(--fm-text-7)',
+  // text-5 is the palest text colour that stays readable on the light theme this page opens in
+  muted:  'var(--fm-text-5)',
+  dim:    'var(--fm-text-5)',
+  strong: 'var(--fm-text-1)',
   card:   'var(--fm-border-soft)',
   border: 'var(--fm-border)',
 };
@@ -148,6 +150,8 @@ export default function CourseDetailPage({ onLogin }) {
   const isInstructor  = course && user?.email?.toLowerCase() === course.creator_email?.toLowerCase();
   const hasFull       = purchases.some(p => !p.lesson_id);
   const visLessons    = lessons.filter(l => l.status !== 'rejected' || user?.isAdmin || isInstructor);
+  // Free means the visitor pays 0: a course with no price, or one discounted by 100 %.
+  const isFree        = !!course && (Number(course.full_price) === 0 || Number(course.discount_pct) === 100);
 
   function canWatch(l) {
     if (!user) return false;
@@ -193,12 +197,12 @@ export default function CourseDetailPage({ onLogin }) {
   /* ── buyFull ── */
   async function buyFull() {
     if (!user) { askLogin(`/courses/${id}`); return; }
-    if (Number(course?.lesson_count || 0) === 0) {
+    // the lessons are already on this page; the server's own count is used when it sends one
+    if (Number(course?.lesson_count ?? visLessons.length) === 0) {
       setBuyMsg(t('cdp.no_lessons_yet'));
       setBuyMsgOk(false);
       return;
     }
-    const isFreeC = Number(course?.full_price) === 0;
     const now = new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Tunis'});
     const aType = user.role==='client'?'Client':user.role==='freelancer'?'Freelancer':user.role||'Utilisateur';
     async function sendAdmin(title,cid,type,amt){
@@ -210,7 +214,7 @@ export default function CourseDetailPage({ onLogin }) {
       // message that appears to come from admin@famamennou.com.
       try{await fetch(`${API}/messages`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({receiverEmail:'admin@famamennou.com',content:msg})});}catch{}
     }
-    if(isFreeC){
+    if(isFree){
       setBuying(true);setBuyMsg('');
       try{
         const r=await fetch(`${API}/course-purchases`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({buyer_email:user.email,course_id:id})});
@@ -324,7 +328,6 @@ export default function CourseDetailPage({ onLogin }) {
     </div>
   );
 
-  const isFree     = Number(course.full_price)===0;
   const discPct    = Number(course.discount_pct)||0;
   const finalPrice = discPct>0?Number(course.full_price)*(1-discPct/100):Number(course.full_price);
   const hasDisc    = !isFree&&discPct>0;
@@ -375,7 +378,7 @@ export default function CourseDetailPage({ onLogin }) {
                 {course.category}
               </span>
 
-              <h1 style={{fontSize:'clamp(28px,4.6vw,48px)',fontWeight:400,color:'#fff',lineHeight:1.2,margin:'0 0 14px',letterSpacing:'-.4px'}}>
+              <h1 style={{fontSize:'clamp(28px,4.6vw,48px)',fontWeight:400,color:C.strong,lineHeight:1.2,margin:'0 0 14px',letterSpacing:'-.4px'}}>
                 {course.title}
               </h1>
               <p style={{color:C.muted,fontSize:16,lineHeight:1.7,marginBottom:22,maxWidth:640}}>
@@ -386,7 +389,7 @@ export default function CourseDetailPage({ onLogin }) {
               <div style={{display:'flex',alignItems:'center',gap:18,flexWrap:'wrap',marginBottom:26}}>
                 <div style={{display:'flex',alignItems:'center',gap:6}}>
                   <svg width={15} height={15} fill={C.amber} viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69L9.049 2.927z"/></svg>
-                  <span style={{color:'#fff',fontWeight:500,fontSize:16}}>{Number(course.avg_rating).toFixed(1)}</span>
+                  <span style={{color:C.strong,fontWeight:500,fontSize:16}}>{Number(course.avg_rating).toFixed(1)}</span>
                   <span style={{color:C.muted,fontSize:15}}>({t('cdp.reviews_count',{count:reviews.length})})</span>
                 </div>
                 {[
@@ -398,7 +401,7 @@ export default function CourseDetailPage({ onLogin }) {
                     {ic==='users' && <svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke={C.muted} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>}
                     {ic==='book'  && <svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke={C.muted} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>}
                     {ic==='clock' && <svg width={14} height={14} fill="none" viewBox="0 0 24 24" stroke={C.muted} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>}
-                    <span style={{color:'#fff',fontWeight:500,fontSize:16}}>{v}</span>
+                    <span style={{color:C.strong,fontWeight:500,fontSize:16}}>{v}</span>
                     <span style={{color:C.dim,fontSize:15}}>{lb}</span>
                   </div>
                 ))}
@@ -409,7 +412,7 @@ export default function CourseDetailPage({ onLogin }) {
                 <Avatar name={course.instructor_name||shownEmail(course.creator_email)} photo={course.instructor_photo} size={42}/>
                 <div>
                   <p style={{color:C.muted,fontSize:13,fontWeight:500,letterSpacing:.3,textTransform:'',marginBottom:2}}>{t('cdp.instructor')}</p>
-                  <p style={{color:'#fff',fontSize:16,fontWeight:500}}>{firstWord(course.instructor_name)||shownEmail(course.creator_email)}</p>
+                  <p style={{color:C.strong,fontSize:16,fontWeight:500}}>{firstWord(course.instructor_name)||shownEmail(course.creator_email)}</p>
                 </div>
               </div>
             </div>
@@ -431,7 +434,10 @@ export default function CourseDetailPage({ onLogin }) {
                   {/* price */}
                   <div style={{marginBottom:18}}>
                     {isFree?(
-                      <p style={{fontSize:30,fontWeight:400,color:C.emerald,margin:0}}>{t('cdp.free')}</p>
+                      <div style={{display:'flex',alignItems:'baseline',gap:10,flexWrap:'wrap'}}>
+                        <p style={{fontSize:30,fontWeight:400,color:C.emerald,margin:0}}>{t('cdp.free')}</p>
+                        {Number(course.full_price)>0&&<p style={{fontSize:16,color:C.dim,textDecoration:'line-through',margin:0}}>{Number(course.full_price).toFixed(2)} TND</p>}
+                      </div>
                     ):hasDisc?(
                       <div style={{display:'flex',alignItems:'baseline',gap:10,flexWrap:'wrap'}}>
                         <p style={{fontSize:30,fontWeight:400,color:C.rose,margin:0}}>{finalPrice.toFixed(2)} TND</p>
@@ -743,7 +749,7 @@ export default function CourseDetailPage({ onLogin }) {
               {/* rating summary */}
               <div style={{display:'flex',alignItems:'center',gap:30,padding:'22px 26px',borderRadius:18,background:C.card,border:`1px solid ${C.border}`,flexWrap:'wrap'}}>
                 <div style={{textAlign:'center',minWidth:80}}>
-                  <p style={{fontSize:50,fontWeight:400,color:'#fff',lineHeight:1,margin:0}}>{Number(course.avg_rating).toFixed(1)}</p>
+                  <p style={{fontSize:50,fontWeight:400,color:C.strong,lineHeight:1,margin:0}}>{Number(course.avg_rating).toFixed(1)}</p>
                   <div style={{marginTop:8}}><StarRating rating={course.avg_rating} size={15}/></div>
                   <p style={{color:C.muted,fontSize:14,marginTop:6}}>{t('cdp.reviews_count',{count:reviews.length})}</p>
                 </div>
@@ -801,7 +807,7 @@ export default function CourseDetailPage({ onLogin }) {
                   </div>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:6,flexWrap:'wrap'}}>
-                      <span onClick={() => navigate(`/profile/${encodeURIComponent(r.reviewer_email)}`)} style={{color:'#fff',fontWeight:500,fontSize:16,cursor:'pointer'}}>{firstWord(r.reviewer_name)||shownEmail(r.reviewer_email)}</span>
+                      <span onClick={() => navigate(`/profile/${encodeURIComponent(r.reviewer_email)}`)} style={{color:C.strong,fontWeight:500,fontSize:16,cursor:'pointer'}}>{firstWord(r.reviewer_name)||shownEmail(r.reviewer_email)}</span>
                       <StarRating rating={r.rating} size={13}/>
                       <span style={{color:C.dim,fontSize:13,marginLeft:'auto'}}>{relTime(r.created_at)}</span>
                     </div>
@@ -856,7 +862,7 @@ export default function CourseDetailPage({ onLogin }) {
               <div style={{display:'inline-flex',alignItems:'center',justifyContent:'center',width:76,height:76,borderRadius:'50%',background:'rgba(124,108,246,.12)',border:'1px solid rgba(124,108,246,.25)',marginBottom:22}}>
                 <svg width={32} height={32} fill="none" viewBox="0 0 24 24" stroke="rgba(124,108,246,0.8)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><path d="M1 6c0 0 4-4 11-4s11 4 11 4"/><path d="M5 10c0 0 2.5-2.5 7-2.5S19 10 19 10"/><path d="M9 14c0 0 1-1 3-1s3 1 3 1"/><line x1="12" y1="18" x2="12" y2="18" strokeWidth={2.5}/></svg>
               </div>
-              <p style={{fontSize:22,fontWeight:400,color:'#fff',letterSpacing:.4}}>
+              <p style={{fontSize:22,fontWeight:400,color:C.strong,letterSpacing:.4}}>
                 {t('cdp.coming_soon')}
                 <span style={{animation:'soonDot 1.4s infinite',marginLeft:2,animationDelay:'0s'}}>.</span>
                 <span style={{animation:'soonDot 1.4s infinite',animationDelay:'.2s'}}>.</span>
