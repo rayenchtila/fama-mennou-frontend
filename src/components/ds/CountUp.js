@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { isCalm } from '../../utils/calm';
 
 // Same grouping the rest of the app already uses for counts (1 234).
 const nf = new Intl.NumberFormat('fr-TN');
 const defaultFormat = v => nf.format(v);
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedMotion = isCalm;
 
 /**
  * A live counter. The first time it scrolls into view it counts up from 0 to

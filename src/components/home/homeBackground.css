@@ -41,18 +41,18 @@
 }
 
 .fm-stage { pointer-events: none; user-select: none; }
-.fm-stage-fixed, .fm-stage-wash { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--paper); }
+.fm-stage-fixed, .fm-stage-wash { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; overflow: hidden; background: var(--paper); }
 .fm-stage-wash .fm-par { display: none; }
 
 /* ── the sky: poster bands, not a gradient ───────────────────────────────────────────────────────── */
-.fm-sky { position: absolute; inset: 0; }
+.fm-sky { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
 .fm-sky-1, .fm-sky-2, .fm-city-night, .fm-city-day, .fm-say { will-change: opacity; }
 .fm-sky-0 { background: linear-gradient(to bottom, var(--s0a) 0 26%, var(--s0b) 26% 48%, var(--s0c) 48% 66%, var(--s0d) 66% 100%); }
 .fm-sky-1 { opacity: var(--dawn);  background: linear-gradient(to bottom, var(--s1a) 0 26%, var(--s1b) 26% 48%, var(--s1c) 48% 66%, var(--s1d) 66% 100%); }
 .fm-sky-2 { opacity: var(--day);   background: linear-gradient(to bottom, var(--s2a) 0 26%, var(--s2b) 26% 48%, var(--s2c) 48% 66%, var(--s2d) 66% 100%); }
 
 /* paper grain, printed over the picture (never over the page's own content) */
-.fm-grain { position: absolute; inset: 0; opacity: .5;
+.fm-grain { position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: .5;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 :root[data-theme="dark"] .fm-grain { opacity: .6;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .9 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
@@ -63,7 +63,7 @@
 
 /* the city, at the bottom: dusk with lit windows → daylight and blue doors */
 .fm-par-city { left: 0; right: 0; bottom: 0; height: min(30vh, 280px); transform: translate3d(0, calc(var(--p) * -2.4vh), 0); }
-.fm-city { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fm-city { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; }
 .fm-city-night { opacity: var(--night); }
 .fm-city-night .fm-bld { fill: var(--bld-n); } .fm-city-night .fm-bld-top { fill: var(--bld-top-n); }
 .fm-city-night .fm-door { fill: var(--door-n); } .fm-city-night .fm-win { fill: var(--win-n); } .fm-city-night .fm-win-lit { fill: var(--win-lit-n); }
@@ -134,10 +134,10 @@
 /* a real cube, flat faces: it turns slowly by itself and a little more with every scroll */
 .fm-desk { position: relative; }
 .fm-cube-wrap { --s: var(--cube, 46px); position: absolute; left: 80%; top: 49%; width: var(--s); height: var(--s); perspective: 560px; }
-.fm-cube-scroll { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(calc(28deg + var(--p) * 560deg)); }
-.fm-cube { position: absolute; inset: 0; transform-style: preserve-3d; animation: fm-spin 46s linear infinite; }
+.fm-cube-scroll { position: absolute; top: 0; right: 0; bottom: 0; left: 0; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(calc(28deg + var(--p) * 560deg)); }
+.fm-cube { position: absolute; top: 0; right: 0; bottom: 0; left: 0; transform-style: preserve-3d; animation: fm-spin 46s linear infinite; }
 @keyframes fm-spin { to { transform: rotateY(360deg); } }
-.fm-f { position: absolute; inset: 0; backface-visibility: hidden; border: 1.5px solid rgb(var(--ink) / .6); box-sizing: border-box; }
+.fm-f { position: absolute; top: 0; right: 0; bottom: 0; left: 0; backface-visibility: hidden; border: 1.5px solid rgb(var(--ink) / .6); box-sizing: border-box; }
 .fm-f1 { background: var(--hood); transform: translateZ(calc(var(--s) / 2)); }
 .fm-f2 { background: var(--c-teal); transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
 .fm-f3 { background: var(--c-sun); transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
@@ -213,7 +213,8 @@
     .fm-call .fm-par-right { --w: min(70vw, var(--a) * 39); inset-inline-end: 7%; bottom: calc(var(--bar) + var(--a) * 48); }
   }
 }
-@media (prefers-reduced-motion: reduce) { .fm-call { height: auto; } .fm-call .fm-stage-band { position: relative; } }
+html[data-calm] .fm-call { height: auto; }
+html[data-calm] .fm-call .fm-stage-band { position: relative; }
 
 /* right to left: the caller stands on the right and still faces the page; the studio is on the left */
 html[dir="rtl"] .fm-caller, html[dir="rtl"] .fm-desk { transform: scaleX(-1); }
@@ -223,8 +224,6 @@ html[dir="rtl"] .fm-caller, html[dir="rtl"] .fm-desk { transform: scaleX(-1); }
 .fm-stage[data-scrolling] .fm-steam path, .fm-stage[data-scrolling] .fm-voice path { animation-play-state: paused; }
 
 /* ── reduced motion: still, and already answered ───────────────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  .fm-par { will-change: auto; }
-  .fm-ball-move, .fm-ball-squash, .fm-steam path, .fm-voice path, .fm-cube { animation: none !important; }
-  .fm-steam path { opacity: .5; }
-}
+html[data-calm] .fm-par { will-change: auto; }
+html[data-calm] .fm-ball-move, html[data-calm] .fm-ball-squash, html[data-calm] .fm-steam path, html[data-calm] .fm-voice path, html[data-calm] .fm-cube { animation: none !important; }
+html[data-calm] .fm-steam path { opacity: .5; }

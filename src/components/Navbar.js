@@ -461,7 +461,7 @@ export default function Navbar({ onLogin }) {
           0%,100% { filter:drop-shadow(0 0 8px rgba(99,102,241,.45)); transform:translateY(0); }
           50%      { filter:drop-shadow(0 0 14px rgba(129,140,248,.6)); transform:translateY(-2px); }
         }
-        @media (prefers-reduced-motion: reduce) { .fm-logo-glow { animation: none !important; } }
+        html[data-calm] .fm-logo-glow { animation: none !important; }
       `}</style>
 
       {/* ── Fixed header ── */}

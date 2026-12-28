@@ -56,13 +56,12 @@ describe('the held scene of the Home page', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  test('reduced motion: no scene, the finished line-up at once', async () => {
+  test('animations turned off (footer): no scene, the finished line-up at once', async () => {
     answer(rows);
-    const was = window.matchMedia;
-    window.matchMedia = () => ({ matches: true, addListener() {}, removeListener() {} });
+    document.documentElement.setAttribute('data-calm', '');
     const { container } = show();
     await screen.findByText('Membre1');
     await waitFor(() => expect(container.querySelector('section')).toHaveAttribute('data-beat', '2'));
-    window.matchMedia = was;
+    document.documentElement.removeAttribute('data-calm');
   });
 });

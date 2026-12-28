@@ -201,7 +201,7 @@
 @media (min-width: 1024px) { .ds-section { padding-block: 5rem; } }
 
 /* Ambient wash behind a page's top area. */
-.ds-ambient { position: absolute; inset: 0; pointer-events: none; background: var(--ds-ambient); }
+.ds-ambient { position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; background: var(--ds-ambient); }
 
 /* Home hero: the visual column collapses to width 0 (empty:hidden) when no
    sponsor campaign is live, but the grid's own column tracks don't know
@@ -563,7 +563,7 @@ select.ds-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
   --ap-grid-a: .03;
 }
 .ds-auth-panel::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; pointer-events: none;
   background-size: 48px 48px;
   background-image:
     linear-gradient(to right, rgb(var(--ap-edge) / var(--ap-grid-a)) 1px, transparent 1px),
@@ -615,12 +615,7 @@ select.ds-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
 /* Arabic letters join up: any tracking would pull the words apart (the one-time code is digits, so it keeps its own). */
 html[dir="rtl"] .ds-auth-shell :where(*):not(.ds-code) { letter-spacing: 0; }
 
-@media (prefers-reduced-motion: reduce) {
-  .ds *, .ds *::before, .ds *::after {
-    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important; scroll-behavior: auto !important;
-  }
-}
+html[data-calm] .ds *, html[data-calm] .ds *::before, html[data-calm] .ds *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 
 /* Arabic: joined letters must not be tightened, and tall marks need the room. */
 html[dir="rtl"] :is(h1, h2, h3) { letter-spacing: 0; }

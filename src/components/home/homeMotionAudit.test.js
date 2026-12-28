@@ -48,11 +48,11 @@ describe('Home motion audit', () => {
     expect(loops(background)).toEqual(['.fm-ball-move', '.fm-ball-squash', '.fm-cube', '.fm-steam path', '.fm-voice path']);
   });
 
-  test('visitors who ask for reduced motion get the finished picture: animations off, hidden states shown', () => {
-    const block = motion.slice(motion.indexOf('@media (prefers-reduced-motion: reduce)'));
+  test('visitors who turn animations off get the finished picture: animations off, hidden states shown', () => {
+    const block = motion.slice(motion.indexOf('html[data-calm]'));
     expect(block).toContain('animation: none !important');
     expect(block).toMatch(/\.fm-approach:not\(\[data-in\]\)[^}]*opacity: 1/);
-    const scene = background.slice(background.indexOf('@media (prefers-reduced-motion: reduce)'));
+    const scene = background.slice(background.lastIndexOf('/* ── reduced motion'));
     for (const looping of ['.fm-ball-move', '.fm-ball-squash', '.fm-steam path', '.fm-voice path', '.fm-cube']) expect(scene).toContain(looping);
     expect(scene).toContain('animation: none !important');
   });

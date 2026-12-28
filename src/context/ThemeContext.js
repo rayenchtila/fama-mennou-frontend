@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { isCalm } from '../utils/calm';
 
 const ThemeCtx = createContext({
   mode: 'dark', isDark: true, setMode: () => {}, toggle: () => {}, setPageDefault: () => {},
@@ -19,7 +20,7 @@ let transitionTimer = null;
 function applyTheme(isDark, withTransition = false) {
   const root = document.documentElement;
 
-  if (withTransition && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+  if (withTransition && !isCalm()) {
     root.classList.add('theme-transition');
     window.clearTimeout(transitionTimer);
     transitionTimer = window.setTimeout(() => root.classList.remove('theme-transition'), 600);

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { isCalm, setCalm } from '../utils/calm';
 
 // Brand glyphs (simple-icons paths, 24×24).
 const SOCIALS = [
@@ -103,6 +104,11 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <Link to="/privacy" className="py-1.5 transition-colors">{t('Privacy Policy')}</Link>
             <Link to="/terms" className="py-1.5 transition-colors">{t('Terms of Service')}</Link>
+            {/* The page is loaded again, so that every scene starts in the chosen state. */}
+            <button type="button" className="border-0 bg-transparent p-0 py-1.5 text-inherit underline-offset-4 hover:underline"
+              onClick={() => { setCalm(!isCalm()); window.location.reload(); }}>
+              {t(isCalm() ? 'footer.motion_on' : 'footer.motion_off')}
+            </button>
           </div>
         </div>
       </div>
