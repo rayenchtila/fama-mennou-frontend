@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { isCalm } from '../../utils/calm';
 import { useTranslation } from 'react-i18next';
 import './homeMotion.css';
 import './homeBackground.css';
@@ -22,7 +23,6 @@ import './homeBackground.css';
 
 // ── plumbing ──────────────────────────────────────────────────────────────────────────────────────────────────────
 const WIDE = '(min-width: 1440px)';
-const REDUCED = '(prefers-reduced-motion: reduce)';
 
 function useMedia(query) {
   const read = () => typeof window !== 'undefined' && !!window.matchMedia?.(query).matches;
@@ -54,7 +54,7 @@ export function storyTarget(kind, el) {
 
 /** Writes `--p` on the stage. The picture eases toward the scroll position (it never jumps) and the loop stops by itself when it arrives. */
 function useStory(ref, kind) {
-  const reduced = useMedia(REDUCED);
+  const reduced = isCalm();
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;

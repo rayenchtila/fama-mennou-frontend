@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import { isCalm } from '../utils/calm';
 import { Link, useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
@@ -103,7 +104,7 @@ function HeroSection() {
     const form = document.getElementById('add-project');
     if (!form) return;
     e.preventDefault();
-    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const still = isCalm();
     form.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
     form.querySelector('input')?.focus({ preventScroll: true });
   };

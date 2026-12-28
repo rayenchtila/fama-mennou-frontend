@@ -145,10 +145,9 @@ html[dir="rtl"] .fm-side-line i { transform-origin: 100% 50%; }
 /* ── MEET: clients and freelancers come from their own side to the same line ── */
 .fm-meet { --q: calc(1 - var(--p, 1)); --out: -1; }
 html[dir="rtl"] .fm-meet { --out: 1; }
+@supports not (overflow-x: clip) { .fm-meet { overflow: hidden; } } /* browsers before 2022: the page itself cannot clip them */
 .fm-meet > * { opacity: calc(.15 + var(--p, 1) * .85); }
 .fm-meet > :nth-child(1) { transform: translate3d(calc(var(--out) * var(--q) * 34vw), 0, 0); }
 .fm-meet > :nth-child(2) { transform: translate3d(calc(var(--out) * var(--q) * -34vw), 0, 0); }
 
-@media (prefers-reduced-motion: reduce) {
-  .fm-side-track, .fm-side-track li, .fm-side-line i, .fm-slip path, .fm-stamp, .fm-pay-text li h3, .fm-pay-text li > div { transition: none; }
-}
+html[data-calm] .fm-side-track, html[data-calm] .fm-side-track li, html[data-calm] .fm-side-line i, html[data-calm] .fm-slip path, html[data-calm] .fm-stamp, html[data-calm] .fm-pay-text li h3, html[data-calm] .fm-pay-text li > div { transition: none; }

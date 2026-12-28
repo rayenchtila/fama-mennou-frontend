@@ -6,7 +6,7 @@
    ========================================================================== */
 .fm-scene { position: relative; height: calc(var(--svh) * 320); margin-top: 5rem; --p: 0; }
 .fm-scene-stage { position: sticky; top: 0; height: calc(var(--svh) * 100); overflow: hidden; background: rgb(var(--ds-canvas)); }
-.fm-scene-people { position: absolute; inset: 0; --w: min(27vw, calc(var(--svh) * 15)); --pitch: 23vw; --ls: .8; }
+.fm-scene-people { position: absolute; top: 0; right: 0; bottom: 0; left: 0; --w: min(27vw, calc(var(--svh) * 15)); --pitch: 23vw; --ls: .8; }
 
 .fm-person {
   position: absolute; left: 50%; top: 52%; margin: 0;
@@ -66,6 +66,4 @@
 .fm-scene[data-still] { height: auto; }
 .fm-scene[data-still] .fm-scene-stage { position: relative; height: max(calc(var(--svh) * 100), 560px); }
 
-@media (prefers-reduced-motion: reduce) {
-  .fm-person, .fm-person-drift, .fm-line, .fm-line[data-on], .fm-person figcaption { transition: none; }
-}
+html[data-calm] .fm-person, html[data-calm] .fm-person-drift, html[data-calm] .fm-line, html[data-calm] .fm-line[data-on], html[data-calm] .fm-person figcaption { transition: none; }

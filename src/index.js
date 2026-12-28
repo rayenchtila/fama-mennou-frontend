@@ -6,6 +6,9 @@ import "./index.css";
 import "./i18n";
 import "./lib/fetchInterceptor"; // patches window.fetch to attach JWT to backend calls
 import App from "./App";
+import { readCalm } from "./utils/calm";
+
+readCalm(); // the visitor's own "animations off" choice (footer), before the first paint
 
 // No-op unless REACT_APP_SENTRY_DSN is set at build time (CRA only exposes
 // env vars prefixed REACT_APP_ to the client bundle).

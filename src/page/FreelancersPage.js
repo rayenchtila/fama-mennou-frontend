@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { isCalm } from '../utils/calm';
 import { useSearchParams, useNavigate, useLocation, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -293,7 +294,7 @@ export default function FreelancersPage() {
   // Bring the confirmation and the card into view — the hero above them is tall.
   useEffect(() => {
     if (!showOwn) return undefined;
-    const calm = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const calm = isCalm();
     const id = setTimeout(() => ownBannerRef.current?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }), 350);
     return () => clearTimeout(id);
   }, [showOwn]);
@@ -385,7 +386,7 @@ export default function FreelancersPage() {
 
   const resultsRef = useRef(null);
   const toResults = () => {
-    const calm = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const calm = isCalm();
     resultsRef.current?.scrollIntoView?.({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   };
 

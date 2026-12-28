@@ -6,13 +6,14 @@ import i18n from '../../i18n';
 import HomeBackground, { HomeCallBand, storyTarget } from './HomeBackground';
 
 const setMedia = ({ wide = false, reduced = false } = {}) => {
+  document.documentElement.toggleAttribute('data-calm', reduced);
   window.matchMedia = query => ({
-    matches: /min-width: 1440px/.test(query) ? wide : /prefers-reduced-motion/.test(query) ? reduced : false,
+    matches: /min-width: 1440px/.test(query) ? wide : false,
     media: query, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {},
   });
 };
 const original = window.matchMedia;
-afterEach(() => { window.matchMedia = original; });
+afterEach(() => { window.matchMedia = original; document.documentElement.removeAttribute('data-calm'); });
 
 describe('Home background — "Allô ?"', () => {
   test('wide screens: one fixed stage behind the page, with the whole scene, and no band', () => {
@@ -66,7 +67,7 @@ describe('Home background — "Allô ?"', () => {
     expect(spoken).toEqual(['a', 'dots', 'q', 'thanks']);
   });
 
-  test('it starts exactly where the page is, and a visitor who asks for reduced motion gets a still, already answered picture', () => {
+  test('it starts exactly where the page is, and a visitor who turned animations off gets a still, already answered picture', () => {
     setMedia({ wide: true, reduced: true });
     const { container } = render(<HomeBackground />);
     expect(container.querySelector('.fm-stage').style.getPropertyValue('--p')).toBe('.62');

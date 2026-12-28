@@ -71,6 +71,8 @@ const design = {
     "Open menu": "Ouvrir le menu",
     "Close menu": "Fermer le menu",
     "footer.blurb": "Freelancers, clients et cours en Tunisie.",
+    "footer.motion_off": "Désactiver les animations",
+    "footer.motion_on": "Activer les animations",
     // The old line promised "des milliers" of members; the live counters on the
     // same page show the real figures, so the copy no longer contradicts them.
     "home.final.sub": "Publiez votre projet gratuitement ou explorez les profils.",
@@ -572,6 +574,8 @@ const design = {
     "Open menu": "Open menu",
     "Close menu": "Close menu",
     "footer.blurb": "Freelancers, clients and courses in Tunisia.",
+    "footer.motion_off": "Turn animations off",
+    "footer.motion_on": "Turn animations on",
     "home.final.sub": "Post your project for free or browse profiles.",
     "ds.sort_by": "Sort by",
     "fp.reviews_one": "{{count}} review",
@@ -1044,6 +1048,8 @@ const design = {
     "Open menu": "فتح القائمة",
     "Close menu": "إغلاق القائمة",
     "footer.blurb": "مستقلون وعملاء ودورات في تونس.",
+    "footer.motion_off": "إيقاف الحركة",
+    "footer.motion_on": "تشغيل الحركة",
     "home.final.sub": "انشر مشروعك مجانًا أو تصفّح الملفات.",
     "ds.sort_by": "ترتيب حسب",
     "fp.reviews": "{{count}} تقييمات",

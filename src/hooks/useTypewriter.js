@@ -1,20 +1,18 @@
 import { useState, useEffect, useMemo } from "react";
+import { isCalm } from '../utils/calm';
 
 // Types `fullText` out character by character with slightly randomized timing
 // (real typing is never perfectly even) and a longer pause after punctuation.
 // Restarts whenever `fullText` changes — which happens naturally on a fresh
 // mount (every first visit / reload of the page it's used on) and also
 // whenever the user switches language, since t() then returns a different
-// string. Respects prefers-reduced-motion by skipping straight to the full
+// string. With animations turned off (footer) it skips straight to the full
 // text. Shared by Home.js's hero headline and dashboard greetings — anywhere
 // that wants the same "being typed live" feel.
 export function useTypewriter(fullText, speed = 42) {
   const [count, setCount] = useState(0);
   const chars = useMemo(() => Array.from(fullText || ''), [fullText]);
-  const reduceMotion = useMemo(
-    () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
-    []
-  );
+  const reduceMotion = isCalm();
 
   useEffect(() => {
     if (reduceMotion) { setCount(chars.length); return; }

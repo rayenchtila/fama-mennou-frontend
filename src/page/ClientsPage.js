@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { isCalm } from '../utils/calm';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -514,7 +515,7 @@ export default function ClientsPage({ onLogin }) {
 
   const resultsRef = useRef(null);
   const toResults = () => {
-    const calm = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const calm = isCalm();
     resultsRef.current?.scrollIntoView?.({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   };
 

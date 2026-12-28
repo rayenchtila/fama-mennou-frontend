@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { isCalm } from '../../utils/calm';
 
 /* One way for a section to follow the scroll. It writes --p (0 → 1) on the element for the CSS,
    and returns the current beat: how many of the `at` thresholds have been passed.
@@ -6,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
      held    the section is taller than the screen and its stage is sticky: 0 when it takes the screen, 1 when it lets go
      enter   an ordinary section: 0 when its top appears at the bottom of the screen, 1 once it is well in view
 
-   The browser keeps doing the scrolling. Visitors who ask for reduced motion, and screens too low for
+   The browser keeps doing the scrolling. Visitors who turned animations off (footer), and screens too low for
    a held stage (a phone on its side; never a small phone held upright), get `data-still`: the finished picture, in normal flow. */
 const NONE = [];
 const tooLow = (w, h) => h < (w > h ? 540 : 380);
@@ -20,7 +21,7 @@ export default function useScrollScene({ mode = 'held', at = NONE, watch } = {})
     const el = ref.current;
     if (!el) return undefined;
     const list = marks ? marks.split(',').map(Number) : [];
-    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const calm = isCalm();
     let raf = 0;
     const put = p => { el.style.setProperty('--p', p.toFixed(3)); setBeat(list.filter(m => p >= m).length); };
     const read = () => {
