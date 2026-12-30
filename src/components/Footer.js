@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { isCalm, setCalm } from '../utils/calm';
+import { APK_URL, APP_VERSION, insideApp } from '../utils/androidApp';
 
 // Brand glyphs (simple-icons paths, 24×24).
 const SOCIALS = [
@@ -68,6 +69,22 @@ export default function Footer() {
                 </a>
               ))}
             </div>
+
+            {!insideApp() && (
+              <div className="mt-6">
+                <p className="mb-2.5 text-[13px] font-medium" style={{ color: 'rgb(var(--ds-foot-ink))' }}>{t('footer.app_title')}</p>
+                <div className="flex flex-wrap gap-2.5">
+                  <a href={APK_URL} download className="ds-foot-app">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14" /></svg>
+                    <span><small>Android · <bdi>{APP_VERSION}</bdi></small>{t('footer.app_install')}</span>
+                  </a>
+                  <span className="ds-foot-app is-soon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.6v16.8c0 .8.9 1.3 1.6.8l12.6-8.4c.6-.4.6-1.2 0-1.6L7.6 2.8C6.9 2.3 6 2.8 6 3.6z" /></svg>
+                    <span><small>{t('footer.app_soon')}</small><bdi>Play Store</bdi></span>
+                  </span>
+                </div>
+              </div>
+            )}
 
             {/* Payment methods — the real options from the project payment flow
                 (src/components/ProjectPaymentPanel.js): D17, Flouci, bank transfer. */}
