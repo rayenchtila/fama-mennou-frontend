@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 
 const SITE_NAME    = "FamaMennou";
 const SITE_URL     = "https://famamennou.tn";
-const SITE_IMAGE   = "https://famamennou.tn/og-image.png";
+const SITE_IMAGE   = "https://famamennou.tn/og-image.png?v=2";
 const TWITTER_HANDLE = "@famamennou";
 
 export default function SEOHead({

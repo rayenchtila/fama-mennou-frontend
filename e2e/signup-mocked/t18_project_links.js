@@ -101,7 +101,7 @@ const inView = (page, sel) => page.evaluate(s => { const el = document.querySele
       return word && { accent: getComputedStyle(word).color, fama: getComputedStyle(word.parentElement).color, src: document.querySelector('header a[aria-label="Fama Mennou"] img').getAttribute('src') };
     });
     R.check(`(${theme}) it is the real logo, "Mennou" in the fixed lilac, "Fama" in the text colour`,
-      lock && lock.src === '/logo.png' && lock.accent === 'rgb(155, 140, 255)' && lock.fama === (theme === 'dark' ? 'rgb(241, 245, 249)' : 'rgb(15, 23, 42)'), lock);
+      lock && lock.src === '/logo.png?v=2' && lock.accent === 'rgb(155, 140, 255)' && lock.fama === (theme === 'dark' ? 'rgb(241, 245, 249)' : 'rgb(15, 23, 42)'), lock);
     const geo = await page.evaluate(() => {
       const hdr = document.querySelector('header').getBoundingClientRect();
       const h1 = document.querySelector('h1').getBoundingClientRect();

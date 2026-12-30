@@ -49,7 +49,7 @@ export default function Footer() {
           <div className="lg:col-span-5">
             <Link to="/" className="inline-flex items-center gap-2.5" aria-label="Fama Mennou">
               {/* The footer is dark in both themes, so the logo's black plate is always screened away. */}
-              <img src="/logo.png" alt="" className="block h-9 w-auto" style={{ mixBlendMode: 'screen' }} />
+              <img src="/logo.png?v=2" alt="" className="block h-9 w-auto" style={{ mixBlendMode: 'screen' }} />
               <span className="text-lg font-bold tracking-tight" style={{ color: "rgb(var(--ds-foot-ink))" }}>
                 Fama<span className="ds-brand-accent">&nbsp;Mennou</span>
               </span>

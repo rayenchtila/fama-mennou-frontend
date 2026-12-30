@@ -185,7 +185,7 @@ function MessagesPanel({ conversations, senderEmail, onClose, onChatOpen }) {
 }
 
 function LogoMark({ style, className }) {
-  return <img src="/logo.png" alt="" className={className} style={{ mixBlendMode: "var(--fm-logo-blend)", ...style }} />;
+  return <img src="/logo.png?v=2" alt="" className={className} style={{ mixBlendMode: "var(--fm-logo-blend)", ...style }} />;
 }
 
 function Avatar({ user, size = 32 }) {
