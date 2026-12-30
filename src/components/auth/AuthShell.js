@@ -33,7 +33,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([t
 function BrandMark({ linked, onClose }) {
   const inner = (
     <>
-      <img src="/logo.png" alt="" className="block h-[30px] w-auto flex-none min-[360px]:h-[34px] sm:h-[38px]" style={{ mixBlendMode: 'var(--fm-logo-blend)' }} />
+      <img src="/logo.png?v=2" alt="" className="block h-[30px] w-auto flex-none min-[360px]:h-[34px] sm:h-[38px]" style={{ mixBlendMode: 'var(--fm-logo-blend)' }} />
       <span className="whitespace-nowrap text-[16px] font-medium tracking-[-0.01em] text-ds-ink min-[360px]:text-[17px] sm:text-[18px]">
         Fama<span className="ds-brand-accent">&nbsp;Mennou</span>
       </span>

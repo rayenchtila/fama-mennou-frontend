@@ -32,8 +32,8 @@ self.addEventListener('push', (event) => {
   const title = data.title || 'Fama Mennou';
   const options = {
     body: data.body || '',
-    icon: '/logo192.png',
-    badge: '/logo192.png',
+    icon: '/logo192.png?v=2',
+    badge: '/logo192.png?v=2',
     // `tag` lets the OS replace an earlier notification of the same kind
     // instead of stacking twenty entries from one conversation.
     tag: data.tag || data.kind || 'famamennou',
