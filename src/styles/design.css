@@ -522,6 +522,16 @@ select.ds-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
   font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .875rem; line-height: 1.25rem;
   color: rgb(var(--ds-foot-mute)); background: rgb(255 255 255 / .05); border: 1px solid var(--ds-foot-line);
 }
+/* the app: a button to install it, and a quiet twin (not a link) for the store it is not in yet */
+.ds-footer .ds-foot-app {
+  display: inline-flex; align-items: center; gap: .625rem; min-height: 52px; padding: .375rem 1rem .375rem .75rem; border-radius: 12px;
+  font-size: .9375rem; font-weight: 600; line-height: 1.2; color: #fff; background: #000; border: 1px solid rgb(255 255 255 / .32);
+  text-decoration: none; transition: background-color .15s, border-color .15s;
+}
+.ds-footer .ds-foot-app svg { flex: none; }
+.ds-footer .ds-foot-app small { display: block; margin-bottom: 1px; font-size: .75rem; font-weight: 400; opacity: .85; }
+.ds-footer a.ds-foot-app:hover { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .5); }
+.ds-footer .ds-foot-app.is-soon { color: rgb(var(--ds-foot-mute)); background: transparent; border-style: dashed; border-color: var(--ds-foot-line); }
 
 /* ── Auth (login / sign-up) ───────────────────────────────────────────────
    One split screen for every auth step: a brand panel beside the form, which sits
